@@ -1,0 +1,64 @@
+{
+  "pack": "media",
+  "label": "中文媒体",
+  "enabled": true,
+  "sources": [
+    {
+      "id": "qbitai",
+      "name": "量子位",
+      "pack": "media",
+      "type": "rss",
+      "url": "https://www.qbitai.com/feed",
+      "weight": 1.0,
+      "requireAi": true,
+      "maxItems": 24,
+      "enabled": true
+    },
+    {
+      "id": "36kr",
+      "name": "36氪",
+      "pack": "media",
+      "type": "rss",
+      "url": "https://www.36kr.com/feed",
+      "weight": 0.85,
+      "requireAi": true,
+      "maxItems": 12,
+      "enabled": true
+    },
+    {
+      "id": "solidot",
+      "name": "Solidot",
+      "pack": "media",
+      "type": "rss",
+      "url": "https://www.solidot.org/index.rss",
+      "weight": 0.8,
+      "requireAi": true,
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "ithome",
+      "name": "IT之家",
+      "pack": "media",
+      "type": "rss",
+      "url": "https://www.ithome.com/rss/",
+      "weight": 0.8,
+      "requireAi": true,
+      "maxItems": 14,
+      "enabled": true
+    },
+    {
+      "id": "infoq",
+      "name": "InfoQ",
+      "pack": "media",
+      "type": "rss",
+      "url": "https://www.infoq.cn/feed",
+      "weight": 0.9,
+      "requireAi": true,
+      "maxItems": 14,
+      "excludeUrl": "infoq\\.cn/video/",
+      "enabled": true
+    }
+  ],
+  "optionalSources": []
+}

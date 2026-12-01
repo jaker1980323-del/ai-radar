@@ -1,0 +1,71 @@
+{
+  "week": "2026-11-23",
+  "source": "OpenRouter",
+  "url": "https://openrouter.ai/rankings",
+  "items": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-20261017",
+      "name": "Deepseek V4.1 Flash",
+      "tokens": 99994345371909,
+      "share": 39.65,
+      "wow": 53.7
+    },
+    {
+      "id": "tencent/hy4-flash-20261116",
+      "name": "Hy4 Flash",
+      "tokens": 26588993341467,
+      "share": 10.54,
+      "wow": 47.1
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-20260910",
+      "name": "Deepseek V4.1 Flash",
+      "tokens": 13494135965566,
+      "share": 5.35,
+      "wow": -12.1
+    },
+    {
+      "id": "z-ai/glm-5.3-flash-20260826",
+      "name": "Glm 5.3 Flash",
+      "tokens": 11978154079775,
+      "share": 4.75,
+      "wow": -2.1
+    },
+    {
+      "id": "openai/gpt-6-luna-20260922",
+      "name": "Gpt 6 Luna",
+      "tokens": 7385993206792,
+      "share": 2.93,
+      "wow": -11.1
+    },
+    {
+      "id": "anthropic/claude-opus-5.5-20260921",
+      "name": "Claude Opus 5.5",
+      "tokens": 6554319243263,
+      "share": 2.6,
+      "wow": -5.9
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash-20261019",
+      "name": "Minimax M3.1 Flash",
+      "tokens": 4758799548685,
+      "share": 1.89,
+      "wow": 10.8
+    },
+    {
+      "id": "moonshotai/kimi-k3.1-pro-20261023",
+      "name": "Kimi K3.1 Pro",
+      "tokens": 4711866177005,
+      "share": 1.87,
+      "wow": 15.9
+    },
+    {
+      "id": "z-ai/glm-5.3-20260816",
+      "name": "Glm 5.3",
+      "tokens": 4369650476139,
+      "share": 1.73,
+      "wow": null
+    }
+  ],
+  "note": "按 OpenRouter 每周处理的 token 量排序；只统计公开流量，不含私有请求。"
+}

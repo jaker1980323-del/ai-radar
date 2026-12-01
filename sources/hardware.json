@@ -1,0 +1,69 @@
+{
+  "pack": "hardware",
+  "label": "硬件 / 算力",
+  "enabled": true,
+  "sources": [
+    {
+      "id": "chipsandcheese",
+      "name": "Chips and Cheese",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://chipsandcheese.com/feed",
+      "weight": 1.35,
+      "category": "hardware",
+      "maxItems": 6,
+      "enabled": true
+    },
+    {
+      "id": "techpowerup",
+      "name": "TechPowerUp",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://www.techpowerup.com/rss/news",
+      "weight": 0.95,
+      "category": "hardware",
+      "maxItems": 18,
+      "requireKeywords": "gpu|npu|hbm|accelerator|inference|training|nvidia|radeon|rtx|arc|chip|semiconductor|显存|芯片|算力",
+      "enabled": true
+    },
+    {
+      "id": "phoronix",
+      "name": "Phoronix",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://www.phoronix.com/rss.php",
+      "weight": 0.9,
+      "category": "hardware",
+      "maxItems": 10,
+      "requireKeywords": "gpu|npu|rocm|cuda|accelerator|snapdragon|radeon|nvidia|arc|gaudi|habana|hbm",
+      "enabled": true
+    },
+    {
+      "id": "servethehome",
+      "name": "ServeTheHome",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://www.servethehome.com/feed/",
+      "weight": 1.0,
+      "category": "hardware",
+      "maxItems": 8,
+      "requireKeywords": "gpu|accelerator|hbm|inference|nvidia|instinct|cuda",
+      "enabled": true
+    }
+  ],
+  "optionalSources": [
+    {
+      "id": "videocardz",
+      "name": "VideoCardz",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://videocardz.com/feed",
+      "weight": 1.2,
+      "category": "hardware",
+      "maxItems": 15,
+      "proxy": "http://127.0.0.1:7890",
+      "enabled": false,
+      "note": "直连 403，需代理"
+    }
+  ]
+}

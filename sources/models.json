@@ -1,0 +1,91 @@
+{
+  "pack": "models",
+  "label": "模型厂商",
+  "enabled": true,
+  "sources": [
+    {
+      "id": "openai",
+      "name": "OpenAI",
+      "pack": "models",
+      "type": "rss",
+      "url": "https://openai.com/news/rss.xml",
+      "weight": 1.35,
+      "maxItems": 25,
+      "excludeUrl": "openai\\.com/business/(learn|customer\\-stories)/",
+      "enabled": true
+    },
+    {
+      "id": "google-ai",
+      "name": "Google AI",
+      "pack": "models",
+      "type": "rss",
+      "url": "https://blog.google/technology/ai/rss/",
+      "weight": 1.15,
+      "maxItems": 20,
+      "requireAi": true,
+      "enabled": true,
+      "timeout": 8,
+      "retries": 1
+    },
+    {
+      "id": "anthropic",
+      "name": "Anthropic",
+      "pack": "models",
+      "type": "sitemap",
+      "url": "https://www.anthropic.com/sitemap.xml",
+      "include": "/news/",
+      "weight": 1.35,
+      "maxItems": 10,
+      "candidates": 22,
+      "enrich": true,
+      "excludeSlugs": [
+        "announcements",
+        "features",
+        "models",
+        "partnerships",
+        "policy",
+        "product",
+        "security",
+        "safeguards",
+        "index"
+      ],
+      "enabled": true
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter 新模型",
+      "pack": "models",
+      "type": "openrouter",
+      "url": "https://openrouter.ai/api/v1/models",
+      "weight": 1.2,
+      "maxItems": 18,
+      "enabled": true
+    }
+  ],
+  "optionalSources": [
+    {
+      "id": "huggingface",
+      "name": "Hugging Face",
+      "pack": "models",
+      "type": "rss",
+      "url": "https://huggingface.co/blog/feed.xml",
+      "weight": 1.25,
+      "maxItems": 12,
+      "proxy": "http://127.0.0.1:7890",
+      "enabled": false,
+      "note": "国内直连超时，配置代理后把 enabled 改为 true"
+    },
+    {
+      "id": "deepmind",
+      "name": "DeepMind",
+      "pack": "models",
+      "type": "rss",
+      "url": "https://deepmind.google/blog/rss.xml",
+      "weight": 1.15,
+      "maxItems": 10,
+      "proxy": "http://127.0.0.1:7890",
+      "enabled": false,
+      "note": "国内直连超时，配置代理后把 enabled 改为 true"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "pack": "china-chips",
+  "label": "国产芯片",
+  "enabled": true,
+  "sources": [
+    {
+      "id": "zhidx",
+      "name": "芯东西",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://www.zhidx.com/rss",
+      "weight": 1.25,
+      "maxItems": 14,
+      "requireKeywords": "ai|芯片|算力|gpu|npu|模型|大模型|智算|半导体|晶圆|制程",
+      "enabled": true
+    },
+    {
+      "id": "leiphone",
+      "name": "雷峰网",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://www.leiphone.com/feed",
+      "weight": 1.05,
+      "maxItems": 12,
+      "requireKeywords": "ai|人工智能|芯片|算力|gpu|模型|机器人|自动驾驶|大模型|智能体",
+      "enabled": true
+    },
+    {
+      "id": "digitimes",
+      "name": "DigiTimes",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://www.digitimes.com/rss/daily.xml",
+      "weight": 1.15,
+      "category": "hardware",
+      "maxItems": 12,
+      "requireKeywords": "ai|gpu|chip|semiconductor|tsmc|nvidia|amd|intel|hbm|server|wafer|芯片|晶圆|封测",
+      "enabled": true,
+      "categoryMode": "auto"
+    }
+  ],
+  "optionalSources": []
+}

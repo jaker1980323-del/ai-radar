@@ -1,0 +1,32 @@
+{
+  "pack": "papers",
+  "label": "论文",
+  "enabled": true,
+  "sources": [
+    {
+      "id": "arxiv-cl",
+      "name": "arXiv cs.CL",
+      "pack": "papers",
+      "type": "rss",
+      "url": "https://export.arxiv.org/rss/cs.CL",
+      "weight": 0.95,
+      "category": "tech",
+      "requireAi": false,
+      "maxItems": 24,
+      "enabled": true
+    },
+    {
+      "id": "arxiv-lg",
+      "name": "arXiv cs.LG",
+      "pack": "papers",
+      "type": "rss",
+      "url": "https://export.arxiv.org/rss/cs.LG",
+      "weight": 0.9,
+      "category": "tech",
+      "requireAi": true,
+      "maxItems": 14,
+      "enabled": true
+    }
+  ],
+  "optionalSources": []
+}

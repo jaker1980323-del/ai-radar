@@ -1,0 +1,47 @@
+name: Update AI Radar
+
+on:
+  schedule:
+    # UTC 00:00 = 北京时间 08:00
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-ai-radar
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Collect latest news
+        run: python collector.py --fresh
+
+      - name: Build single-file snapshot
+        run: python scripts/build_singlefile.py
+
+      - name: Publish to gh-pages
+        run: |
+          set -e
+          mkdir -p /tmp/airadar-site
+          cp dist/index.html /tmp/airadar-site/index.html
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout --orphan gh-pages
+          git rm -rf .
+          cp /tmp/airadar-site/index.html index.html
+          git add index.html
+          git commit --allow-empty -m "Update $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push --force origin gh-pages

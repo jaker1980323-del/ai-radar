@@ -1,0 +1,343 @@
+{
+  "generatedAt": "2026-12-01",
+  "items": [
+    {
+      "id": "nvidia-h100",
+      "name": "NVIDIA H100 SXM",
+      "aliases": [
+        "H100",
+        "H100 SXM",
+        "Hopper H100"
+      ],
+      "vendor": "NVIDIA",
+      "type": "GPU",
+      "segment": "数据中心 / 训练",
+      "process": "4N",
+      "memory": "80GB HBM3",
+      "bandwidth": "3.35TB/s",
+      "compute": "FP16 989 TFLOPS（稀疏）",
+      "tdp": "700W",
+      "interconnect": "NVLink 900GB/s",
+      "price": "?",
+      "release": "2022-09",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h100/"
+      ]
+    },
+    {
+      "id": "nvidia-h200",
+      "name": "NVIDIA H200",
+      "aliases": [
+        "H200"
+      ],
+      "vendor": "NVIDIA",
+      "type": "GPU",
+      "segment": "数据中心 / 推理",
+      "process": "4N",
+      "memory": "141GB HBM3e",
+      "bandwidth": "4.8TB/s",
+      "compute": "与 H100 同档 Tensor Core",
+      "tdp": "700W",
+      "interconnect": "NVLink 900GB/s",
+      "price": "?",
+      "release": "2024-03",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h200/"
+      ]
+    },
+    {
+      "id": "nvidia-b200",
+      "name": "NVIDIA B200",
+      "aliases": [
+        "B200",
+        "Blackwell B200",
+        "Blackwell"
+      ],
+      "vendor": "NVIDIA",
+      "type": "GPU",
+      "segment": "数据中心 / 训练",
+      "process": "4NP",
+      "memory": "192GB HBM3e",
+      "bandwidth": "8TB/s",
+      "compute": "FP4 20 PFLOPS（稀疏）",
+      "tdp": "1000W",
+      "interconnect": "NVLink 5 1.8TB/s",
+      "price": "?",
+      "release": "2024-03",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/dgx-b200/"
+      ]
+    },
+    {
+      "id": "nvidia-gb200",
+      "name": "NVIDIA GB200",
+      "aliases": [
+        "GB200",
+        "GB200 NVL72"
+      ],
+      "vendor": "NVIDIA",
+      "type": "GPU 系统",
+      "segment": "数据中心 / 机架",
+      "process": "4NP",
+      "memory": "384GB HBM3e（2×B200）",
+      "bandwidth": "16TB/s（合计）",
+      "compute": "FP4 40 PFLOPS（稀疏，合计）",
+      "tdp": "?",
+      "interconnect": "NVLink 5 + Grace",
+      "price": "?",
+      "release": "2024-03",
+      "status": "已上市",
+      "note": "Grace CPU + 2×B200 的超级芯片",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/gb200-nvl72/"
+      ]
+    },
+    {
+      "id": "nvidia-h20",
+      "name": "NVIDIA H20",
+      "aliases": [
+        "H20"
+      ],
+      "vendor": "NVIDIA",
+      "type": "GPU",
+      "segment": "数据中心 / 中国特供",
+      "process": "4N",
+      "memory": "96GB HBM3",
+      "bandwidth": "4.0TB/s",
+      "compute": "?",
+      "tdp": "400W",
+      "interconnect": "NVLink 900GB/s",
+      "price": "?",
+      "release": "2023-11",
+      "status": "已上市",
+      "note": "出口管制下的中国特供型号",
+      "sources": [
+        "https://www.nvidia.com/en-us/data-center/h20/"
+      ]
+    },
+    {
+      "id": "amd-mi300x",
+      "name": "AMD Instinct MI300X",
+      "aliases": [
+        "MI300X",
+        "MI300"
+      ],
+      "vendor": "AMD",
+      "type": "GPU",
+      "segment": "数据中心 / 推理",
+      "process": "5nm",
+      "memory": "192GB HBM3",
+      "bandwidth": "5.3TB/s",
+      "compute": "FP16 1307 TFLOPS",
+      "tdp": "750W",
+      "interconnect": "Infinity Fabric",
+      "price": "?",
+      "release": "2023-12",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/mi300x.html"
+      ]
+    },
+    {
+      "id": "amd-mi325x",
+      "name": "AMD Instinct MI325X",
+      "aliases": [
+        "MI325X",
+        "MI325"
+      ],
+      "vendor": "AMD",
+      "type": "GPU",
+      "segment": "数据中心 / 推理",
+      "process": "5nm",
+      "memory": "256GB HBM3e",
+      "bandwidth": "6TB/s",
+      "compute": "?",
+      "tdp": "1000W",
+      "interconnect": "Infinity Fabric",
+      "price": "?",
+      "release": "2024-10",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.amd.com/en/products/accelerators/instinct/mi300/mi325x.html"
+      ]
+    },
+    {
+      "id": "intel-gaudi3",
+      "name": "Intel Gaudi 3",
+      "aliases": [
+        "Gaudi 3",
+        "Gaudi3"
+      ],
+      "vendor": "Intel",
+      "type": "加速器",
+      "segment": "数据中心 / 训练与推理",
+      "process": "5nm",
+      "memory": "128GB HBM2e",
+      "bandwidth": "3.7TB/s",
+      "compute": "?",
+      "tdp": "600W",
+      "interconnect": "RoCE / 以太网",
+      "price": "?",
+      "release": "2024-04",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/products/details/processors/ai-accelerators/gaudi3.html"
+      ]
+    },
+    {
+      "id": "alibaba-zhenwu-810e",
+      "name": "平头哥 真武 810E",
+      "aliases": [
+        "真武",
+        "真武810E",
+        "PPU",
+        "平头哥 PPU"
+      ],
+      "vendor": "阿里平头哥",
+      "type": "PPU",
+      "segment": "数据中心 / 训练、推理、自动驾驶",
+      "process": "?",
+      "memory": "96GB HBM2e",
+      "bandwidth": "?",
+      "compute": "?",
+      "tdp": "?",
+      "interconnect": "片间互联 700GB/s",
+      "price": "?",
+      "release": "2026-01-29",
+      "status": "已发布",
+      "note": "自研并行计算架构，官方称出货量已达数十万片",
+      "sources": [
+        "https://m.cnstock.com/commonDetail/630475?commTag=true"
+      ]
+    },
+    {
+      "id": "qualcomm-x2-elite",
+      "name": "Qualcomm Snapdragon X2 Elite",
+      "aliases": [
+        "Snapdragon X2 Elite",
+        "X2 Elite"
+      ],
+      "vendor": "Qualcomm",
+      "type": "NPU",
+      "segment": "AIPC / 端侧",
+      "process": "?",
+      "memory": "?",
+      "bandwidth": "?",
+      "compute": "NPU 85 TOPS",
+      "tdp": "?",
+      "interconnect": "?",
+      "price": "?",
+      "release": "2026",
+      "status": "已发布",
+      "note": "",
+      "sources": [
+        "https://www.digitaltoday.co.kr/en/view/126175/laptop-ai-performance-race-intensifies-intel-amd-qualcomm-bet-on-npus"
+      ]
+    },
+    {
+      "id": "intel-lunar-lake",
+      "name": "Intel Lunar Lake",
+      "aliases": [
+        "Lunar Lake",
+        "Core Ultra 200V"
+      ],
+      "vendor": "Intel",
+      "type": "NPU",
+      "segment": "AIPC / 端侧",
+      "process": "?",
+      "memory": "?",
+      "bandwidth": "?",
+      "compute": "NPU 48 TOPS",
+      "tdp": "?",
+      "interconnect": "?",
+      "price": "?",
+      "release": "2024-09",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.intel.com/content/www/us/en/products/docs/processors/core-ultra/core-ultra-200v-series.html"
+      ]
+    },
+    {
+      "id": "amd-ryzen-ai-300",
+      "name": "AMD Ryzen AI 300",
+      "aliases": [
+        "Ryzen AI 300",
+        "Strix Point"
+      ],
+      "vendor": "AMD",
+      "type": "NPU",
+      "segment": "AIPC / 端侧",
+      "process": "?",
+      "memory": "?",
+      "bandwidth": "?",
+      "compute": "NPU 50 TOPS",
+      "tdp": "?",
+      "interconnect": "?",
+      "price": "?",
+      "release": "2024-06",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.amd.com/en/products/processors/laptop/ryzen/ai-300-series.html"
+      ]
+    },
+    {
+      "id": "nvidia-rtx-5090",
+      "name": "NVIDIA GeForce RTX 5090",
+      "aliases": [
+        "RTX 5090",
+        "5090"
+      ],
+      "vendor": "NVIDIA",
+      "type": "GPU",
+      "segment": "消费级 / 本地推理",
+      "process": "4N",
+      "memory": "32GB GDDR7",
+      "bandwidth": "1792GB/s",
+      "compute": "?",
+      "tdp": "575W",
+      "interconnect": "PCIe 5.0",
+      "price": "$1999（MSRP）",
+      "release": "2025-01",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/"
+      ]
+    },
+    {
+      "id": "nvidia-rtx-4090",
+      "name": "NVIDIA GeForce RTX 4090",
+      "aliases": [
+        "RTX 4090",
+        "4090"
+      ],
+      "vendor": "NVIDIA",
+      "type": "GPU",
+      "segment": "消费级 / 本地推理",
+      "process": "4N",
+      "memory": "24GB GDDR6X",
+      "bandwidth": "1008GB/s",
+      "compute": "?",
+      "tdp": "450W",
+      "interconnect": "PCIe 4.0",
+      "price": "$1599（MSRP）",
+      "release": "2022-10",
+      "status": "已上市",
+      "note": "",
+      "sources": [
+        "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "pack": "experts",
+  "label": "专家实践",
+  "enabled": true,
+  "sources": [
+    {
+      "id": "simonwillison",
+      "name": "Simon Willison",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://simonwillison.net/atom/everything/",
+      "weight": 1.3,
+      "maxItems": 12,
+      "requireAi": true,
+      "enabled": true
+    },
+    {
+      "id": "interconnects",
+      "name": "Interconnects",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://www.interconnects.ai/feed",
+      "weight": 1.3,
+      "maxItems": 8,
+      "enabled": true
+    },
+    {
+      "id": "aheadofai",
+      "name": "Ahead of AI",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://magazine.sebastianraschka.com/feed",
+      "weight": 1.25,
+      "maxItems": 6,
+      "enabled": true
+    },
+    {
+      "id": "latentspace",
+      "name": "Latent Space",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://www.latent.space/feed",
+      "weight": 1.25,
+      "maxItems": 10,
+      "enabled": true
+    },
+    {
+      "id": "oneusefulthing",
+      "name": "One Useful Thing",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://www.oneusefulthing.org/feed",
+      "weight": 1.1,
+      "maxItems": 6,
+      "enabled": true
+    },
+    {
+      "id": "eugeneyan",
+      "name": "Eugene Yan",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://eugeneyan.com/rss/",
+      "weight": 1.05,
+      "maxItems": 5,
+      "enabled": true
+    }
+  ],
+  "optionalSources": [
+    {
+      "id": "importai",
+      "name": "Import AI",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://importai.substack.com/feed",
+      "weight": 1.2,
+      "maxItems": 5,
+      "proxy": "http://127.0.0.1:7890",
+      "enabled": false,
+      "note": "直连超时，需代理"
+    },
+    {
+      "id": "thezvi",
+      "name": "Don't Worry About the Vase",
+      "pack": "experts",
+      "type": "rss",
+      "url": "https://thezvi.substack.com/feed",
+      "weight": 1.1,
+      "maxItems": 5,
+      "proxy": "http://127.0.0.1:7890",
+      "enabled": false,
+      "note": "直连超时，需代理"
+    }
+  ]
+}

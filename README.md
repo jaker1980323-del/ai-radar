@@ -50,6 +50,7 @@
 | `catalog/model-reviews.json` | 模型测评与反馈快照（BenchGecko / AA / LMArena / 公开报道） |
 | `config.example.json` | 可选的 LLM 润色配置（默认关闭） |
 | `更新资讯.bat` | 一键采集并打开页面（自动检测 Python） |
+| `同步到GitHub.bat` | 把本地源码同步到 `ai-radar` 仓库，触发 Pages 重建 |
 | `恢复上次数据.bat` | 把 `data.js` / `data.json` 回滚到最近一次自动备份 |
 | `backup/` | 每次更新自动保留最近 5 次数据，出问题可回滚 |
 | `打开页面.bat` | 只打开页面，不抓取 |
@@ -251,6 +252,24 @@ python collector.py
 
 `config.json` 里可改 `base_url` / `model`，兼容任何 OpenAI 风格的 `/v1/chat/completions` 接口。
 每次只对最近的 4 个周报各发一次请求（约 26 条标题+摘要），成本可以忽略。接口失败会自动回退到规则总结。
+
+## 同步到 GitHub
+
+在线页面：https://jaker1980323-del.github.io/ai-radar/
+
+本地改完代码或页面后，把源码推到 `main`，GitHub Actions 会自动重建 Pages：
+
+1. 新建一个 Fine-grained Token（只需要 Contents + Workflows 的 Read and write，有效期建议 90 天）
+2. 把 Token 保存到本目录的 `github-token.txt`（已被 `.gitignore` 忽略）
+3. 双击 `同步到GitHub.bat`
+
+脚本会：
+
+- 对比本地和仓库的树，内容没变就不提交
+- 有变化时创建一个提交并更新 `main`
+- 触发 Pages 工作流，1–3 分钟后线上页面更新
+
+Token 只存在本地，不要提交到仓库；如果怀疑泄露，去 GitHub 撤销后重新生成。
 
 ## 发布成链接
 

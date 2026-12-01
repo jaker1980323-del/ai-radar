@@ -183,6 +183,17 @@ kbd{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 
 
 /* ---------- 内容 ---------- */
 .content{min-width:0}
+.new-bar{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:7px 10px;border:1px solid rgba(94,234,212,.24);background:rgba(94,234,212,.06);border-radius:8px;font-size:11px;color:var(--muted)}
+.new-bar[hidden]{display:none}
+.new-bar b{color:var(--accent);font-variant-numeric:tabular-nums}
+.new-bar button{font-size:10.5px;color:var(--accent);border:1px solid rgba(94,234,212,.28);border-radius:6px;padding:2px 7px;background:transparent}
+.new-bar button:hover{background:rgba(94,234,212,.1)}
+.new-bar .new-dismiss{color:var(--dim-text);border-color:var(--line)}
+.unread-hint{color:var(--accent);border:1px solid rgba(139,124,255,.25);background:rgba(139,124,255,.06);padding:2px 7px;border-radius:999px}
+.viewbar .unread-hint{margin-left:auto}
+.viewbar .unread-hint + .view-hint{margin-left:8px}
+.unread-hint:hover{background:rgba(139,124,255,.14)}
+.new-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 7px rgba(139,124,255,.55);flex:none;margin-left:2px}
 .active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 10px}
 .active-filters[hidden]{display:none}
 .active-filter{display:inline-flex;align-items:center;gap:5px;padding:3px 5px 3px 9px;border-radius:999px;border:1px solid rgba(139,124,255,.32);background:rgba(139,124,255,.08);color:var(--accent);font-size:10.5px;line-height:1.6}
@@ -799,6 +810,7 @@ body.view-board .rail.left{display:none}
     <button class="tab" data-view="weekly">周总结 <b id="weekCount">0</b></button>
     <button class="tab" data-view="catalog">资料库 <b id="catalogCount">0</b></button>
     <button class="tab" data-view="board">看板</button>
+    <button class="view-hint unread-hint" id="unreadHint" hidden></button>
     <span class="view-hint" id="updatedHint"></span>
   </div>
 </div>
@@ -822,9 +834,11 @@ body.view-board .rail.left{display:none}
         <label class="toggle"><input type="checkbox" id="followOnly"> 只看关注</label>
         <div class="shortcut-hint">
           <span><kbd>J</kbd><kbd>K</kbd> 移动</span>
+          <span><kbd>N</kbd> 未读</span>
           <span><kbd>O</kbd> 解读</span>
           <span><kbd>S</kbd> 收藏</span>
           <span><kbd>R</kbd> 已读</span>
+          <span><kbd>?</kbd> 提示</span>
         </div>
       </div>
     </section>
@@ -850,6 +864,7 @@ body.view-board .rail.left{display:none}
 
   <main class="content">
     <div id="feedView">
+      <div id="newBar" class="new-bar" hidden></div>
       <div id="activeFilters" class="active-filters" hidden></div>
       <div class="brief-bar" id="briefBar" hidden>
         <div class="brief-tabs">
@@ -1063,6 +1078,9 @@ python collector.py</pre>
   var progressTimer = null;
   var activeCardId = null;
   var expandedDays = new Set(storeGet("airadar:expandedDays", []));
+  var feedDayItems = {};
+  var newSet = new Set();
+  var searchTimer = null;
   var compareMode = false;
   var compareIds = [];
   var COMPARE_MAX = 4;
@@ -1218,10 +1236,13 @@ python collector.py</pre>
       ? '<span class="kind-chip ' + esc(item.kind) + '">' + kindLabel + "</span>"
       : "";
     var rumorChip = item.rumor ? '<span class="rumor-chip">未证实</span>' : "";
+    var isNew = newSet.has(item.id);
+    var newDot = isNew ? '<span class="new-dot" title="上次访问后新增"></span>' : "";
 
-    return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + '" data-id="' + esc(item.id) + '">' +
+    return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + (isNew ? " is-new" : "") + '" data-id="' + esc(item.id) + '">' +
       '<div class="card-head">' +
         '<span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
+        newDot +
         kindChip +
         rumorChip +
         '<a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(item.title) + "</a>" +
@@ -2485,10 +2506,113 @@ python collector.py</pre>
     }).join("") + '<button class="active-clear" data-clear="all">清空筛选</button>';
   }
 
+  function updateUnreadHint() {
+    var hint = $("#unreadHint");
+    if (!hint) return;
+    var unread = items.filter(function (item) { return !readSet.has(item.id); }).length;
+    hint.hidden = !unread;
+    hint.textContent = unread ? "未读 " + unread : "";
+    hint.title = unread ? "未读 " + unread + " 条；点击只看未读，按 N 跳到下一篇" : "";
+  }
+
+  function renderNewBar() {
+    var bar = $("#newBar");
+    if (!bar) return;
+    if (!newSet.size) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    bar.hidden = false;
+    bar.innerHTML = "<span>上次访问后有 <b>" + newSet.size + "</b> 条新内容</span>" +
+      '<button data-new-jump>查看最新</button>' +
+      '<button class="new-dismiss" data-new-dismiss>知道了</button>';
+  }
+
+  function initNewMarkers() {
+    var last = Number(storeGet("airadar:lastVisit", 0));
+    if (last > 0) {
+      items.forEach(function (item) {
+        var stamp = Date.parse(item.publishedAt);
+        if (stamp && stamp > last) newSet.add(item.id);
+      });
+    }
+    storeSet("airadar:lastVisit", Date.now());
+    renderNewBar();
+  }
+
+  function clearNewMarkers() {
+    newSet.clear();
+    $$("#feedList .card.is-new").forEach(function (card) { card.classList.remove("is-new"); });
+    $$("#feedList .new-dot").forEach(function (dot) { dot.remove(); });
+    var bar = $("#newBar");
+    if (bar) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+    }
+  }
+
+  function jumpToNew() {
+    var candidates = items.filter(function (item) { return newSet.has(item.id); });
+    if (!candidates.length) return;
+    candidates.sort(function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); });
+    var target = candidates[0];
+    var visible = filteredItems().some(function (item) { return item.id === target.id; });
+    if (!visible) {
+      toast("当前筛选下没有新内容");
+      return;
+    }
+    var key = dayKey(target.publishedAt);
+    if (!expandedDays.has(key)) {
+      expandedDays.add(key);
+      storeSet("airadar:expandedDays", Array.from(expandedDays));
+      renderFeed();
+    }
+    setTimeout(function () {
+      var card = document.querySelector('.card[data-id="' + target.id + '"]');
+      if (card) {
+        setActiveCard(card, false);
+        card.scrollIntoView({ block: "center", behavior: "smooth" });
+      }
+    }, 40);
+  }
+
+  function jumpNextUnread() {
+    var cards = visibleCards();
+    var active = document.querySelector("#feedList .card.is-active");
+    var start = active ? cards.indexOf(active) + 1 : 0;
+    var ordered = cards.slice(start).concat(cards.slice(0, Math.max(0, start)));
+    var target = ordered.filter(function (card) {
+      return !readSet.has(card.getAttribute("data-id"));
+    })[0];
+    if (target) {
+      setActiveCard(target, true);
+      return;
+    }
+    var unread = filteredItems().filter(function (item) { return !readSet.has(item.id); });
+    if (!unread.length) {
+      toast("当前视图没有更多未读");
+      return;
+    }
+    var item = unread[0];
+    var key = dayKey(item.publishedAt);
+    if (!expandedDays.has(key)) {
+      expandedDays.add(key);
+      storeSet("airadar:expandedDays", Array.from(expandedDays));
+      renderFeed();
+    }
+    setTimeout(function () {
+      var card = document.querySelector('.card[data-id="' + item.id + '"]');
+      if (card) setActiveCard(card, true);
+    }, 40);
+  }
+
   function renderFeed() {
     var list = filteredItems();
     $("#feedCount").textContent = list.length;
     renderActiveFilters();
+    updateUnreadHint();
+    feedDayItems = {};
 
     var digestSlot = $("#digestSlot");
     var yesterdaySlot = $("#yesterdaySlot");
@@ -2550,9 +2674,11 @@ python collector.py</pre>
       var isToday = key === today;
       var expanded = isToday || forceExpand || expandedDays.has(key);
       if (!expanded) anyCollapsed = true;
+      feedDayItems[key] = group;
+      var cardsHtml = expanded ? group.map(cardHtml).join("") : "";
       html += '<section class="day-group' + (expanded ? "" : " collapsed") + '" data-day-key="' + esc(key) + '">' +
         dayHeader(key, group.length, expanded, isToday) +
-        '<div class="day-cards">' + group.map(cardHtml).join("") + "</div></section>";
+        '<div class="day-cards">' + cardsHtml + "</div></section>";
     });
     if (anyCollapsed) {
       html += '<div class="feed-more"><button data-expand-all>展开全部较早日期</button></div>';
@@ -2921,6 +3047,7 @@ python collector.py</pre>
     card.classList.add("is-read");
     var button = card.querySelector('[data-act="read"]');
     if (button) button.textContent = "已读";
+    updateUnreadHint();
   }
 
   function progressFilterKey() {
@@ -2984,12 +3111,14 @@ python collector.py</pre>
     var readBtn = card.querySelector('[data-act="read"]');
     if (starBtn) starBtn.textContent = star ? "★" : "☆";
     if (readBtn) readBtn.textContent = read ? "已读" : "标为已读";
+    updateUnreadHint();
   }
 
   function toggleRead(id) {
     if (readSet.has(id)) readSet.delete(id); else readSet.add(id);
     persist();
     if (state.unread) renderFeed();
+    else updateUnreadHint();
   }
 
   function toggleStar(id) {
@@ -3065,6 +3194,7 @@ python collector.py</pre>
   }
 
   function resetFilters() {
+    clearTimeout(searchTimer);
     state.cat = "all";
     state.range = "all";
     state.source = "all";
@@ -3126,17 +3256,45 @@ python collector.py</pre>
     });
 
     $("#search").addEventListener("input", function (event) {
-      state.q = event.target.value;
+      syncSearchClear();
+      if (event.isComposing) return;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(function () {
+        state.q = $("#search").value;
+        syncSearchClear();
+        renderFeed();
+      }, 150);
+    });
+
+    $("#search").addEventListener("compositionend", function () {
+      clearTimeout(searchTimer);
+      state.q = $("#search").value;
       syncSearchClear();
       renderFeed();
     });
 
     $("#searchClear").addEventListener("click", function () {
+      clearTimeout(searchTimer);
       $("#search").value = "";
       state.q = "";
       syncSearchClear();
       renderFeed();
       $("#search").focus();
+    });
+
+    $("#newBar").addEventListener("click", function (event) {
+      if (event.target.closest("[data-new-jump]")) {
+        jumpToNew();
+      } else if (event.target.closest("[data-new-dismiss]")) {
+        clearNewMarkers();
+      }
+    });
+
+    $("#unreadHint").addEventListener("click", function () {
+      state.unread = !state.unread;
+      $("#unreadOnly").checked = state.unread;
+      renderFilters();
+      renderFeed();
     });
 
     $("#catFilters").addEventListener("click", function (event) {
@@ -3225,6 +3383,7 @@ python collector.py</pre>
       else if (kind === "source") state.source = "all";
       else if (kind === "packs") state.packs = [];
       else if (kind === "q") {
+        clearTimeout(searchTimer);
         state.q = "";
         $("#search").value = "";
         syncSearchClear();
@@ -3266,6 +3425,14 @@ python collector.py</pre>
         if (willExpand) expandedDays.add(dayKeyValue);
         else expandedDays.delete(dayKeyValue);
         storeSet("airadar:expandedDays", Array.from(expandedDays));
+        var cardsBox = group.querySelector(".day-cards");
+        if (willExpand) {
+          if (cardsBox && !cardsBox.innerHTML) {
+            cardsBox.innerHTML = (feedDayItems[dayKeyValue] || []).map(cardHtml).join("");
+          }
+        } else if (cardsBox) {
+          cardsBox.innerHTML = "";
+        }
         group.classList.toggle("collapsed", !willExpand);
         dayToggle.setAttribute("aria-expanded", willExpand ? "true" : "false");
         var toggleLabel = dayToggle.querySelector(".day-toggle");
@@ -3524,6 +3691,7 @@ python collector.py</pre>
       }
       if (event.key === "Escape") {
         if (document.activeElement === $("#search")) {
+          clearTimeout(searchTimer);
           $("#search").value = "";
           state.q = "";
           syncSearchClear();
@@ -3545,6 +3713,9 @@ python collector.py</pre>
       if (key === "j" || key === "k") {
         event.preventDefault();
         moveActive(key === "j" ? 1 : -1);
+      } else if (key === "n") {
+        event.preventDefault();
+        jumpNextUnread();
       } else if (key === "o") {
         event.preventDefault();
         var openCard = currentCard();
@@ -3571,7 +3742,7 @@ python collector.py</pre>
         toast(readSet.has(readId) ? "已标为已读" : "已标为未读");
       } else if (event.key === "?") {
         event.preventDefault();
-        toast("J/K 移动 · O 解读 · S 收藏 · R 已读");
+        toast("J/K 移动 · N 未读 · O 解读 · S 收藏 · R 已读");
       }
     });
   }
@@ -3599,6 +3770,7 @@ python collector.py</pre>
     renderFilters();
     renderPackFilters();
     renderSavedViews();
+    initNewMarkers();
     renderYesterday();
     renderFeed();
     renderCatalog();

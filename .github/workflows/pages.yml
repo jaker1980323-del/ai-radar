@@ -2,8 +2,11 @@ name: Update AI Radar
 
 on:
   schedule:
-    # UTC 00:00 = 北京时间 08:00
-    - cron: "0 0 * * *"
+    # GitHub Actions 使用 UTC；北京时间 08:07 / 12:07 / 18:07 / 22:07
+    - cron: "7 0 * * *"
+    - cron: "7 4 * * *"
+    - cron: "7 10 * * *"
+    - cron: "7 14 * * *"
   workflow_dispatch:
   push:
     branches: [main]

@@ -74,5 +74,34 @@ class TitleTokenTests(unittest.TestCase):
         self.assertIn("h200", tokens)
 
 
+class RoundupTests(unittest.TestCase):
+    def test_roundup_extracts_ai_section(self):
+        raw = (
+            "<h2>1. 苹果发布新款显示器</h2><p>这是一条与 AI 无关的普通产品新闻。</p>"
+            "<h2>8. 国产算力换挡提速：DeepSeek 开源生产级昇腾推理代码</h2>"
+            "<p>DeepSeek 12 月 1 日宣布正式开源 DeepInfer 在华为昇腾平台上的生产级推理代码。</p>"
+            '<p><a href="https://example.com/deepinfer">查看详情</a></p>'
+        )
+        entry = {
+            "title": "IT早报 1202：今日重要科技资讯",
+            "url": "https://example.com/roundup",
+            "summary": "",
+            "rawSummary": raw,
+            "published": datetime.now(timezone.utc),
+        }
+        result = C.expand_roundups(
+            {"id": "ithome", "name": "IT之家", "url": "https://example.com/rss", "roundup": True},
+            [entry],
+        )
+        self.assertEqual(len(result), 1)
+        self.assertIn("DeepSeek", result[0]["title"])
+        self.assertEqual(result[0]["url"], "https://example.com/deepinfer")
+
+    def test_roundup_off_keeps_entry(self):
+        entry = {"title": "IT早报", "url": "https://example.com/a", "summary": "", "rawSummary": ""}
+        result = C.expand_roundups({"id": "test", "url": "https://example.com/rss"}, [entry])
+        self.assertEqual(result, [entry])
+
+
 if __name__ == "__main__":
     unittest.main()

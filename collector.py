@@ -263,9 +263,12 @@ def _parse_feed_regex(text: str, base_url: str = "") -> list[dict]:
         link = tag("link").strip() or tag("guid").strip()
         if link and not link.startswith("http"):
             link = urljoin(base_url, link)
-        desc = strip_html(max(tag("description"), tag("encoded"), key=len))
+        raw_desc = max(tag("description"), tag("encoded"), key=len)
+        desc = strip_html(raw_desc)
         published = parse_datetime(strip_html(tag("pubDate")))
-        results.append({"title": title, "url": link, "summary": desc, "published": published})
+        results.append(
+            {"title": title, "url": link, "summary": desc, "rawSummary": raw_desc, "published": published}
+        )
     return results
 
 
@@ -318,6 +321,7 @@ def _parse_feed_xml(raw: bytes, base_url: str = "") -> list[dict]:
                 "title": title,
                 "url": link,
                 "summary": summary,
+                "rawSummary": raw_desc,
                 "published": published,
             }
         )
@@ -553,6 +557,54 @@ def build_item(src: dict, title: str, url: str, summary: str,
     }
 
 
+ROUNDUP_TITLE_RX = re.compile(r"(早报|晚报|午报|日报|今日要闻|新闻早班车)", re.I)
+ROUNDUP_SECTION_RX = re.compile(r"(?is)<h2[^>]*>(.*?)</h2>(.*?)(?=<h2[^>]*>|\Z)")
+
+
+def expand_roundups(src: dict, entries: list[dict]) -> list[dict]:
+    """IT之家等媒体的早报/晚报把重要新闻塞在一条长文里，拆成独立条目。"""
+    if not src.get("roundup"):
+        return entries
+    expanded: list[dict] = []
+    seen_links = set()
+    for entry in entries:
+        if not ROUNDUP_TITLE_RX.search(entry.get("title") or ""):
+            expanded.append(entry)
+            continue
+        raw = entry.get("rawSummary") or entry.get("summary") or ""
+        sections = []
+        for match in ROUNDUP_SECTION_RX.finditer(raw):
+            title = strip_html(match.group(1))
+            title = re.sub(r"^\s*\d+\s*[.、]\s*", "", title).strip()
+            if not title or not AI_RX.search(title):
+                continue
+            body_html = match.group(2)
+            body = clean_summary(body_html, title)
+            body = re.sub(r"\s*(查看详情|点击查看|>>)\s*$", "", body).strip()
+            href = ""
+            link_match = re.search(r'<a[^>]+href=["\']([^"\']+)', body_html, re.I)
+            if link_match:
+                href = link_match.group(1)
+                if href and not href.startswith("http"):
+                    href = urljoin(entry.get("url") or src.get("url", ""), href)
+            url = href or entry.get("url") or ""
+            key = url or title
+            if key in seen_links:
+                continue
+            seen_links.add(key)
+            sections.append(
+                {
+                    "title": title,
+                    "url": url,
+                    "summary": body,
+                    "rawSummary": body,
+                    "published": entry.get("published"),
+                }
+            )
+        expanded.extend(sections[:30])
+    return expanded
+
+
 def collect_rss(src: dict, timeout: int) -> tuple[list[dict], str]:
     request_timeout = min(timeout, int(src.get("timeout", 12)))
     attempts = int(src.get("retries", 0))
@@ -568,6 +620,9 @@ def collect_rss(src: dict, timeout: int) -> tuple[list[dict], str]:
         entries = parse_feed(raw, src["url"])
     if not entries:
         return [], "RSS 为空（今日可能无更新）"
+    entries = expand_roundups(src, entries)
+    if not entries:
+        return [], "早报/晚报没有可用的 AI 条目"
     items = []
     for entry in entries:
         summary = clean_summary(entry["summary"], entry["title"])

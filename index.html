@@ -1732,6 +1732,24 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
   padding:10px 0 !important;box-shadow:none !important;backdrop-filter:none !important;
 }
 
+
+@media (max-width:980px){
+  .cat-toolbar{gap:10px 12px}
+  #catalogSearch{
+    order:5;flex:1 0 100%;max-width:none;
+    margin-left:0;height:38px;font-size:12px;
+  }
+  #followFilter,#compareBtn{order:10}
+  .cat-compare{font-size:10.5px}
+  .cal-toolbar{flex-wrap:wrap;gap:8px}
+  .cal-title{flex:1;min-width:0;white-space:nowrap;font-size:18px}
+  .cal-legend{order:10;width:100%;margin-left:0 !important;margin-top:2px;font-size:9px;gap:12px}
+  .cal-grid{gap:3px}
+  .cal-cell{min-height:58px;padding:4px}
+  .cal-day{font-size:10px}
+  .cal-count{font-size:8.5px;right:4px;bottom:3px}
+}
+
 </style>
 </head>
 <body>
@@ -1946,7 +1964,7 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
       <span class="cat-tag tech">设置</span>
       <button class="dr-close" data-settings-close aria-label="关闭">×</button>
       <h2 id="settingsTitle">代理配置</h2>
-      <p>给采集器加一个 HTTP(S) 代理，保存为 proxy.json 后下一次「更新资讯」生效。</p>
+      <p>给采集器加一个 HTTP(S) 代理，保存为 proxy.json 后下一次采集生效。</p>
     </header>
     <div class="cat-modal-body">
       <label class="settings-label" for="proxyInput">代理地址</label>
@@ -2042,7 +2060,7 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
   var followOnly = false;
 
   function $(sel) { return document.querySelector(sel); }
-  function $$(sel) { return Array.prototype.slice.call(document.querySelectorAll(sel)); }
+  function $$(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
 
   function storeGet(key, fallback) {
     try {
@@ -2484,7 +2502,8 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
 
   var drawerItemId = null;
   var drawerReturnFocus = null;
-  var digestOpen = false;
+  var modalReturnFocus = null;
+  var digestOpen = storeGet("airadar:digestOpen", false);
 
   function updateDrawerStar() {
     if (!drawerItemId) return;
@@ -2540,16 +2559,38 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
     $("#proxyStatus").textContent = message;
   }
 
+  function rememberModalFocus() {
+    modalReturnFocus = document.activeElement;
+  }
+
+  function focusModalClose(selector) {
+    setTimeout(function () {
+      var target = $(selector);
+      if (target) target.focus({ preventScroll: true });
+    }, 30);
+  }
+
+  function restoreModalFocus() {
+    var target = modalReturnFocus;
+    modalReturnFocus = null;
+    if (target && target !== document.body && document.contains(target)) {
+      setTimeout(function () { target.focus({ preventScroll: true }); }, 0);
+    }
+  }
+
   function openSettings() {
     $("#proxyInput").value = storeGet("airadar:proxy", "");
     proxyStatus("");
+    rememberModalFocus();
     $("#settingsModal").hidden = false;
     document.body.classList.add("drawer-open");
+    focusModalClose("#settingsModal button[data-settings-close]");
   }
 
   function closeSettings() {
     $("#settingsModal").hidden = true;
     document.body.classList.remove("drawer-open");
+    restoreModalFocus();
   }
 
   function downloadProxy(text) {
@@ -2825,8 +2866,10 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
     $("#catModalSub").textContent = models.length + " 个模型 · 数据来自 OpenRouter";
     $("#catModalBody").innerHTML = '<table class="compare-table"><thead>' + head + "</thead><tbody>" + body + "</tbody></table>" +
       '<p class="cat-note">价格单位：美元 / 百万 tokens；上下文为最大上下文长度。</p>';
+    rememberModalFocus();
     $("#catalogModal").hidden = false;
     document.body.classList.add("drawer-open");
+    focusModalClose("#catalogModal button[data-cat-close]");
   }
 
   function specRows(rows) {
@@ -2902,13 +2945,16 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
     body += relatedNews(entry);
     body += catalogSources(entry);
     $("#catModalBody").innerHTML = body;
+    rememberModalFocus();
     $("#catalogModal").hidden = false;
     document.body.classList.add("drawer-open");
+    focusModalClose("#catalogModal button[data-cat-close]");
   }
 
   function closeCatalog() {
     $("#catalogModal").hidden = true;
     document.body.classList.remove("drawer-open");
+    restoreModalFocus();
   }
 
   /* ---------------- 实体页 ---------------- */
@@ -4736,6 +4782,7 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
       var more = event.target.closest("[data-digest-more]");
       if (!more) return;
       digestOpen = !digestOpen;
+      storeSet("airadar:digestOpen", digestOpen);
       renderFeed();
     });
 
@@ -4995,25 +5042,36 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
         $("#search").focus();
         return;
       }
-      if (event.key === "Tab" && !$("#drawer").hidden) {
-        var focusables = $$("#drawer a[href], #drawer button:not([disabled]), #drawer [tabindex]:not([tabindex='-1'])")
-          .filter(function (node) { return node.offsetParent !== null; });
-        if (!focusables.length) return;
-        var first = focusables[0];
-        var last = focusables[focusables.length - 1];
-        if (!document.activeElement.closest("#drawer")) {
-          event.preventDefault();
-          first.focus({ preventScroll: true });
+      if (event.key === "Tab") {
+        var focusScope = !$("#drawer").hidden
+          ? $("#drawer")
+          : !$("#settingsModal").hidden
+            ? $("#settingsModal")
+            : !$("#catalogModal").hidden
+              ? $("#catalogModal")
+              : document.body.classList.contains("filters-open")
+                ? $(".rail.left")
+                : null;
+        if (focusScope) {
+          var focusables = $$("a[href], button:not([disabled]), [tabindex]:not([tabindex='-1'])", focusScope)
+            .filter(function (node) { return node.offsetParent !== null; });
+          if (!focusables.length) return;
+          var first = focusables[0];
+          var last = focusables[focusables.length - 1];
+          if (!focusScope.contains(document.activeElement)) {
+            event.preventDefault();
+            first.focus({ preventScroll: true });
+            return;
+          }
+          if (!event.shiftKey && document.activeElement === last) {
+            event.preventDefault();
+            first.focus({ preventScroll: true });
+          } else if (event.shiftKey && document.activeElement === first) {
+            event.preventDefault();
+            last.focus({ preventScroll: true });
+          }
           return;
         }
-        if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus({ preventScroll: true });
-        } else if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus({ preventScroll: true });
-        }
-        return;
       }
       if (event.key === "Escape") {
         if (document.activeElement === $("#search")) {

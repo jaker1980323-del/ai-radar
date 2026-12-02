@@ -74,6 +74,19 @@ class TitleTokenTests(unittest.TestCase):
         self.assertIn("h200", tokens)
 
 
+class FocusTests(unittest.TestCase):
+    def test_ascend_and_domestic(self):
+        focus = C.focus_for("DeepSeek 开源生产级昇腾推理代码")
+        self.assertIn("ascend", focus)
+        self.assertIn("domestic", focus)
+
+    def test_english_spark_is_not_domestic(self):
+        self.assertEqual(C.focus_for("NVIDIA RTX Spark systems"), [])
+
+    def test_qwen_is_domestic(self):
+        self.assertIn("domestic", C.focus_for("Qwen4 Max 发布"))
+
+
 class RoundupTests(unittest.TestCase):
     def test_roundup_extracts_ai_section(self):
         raw = (

@@ -285,6 +285,10 @@ mark{background:rgba(139,124,255,.36);color:#fff;border-radius:2px;padding:0 2px
 .sep{opacity:.4}
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
 .tag{font-size:10.5px;padding:1px 7px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
+.focus-chip{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:999px;font-size:9.5px;line-height:1;border:1px solid rgba(94,234,212,.28);background:rgba(94,234,212,.07);color:#8ee9d8;white-space:nowrap}
+.focus-chip.domestic{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.06);color:#f3cd72}
+.f-list .f-item.focus-ascend.active{border-color:rgba(94,234,212,.4);background:rgba(94,234,212,.08);color:#8ee9d8}
+.f-list .f-item.focus-domestic.active{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.07);color:#f3cd72}
 .also{font-size:10.5px;color:var(--dim-text);border-bottom:1px dotted var(--line-strong)}
 .read-btn{font-size:10.5px;color:var(--dim-text);padding:2px 7px;border-radius:5px;border:1px solid transparent;transition:.15s}
 .read-btn:hover{color:var(--text);border-color:var(--line)}
@@ -829,6 +833,10 @@ body.view-board .rail.left{display:none}
       <div class="f-list" id="catFilters"></div>
     </section>
     <section class="rail-section">
+      <h3>焦点</h3>
+      <div class="f-list" id="focusFilters"></div>
+    </section>
+    <section class="rail-section">
       <h3>来源包</h3>
       <div class="f-list" id="packFilters"></div>
     </section>
@@ -1072,6 +1080,7 @@ python collector.py</pre>
     cat: "all",
     range: "all",
     source: "all",
+    focus: "all",
     unread: false,
     star: false,
     follow: false,
@@ -1208,6 +1217,7 @@ python collector.py</pre>
 
     var list = items.filter(function (item) {
       if (state.cat !== "all" && item.category !== state.cat) return false;
+      if (state.focus !== "all" && (item.focus || []).indexOf(state.focus) === -1) return false;
       if (state.packs.length && state.packs.indexOf(item.pack) === -1) return false;
       if (state.source !== "all" && item.sourceId !== state.source) return false;
       if (state.unread && readSet.has(item.id)) return false;
@@ -1264,11 +1274,16 @@ python collector.py</pre>
     var rumorChip = item.rumor ? '<span class="rumor-chip">未证实</span>' : "";
     var isNew = newSet.has(item.id);
     var newDot = isNew ? '<span class="new-dot" title="上次访问后新增"></span>' : "";
+    var focusChips = (item.focus || []).map(function (focus) {
+      return '<span class="focus-chip ' + focus + '">' +
+        (focus === "ascend" ? "昇腾" : "国产模型") + "</span>";
+    }).join("");
 
     return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + (isNew ? " is-new" : "") + '" data-id="' + esc(item.id) + '">' +
       '<div class="card-head">' +
         '<span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
         newDot +
+        focusChips +
         kindChip +
         rumorChip +
         '<a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' + highlight(item.title, state.q) + "</a>" +
@@ -2460,6 +2475,7 @@ python collector.py</pre>
       cat: state.cat,
       range: state.range,
       source: state.source,
+      focus: state.focus,
       unread: state.unread,
       star: state.star,
       follow: state.follow,
@@ -2476,6 +2492,7 @@ python collector.py</pre>
     var view = savedViews.filter(function (entry) { return String(entry.id) === String(id); })[0];
     if (!view) return;
     state.cat = view.cat || "all";
+    state.focus = view.focus || "all";
     state.range = view.range || "all";
     state.source = view.source || "all";
     state.unread = !!view.unread;
@@ -2500,6 +2517,7 @@ python collector.py</pre>
   function renderActiveFilters() {
     var labels = [];
     if (state.cat !== "all") labels.push(["cat", CATS[state.cat] || state.cat]);
+    if (state.focus !== "all") labels.push(["focus", state.focus === "ascend" ? "昇腾 / 国产算力" : "国产大模型"]);
     if (state.range !== "all") {
       var ranges = { today: "今天", "3": "近 3 天", "7": "近 7 天", "30": "近 30 天" };
       labels.push(["range", ranges[state.range] || state.range]);
@@ -2663,7 +2681,7 @@ python collector.py</pre>
 
     var digestSlot = $("#digestSlot");
     var yesterdaySlot = $("#yesterdaySlot");
-    var showDigest = state.q === "" && state.cat === "all" && state.source === "all" &&
+    var showDigest = state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
       !state.unread && !state.star && !state.follow && state.packs.length === 0;
     $("#feedScope").textContent = (showDigest ? "全部 " : "当前筛选 ") + list.length + " 条";
     var readAllBtn = $("#readAllBtn");
@@ -2930,7 +2948,26 @@ python collector.py</pre>
     }).join("");
   }
 
+  function renderFocusFilters() {
+    var counts = { all: items.length, ascend: 0, domestic: 0 };
+    items.forEach(function (item) {
+      (item.focus || []).forEach(function (focus) {
+        if (counts[focus] !== undefined) counts[focus] += 1;
+      });
+    });
+    var rows = [
+      ["all", "全部", counts.all, ""],
+      ["ascend", "昇腾 / 国产算力", counts.ascend, "focus-ascend"],
+      ["domestic", "国产大模型", counts.domestic, "focus-domestic"]
+    ];
+    $("#focusFilters").innerHTML = rows.map(function (row) {
+      return '<button class="f-item ' + row[3] + (state.focus === row[0] ? " active" : "") + '" data-focus="' + row[0] + '">' +
+        "<span>" + row[1] + '</span><span class="n">' + row[2] + "</span></button>";
+    }).join("");
+  }
+
   function renderFilters() {
+    renderFocusFilters();
     var catCounts = countBy("category");
     var catRows = [["all", "全部", items.length]].concat(
       Object.keys(CATS).map(function (cat) { return [cat, CATS[cat], catCounts[cat] || 0]; })
@@ -3108,7 +3145,7 @@ python collector.py</pre>
 
   function progressFilterKey() {
     return JSON.stringify([state.cat, state.range, state.source, state.q,
-      state.packs.slice(), state.follow, state.unread, state.star]);
+      state.focus, state.packs.slice(), state.follow, state.unread, state.star]);
   }
 
   function saveProgress() {
@@ -3278,6 +3315,7 @@ python collector.py</pre>
   function resetFilters() {
     clearTimeout(searchTimer);
     state.cat = "all";
+    state.focus = "all";
     state.range = "all";
     state.source = "all";
     state.unread = false;
@@ -3390,6 +3428,15 @@ python collector.py</pre>
       closeFiltersOnMobile();
     });
 
+    $("#focusFilters").addEventListener("click", function (event) {
+      var button = event.target.closest("[data-focus]");
+      if (!button) return;
+      state.focus = button.getAttribute("data-focus");
+      renderFilters();
+      renderFeed();
+      closeFiltersOnMobile();
+    });
+
     $("#rangeFilters").addEventListener("click", function (event) {
       var button = event.target.closest("[data-range]");
       if (!button) return;
@@ -3463,6 +3510,7 @@ python collector.py</pre>
       var kind = button.getAttribute("data-clear");
       if (kind === "all") { resetFilters(); return; }
       if (kind === "cat") state.cat = "all";
+      else if (kind === "focus") state.focus = "all";
       else if (kind === "range") state.range = "all";
       else if (kind === "source") state.source = "all";
       else if (kind === "packs") state.packs = [];

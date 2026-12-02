@@ -338,6 +338,58 @@
       "sources": [
         "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"
       ]
+    },
+    {
+      "id": "huawei-ascend-910b",
+      "name": "华为昇腾 910B",
+      "aliases": [
+        "Ascend 910B",
+        "910B",
+        "昇腾910B",
+        "昇腾 910B"
+      ],
+      "vendor": "Huawei",
+      "type": "NPU",
+      "segment": "数据中心 / 训练",
+      "process": "7nm（公开报道）",
+      "memory": "64GB HBM2e（整机方案有差异）",
+      "bandwidth": "?",
+      "compute": "FP16 约 320 TFLOPS（公开报道）",
+      "tdp": "?",
+      "interconnect": "HCCS",
+      "price": "?",
+      "release": "2023",
+      "status": "已上市",
+      "note": "不同整机/板卡规格有差异，以华为官方为准",
+      "sources": [
+        "https://www.hiascend.com/"
+      ]
+    },
+    {
+      "id": "huawei-ascend-910c",
+      "name": "华为昇腾 910C",
+      "aliases": [
+        "Ascend 910C",
+        "910C",
+        "昇腾910C",
+        "昇腾 910C"
+      ],
+      "vendor": "Huawei",
+      "type": "NPU",
+      "segment": "数据中心 / 训练与推理",
+      "process": "?（公开报道）",
+      "memory": "?（公开报道 128GB HBM）",
+      "bandwidth": "?",
+      "compute": "?（公开报道为双 Die 封装）",
+      "tdp": "?",
+      "interconnect": "HCCS",
+      "price": "?",
+      "release": "2025",
+      "status": "已量产（公开报道）",
+      "note": "华为未公开完整规格，参数以官方为准",
+      "sources": [
+        "https://www.hiascend.com/"
+      ]
     }
   ]
 }

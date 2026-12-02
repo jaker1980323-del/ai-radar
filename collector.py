@@ -426,6 +426,29 @@ AI_RX = re.compile(
     r"开源模型|生成式|文生图|文生视频|语言模型"
 )
 
+ASCEND_RX = re.compile(
+    r"昇腾|ascend|华为.{0,12}(算力|芯片|云|服务器|集群|超节点)|cloudmatrix|"
+    r"atlas\s*\d{3}|\bcann\b|mindspore|\bpangu\b|盘古",
+    re.I,
+)
+DOMESTIC_MODEL_RX = re.compile(
+    r"deepseek|qwen|通义|千问|kimi|moonshot|月之暗面|\bglm\b|智谱|zhipu|minimax|"
+    r"stepfun|step[- ]?\d|阶跃|ernie|文心|doubao|豆包|hunyuan|混元|\bseed\b|"
+    r"inclusionai|ling[- ]?\d|\bmimo\b|baichuan|百川|internlm|书生|sensechat|商汤|"
+    r"hailuo|海螺|kling|可灵|wan[- ]?2|万相|skywork|天工|yi[- ]?\d|零一|日日新|"
+    r"讯飞星火|盘古",
+    re.I,
+)
+
+
+def focus_for(text: str) -> list[str]:
+    focus = []
+    if ASCEND_RX.search(text or ""):
+        focus.append("ascend")
+    if DOMESTIC_MODEL_RX.search(text or ""):
+        focus.append("domestic")
+    return focus
+
 NOISE_RX_DEFAULT = re.compile(
     r"招聘|招人|诚聘|求职|内推|融资|股价|涨停|市值|财报|课程|训练营|报名|直播间|"
     r"优惠|折扣|抽奖|面经|hiring|job opening|webinar|coupon|discount",
@@ -523,6 +546,12 @@ def score_item(item: dict, source_weight: float) -> float:
     if RELEASE_VERB.search(item["title"] + " " + item.get("summary", "")):
         value += 0.06
 
+    focus = item.get("focus") or []
+    if "ascend" in focus:
+        value += 0.10
+    if "domestic" in focus:
+        value += 0.07
+
     if item.get("bump") == "major":
         value += 0.07
 
@@ -540,6 +569,9 @@ def build_item(src: dict, title: str, url: str, summary: str,
     title = re.sub(
         r"\s*[-|–—]\s*(36氪|量子位|IT之家|InfoQ|Solidot|机器之心|新智元|少数派).*$", "", title
     ).strip()
+    prefix = src.get("titlePrefix")
+    if prefix:
+        title = prefix + title
     if url and not url.startswith("http"):
         url = urljoin(src.get("url", ""), url)
     seed = (src["id"] + "|" + (canon_url(url) or title)).encode("utf-8")
@@ -843,6 +875,27 @@ def collect_pypi(src: dict, timeout: int, prev_versions: dict) -> tuple[list[dic
     return items, ("部分包失败:" + ",".join(errors[:4]) if errors else "")
 
 
+def collect_github(src: dict, timeout: int) -> tuple[list[dict], str]:
+    request_timeout = min(timeout, int(src.get("timeout", 15)))
+    raw, _final, _ctype = http_get(
+        src["url"], timeout=request_timeout, proxy=src.get("proxy"), retries=int(src.get("retries", 1))
+    )
+    payload = json.loads(raw)
+    commits = payload if isinstance(payload, list) else [payload]
+    items = []
+    for commit in commits:
+        data = commit.get("commit") or {}
+        message = (data.get("message") or "").strip()
+        if not message:
+            continue
+        title = message.splitlines()[0].strip()
+        url = commit.get("html_url") or ""
+        published = parse_datetime((data.get("author") or {}).get("date"))
+        summary = clip(strip_html(message), 220)
+        items.append(build_item(src, title, url, summary, published, extra={"sha": commit.get("sha", "")[:10]}))
+    return items, ""
+
+
 def collect_openrouter(src: dict, timeout: int) -> tuple[list[dict], str]:
     raw, _final, _ctype = http_get(src["url"], timeout=timeout, proxy=src.get("proxy"))
     payload = json.loads(raw)
@@ -942,6 +995,7 @@ def process_source(src: dict, items: list[dict], noise_rx: re.Pattern,
         item["rumor"] = kind == "leak"
         item["pack"] = pack or ""
         item["tags"] = tags_for(text)
+        item["focus"] = focus_for(text)
         item["score"] = score_item(item, float(src.get("weight", 1.0)))
         item.pop("_forced", None)
         if item["id"] in seen_ids:
@@ -2003,8 +2057,11 @@ def load_model_reviews() -> dict:
     return index
 
 
-def build_catalog(items: list[dict], timeout: int = 15) -> dict:
+def build_catalog(items: list[dict], timeout: int = 15, fallback_models: list[dict] | None = None) -> dict:
     models = build_model_catalog(items, timeout)
+    if not models and fallback_models:
+        # OpenRouter 的模型接口偶尔超时；保留上一份目录，不要让资料库突然变空。
+        models = [dict(model) for model in fallback_models]
     reviews = load_model_reviews()
     for model in models:
         review = reviews.get(model["id"])
@@ -2757,6 +2814,7 @@ def refresh_items(items: list[dict], config: dict) -> list[dict]:
         item["rumor"] = kind == "leak"
         item["pack"] = pack or ""
         item["tags"] = tags_for(text)
+        item["focus"] = focus_for(text)
         item["score"] = score_item(item, weights.get(source_id, 1.0))
     return items
 
@@ -2777,6 +2835,8 @@ def collect_all(config: dict, timeout: int, verbose: bool, prev_versions: dict):
                 items, warning = collect_pypi(source, timeout, prev_versions)
             elif kind == "openrouter":
                 items, warning = collect_openrouter(source, timeout)
+            elif kind == "github":
+                items, warning = collect_github(source, timeout)
             else:
                 raise ValueError("未知数据源类型: %s" % kind)
             processed = process_source(source, items, noise_rx, retention)
@@ -2826,7 +2886,8 @@ def main() -> int:
 
     started = time.time()
     config = load_config()
-    previous = None if args.fresh else load_previous()
+    previous_snapshot = load_previous()
+    previous = None if args.fresh else previous_snapshot
     prev_versions: dict[str, str] = {}
     if previous:
         for item in previous.get("items") or []:
@@ -2898,7 +2959,8 @@ def main() -> int:
     stories = []
     benchmarks = {}
     if not args.dry_run:
-        catalog = build_catalog(items, max(8, args.timeout - 6))
+        fallback_models = ((previous_snapshot or {}).get("catalog") or {}).get("models") or []
+        catalog = build_catalog(items, max(8, args.timeout - 6), fallback_models=fallback_models)
         log("资料库：模型 %d 个，硬件 %d 个" % (len(catalog["models"]), len(catalog["hardware"])))
         stories = build_stories(items, catalog)
         log("事件聚类：%d 个多源事件" % len(stories))

@@ -79,6 +79,8 @@
 - 「今日 / 昨日精选」合并成切换条，默认今日，首屏直接进入当天资讯
 - 来源包改为可多选标签；来源健康默认展示 8 个，可展开全部
 - 日期头吸顶；长列表有「回到顶部」；搜索支持一键清空
+- 左侧「焦点」可一键切换 **昇腾 / 国产算力** 和 **国产大模型**
+- 命中焦点的卡片带「昇腾」「国产模型」标签，并在排序中加权
 - 筛选生效后，资讯流上方显示可单独移除的筛选标签，避免“不知道为什么不显示”
 - 非今天的日期默认折叠，点日期行展开；搜索或筛选时自动全部展开
 - 展开日期时才渲染当天卡片，首屏不再生成全部 175 张 DOM
@@ -191,7 +193,7 @@
 
 | Pack | 源 |
 |---|---|
-| 模型厂商 | OpenAI、Anthropic、Google AI、OpenRouter 新模型 |
+| 模型厂商 | OpenAI、Anthropic、Google AI、OpenRouter 新模型、DeepSeek 官方 GitHub |
 | 硬件 / 算力 | TechPowerUp、Chips and Cheese、Phoronix、ServeTheHome、DigiTimes |
 | 国产芯片 | 芯东西、雷峰网、DigiTimes |
 | 专家 / 实践 | Simon Willison、Interconnects、Ahead of AI、Latent Space、One Useful Thing、Eugene Yan |
@@ -315,6 +317,7 @@ python -m unittest discover -s tests -v
 - **写入**：先写临时文件再原子替换；每次更新前把旧数据备份到 `backup/`，保留最近 5 次
 - **来源噪声**：OpenRouter 的 `Latest` 别名不进入资讯流；它只是同一模型的入口，不是新发布
 - **早报/晚报**：配置了 `roundup: true` 的源会把长文里的 AI 小节拆成独立条目，避免整条被“早报”关键词误杀
+- **焦点加权**：昇腾 / 国产算力 +0.10，国产大模型 +0.07，并生成卡片焦点标签
 - **打分**：来源权重 + 分类 + 标签数 + 时效衰减 + 发布类动词，用于今日速览和周报精选
 - **过滤**：招聘、融资、财报、促销、活动报名、纯商务合作等噪声直接丢弃
 - **时间**：统一按北京时间（Asia/Shanghai）显示；源时间明显超前（如 +2 小时）会被修正为当前时间

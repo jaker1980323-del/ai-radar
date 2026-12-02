@@ -1750,6 +1750,95 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
   .cal-count{font-size:8.5px;right:4px;bottom:3px}
 }
 
+
+/* B: 编辑台 + 研究台 */
+:root{--font-mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
+.brand-rule{
+  width:3px;height:34px;flex:none;border-radius:1px;
+  background:var(--accent);
+}
+.masthead-meta{
+  display:flex;flex-direction:column;gap:1px;
+  flex:none;padding-left:14px;
+  border-left:1px solid var(--line);
+}
+.mast-date{
+  font-family:var(--font-mono);
+  font-size:10px;letter-spacing:.05em;color:var(--muted);
+  white-space:nowrap;font-variant-numeric:tabular-nums;
+}
+.mast-issue{font-size:9.5px;color:var(--dim-text);white-space:nowrap}
+
+/* 普通卡片用无衬线，每天前两条保留衬线头条 */
+.title{
+  font-family:var(--font);
+  font-size:16.5px;font-weight:650;
+  letter-spacing:-.01em;line-height:1.45;
+}
+.day-cards .card:nth-child(-n+2) .title{
+  font-family:var(--font-display);
+  font-size:18.5px;font-weight:600;letter-spacing:0;
+}
+.catalog-card h3{
+  font-family:var(--font);
+  font-size:16.5px;font-weight:650;letter-spacing:0;
+}
+.cal-title,.bench-head h2{
+  font-family:var(--font);
+  font-size:18px;font-weight:650;letter-spacing:0;
+}
+
+/* 官方是信任信号，不是普通标签 */
+.official-chip{
+  border:0 !important;
+  border-left:2px solid var(--text) !important;
+  padding:0 0 0 5px !important;
+  color:var(--text);font-weight:700;font-size:9px;
+}
+
+/* 数据台：等宽数字、紧凑表格 */
+.kpi b,.wk-total,.wk-counts b,.hw-stat b,.cc-count,
+.cal-day,.cal-count,.data-rows b,.bench-table td:nth-child(n+3),
+.bench-table th:nth-child(n+3),.mast-date{
+  font-family:var(--font-mono);
+  font-variant-numeric:tabular-nums;
+}
+.card-meta,.cc-rows,.bench-table,.wk-range,.wk-delta,
+.cal-title,.health-row .n{
+  font-variant-numeric:tabular-nums;
+}
+.cc-top{font-size:10px;letter-spacing:.02em}
+.catalog-card{min-height:0}
+.bench-table td,.bench-table th{padding-top:8px;padding-bottom:8px}
+
+@media (max-width:980px){
+  .masthead-meta{display:none}
+  .brand-rule{width:3px;height:30px}
+  .title{font-size:16px}
+  .day-cards .card .title{
+    font-family:var(--font);
+    font-size:16px;font-weight:650;letter-spacing:-.01em;
+  }
+  .day-cards .card:first-child .title{
+    font-family:var(--font-display);
+    font-size:17.5px;font-weight:600;letter-spacing:0;
+  }
+  .catalog-card h3{font-size:16px}
+  .cal-title,.bench-head h2{font-size:17px}
+}
+
+
+@media (max-width:980px){
+  .day-cards .card:nth-child(-n+2) .title{
+    font-family:var(--font);
+    font-size:16px;font-weight:650;letter-spacing:-.01em;
+  }
+  .day-cards .card:first-child .title{
+    font-family:var(--font-display);
+    font-size:17.5px;font-weight:600;letter-spacing:0;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -1757,11 +1846,15 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
 <div class="sticky-top">
   <div class="shell topbar">
     <div class="brand">
-      <div class="logo">AI</div>
+      <span class="brand-rule" aria-hidden="true"></span>
       <div>
         <h1>AI 雷达</h1>
         <p>每日 AI 情报简报</p>
       </div>
+    </div>
+    <div class="masthead-meta" aria-label="今日概况">
+      <span class="mast-date" id="mastDate">—</span>
+      <span class="mast-issue" id="mastIssue">—</span>
     </div>
     <div class="top-stats">
       <span class="pill" id="statCount">—</span>
@@ -5138,6 +5231,29 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
     });
   }
 
+  function renderMasthead() {
+    var dateEl = $("#mastDate");
+    var issueEl = $("#mastIssue");
+    if (!dateEl || !issueEl) return;
+    var parts = [];
+    try {
+      parts = new Intl.DateTimeFormat("zh-CN", {
+        timeZone: "Asia/Shanghai",
+        year: "numeric", month: "2-digit", day: "2-digit", weekday: "short"
+      }).formatToParts(new Date());
+    } catch (err) { /* fallback below */ }
+    var values = {};
+    parts.forEach(function (part) { values[part.type] = part.value; });
+    var day = values.year && values.month && values.day
+      ? values.year + "." + values.month + "." + values.day
+      : new Date().toISOString().slice(0, 10).replace(/-/g, ".");
+    dateEl.textContent = day + (values.weekday ? " · " + values.weekday : "");
+    var today = todayKey();
+    var todayItems = items.filter(function (item) { return dayKey(item.publishedAt) === today; });
+    var official = todayItems.filter(function (item) { return item.official; }).length;
+    issueEl.textContent = "今日 " + todayItems.length + " 条 · 官方 " + official;
+  }
+
   function init() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
     loadStateFromUrl();
@@ -5175,6 +5291,7 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
     renderCatalog();
     renderWeekly();
     renderHealth();
+    renderMasthead();
     if (state.view === "entity") renderEntity();
     applyView(false);
     bind();

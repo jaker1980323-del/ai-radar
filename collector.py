@@ -668,6 +668,9 @@ def clean_summary(raw_summary: str, title: str) -> str:
     text = strip_html(raw_summary)
     text = re.sub(r"^arXiv:\s*\S+\s+Announce Type:\s*\w+\s+", "", text, flags=re.I)
     text = re.sub(r"^Abstract:\s*", "", text, flags=re.I)
+    # 微信公众号正文开头常带“原创 作者 时间 地点”。
+    text = re.sub(r"^原创\s+\S+\s+\d{4}-\d{2}-\d{2}\s+\d{2}:\d{2}\s+\S+\s*", "", text)
+    text = re.sub(r"\s*跳转微信打开\s*$", "", text)
     text = text.lstrip(" ,，.。:：;；-—|/")
     if len(text) < 30:
         return ""

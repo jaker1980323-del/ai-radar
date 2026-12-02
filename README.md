@@ -189,17 +189,20 @@
 
 ## 信息源
 
-默认 26 个源，按 `pack` 分组，国内可直连的为主：
+默认 34 个源，按 `pack` 分组，国内可直连的为主：
 
 | Pack | 源 |
 |---|---|
-| 模型厂商 | OpenAI、Anthropic、Google AI、OpenRouter 新模型、DeepSeek 官方 GitHub |
+| 模型厂商 | OpenAI、Anthropic、Google AI、OpenRouter 新模型、DeepSeek 官方 GitHub、DeepSeek / 阶跃星辰 / Kimi / 智谱 / 文心 / 混元 / MiniMax 官方公众号 |
 | 硬件 / 算力 | TechPowerUp、Chips and Cheese、Phoronix、ServeTheHome、DigiTimes |
 | 国产芯片 | 芯东西、雷峰网、DigiTimes |
 | 专家 / 实践 | Simon Willison、Interconnects、Ahead of AI、Latent Space、One Useful Thing、Eugene Yan |
 | 论文 | arXiv cs.CL / cs.LG |
 | 框架 | PyPI 版本（vLLM、SGLang、Transformers、LangChain、LiteLLM、Triton）、PyTorch Blog |
 | 中文媒体 | 量子位、36氪、IT之家、InfoQ、Solidot |
+
+> 微信公众号本身没有 RSS/API，以上 7 个官方号通过 `wechat2rss.bestblogs.dev` 的公共桥接读取；如果桥接服务失效，可以在 `sources/models.json` 里换成自建 wechat2rss 或其他 RSS 地址。
+> 华为/昇腾官方公众号目前不在公共桥接列表中，昇腾资讯暂由 IT之家、芯东西、DeepSeek 官方号等覆盖。
 
 配置拆成 `sources/` 目录，一个主题一个文件，`_global.json` 放全局过滤与影响分析：
 

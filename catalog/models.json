@@ -1,6 +1,187 @@
 {
-  "generatedAt": "2026-12-02T09:26:21+08:00",
+  "generatedAt": "2026-12-02T09:38:16+08:00",
   "items": [
+    {
+      "id": "tencent/hy4",
+      "name": "Hy4",
+      "org": "腾讯",
+      "context": 1048576,
+      "inputPrice": 0.417,
+      "outputPrice": 1.25,
+      "cachedPrice": 0.021,
+      "created": "2026-11-04",
+      "news": [
+        {
+          "id": "60d3a7fb8cfe",
+          "title": "让 Hy4 flash 吐字提速 4.2 倍，混元 DFly2 开源",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499116&idx=1&sn=5e8af49c48d4b3c1d7e06b98d6114160"
+        },
+        {
+          "id": "4dc0c2f657e2",
+          "title": "Hy4 flash 本地部署：让大模型跑在个人设备上",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499086&idx=1&sn=2621d76c5d058dc9b5b0236f602c4895"
+        },
+        {
+          "id": "24a5bb8f9c2b",
+          "title": "Hy4 正式开源，发布 System Card",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499031&idx=1&sn=10a95d625d11a9a2a3f7dcf5541e298a"
+        },
+        {
+          "id": "01241ccc8b1b",
+          "title": "Hy4 flash 开源",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499017&idx=1&sn=422e46cb1848e0e129b30a9c71aec355"
+        }
+      ],
+      "newsCount": 6
+    },
+    {
+      "id": "tencent/hy4-flash",
+      "name": "Hy4 flash",
+      "org": "腾讯",
+      "context": 1048576,
+      "inputPrice": 0.07,
+      "outputPrice": 0.281,
+      "cachedPrice": 0.003,
+      "created": "2026-11-16",
+      "news": [
+        {
+          "id": "60d3a7fb8cfe",
+          "title": "让 Hy4 flash 吐字提速 4.2 倍，混元 DFly2 开源",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499116&idx=1&sn=5e8af49c48d4b3c1d7e06b98d6114160"
+        },
+        {
+          "id": "4dc0c2f657e2",
+          "title": "Hy4 flash 本地部署：让大模型跑在个人设备上",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499086&idx=1&sn=2621d76c5d058dc9b5b0236f602c4895"
+        },
+        {
+          "id": "01241ccc8b1b",
+          "title": "Hy4 flash 开源",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499017&idx=1&sn=422e46cb1848e0e129b30a9c71aec355"
+        },
+        {
+          "id": "7e27e3bd4827",
+          "title": "Hy4 flash 发布：日常工作的极致性价比模型",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499006&idx=1&sn=519fe6d2987d39a281519089539a1f8d"
+        }
+      ],
+      "newsCount": 5
+    },
+    {
+      "id": "stepfun/step-5",
+      "name": "Step 5",
+      "org": "StepFun",
+      "context": 1000000,
+      "inputPrice": 1.0,
+      "outputPrice": 2.7,
+      "cachedPrice": 0.1,
+      "created": "2026-11-30",
+      "news": [
+        {
+          "id": "066a6354f08f",
+          "title": "阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力",
+          "source": "阶跃星辰",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488272&idx=1&sn=27de23c3c060cc36840dc0833e9e7d1c"
+        },
+        {
+          "id": "8528366db831",
+          "title": "StepFun: Step 5 上线 OpenRouter",
+          "source": "OpenRouter 新模型",
+          "url": "https://openrouter.ai/models/stepfun/step-5"
+        },
+        {
+          "id": "c392dbc54bed",
+          "title": "阶跃Step 5 Preview上线Qoder CN全家桶！",
+          "source": "阶跃星辰",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488202&idx=1&sn=5aa4e51740d7d20a3290c6ea43d3fc3b"
+        }
+      ],
+      "newsCount": 3,
+      "review": {
+        "id": "stepfun/step-5",
+        "name": "Step 5",
+        "aliases": [],
+        "overall": null,
+        "rank": null,
+        "of": null,
+        "asOf": "2026-11-30",
+        "verdict": "600B/27B 稀疏 MoE、1M 上下文；官方称代码 / 深度研究接近 Opus 5，但最难任务仍有差距。",
+        "summary": "参数效率高、上下文长；StepCodeBench 接近 Opus 5，最难的长任务仍是短板。",
+        "pros": [
+          "600B 总参 / 27B 激活",
+          "1M 上下文，文本 + 视觉",
+          "StepCodeBench 接近 Opus 5"
+        ],
+        "cons": [
+          "官方未给统一综合分",
+          "最难 / 长任务仍有提升空间",
+          "第三方独立测评少"
+        ],
+        "benchmarks": [
+          {
+            "name": "Artificial Analysis · Long Context Reasoning",
+            "value": "88.30%",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-long-context-reasoning",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Artificial Analysis · MMMU Pro",
+            "value": "76.40%",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-mmmu-pro",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Artificial Analysis · SciCode",
+            "value": "58.90%",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-scicode",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Artificial Analysis · GDPval",
+            "value": "54.30%",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-gdpval",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Artificial Analysis · Humanity's Last Exam",
+            "value": "46.50%",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-humanitys-last-exam",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Artificial Analysis · Quality Index",
+            "value": "43.73index",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-quality-index",
+            "date": "2026-11-30"
+          }
+        ],
+        "feedback": [
+          {
+            "source": "StepFun 官方",
+            "text": "StepCodeBench 在低 / 中难度接近 Opus 5，最具挑战的长任务仍有提升空间。",
+            "url": "https://www.stepfun.com/news/step-5-preview"
+          }
+        ],
+        "sources": [
+          "https://benchgecko.ai/model/step-5-preview",
+          "https://www.stepfun.com/news/step-5-preview"
+        ]
+      }
+    },
     {
       "id": "openai/gpt-6.2-astra",
       "name": "GPT-6.2 Astra",
@@ -388,6 +569,292 @@
       }
     },
     {
+      "id": "moonshotai/kimi-k3.1-pro",
+      "name": "Kimi K3.1 Pro",
+      "org": "Moonshot",
+      "context": 1048576,
+      "inputPrice": 0.253,
+      "outputPrice": 8.8,
+      "cachedPrice": 0.18,
+      "created": "2026-10-24",
+      "news": [
+        {
+          "id": "7a9f8ad52f2a",
+          "title": "Kimi K3.1 Pro：智能前沿，更进一步",
+          "source": "月之暗面 Kimi",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247487748&idx=1&sn=ceec50327d6be7c1e07203c9306c9ebc"
+        },
+        {
+          "id": "b27dc7080030",
+          "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
+          "source": "Interconnects",
+          "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
+        }
+      ],
+      "newsCount": 2,
+      "review": {
+        "id": "moonshotai/kimi-k3.1-pro",
+        "name": "Kimi K3.1 Pro",
+        "aliases": [],
+        "overall": 61.1,
+        "rank": 87,
+        "of": 333,
+        "asOf": "2026-11-30",
+        "verdict": "Terminal-Bench 65.7%，距前沿 3 分；私测迁移后的分数争议是主要槽点。",
+        "summary": "终端编码强、价格约为 Opus 5.5 的一半；但独立复测和私测迁移后的表现仍有争议。",
+        "pros": [
+          "Terminal-Bench 4.0 65.7%，高于 GPT-6 Astra 58.2%",
+          "$2 / $10，约为 Opus 5.5 的一半",
+          "开源权重"
+        ],
+        "cons": [
+          "BenchGecko 综合 61.1，排名 87",
+          "有人称私测迁移后分数下降、差距扩大",
+          "独立复测仍少"
+        ],
+        "benchmarks": [
+          {
+            "name": "OTIS Mock AIME 2024-2025",
+            "value": "100.00%",
+            "category": "math",
+            "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "GPQA diamond",
+            "value": "96.10%",
+            "category": "knowledge",
+            "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Proofbench",
+            "value": "91.00%",
+            "category": "general",
+            "source": "https://benchgecko.ai/benchmark/proofbench",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Dtbench",
+            "value": "88.88%",
+            "category": "general",
+            "source": "https://benchgecko.ai/benchmark/dtbench",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "FrontierMath-Tiers-1-3-v2-Private",
+            "value": "82.36%",
+            "category": "math",
+            "source": "https://benchgecko.ai/benchmark/frontiermath-tiers-1-3-v2-private",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Lmca",
+            "value": "67.78%",
+            "category": "general",
+            "source": "https://benchgecko.ai/benchmark/lmca",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Terminal-Bench 4.0",
+            "value": "65.7%",
+            "category": "外部",
+            "source": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
+            "date": "2026-10-24"
+          }
+        ],
+        "feedback": [
+          {
+            "source": "CGTN",
+            "text": "Terminal-Bench 4.0 65.7%，超过 GPT-6 Astra 的 58.2%，接近 Opus 5.5 的 66.4%。",
+            "url": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html"
+          },
+          {
+            "source": "llms.blog",
+            "text": "有人转述：测试集私有化后 K3.1 Pro 只拿 46 分，开源与前沿差距从 3 分扩大到 12 分（二手说法）。",
+            "url": "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
+          }
+        ],
+        "sources": [
+          "https://benchgecko.ai/model/kimi-k3-1-pro",
+          "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
+          "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
+        ]
+      }
+    },
+    {
+      "id": "minimax/minimax-m3.1-flash",
+      "name": "MiniMax M3.1 Flash",
+      "org": "MiniMax",
+      "context": 1048576,
+      "inputPrice": 0.15,
+      "outputPrice": 0.6,
+      "cachedPrice": 0.015,
+      "created": "2026-10-19",
+      "news": [
+        {
+          "id": "e868855f6863",
+          "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
+          "source": "MiniMax 稀宇科技",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489204&idx=1&sn=bc21e172929a366edfe02c720bef9208"
+        },
+        {
+          "id": "ef6b6dd123ae",
+          "title": "MiniMax M3.1 Flash：重新定义 Agent 的性能与成本",
+          "source": "MiniMax 稀宇科技",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489196&idx=1&sn=4c8b969db8bd136f47d7b1a7650790c4"
+        }
+      ],
+      "newsCount": 2
+    },
+    {
+      "id": "moonshotai/kimi-k3",
+      "name": "Kimi K3",
+      "org": "Moonshot",
+      "context": 1048576,
+      "inputPrice": 0.192,
+      "outputPrice": 16.0,
+      "cachedPrice": 0.182,
+      "created": "2026-07-16",
+      "news": [
+        {
+          "id": "7a9f8ad52f2a",
+          "title": "Kimi K3.1 Pro：智能前沿，更进一步",
+          "source": "月之暗面 Kimi",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247487748&idx=1&sn=ceec50327d6be7c1e07203c9306c9ebc"
+        },
+        {
+          "id": "b27dc7080030",
+          "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
+          "source": "Interconnects",
+          "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
+        }
+      ],
+      "newsCount": 2,
+      "review": {
+        "id": "moonshotai/kimi-k3",
+        "name": "Kimi K3",
+        "aliases": [],
+        "overall": 63.1,
+        "rank": 71,
+        "of": 333,
+        "asOf": "2026-11-30",
+        "verdict": "开源权重里的强手：AA 57、LMArena 1488，但贵且慢。",
+        "summary": "2.8T 参数、开源权重；agentic 任务成本高，社区反馈“思考多、速度慢”。",
+        "pros": [
+          "AA 智能指数 57",
+          "LMArena 1488 Elo",
+          "2.8T 参数，开源权重"
+        ],
+        "cons": [
+          "AA-Briefcase 单任务约 $10.57，偏贵",
+          "社区反馈速度慢、思考多",
+          "agentic 任务成本高"
+        ],
+        "benchmarks": [
+          {
+            "name": "OTIS Mock AIME 2024-2025",
+            "value": "97.22%",
+            "category": "math",
+            "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Surface Evolver Bench",
+            "value": "95.00%",
+            "category": "general",
+            "source": "https://benchgecko.ai/benchmark/surface-evolver-bench",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "GPQA diamond",
+            "value": "94.61%",
+            "category": "knowledge",
+            "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "ARC-AGI",
+            "value": "94.50%",
+            "category": "reasoning",
+            "source": "https://benchgecko.ai/benchmark/arc-agi",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Artificial Analysis · GPQA Diamond",
+            "value": "93.50%",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-gpqa-diamond",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Artificial Analysis · Long Context Reasoning",
+            "value": "88.70%",
+            "category": "speed",
+            "source": "https://benchgecko.ai/benchmark/aa-long-context-reasoning",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "LMArena",
+            "value": "1488 Elo",
+            "category": "外部",
+            "source": "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
+            "date": "2026-11"
+          },
+          {
+            "name": "AA-Briefcase 单任务成本",
+            "value": "$10.57",
+            "category": "外部",
+            "source": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
+            "date": "2026-07-21"
+          }
+        ],
+        "feedback": [
+          {
+            "source": "Artificial Analysis",
+            "text": "AA 智能指数 57，接近 Opus 4.8 / GPT-5.5；AA-Briefcase 单任务成本约 $10.57。",
+            "url": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark"
+          },
+          {
+            "source": "Reddit 讨论汇总",
+            "text": "从业者认为它比 Claude / GPT 更贵、更慢，而且“想得很多”。",
+            "url": "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
+          }
+        ],
+        "sources": [
+          "https://benchgecko.ai/model/kimi-k3",
+          "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
+          "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
+          "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
+        ]
+      }
+    },
+    {
+      "id": "minimax/minimax-m3",
+      "name": "MiniMax M3",
+      "org": "MiniMax",
+      "context": 1048576,
+      "inputPrice": 0.3,
+      "outputPrice": 1.2,
+      "cachedPrice": 0.06,
+      "created": "2026-06-01",
+      "news": [
+        {
+          "id": "e868855f6863",
+          "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
+          "source": "MiniMax 稀宇科技",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489204&idx=1&sn=bc21e172929a366edfe02c720bef9208"
+        },
+        {
+          "id": "ef6b6dd123ae",
+          "title": "MiniMax M3.1 Flash：重新定义 Agent 的性能与成本",
+          "source": "MiniMax 稀宇科技",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489196&idx=1&sn=4c8b969db8bd136f47d7b1a7650790c4"
+        }
+      ],
+      "newsCount": 2
+    },
+    {
       "id": "amazon/ergo-1.0",
       "name": "Amazon Ergo",
       "org": "amazon",
@@ -424,101 +891,6 @@
         }
       ],
       "newsCount": 1
-    },
-    {
-      "id": "stepfun/step-5",
-      "name": "Step 5",
-      "org": "StepFun",
-      "context": 1000000,
-      "inputPrice": 1.0,
-      "outputPrice": 2.7,
-      "cachedPrice": 0.1,
-      "created": "2026-11-30",
-      "news": [
-        {
-          "id": "8528366db831",
-          "title": "StepFun: Step 5 上线 OpenRouter",
-          "source": "OpenRouter 新模型",
-          "url": "https://openrouter.ai/models/stepfun/step-5"
-        }
-      ],
-      "newsCount": 1,
-      "review": {
-        "id": "stepfun/step-5",
-        "name": "Step 5",
-        "aliases": [],
-        "overall": null,
-        "rank": null,
-        "of": null,
-        "asOf": "2026-11-30",
-        "verdict": "600B/27B 稀疏 MoE、1M 上下文；官方称代码 / 深度研究接近 Opus 5，但最难任务仍有差距。",
-        "summary": "参数效率高、上下文长；StepCodeBench 接近 Opus 5，最难的长任务仍是短板。",
-        "pros": [
-          "600B 总参 / 27B 激活",
-          "1M 上下文，文本 + 视觉",
-          "StepCodeBench 接近 Opus 5"
-        ],
-        "cons": [
-          "官方未给统一综合分",
-          "最难 / 长任务仍有提升空间",
-          "第三方独立测评少"
-        ],
-        "benchmarks": [
-          {
-            "name": "Artificial Analysis · Long Context Reasoning",
-            "value": "88.30%",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-long-context-reasoning",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Artificial Analysis · MMMU Pro",
-            "value": "76.40%",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-mmmu-pro",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Artificial Analysis · SciCode",
-            "value": "58.90%",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-scicode",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Artificial Analysis · GDPval",
-            "value": "54.30%",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-gdpval",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Artificial Analysis · Humanity's Last Exam",
-            "value": "46.50%",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-humanitys-last-exam",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Artificial Analysis · Quality Index",
-            "value": "43.73index",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-quality-index",
-            "date": "2026-11-30"
-          }
-        ],
-        "feedback": [
-          {
-            "source": "StepFun 官方",
-            "text": "StepCodeBench 在低 / 中难度接近 Opus 5，最具挑战的长任务仍有提升空间。",
-            "url": "https://www.stepfun.com/news/step-5-preview"
-          }
-        ],
-        "sources": [
-          "https://benchgecko.ai/model/step-5-preview",
-          "https://www.stepfun.com/news/step-5-preview"
-        ]
-      }
     },
     {
       "id": "inclusionai/lingsante-3.1-air-vl",
@@ -903,25 +1275,6 @@
       }
     },
     {
-      "id": "tencent/hy4-flash",
-      "name": "Hy4 flash",
-      "org": "腾讯",
-      "context": 1048576,
-      "inputPrice": 0.07,
-      "outputPrice": 0.281,
-      "cachedPrice": 0.003,
-      "created": "2026-11-16",
-      "news": [
-        {
-          "id": "3e687c8e2cfe",
-          "title": "Tencent: Hy4 flash 上线 OpenRouter",
-          "source": "OpenRouter 新模型",
-          "url": "https://openrouter.ai/models/tencent/hy4-flash"
-        }
-      ],
-      "newsCount": 1
-    },
-    {
       "id": "qwen/qwen4-max",
       "name": "Qwen4 Max",
       "org": "阿里云",
@@ -941,61 +1294,44 @@
       "newsCount": 1
     },
     {
-      "id": "tencent/hy4",
-      "name": "Hy4",
-      "org": "腾讯",
+      "id": "google/gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "org": "Google",
       "context": 1048576,
-      "inputPrice": 0.417,
-      "outputPrice": 1.25,
-      "cachedPrice": 0.021,
-      "created": "2026-11-04",
+      "inputPrice": 1.5,
+      "outputPrice": 7.5,
+      "cachedPrice": 0.075,
+      "created": "2026-11-13",
       "news": [
         {
-          "id": "3e687c8e2cfe",
-          "title": "Tencent: Hy4 flash 上线 OpenRouter",
-          "source": "OpenRouter 新模型",
-          "url": "https://openrouter.ai/models/tencent/hy4-flash"
-        }
-      ],
-      "newsCount": 1
-    },
-    {
-      "id": "moonshotai/kimi-k3.1-pro",
-      "name": "Kimi K3.1 Pro",
-      "org": "Moonshot",
-      "context": 1048576,
-      "inputPrice": 0.253,
-      "outputPrice": 8.8,
-      "cachedPrice": 0.18,
-      "created": "2026-10-24",
-      "news": [
-        {
-          "id": "b27dc7080030",
-          "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
-          "source": "Interconnects",
-          "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
+          "id": "5c1649979d19",
+          "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
+          "source": "Google AI",
+          "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/"
         }
       ],
       "newsCount": 1,
       "review": {
-        "id": "moonshotai/kimi-k3.1-pro",
-        "name": "Kimi K3.1 Pro",
-        "aliases": [],
-        "overall": 61.1,
-        "rank": 87,
+        "id": "google/gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "aliases": [
+          "~google/gemini-hydrogen-latest"
+        ],
+        "overall": 80.6,
+        "rank": 21,
         "of": 333,
         "asOf": "2026-11-30",
-        "verdict": "Terminal-Bench 65.7%，距前沿 3 分；私测迁移后的分数争议是主要槽点。",
-        "summary": "终端编码强、价格约为 Opus 5.5 的一半；但独立复测和私测迁移后的表现仍有争议。",
+        "verdict": "中等思考档的性价比型号：综合 80.6，Agent 任务 62 分，价格 $1.5 / $7.5。",
+        "summary": "数学和知识项很高，但综合分低于 Neon / Carbon；更适合成本敏感的大批量任务。",
         "pros": [
-          "Terminal-Bench 4.0 65.7%，高于 GPT-6 Astra 58.2%",
-          "$2 / $10，约为 Opus 5.5 的一半",
-          "开源权重"
+          "$1.5 / $7.5 每百万 tokens",
+          "GPQA 99.69%、ARC-AGI 98.5%",
+          "1M 上下文"
         ],
         "cons": [
-          "BenchGecko 综合 61.1，排名 87",
-          "有人称私测迁移后分数下降、差距扩大",
-          "独立复测仍少"
+          "综合 80.6，低于 Neon 93.9 / Carbon 88.2",
+          "Agent 任务排名 #39",
+          "公开实测反馈少"
         ],
         "benchmarks": [
           {
@@ -1007,65 +1343,78 @@
           },
           {
             "name": "GPQA diamond",
-            "value": "96.10%",
+            "value": "99.69%",
             "category": "knowledge",
             "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
             "date": "2026-11-30"
           },
           {
-            "name": "Proofbench",
-            "value": "91.00%",
-            "category": "general",
-            "source": "https://benchgecko.ai/benchmark/proofbench",
-            "date": "2026-11-30"
-          },
-          {
             "name": "Dtbench",
-            "value": "88.88%",
+            "value": "98.67%",
             "category": "general",
             "source": "https://benchgecko.ai/benchmark/dtbench",
             "date": "2026-11-30"
           },
           {
+            "name": "ARC-AGI",
+            "value": "98.50%",
+            "category": "reasoning",
+            "source": "https://benchgecko.ai/benchmark/arc-agi",
+            "date": "2026-11-30"
+          },
+          {
             "name": "FrontierMath-Tiers-1-3-v2-Private",
-            "value": "82.36%",
+            "value": "92.71%",
             "category": "math",
             "source": "https://benchgecko.ai/benchmark/frontiermath-tiers-1-3-v2-private",
             "date": "2026-11-30"
           },
           {
-            "name": "Lmca",
-            "value": "67.78%",
-            "category": "general",
-            "source": "https://benchgecko.ai/benchmark/lmca",
+            "name": "ARC-AGI-2",
+            "value": "92.50%",
+            "category": "reasoning",
+            "source": "https://benchgecko.ai/benchmark/arc-agi-2",
             "date": "2026-11-30"
           },
           {
-            "name": "Terminal-Bench 4.0",
-            "value": "65.7%",
+            "name": "Agent 任务",
+            "value": "62.0（#39）",
             "category": "外部",
-            "source": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
-            "date": "2026-10-24"
+            "source": "https://benchmarks.chatbench.org/models/google-gemini-4-hydrogen-medium",
+            "date": "2026-11-27"
           }
         ],
         "feedback": [
           {
-            "source": "CGTN",
-            "text": "Terminal-Bench 4.0 65.7%，超过 GPT-6 Astra 的 58.2%，接近 Opus 5.5 的 66.4%。",
-            "url": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html"
-          },
-          {
-            "source": "llms.blog",
-            "text": "有人转述：测试集私有化后 K3.1 Pro 只拿 46 分，开源与前沿差距从 3 分扩大到 12 分（二手说法）。",
-            "url": "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
+            "source": "ChatBench",
+            "text": "从 AA 公开榜同步；Agent 任务 62 分、排名第 39。",
+            "url": "https://benchmarks.chatbench.org/models/google-gemini-4-hydrogen-medium"
           }
         ],
         "sources": [
-          "https://benchgecko.ai/model/kimi-k3-1-pro",
-          "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
-          "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
+          "https://benchgecko.ai/model/gemini-4-hydrogen",
+          "https://benchmarks.chatbench.org/models/google-gemini-4-hydrogen-medium"
         ]
       }
+    },
+    {
+      "id": "google/gemini-omni-1.2-flash",
+      "name": "Gemini Omni 1.2 Flash",
+      "org": "Google",
+      "context": 131072,
+      "inputPrice": 1.5,
+      "outputPrice": 9.0,
+      "cachedPrice": 0.0,
+      "created": "2026-11-06",
+      "news": [
+        {
+          "id": "78f2db16a022",
+          "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
+          "source": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+        }
+      ],
+      "newsCount": 1
     },
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -1183,6 +1532,25 @@
           "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
         ]
       }
+    },
+    {
+      "id": "stepfun/step-5-preview",
+      "name": "Step 5 Preview",
+      "org": "StepFun",
+      "context": 262144,
+      "inputPrice": 1.0,
+      "outputPrice": 2.7,
+      "cachedPrice": 0.1,
+      "created": "2026-10-08",
+      "news": [
+        {
+          "id": "c392dbc54bed",
+          "title": "阶跃Step 5 Preview上线Qoder CN全家桶！",
+          "source": "阶跃星辰",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488202&idx=1&sn=5aa4e51740d7d20a3290c6ea43d3fc3b"
+        }
+      ],
+      "newsCount": 1
     },
     {
       "id": "upstage/solar-mini4",
@@ -1460,120 +1828,23 @@
       "newsCount": 1
     },
     {
-      "id": "moonshotai/kimi-k3",
-      "name": "Kimi K3",
-      "org": "Moonshot",
-      "context": 1048576,
-      "inputPrice": 0.192,
-      "outputPrice": 16.0,
-      "cachedPrice": 0.182,
-      "created": "2026-07-16",
+      "id": "tencent/hy3",
+      "name": "Hy3",
+      "org": "腾讯",
+      "context": 262144,
+      "inputPrice": 0.132,
+      "outputPrice": 0.528,
+      "cachedPrice": 0.033,
+      "created": "2026-07-06",
       "news": [
         {
-          "id": "b27dc7080030",
-          "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
-          "source": "Interconnects",
-          "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
+          "id": "03e62edc0ea0",
+          "title": "混元 Hy3D 3.6 发布：专业级 3D 资产生成再进一步",
+          "source": "腾讯混元",
+          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499159&idx=1&sn=95de07805aca28681c983f8a73bdb8e9"
         }
       ],
-      "newsCount": 1,
-      "review": {
-        "id": "moonshotai/kimi-k3",
-        "name": "Kimi K3",
-        "aliases": [],
-        "overall": 63.1,
-        "rank": 71,
-        "of": 333,
-        "asOf": "2026-11-30",
-        "verdict": "开源权重里的强手：AA 57、LMArena 1488，但贵且慢。",
-        "summary": "2.8T 参数、开源权重；agentic 任务成本高，社区反馈“思考多、速度慢”。",
-        "pros": [
-          "AA 智能指数 57",
-          "LMArena 1488 Elo",
-          "2.8T 参数，开源权重"
-        ],
-        "cons": [
-          "AA-Briefcase 单任务约 $10.57，偏贵",
-          "社区反馈速度慢、思考多",
-          "agentic 任务成本高"
-        ],
-        "benchmarks": [
-          {
-            "name": "OTIS Mock AIME 2024-2025",
-            "value": "97.22%",
-            "category": "math",
-            "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Surface Evolver Bench",
-            "value": "95.00%",
-            "category": "general",
-            "source": "https://benchgecko.ai/benchmark/surface-evolver-bench",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "GPQA diamond",
-            "value": "94.61%",
-            "category": "knowledge",
-            "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "ARC-AGI",
-            "value": "94.50%",
-            "category": "reasoning",
-            "source": "https://benchgecko.ai/benchmark/arc-agi",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Artificial Analysis · GPQA Diamond",
-            "value": "93.50%",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-gpqa-diamond",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "Artificial Analysis · Long Context Reasoning",
-            "value": "88.70%",
-            "category": "speed",
-            "source": "https://benchgecko.ai/benchmark/aa-long-context-reasoning",
-            "date": "2026-11-30"
-          },
-          {
-            "name": "LMArena",
-            "value": "1488 Elo",
-            "category": "外部",
-            "source": "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
-            "date": "2026-11"
-          },
-          {
-            "name": "AA-Briefcase 单任务成本",
-            "value": "$10.57",
-            "category": "外部",
-            "source": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
-            "date": "2026-07-21"
-          }
-        ],
-        "feedback": [
-          {
-            "source": "Artificial Analysis",
-            "text": "AA 智能指数 57，接近 Opus 4.8 / GPT-5.5；AA-Briefcase 单任务成本约 $10.57。",
-            "url": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark"
-          },
-          {
-            "source": "Reddit 讨论汇总",
-            "text": "从业者认为它比 Claude / GPT 更贵、更慢，而且“想得很多”。",
-            "url": "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
-          }
-        ],
-        "sources": [
-          "https://benchgecko.ai/model/kimi-k3",
-          "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
-          "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
-          "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
-        ]
-      }
+      "newsCount": 1
     }
   ]
 }

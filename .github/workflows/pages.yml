@@ -14,7 +14,8 @@ on:
       - "data.js"
       - "sources/**"
       - "catalog/**"
-      - "scripts/build_singlefile.py"
+      - "scripts/**"
+      - "tests/**"
       - "README.md"
       - ".github/workflows/pages.yml"
 
@@ -38,6 +39,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: Check inline JavaScript
+        run: python scripts/check_inline_js.py
+
       - name: Run tests
         run: python -m unittest discover -s tests
 
@@ -49,6 +53,9 @@ jobs:
 
       - name: Build single-file snapshot
         run: python scripts/build_singlefile.py
+
+      - name: Check built artifact
+        run: python scripts/check_build.py
 
       - name: Publish to gh-pages
         run: |

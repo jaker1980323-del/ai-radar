@@ -86,6 +86,18 @@ class FocusTests(unittest.TestCase):
     def test_qwen_is_domestic(self):
         self.assertIn("domestic", C.focus_for("Qwen4 Max 发布"))
 
+    def test_foreign_subject_comparing_kimi_is_not_domestic(self):
+        self.assertNotIn(
+            "domestic",
+            C.focus_for("亚马逊发布开放权重 AI 模型 Ergo，宣称比 Kimi K3.1 Pro 更快更便宜"),
+        )
+
+    def test_foreign_subject_comparing_ascend_is_not_ascend(self):
+        self.assertNotIn("ascend", C.focus_for("NVIDIA 新芯片对比华为昇腾"))
+
+    def test_official_summary_can_add_ascend(self):
+        self.assertIn("ascend", C.focus_for("DeepSeek 代码更新", "Update Ascend inference paths", True))
+
 
 class DedupeTests(unittest.TestCase):
     def test_official_wins_same_title(self):

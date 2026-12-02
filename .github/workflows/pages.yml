@@ -65,11 +65,13 @@ jobs:
           set -e
           mkdir -p /tmp/airadar-site
           cp dist/index.html /tmp/airadar-site/index.html
+          cp dist/feed.xml /tmp/airadar-site/feed.xml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout --orphan gh-pages
           git rm -rf .
           cp /tmp/airadar-site/index.html index.html
-          git add index.html
+          cp /tmp/airadar-site/feed.xml feed.xml
+          git add index.html feed.xml
           git commit --allow-empty -m "Update $(date -u +%Y-%m-%dT%H:%MZ)"
           git push --force origin gh-pages

@@ -72,13 +72,15 @@
    "url": "https://api.github.com/repos/deepseek-ai/DeepInfer/commits?per_page=8",
    "category": "model",
    "titlePrefix": "DeepSeek 代码更新：",
-   "weight": 1.5,
+   "weight": 1.05,
    "maxItems": 8,
    "enabled": true,
    "note": "DeepSeek 官方 DeepInfer 仓库提交，覆盖昇腾/CUDA 推理代码更新",
    "timeout": 25,
    "retries": 1,
-   "official": true
+   "official": true,
+   "officialPriority": false,
+   "codeUpdate": true
   },
   {
    "id": "deepseek-wechat",

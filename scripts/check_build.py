@@ -31,7 +31,16 @@ def main():
     if failed:
         print("FAIL: 构建产物缺少 " + ", ".join(failed))
         return 1
-    print("OK: 构建产物 %.1f KB，关键结构完整" % (size / 1024))
+    feed = os.path.join(os.path.dirname(args.file), "feed.xml")
+    if not os.path.isfile(feed):
+        print("FAIL: 缺少 feed.xml")
+        return 1
+    with open(feed, "r", encoding="utf-8") as handle:
+        xml = handle.read()
+    if "<rss" not in xml or "<item>" not in xml:
+        print("FAIL: feed.xml 结构不完整")
+        return 1
+    print("OK: 构建产物 %.1f KB，RSS %d 条，关键结构完整" % (size / 1024, xml.count("<item>")))
     return 0
 
 

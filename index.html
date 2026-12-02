@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
 <title>AI 雷达 · 模型 / 硬件 / 技术 / 实践 / 框架</title>
+<link rel="alternate" type="application/rss+xml" title="AI 雷达 RSS" href="feed.xml">
 <style>
 :root{
   --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
@@ -188,6 +189,14 @@ kbd{display:inline-grid;place-items:center;min-width:16px;height:16px;padding:0 
 .feed-action{font-size:10px;color:var(--dim-text);border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:transparent}
 .feed-action:hover:not(:disabled){color:var(--accent);border-color:rgba(139,124,255,.35)}
 .feed-action:disabled{opacity:.4;cursor:default}
+.welcome-bar{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:7px 10px;border:1px solid rgba(139,124,255,.22);background:rgba(139,124,255,.06);border-radius:8px;font-size:11px;color:var(--muted)}
+.welcome-bar[hidden]{display:none}
+.welcome-bar span{flex:1}
+.welcome-bar button{font-size:10.5px;color:var(--accent);border:1px solid rgba(139,124,255,.3);border-radius:6px;padding:2px 7px;background:transparent;white-space:nowrap}
+.stale-bar{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:7px 10px;border:1px solid rgba(251,191,36,.28);background:rgba(251,191,36,.06);border-radius:8px;font-size:11px;color:var(--muted)}
+.stale-bar[hidden]{display:none}
+.stale-bar b{color:#f3cd72}
+.stale-bar a{color:#f3cd72;text-decoration:underline;text-underline-offset:2px}
 .new-bar{display:flex;align-items:center;gap:8px;margin:0 0 9px;padding:7px 10px;border:1px solid rgba(94,234,212,.24);background:rgba(94,234,212,.06);border-radius:8px;font-size:11px;color:var(--muted)}
 .new-bar[hidden]{display:none}
 .new-bar b{color:var(--accent);font-variant-numeric:tabular-nums}
@@ -309,7 +318,7 @@ mark{background:rgba(139,124,255,.36);color:#fff;border-radius:2px;padding:0 2px
 .data-rows{display:grid;gap:6px;font-size:11.5px;color:var(--dim-text)}
 .data-rows div{display:flex;justify-content:space-between;gap:10px}
 .data-rows b{color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
-.mini-btn{width:100%;margin-top:11px;padding:7px;border-radius:8px;border:1px solid var(--line);font-size:11.5px;color:var(--muted);transition:.15s;text-align:center}
+.mini-btn{display:block;width:100%;margin-top:11px;padding:7px;border-radius:8px;border:1px solid var(--line);font-size:11.5px;color:var(--muted);transition:.15s;text-align:center;text-decoration:none}
 .mini-btn:hover{color:var(--text);border-color:var(--line-strong);background:var(--panel-2)}
 .note{font-size:10.5px;line-height:1.6;color:var(--dim-text);margin:9px 0 0}
 
@@ -756,8 +765,8 @@ body.view-board .rail.left{display:none}
   .filter-backdrop{position:fixed;inset:0;z-index:130;background:rgba(3,5,9,.62);backdrop-filter:blur(3px)}
   body.filters-open .filter-backdrop{display:block}
   body.filters-open{overflow:hidden}
-  .mobile-filter-btn{position:fixed;right:18px;bottom:18px;z-index:125;display:inline-flex;align-items:center;gap:6px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(139,124,255,.45);background:var(--accent);color:#fff;font-size:13px;font-weight:600;box-shadow:0 14px 30px -12px rgba(0,0,0,.8)}
-  .content{padding-bottom:70px}
+  .mobile-filter-btn{position:fixed;right:12px;bottom:12px;z-index:125;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 11px;border-radius:999px;border:1px solid rgba(139,124,255,.45);background:var(--accent);color:#fff;font-size:11.5px;font-weight:600;box-shadow:0 10px 24px -10px rgba(0,0,0,.8)}
+  .content{padding-bottom:88px}
   .mobile-filter-btn::before{content:"☰";font-size:13px;opacity:.9}
   body.filters-open .mobile-filter-btn{opacity:0;pointer-events:none}
   .back-top{left:18px;right:auto;bottom:18px;z-index:125}
@@ -861,6 +870,8 @@ body.view-board .rail.left{display:none}
       <h3>我的视图</h3>
       <div class="saved-views" id="savedViews"></div>
       <button class="mini-btn" id="saveViewBtn">保存当前视图</button>
+      <button class="mini-btn" id="copyViewBtn">复制当前视图链接</button>
+      <a class="mini-btn" href="feed.xml" target="_blank" rel="noopener noreferrer">RSS 订阅</a>
     </section>
     <section class="rail-section">
       <h3>时间</h3>
@@ -879,10 +890,15 @@ body.view-board .rail.left{display:none}
 
   <main class="content">
     <div id="feedView">
+      <div id="welcomeBar" class="welcome-bar" hidden>
+        <span>第一次来？先看「今日速览」；左侧「焦点」可只看昇腾 / 国产模型；带「官方」徽章的是厂商一手信息。</span>
+        <button data-welcome-close type="button">知道了</button>
+      </div>
       <div class="feed-actions">
         <span id="feedScope"></span>
         <button id="readAllBtn" class="feed-action" type="button">全部标为已读</button>
       </div>
+      <div id="staleBar" class="stale-bar" hidden></div>
       <div id="newBar" class="new-bar" hidden></div>
       <div id="activeFilters" class="active-filters" hidden></div>
       <div class="brief-bar" id="briefBar" hidden>
@@ -1243,7 +1259,7 @@ python collector.py</pre>
     list.sort(state.sort === "score"
       ? function (a, b) {
           if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
-          if (!!b.official !== !!a.official) return b.official ? 1 : -1;
+          if (!!b.officialPriority !== !!a.officialPriority) return b.officialPriority ? 1 : -1;
           return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
         }
       : function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); });
@@ -1279,7 +1295,7 @@ python collector.py</pre>
     var rumorChip = item.rumor ? '<span class="rumor-chip">未证实</span>' : "";
     var isNew = newSet.has(item.id);
     var newDot = isNew ? '<span class="new-dot" title="上次访问后新增"></span>' : "";
-    var focusChips = (item.focus || []).map(function (focus) {
+    var focusChips = (item.focus || []).slice(0, 1).map(function (focus) {
       return '<span class="focus-chip ' + focus + '">' +
         (focus === "ascend" ? "昇腾" : "国产模型") + "</span>";
     }).join("");
@@ -1569,12 +1585,14 @@ python collector.py</pre>
     updateDrawerStar();
     $("#drawer").hidden = false;
     document.body.classList.add("drawer-open");
+    syncUrl();
   }
 
   function closeDrawer() {
     $("#drawer").hidden = true;
     document.body.classList.remove("drawer-open");
     drawerItemId = null;
+    syncUrl();
   }
 
   function proxyPayload(value) {
@@ -2521,6 +2539,61 @@ python collector.py</pre>
     applyView(true);
   }
 
+  function syncUrl() {
+    try {
+      var params = new URLSearchParams();
+      if (state.cat !== "all") params.set("cat", state.cat);
+      if (state.focus !== "all") params.set("focus", state.focus);
+      if (state.range !== "all") params.set("range", state.range);
+      if (state.source !== "all") params.set("source", state.source);
+      if (state.q) params.set("q", state.q);
+      if (state.unread) params.set("unread", "1");
+      if (state.star) params.set("star", "1");
+      if (state.follow) params.set("follow", "1");
+      if (state.packs.length) params.set("packs", state.packs.join(","));
+      if (state.sort !== "time") params.set("sort", state.sort);
+      if (drawerItemId) params.set("item", drawerItemId);
+      var query = params.toString();
+      var target = location.pathname + (query ? "?" + query : "") + location.hash;
+      history.replaceState(null, "", target);
+    } catch (err) { /* file:// 或隐私模式忽略 */ }
+  }
+
+  function loadStateFromUrl() {
+    try {
+      var params = new URLSearchParams(location.search);
+      var cat = params.get("cat");
+      if (cat && (cat === "all" || CATS[cat])) state.cat = cat;
+      var focus = params.get("focus");
+      if (focus === "ascend" || focus === "domestic" || focus === "all") state.focus = focus;
+      var range = params.get("range");
+      if (range === "today" || range === "3" || range === "7" || range === "30" || range === "all") state.range = range;
+      if (params.get("source")) state.source = params.get("source");
+      if (params.get("q")) state.q = params.get("q");
+      state.unread = params.get("unread") === "1";
+      state.star = params.get("star") === "1";
+      state.follow = params.get("follow") === "1";
+      if (params.get("packs")) state.packs = params.get("packs").split(",").filter(Boolean);
+      if (params.get("sort") === "score") state.sort = "score";
+      $("#search").value = state.q;
+      $("#unreadOnly").checked = state.unread;
+      $("#starOnly").checked = state.star;
+      $("#followOnly").checked = state.follow;
+    } catch (err) { /* ignore */ }
+  }
+
+  function copyCurrentViewLink() {
+    syncUrl();
+    var url = location.href;
+    function copied() { toast("已复制当前视图链接"); }
+    function fallback() { window.prompt("复制当前视图链接", url); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(copied, fallback);
+    } else {
+      fallback();
+    }
+  }
+
   function renderActiveFilters() {
     var labels = [];
     if (state.cat !== "all") labels.push(["cat", CATS[state.cat] || state.cat]);
@@ -2566,6 +2639,44 @@ python collector.py</pre>
     hint.title = unread ? "未读 " + unread + " 条；点击只看未读，按 N 跳到下一篇" : "";
   }
 
+  function nextUpdateLabel() {
+    var parts = new Intl.DateTimeFormat("en-GB", {
+      timeZone: "Asia/Shanghai", hour: "2-digit", minute: "2-digit", hour12: false
+    }).formatToParts(new Date());
+    var values = {};
+    parts.forEach(function (part) { values[part.type] = part.value; });
+    var now = Number(values.hour) * 60 + Number(values.minute);
+    var slots = [487, 727, 1087, 1327];
+    var next = slots.filter(function (slot) { return slot > now; })[0];
+    var prefix = "今天";
+    if (next === undefined) {
+      next = slots[0];
+      prefix = "明天";
+    }
+    return prefix + " " + pad(Math.floor(next / 60)) + ":" + pad(next % 60);
+  }
+
+  function renderFreshness() {
+    var bar = $("#staleBar");
+    if (!bar) return;
+    var generated = DATA.generatedAt ? new Date(DATA.generatedAt) : null;
+    if (!generated || isNaN(generated.getTime())) {
+      bar.hidden = true;
+      return;
+    }
+    var ageHours = (Date.now() - generated.getTime()) / 3600000;
+    if (ageHours < 4) {
+      bar.hidden = true;
+      bar.innerHTML = "";
+      return;
+    }
+    bar.hidden = false;
+    bar.innerHTML = "<span>数据生成于 <b>" + esc(relTime(DATA.generatedAt)) +
+      "</b>，可能还没包含最新资讯。下一次预计 <b>" + nextUpdateLabel() +
+      "</b>（北京时间）。</span>" +
+      '<a href="https://github.com/jaker1980323-del/ai-radar/actions/workflows/pages.yml" target="_blank" rel="noopener noreferrer">查看任务</a>';
+  }
+
   function renderNewBar() {
     var bar = $("#newBar");
     if (!bar) return;
@@ -2578,6 +2689,21 @@ python collector.py</pre>
     bar.innerHTML = "<span>上次访问后有 <b>" + newSet.size + "</b> 条新内容</span>" +
       '<button data-new-jump>查看最新</button>' +
       '<button class="new-dismiss" data-new-dismiss>知道了</button>';
+  }
+
+  function initWelcome() {
+    var bar = $("#welcomeBar");
+    if (!bar) return;
+    if (storeGet("airadar:welcomed", false)) {
+      bar.hidden = true;
+      return;
+    }
+    bar.hidden = false;
+    bar.addEventListener("click", function (event) {
+      if (!event.target.closest("[data-welcome-close]")) return;
+      storeSet("airadar:welcomed", true);
+      bar.hidden = true;
+    });
   }
 
   function initNewMarkers() {
@@ -2684,6 +2810,8 @@ python collector.py</pre>
     $("#feedCount").textContent = list.length;
     renderActiveFilters();
     updateUnreadHint();
+    renderFreshness();
+    syncUrl();
     feedDayItems = {};
 
     var digestSlot = $("#digestSlot");
@@ -2716,7 +2844,7 @@ python collector.py</pre>
     }
     if (tab === "today") {
       var todayCount = items.filter(function (item) { return dayKey(item.publishedAt) === todayKey(); }).length;
-      $("#briefHint").textContent = "今日 " + todayCount + " 条更新";
+      $("#briefHint").textContent = todayCount ? "今日 " + todayCount + " 条更新" : "今日暂无更新 · 下面是最近一天";
     } else if (tab === "yesterday") {
       $("#briefHint").textContent = "昨日回顾";
     }
@@ -3495,6 +3623,7 @@ python collector.py</pre>
     });
 
     $("#saveViewBtn").addEventListener("click", saveCurrentView);
+    $("#copyViewBtn").addEventListener("click", copyCurrentViewLink);
 
     $("#savedViews").addEventListener("click", function (event) {
       var apply = event.target.closest("[data-apply-view]");
@@ -3876,6 +4005,8 @@ python collector.py</pre>
 
   function init() {
     if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+    loadStateFromUrl();
+    var initialItem = new URLSearchParams(location.search).get("item");
     var theme = storeGet("airadar:theme", "dark");
     document.documentElement.setAttribute("data-theme", theme);
     $("#themeBtn").textContent = theme === "dark" ? "☾" : "☀";
@@ -3897,6 +4028,7 @@ python collector.py</pre>
     renderFilters();
     renderPackFilters();
     renderSavedViews();
+    initWelcome();
     initNewMarkers();
     renderYesterday();
     renderFeed();
@@ -3911,6 +4043,9 @@ python collector.py</pre>
     updateBackTop();
     setTimeout(syncStickyOffset, 60);
     restoreProgress();
+    if (initialItem && byId.has(initialItem)) {
+      setTimeout(function () { openDrawer(initialItem); }, 80);
+    }
   }
 
   init();

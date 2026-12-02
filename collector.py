@@ -439,13 +439,33 @@ DOMESTIC_MODEL_RX = re.compile(
     r"讯飞星火|盘古",
     re.I,
 )
+FOREIGN_MODEL_RX = re.compile(
+    r"\b(openai|amazon|google|meta|microsoft|anthropic|mistral|xai|x\.ai|nvidia|"
+    r"apple|cohere|ai21|perplexity|deepmind)\b|亚马逊|谷歌|微软|英伟达|苹果",
+    re.I,
+)
 
 
-def focus_for(text: str) -> list[str]:
+def focus_for(title: str, summary: str = "", official: bool = False) -> list[str]:
+    title = title or ""
+    summary = summary or ""
     focus = []
-    if ASCEND_RX.search(text or ""):
+    foreign = FOREIGN_MODEL_RX.search(title)
+    ascend = ASCEND_RX.search(title)
+    domestic = DOMESTIC_MODEL_RX.search(title)
+
+    if ascend and (not foreign or ascend.start() <= foreign.start()):
         focus.append("ascend")
-    if DOMESTIC_MODEL_RX.search(text or ""):
+    elif official and ASCEND_RX.search(summary):
+        focus.append("ascend")
+    elif (not ascend and not foreign and re.search(r"国产|中国|华为|昇腾", title)
+          and ASCEND_RX.search(summary)):
+        focus.append("ascend")
+
+    if domestic and (not foreign or domestic.start() <= foreign.start()):
+        focus.append("domestic")
+    elif (not domestic and not foreign and re.search(r"国产|中国|华为|大模型", title)
+          and DOMESTIC_MODEL_RX.search(summary)):
         focus.append("domestic")
     return focus
 
@@ -551,7 +571,7 @@ def score_item(item: dict, source_weight: float) -> float:
         value += 0.10
     if "domestic" in focus:
         value += 0.07
-    if item.get("official"):
+    if item.get("officialPriority"):
         value += 0.12
 
     if item.get("bump") == "major":
@@ -585,6 +605,8 @@ def build_item(src: dict, title: str, url: str, summary: str,
         "source": src["name"],
         "sourceId": src["id"],
         "official": bool(src.get("official")),
+        "officialPriority": bool(src.get("officialPriority", src.get("official"))),
+        "codeUpdate": bool(src.get("codeUpdate")),
         "summary": summary,
         "publishedAt": published.isoformat(timespec="seconds"),
         "lang": detect_lang(title + " " + summary),
@@ -1002,7 +1024,7 @@ def process_source(src: dict, items: list[dict], noise_rx: re.Pattern,
         item["pack"] = pack or ""
         item["official"] = bool(src.get("official"))
         item["tags"] = tags_for(text)
-        item["focus"] = focus_for(text)
+        item["focus"] = focus_for(item["title"], item.get("summary", ""), bool(src.get("official")))
         item["score"] = score_item(item, float(src.get("weight", 1.0)))
         item.pop("_forced", None)
         if item["id"] in seen_ids:
@@ -1556,8 +1578,10 @@ def impact_rank(item: dict) -> float:
         value -= 0.24
     if item.get("category") == "model":
         value += 0.1
-    if item.get("official"):
+    if item.get("officialPriority"):
         value += 0.12
+    if item.get("codeUpdate"):
+        value -= 0.6
     return value
 
 
@@ -2247,7 +2271,7 @@ def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int =
         members = cluster["items"]
         if not members:
             continue
-        members.sort(key=lambda entry: (0 if entry.get("official") else 1, -entry["score"]))
+        members.sort(key=lambda entry: (0 if entry.get("officialPriority") else 1, -entry["score"]))
         top = members[0]
         external = []
         skip_domains = (
@@ -2819,6 +2843,11 @@ def refresh_items(items: list[dict], config: dict) -> list[dict]:
     weights = {source["id"]: float(source.get("weight", 1.0)) for source in sources}
     packs = {source["id"]: source.get("pack") for source in sources}
     official = {source["id"]: bool(source.get("official")) for source in sources}
+    official_priority = {
+        source["id"]: bool(source.get("officialPriority", source.get("official")))
+        for source in sources
+    }
+    code_update = {source["id"]: bool(source.get("codeUpdate")) for source in sources}
     auto_sources = {source["id"] for source in sources if source.get("categoryMode") == "auto"}
     forced = {
         source["id"]: source["category"]
@@ -2856,8 +2885,12 @@ def refresh_items(items: list[dict], config: dict) -> list[dict]:
         item["rumor"] = kind == "leak"
         item["pack"] = pack or ""
         item["official"] = official.get(source_id, bool(item.get("official")))
+        item["officialPriority"] = official_priority.get(
+            source_id, bool(item.get("officialPriority", item.get("official")))
+        )
+        item["codeUpdate"] = code_update.get(source_id, bool(item.get("codeUpdate")))
         item["tags"] = tags_for(text)
-        item["focus"] = focus_for(text)
+        item["focus"] = focus_for(item["title"], item.get("summary", ""), official.get(source_id, False))
         item["score"] = score_item(item, weights.get(source_id, 1.0))
     return items
 

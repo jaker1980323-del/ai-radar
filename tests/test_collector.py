@@ -87,6 +87,38 @@ class FocusTests(unittest.TestCase):
         self.assertIn("domestic", C.focus_for("Qwen4 Max 发布"))
 
 
+class DedupeTests(unittest.TestCase):
+    def test_official_wins_same_title(self):
+        media = make_item("m", "DeepSeek 开源昇腾推理代码", "媒体", "media")
+        official = make_item("o", "DeepSeek 开源昇腾推理代码", "DeepSeek", "deepseek-wechat")
+        official["official"] = True
+        official["score"] = 0.5
+        media["score"] = 0.99
+        result = C.dedupe([media, official])
+        self.assertEqual(len(result), 1)
+        self.assertTrue(result[0]["official"])
+        self.assertEqual(result[0]["sourceId"], "deepseek-wechat")
+
+    def test_official_absorbs_reordered_media_title(self):
+        media = make_item(
+            "m",
+            "国产算力换挡提速：DeepSeek 开源生产级昇腾推理代码，实现全球第一梯队低延迟和经济性",
+            "媒体",
+            "media",
+        )
+        official = make_item(
+            "o",
+            "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
+            "DeepSeek",
+            "deepseek-wechat",
+        )
+        official["official"] = True
+        result = C.dedupe([media, official])
+        self.assertEqual(len(result), 1)
+        self.assertTrue(result[0]["official"])
+        self.assertEqual(result[0]["also"][0]["source"], "媒体")
+
+
 class RoundupTests(unittest.TestCase):
     def test_roundup_extracts_ai_section(self):
         raw = (

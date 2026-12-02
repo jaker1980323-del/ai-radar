@@ -1,35 +1,36 @@
 {
-  "pack": "framework",
-  "label": "框架工具",
-  "enabled": true,
-  "sources": [
-    {
-      "id": "pytorch",
-      "name": "PyTorch",
-      "pack": "framework",
-      "type": "rss",
-      "url": "https://pytorch.org/blog/feed.xml",
-      "weight": 1.0,
-      "maxItems": 12,
-      "enabled": true
-    },
-    {
-      "id": "pypi",
-      "name": "框架版本",
-      "pack": "framework",
-      "type": "pypi",
-      "weight": 1.1,
-      "maxItems": 45,
-      "packages": [
-        "vllm",
-        "sglang",
-        "transformers",
-        "langchain",
-        "litellm",
-        "triton"
-      ],
-      "enabled": true
-    }
-  ],
-  "optionalSources": []
+ "pack": "framework",
+ "label": "框架工具",
+ "enabled": true,
+ "sources": [
+  {
+   "id": "pytorch",
+   "name": "PyTorch",
+   "pack": "framework",
+   "type": "rss",
+   "url": "https://pytorch.org/blog/feed.xml",
+   "weight": 1.0,
+   "maxItems": 12,
+   "enabled": true,
+   "official": true
+  },
+  {
+   "id": "pypi",
+   "name": "框架版本",
+   "pack": "framework",
+   "type": "pypi",
+   "weight": 1.1,
+   "maxItems": 45,
+   "packages": [
+    "vllm",
+    "sglang",
+    "transformers",
+    "langchain",
+    "litellm",
+    "triton"
+   ],
+   "enabled": true
+  }
+ ],
+ "optionalSources": []
 }

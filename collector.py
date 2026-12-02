@@ -551,6 +551,8 @@ def score_item(item: dict, source_weight: float) -> float:
         value += 0.10
     if "domestic" in focus:
         value += 0.07
+    if item.get("official"):
+        value += 0.12
 
     if item.get("bump") == "major":
         value += 0.07
@@ -582,6 +584,7 @@ def build_item(src: dict, title: str, url: str, summary: str,
         "url": url,
         "source": src["name"],
         "sourceId": src["id"],
+        "official": bool(src.get("official")),
         "summary": summary,
         "publishedAt": published.isoformat(timespec="seconds"),
         "lang": detect_lang(title + " " + summary),
@@ -997,6 +1000,7 @@ def process_source(src: dict, items: list[dict], noise_rx: re.Pattern,
         item["kind"] = kind
         item["rumor"] = kind == "leak"
         item["pack"] = pack or ""
+        item["official"] = bool(src.get("official"))
         item["tags"] = tags_for(text)
         item["focus"] = focus_for(text)
         item["score"] = score_item(item, float(src.get("weight", 1.0)))
@@ -1016,8 +1020,20 @@ def process_source(src: dict, items: list[dict], noise_rx: re.Pattern,
 # ---------------------------------------------------------------------------
 
 
+def title_versions(title: str) -> set[str]:
+    return set(re.findall(r"\d+(?:\.\d+)+", title or ""))
+
+
+def common_phrase_len(left: str, right: str) -> int:
+    match = SequenceMatcher(None, left, right).find_longest_match(0, len(left), 0, len(right))
+    return match.size
+
+
 def dedupe(items: list[dict]) -> list[dict]:
-    ordered = sorted(items, key=lambda entry: (-entry["score"], entry["publishedAt"]))
+    ordered = sorted(
+        items,
+        key=lambda entry: (0 if entry.get("official") else 1, -entry["score"], entry["publishedAt"]),
+    )
     by_url: dict[str, dict] = {}
     by_title: dict[str, dict] = {}
     result: list[dict] = []
@@ -1036,12 +1052,17 @@ def dedupe(items: list[dict]) -> list[dict]:
                 for other in reversed(result[-160:]):
                     if other["sourceId"] == item["sourceId"]:
                         continue
-                    if other["category"] != item["category"]:
+                    if other["category"] != item["category"] and not other.get("official"):
                         continue
                     other_published = parse_datetime(other["publishedAt"])
                     if not other_published or abs((published - other_published).days) > 3:
                         continue
                     other_key = title_key(other["title"])
+                    if (other.get("official") and not item.get("official")
+                            and title_versions(other["title"]) == title_versions(item["title"])
+                            and common_phrase_len(other_key, t_key) >= 14):
+                        existing = other
+                        break
                     ratio = SequenceMatcher(None, t_key, other_key).ratio()
                     if ratio >= 0.92:
                         existing = other
@@ -1052,6 +1073,21 @@ def dedupe(items: list[dict]) -> list[dict]:
                             and len(longer) - len(shorter) >= 4 and ratio >= 0.70):
                         existing = other
                         break
+
+        if existing and existing.get("official") and not item.get("official"):
+            old_time = parse_datetime(existing.get("publishedAt"))
+            new_time = parse_datetime(item.get("publishedAt"))
+            shared_phrase = common_phrase_len(title_key(existing["title"]), t_key)
+            same_versions = title_versions(existing["title"]) == title_versions(item["title"])
+            if (same_versions and shared_phrase >= 14
+                    and old_time and new_time and abs((old_time - new_time).total_seconds()) <= 72 * 3600):
+                if item.get("summary") and not existing.get("summary"):
+                    existing["summary"] = item["summary"]
+                also = existing.setdefault("also", [])
+                names = [entry["source"] if isinstance(entry, dict) else entry for entry in also]
+                if item["source"] not in names:
+                    also.append({"source": item["source"], "title": item["title"], "url": item["url"]})
+                continue
 
         if existing:
             if item.get("summary") and not existing.get("summary"):
@@ -1520,6 +1556,8 @@ def impact_rank(item: dict) -> float:
         value -= 0.24
     if item.get("category") == "model":
         value += 0.1
+    if item.get("official"):
+        value += 0.12
     return value
 
 
@@ -2209,7 +2247,7 @@ def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int =
         members = cluster["items"]
         if not members:
             continue
-        members.sort(key=lambda entry: entry["score"], reverse=True)
+        members.sort(key=lambda entry: (0 if entry.get("official") else 1, -entry["score"]))
         top = members[0]
         external = []
         skip_domains = (
@@ -2780,6 +2818,7 @@ def refresh_items(items: list[dict], config: dict) -> list[dict]:
     sources = config.get("sources") or []
     weights = {source["id"]: float(source.get("weight", 1.0)) for source in sources}
     packs = {source["id"]: source.get("pack") for source in sources}
+    official = {source["id"]: bool(source.get("official")) for source in sources}
     auto_sources = {source["id"] for source in sources if source.get("categoryMode") == "auto"}
     forced = {
         source["id"]: source["category"]
@@ -2816,6 +2855,7 @@ def refresh_items(items: list[dict], config: dict) -> list[dict]:
         item["kind"] = kind
         item["rumor"] = kind == "leak"
         item["pack"] = pack or ""
+        item["official"] = official.get(source_id, bool(item.get("official")))
         item["tags"] = tags_for(text)
         item["focus"] = focus_for(text)
         item["score"] = score_item(item, weights.get(source_id, 1.0))

@@ -286,6 +286,7 @@ mark{background:rgba(139,124,255,.36);color:#fff;border-radius:2px;padding:0 2px
 .tags{display:flex;gap:5px;flex-wrap:wrap;margin-left:auto}
 .tag{font-size:10.5px;padding:1px 7px;border-radius:5px;background:var(--panel-2);border:1px solid var(--line);color:var(--muted);white-space:nowrap}
 .focus-chip{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:999px;font-size:9.5px;line-height:1;border:1px solid rgba(94,234,212,.28);background:rgba(94,234,212,.07);color:#8ee9d8;white-space:nowrap}
+.official-chip{display:inline-flex;align-items:center;height:17px;padding:0 6px;border-radius:4px;font-size:9.5px;line-height:1;border:1px solid rgba(96,165,250,.3);background:rgba(96,165,250,.08);color:#93c5fd;white-space:nowrap}
 .focus-chip.domestic{border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.06);color:#f3cd72}
 .f-list .f-item.focus-ascend.active{border-color:rgba(94,234,212,.4);background:rgba(94,234,212,.08);color:#8ee9d8}
 .f-list .f-item.focus-domestic.active{border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.07);color:#f3cd72}
@@ -1240,7 +1241,11 @@ python collector.py</pre>
     });
 
     list.sort(state.sort === "score"
-      ? function (a, b) { return (b.score || 0) - (a.score || 0); }
+      ? function (a, b) {
+          if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
+          if (!!b.official !== !!a.official) return b.official ? 1 : -1;
+          return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
+        }
       : function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); });
     return list;
   }
@@ -1278,10 +1283,12 @@ python collector.py</pre>
       return '<span class="focus-chip ' + focus + '">' +
         (focus === "ascend" ? "昇腾" : "国产模型") + "</span>";
     }).join("");
+    var officialChip = item.official ? '<span class="official-chip">官方</span>' : "";
 
     return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + (isNew ? " is-new" : "") + '" data-id="' + esc(item.id) + '">' +
       '<div class="card-head">' +
         '<span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
+        officialChip +
         newDot +
         focusChips +
         kindChip +

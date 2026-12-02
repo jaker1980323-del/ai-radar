@@ -410,16 +410,6 @@ mark{background:rgba(139,124,255,.36);color:#fff;border-radius:2px;padding:0 2px
 .empty{padding:56px 20px;text-align:center;color:var(--dim-text);border:1px dashed var(--line-strong);border-radius:16px}
 .empty p{margin:0 0 12px;font-size:13px}
 .empty button{color:var(--accent);border:1px solid rgba(139,124,255,.35);padding:6px 14px;border-radius:8px;font-size:12px}
-.modal{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(4,6,10,.62);backdrop-filter:blur(6px);padding:20px}
-.modal[hidden]{display:none}
-.modal-card{width:min(520px,100%);background:var(--panel);border:1px solid var(--line-strong);border-radius:18px;padding:22px 24px;box-shadow:0 40px 90px -40px #000}
-.modal-card h3{margin:0 0 8px;font-size:17px}
-.modal-card p{color:var(--muted);font-size:13px;line-height:1.7;margin:0 0 10px}
-.modal-card ol{color:var(--muted);font-size:12.5px;line-height:1.9;padding-left:18px;margin:0 0 12px}
-.modal-card code,.modal-card pre{font-family:"Cascadia Mono",Consolas,monospace;font-size:12px}
-.modal-card pre{margin:0 0 12px;padding:10px 12px;border-radius:9px;background:var(--bg-soft);border:1px solid var(--line);color:var(--text);overflow:auto}
-.modal-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:6px}
-.hint{font-size:11.5px;color:var(--dim-text)}
 
 footer.foot{padding:26px 0 40px;color:var(--dim-text);font-size:11px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line)}
 footer.foot .sep{opacity:.4}
@@ -823,7 +813,6 @@ body.view-board .rail.left{display:none}
     <button class="icon-btn" id="settingsBtn" title="代理与源包设置">⚙</button>
     <button class="icon-btn" id="themeBtn" title="切换明暗主题">☾</button>
     <button class="btn" id="exportBtn" title="导出当前列表为 Markdown">导出</button>
-    <button class="btn primary" id="updateBtn" title="查看更新方法">更新说明</button>
   </div>
   <div class="shell viewbar">
     <button class="tab active" data-view="feed">资讯流 <b id="feedCount">0</b></button>
@@ -981,25 +970,6 @@ body.view-board .rail.left{display:none}
   <span class="sep">·</span>
   <span id="footStamp"></span>
 </footer>
-
-<div class="modal" id="modal" hidden>
-  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <h3 id="modalTitle">更新资讯</h3>
-    <p>当前页面读的是本地快照 <code>data.js</code>，刷新网页不会产生新数据。请在项目目录里运行采集脚本：</p>
-    <ol>
-      <li>双击 <code>更新资讯.bat</code>（或运行 <code>python collector.py</code>）</li>
-      <li>等它抓取完成，会自动重新打开本页</li>
-      <li>页面右侧栏「数据状态」的时间即为数据时间</li>
-    </ol>
-    <pre>cd ai-news
-python collector.py</pre>
-    <p class="hint">首次使用请确保 sources.json 中的源可用；抓取失败的源会在右侧健康度里标灰，不影响其他源。</p>
-    <div class="modal-actions">
-      <button class="btn" id="modalClose">关闭</button>
-      <button class="btn primary" id="reloadBtn">重新载入页面</button>
-    </div>
-  </div>
-</div>
 
 <div class="drawer" id="drawer" hidden>
   <div class="drawer-backdrop" data-drawer-close></div>
@@ -4038,12 +4008,6 @@ python collector.py</pre>
       });
     });
 
-    var modal = $("#modal");
-    $("#updateBtn").addEventListener("click", function () { modal.hidden = false; });
-    $("#modalClose").addEventListener("click", function () { modal.hidden = true; });
-    modal.addEventListener("click", function (event) { if (event.target === modal) modal.hidden = true; });
-    $("#reloadBtn").addEventListener("click", function () { location.reload(); });
-
     document.addEventListener("keydown", function (event) {
       if (event.key === "/" && !isTypingTarget(event.target)) {
         event.preventDefault();
@@ -4059,7 +4023,6 @@ python collector.py</pre>
           renderFeed();
           $("#search").blur();
         }
-        modal.hidden = true;
         if (!$("#drawer").hidden) closeDrawer();
         if (!$("#catalogModal").hidden) closeCatalog();
         if (!$("#settingsModal").hidden) closeSettings();
@@ -4069,7 +4032,7 @@ python collector.py</pre>
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if (isTypingTarget(event.target)) return;
       if (state.view !== "feed") return;
-      if (!modal.hidden || !$("#drawer").hidden || !$("#catalogModal").hidden || !$("#settingsModal").hidden) return;
+      if (!$("#drawer").hidden || !$("#catalogModal").hidden || !$("#settingsModal").hidden) return;
       var key = event.key.toLowerCase();
       if (key === "j" || key === "k") {
         event.preventDefault();

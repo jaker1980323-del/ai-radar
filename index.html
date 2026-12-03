@@ -7,6 +7,76 @@
 <title>AI 雷达 · 模型 / 硬件 / 技术 / 实践 / 框架</title>
 <link rel="alternate" type="application/rss+xml" title="AI 雷达 RSS" href="feed.xml">
 <style>
+/* ===== Design tokens (single source of truth) ===== */
+:root{
+  --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
+  --bg:#f3f0e8;
+  --bg-soft:#faf7f0;
+  --panel:#fbf8f1;
+  --panel-2:#f0ebe0;
+  --line:rgba(33,31,27,.12);
+  --line-strong:rgba(33,31,27,.3);
+  --text:#1d1c18;
+  --muted:#615c52;
+  --dim-text:#736c60;
+  --model:#355d86;
+  --hardware:#96572f;
+  --tech:#2f6b57;
+  --practice:#6b4f73;
+  --framework:#7c5c1d;
+  --accent:#a33a2b;
+  --accent-2:#355d86;
+  --shadow:none;
+  --radius:6px;
+  --font-mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --fs-caption:11px;
+  --fs-meta:12px;
+  --fs-body:14px;
+  --fs-card:16px;
+  --fs-lead:18px;
+  --fs-section:21px;
+  --fs-brand:24px;
+}
+html[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f3f0e8;
+  --bg-soft:#faf7f0;
+  --panel:#fbf8f1;
+  --panel-2:#f0ebe0;
+  --line:rgba(33,31,27,.12);
+  --line-strong:rgba(33,31,27,.3);
+  --text:#1d1c18;
+  --muted:#615c52;
+  --dim-text:#736c60;
+  --model:#355d86;
+  --hardware:#96572f;
+  --tech:#2f6b57;
+  --practice:#6b4f73;
+  --framework:#7c5c1d;
+  --accent:#a33a2b;
+  --accent-2:#355d86;
+}
+html[data-theme="dark"]{
+  color-scheme: dark;
+  --bg:#181715;
+  --bg-soft:#1d1b18;
+  --panel:#211f1b;
+  --panel-2:#27241f;
+  --line:rgba(236,230,218,.13);
+  --line-strong:rgba(236,230,218,.3);
+  --text:#ece6da;
+  --muted:#b3aa9b;
+  --dim-text:#8b8274;
+  --model:#8fb3d7;
+  --hardware:#d3996e;
+  --tech:#82b9a2;
+  --practice:#b8a0c1;
+  --framework:#d0b36f;
+  --accent:#d97757;
+  --accent-2:#8fb3d7;
+}
+
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{
@@ -742,66 +812,9 @@ body.view-board .rail.left{display:none}
    规则来自：newspaperui 的编辑排版、Refactoring UI 的层级纪律、
    frontend-design 的 anti-tells（无 AI 紫、无外发光、无纯黑）。
 */
-:root{
-  --font: "Segoe UI", "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", system-ui, -apple-system, sans-serif;
-  --font-display: "Iowan Old Style", "Palatino Linotype", "Source Han Serif SC", "Noto Serif SC", "Songti SC", "SimSun", Georgia, serif;
-  --bg:#f3f0e8;
-  --bg-soft:#faf7f0;
-  --panel:#fbf8f1;
-  --panel-2:#f0ebe0;
-  --line:rgba(33,31,27,.12);
-  --line-strong:rgba(33,31,27,.3);
-  --text:#1d1c18;
-  --muted:#615c52;
-  --dim-text:#736c60;
-  --model:#355d86;
-  --hardware:#96572f;
-  --tech:#2f6b57;
-  --practice:#6b4f73;
-  --framework:#7c5c1d;
-  --accent:#a33a2b;
-  --accent-2:#355d86;
-  --shadow:none;
-  --radius:6px;
-}
-html[data-theme="light"]{
-  color-scheme: light;
-  --bg:#f3f0e8;
-  --bg-soft:#faf7f0;
-  --panel:#fbf8f1;
-  --panel-2:#f0ebe0;
-  --line:rgba(33,31,27,.12);
-  --line-strong:rgba(33,31,27,.3);
-  --text:#1d1c18;
-  --muted:#615c52;
-  --dim-text:#736c60;
-  --model:#355d86;
-  --hardware:#96572f;
-  --tech:#2f6b57;
-  --practice:#6b4f73;
-  --framework:#7c5c1d;
-  --accent:#a33a2b;
-  --accent-2:#355d86;
-}
-html[data-theme="dark"]{
-  color-scheme: dark;
-  --bg:#181715;
-  --bg-soft:#1d1b18;
-  --panel:#211f1b;
-  --panel-2:#27241f;
-  --line:rgba(236,230,218,.13);
-  --line-strong:rgba(236,230,218,.3);
-  --text:#ece6da;
-  --muted:#b3aa9b;
-  --dim-text:#8b8274;
-  --model:#8fb3d7;
-  --hardware:#d3996e;
-  --tech:#82b9a2;
-  --practice:#b8a0c1;
-  --framework:#d0b36f;
-  --accent:#d97757;
-  --accent-2:#8fb3d7;
-}
+
+
+
 body{
   background:var(--bg);
   color:var(--text);
@@ -1694,7 +1707,7 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
 
 
 /* B: 编辑台 + 研究台 */
-:root{--font-mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace}
+
 .brand-rule{
   width:3px;height:34px;flex:none;border-radius:1px;
   background:var(--accent);
@@ -1783,15 +1796,7 @@ body.view-weekly .layout{padding-left:26px;padding-right:26px}
 
 
 /* ===== Audit fixes: tokens, targets, semantics, prose measure ===== */
-:root{
-  --fs-caption:11px;
-  --fs-meta:12px;
-  --fs-body:14px;
-  --fs-card:16px;
-  --fs-lead:18px;
-  --fs-section:21px;
-  --fs-brand:24px;
-}
+
 body{font-size:var(--fs-body)}
 .skip-link{
   position:fixed;left:16px;top:-64px;z-index:400;
@@ -1927,6 +1932,42 @@ body.filters-advanced .rail-more::after{content:"−"}
 .health-row .n,.src-item .n,.rumor-chip,.brand p,kbd{font-size:var(--fs-caption)}
 .health-toggle{font-size:var(--fs-caption)}
 
+
+.tab b,.tab.active b{font-size:var(--fs-caption)}
+.view-hint,.unread-hint{font-size:var(--fs-caption)}
+.shortcut-hint,.shortcut-hint span,kbd{font-size:var(--fs-caption)}
+.summary.is-empty{font-size:var(--fs-meta)}
+.f-item .n,.src-item .n{font-size:var(--fs-caption)}
+.stale-bar,.new-bar,.welcome-bar{font-size:var(--fs-caption)}
+
+
+/* One importance-selected lead per day */
+.day-cards .card:not(.is-lead) .title{
+  font-family:var(--font) !important;
+  font-size:var(--fs-card) !important;
+  font-weight:650;letter-spacing:-.01em;
+}
+.day-cards .card.is-lead .title{
+  font-family:var(--font-display) !important;
+  font-size:var(--fs-lead) !important;
+  font-weight:600;letter-spacing:0;
+}
+@media (max-width:980px){
+  .day-cards .card:not(.is-lead) .title{font-size:16px !important}
+  .day-cards .card.is-lead .title{font-size:17.5px !important}
+}
+
+
+@media (max-width:980px){
+  body:not(.filters-open) .rail.left{visibility:hidden;pointer-events:none}
+  body.filters-open .rail.left{visibility:visible;pointer-events:auto}
+}
+
+
+.pack-chip b,.viewbar .view-hint,.viewbar .unread-hint,.brief-hint,
+.data-rows,.data-rows b,.f-item .n,.src-item .n{font-size:var(--fs-caption)}
+.star-btn{font-size:14px}
+
 </style>
 </head>
 <body>
@@ -1953,7 +1994,7 @@ body.filters-advanced .rail-more::after{content:"−"}
     <div class="spacer"></div>
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
-      <input id="search" type="search" placeholder="搜索标题、标签或来源" autocomplete="off">
+      <input id="search" type="search" placeholder="搜索标题、标签或来源" aria-label="搜索资讯" autocomplete="off">
       <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
     </label>
     <button class="icon-btn" id="settingsBtn" title="代理与源包设置">设置</button>
@@ -2066,7 +2107,7 @@ body.filters-advanced .rail-more::after{content:"−"}
           <button class="cat-seg active" data-cat-view="models">模型 <b id="modelCount">0</b></button>
           <button class="cat-seg" data-cat-view="hardware">硬件 <b id="hardwareCount">0</b></button>
         </div>
-        <input id="catalogSearch" type="search" placeholder="搜索模型、芯片、厂商…" autocomplete="off">
+        <input id="catalogSearch" type="search" placeholder="搜索模型、芯片、厂商…" aria-label="搜索模型、芯片或厂商" autocomplete="off">
         <button class="cat-compare" id="followFilter">只看关注</button>
         <button class="cat-compare" id="compareBtn">对比</button>
       </div>
@@ -2241,6 +2282,7 @@ body.filters-advanced .rail-more::after{content:"−"}
   var activeCardId = null;
   var expandedDays = new Set(storeGet("airadar:expandedDays", []));
   var feedDayItems = {};
+  var feedDayLeads = {};
   var newSet = new Set();
   var searchTimer = null;
   var compareMode = false;
@@ -2393,7 +2435,7 @@ body.filters-advanced .rail-more::after{content:"−"}
   }
 
   /* ---------------- 渲染：卡片 ---------------- */
-  function cardHtml(item) {
+  function cardHtml(item, lead) {
     var cat = CATS[item.category] ? item.category : "tech";
     var read = readSet.has(item.id);
     var star = starSet.has(item.id);
@@ -2427,7 +2469,7 @@ body.filters-advanced .rail-more::after{content:"−"}
     }).join("");
     var officialChip = item.official ? '<span class="official-chip">官方</span>' : "";
 
-    return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + (isNew ? " is-new" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + esc(item.title + "，" + item.source) + '">' +
+    return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + (isNew ? " is-new" : "") + (lead ? " is-lead" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + esc(item.title + "，" + item.source) + '">' +
       '<div class="card-head">' +
         '<span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
         officialChip +
@@ -4074,6 +4116,20 @@ body.filters-advanced .rail-more::after{content:"−"}
     }, 40);
   }
 
+  function leadFor(group) {
+    var candidates = group.filter(function (item) { return !item.codeUpdate; });
+    if (!candidates.length) candidates = group;
+    return candidates.slice().sort(function (a, b) {
+      return (b.score || 0) - (a.score || 0) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
+    })[0] || null;
+  }
+
+  function leadFirst(group) {
+    var lead = leadFor(group);
+    if (!lead) return group;
+    return [lead].concat(group.filter(function (item) { return item.id !== lead.id; }));
+  }
+
   function renderFeed() {
     var list = filteredItems();
     $("#feedCount").textContent = list.length;
@@ -4082,6 +4138,7 @@ body.filters-advanced .rail-more::after{content:"−"}
     renderFreshness();
     syncUrl();
     feedDayItems = {};
+    feedDayLeads = {};
 
     var digestSlot = $("#digestSlot");
     var yesterdaySlot = $("#yesterdaySlot");
@@ -4129,7 +4186,8 @@ body.filters-advanced .rail-more::after{content:"−"}
     }
 
     if (state.sort === "score") {
-      wrap.innerHTML = '<div class="day-cards">' + list.map(cardHtml).join("") + "</div>";
+      var scoreLead = leadFor(list);
+      wrap.innerHTML = '<div class="day-cards">' + list.map(function (item) { return cardHtml(item, scoreLead && item.id === scoreLead.id); }).join("") + "</div>";
       return;
     }
 
@@ -4149,10 +4207,15 @@ body.filters-advanced .rail-more::after{content:"−"}
       var isToday = key === today;
       var expanded = isToday || key === defaultKey || forceExpand || expandedDays.has(key);
       if (!expanded) anyCollapsed = true;
-      feedDayItems[key] = group;
-      var cardsHtml = expanded ? group.map(cardHtml).join("") : "";
+      var orderedGroup = leadFirst(group);
+      feedDayItems[key] = orderedGroup;
+      var dayLead = orderedGroup[0];
+      feedDayLeads[key] = dayLead ? dayLead.id : null;
+      var cardsHtml = expanded ? orderedGroup.map(function (item) {
+        return cardHtml(item, dayLead && item.id === dayLead.id);
+      }).join("") : "";
       html += '<section class="day-group' + (expanded ? "" : " collapsed") + '" data-day-key="' + esc(key) + '">' +
-        '<h2 class="sr-only">' + esc(isToday ? "今天，" + dayLabel(key) : dayLabel(key)) + '</h2>' +
+        '<h2 class="sr-only" aria-hidden="' + (expanded ? "false" : "true") + '">' + esc(isToday ? "今天，" + dayLabel(key) : dayLabel(key)) + '</h2>' +
         dayHeader(key, group.length, expanded, isToday) +
         '<div class="day-cards">' + cardsHtml + "</div></section>";
     });
@@ -5005,12 +5068,16 @@ body.filters-advanced .rail-more::after{content:"−"}
         var cardsBox = group.querySelector(".day-cards");
         if (willExpand) {
           if (cardsBox && !cardsBox.innerHTML) {
-            cardsBox.innerHTML = (feedDayItems[dayKeyValue] || []).map(cardHtml).join("");
+            cardsBox.innerHTML = (feedDayItems[dayKeyValue] || []).map(function (item) {
+              return cardHtml(item, item.id === feedDayLeads[dayKeyValue]);
+            }).join("");
           }
         } else if (cardsBox) {
           cardsBox.innerHTML = "";
         }
         group.classList.toggle("collapsed", !willExpand);
+        var hiddenHeading = group.querySelector("h2.sr-only");
+        if (hiddenHeading) hiddenHeading.setAttribute("aria-hidden", willExpand ? "false" : "true");
         dayToggle.setAttribute("aria-expanded", willExpand ? "true" : "false");
         var toggleLabel = dayToggle.querySelector(".day-toggle");
         if (toggleLabel) toggleLabel.textContent = willExpand ? "收起" : "展开";

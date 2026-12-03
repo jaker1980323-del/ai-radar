@@ -22,15 +22,18 @@
 
 | 项 | 结果 |
 |---|---|
-| 字号 token + 触控目标 | 可见字号从 16 种收到 12 种；10.5px 节点 309 → 28；星标 20 → 28/36，文字操作 ≥24，移动端顶栏 44 |
+| 字号 token + 触控目标 | 可见文字字号从 16 种收到 **8 种**（10.5/11/12/14/16/18/21/24）；10.5px 节点 309 → **10**；星标 20 → 28/36，文字操作 ≥24，移动端顶栏 44 |
 | 标题结构 + skip link | 增加 skip link；日期/速览为 h2，卡片标题为 h3，侧栏补隐藏 h2；视图 Tab 加 `aria-current` |
 | 手机正文 + 周报行长 | 手机 body 15px、summary 14px；周报正文 583px → 476px（34em） |
 | 清理旧 CSS | 删除首套旧 root 与 `.logo` 规则；旧紫/青字面量归零；body 双层渐变删除 |
 | 左侧筛选 progressive disclosure | 时间/排序/来源默认折叠，点「更多筛选」展开；初始左栏只保留常用项 |
+| 头条按重要度 | 每日按 `score` 选 1 条 lead（排除 codeUpdate），移到当天第一条；其余统一无衬线 |
+| 真实可访问性 | Chrome AX 树：无未命名控件；landmarks 完整；Tab 第一项为 skip link；移动端关闭筛选不再把离屏 rail 放进 Tab 序 |
+| CSS token 单源 | 所有 root / 主题 / 字号 token 合并到文件顶部；旧 root、logo、渐变、紫/青字面量清零 |
 
 修复后自评：**Craft B+（8.4/10），Accessibility B，AI Slop A-**。
 
-仍保留：`index.html` 末尾仍有覆盖层；图表微标签还有 9–9.5px；未做 NVDA/VoiceOver 真机走查。
+仍保留：`index.html` 末尾仍有一层组件修正；10.5px 还有 10 个边缘标签；NVDA 未安装（本机只有 Narrator），未做真实语音走查；已用 Chrome Accessibility Tree 和真实 Tab 走查替代。
 
 > 下面的 Top 10 是修复前基线，修复结果以本节和上方执行表为准。
 

@@ -2122,11 +2122,60 @@ def load_model_reviews() -> dict:
     return index
 
 
+def load_curated_models() -> list[dict]:
+    path = os.path.join(ROOT, "catalog", "curated-models.json")
+    try:
+        with open(path, "r", encoding="utf-8") as handle:
+            payload = json.load(handle)
+    except (OSError, ValueError):
+        return []
+    return payload.get("models") or []
+
+
+def merge_curated_models(models: list[dict], items: list[dict]) -> list[dict]:
+    by_id = {model.get("id"): model for model in models}
+    for raw in load_curated_models():
+        if not isinstance(raw, dict) or not raw.get("id"):
+            continue
+        entry = dict(raw)
+        replace_ids = {
+            value for value in (entry.get("replaceIds") or [])
+            if isinstance(value, str)
+        }
+        if replace_ids:
+            models[:] = [model for model in models if model.get("id") not in replace_ids]
+            by_id = {model.get("id"): model for model in models}
+        aliases = [entry.get("name") or ""] + [
+            alias for alias in (entry.get("aliases") or []) if isinstance(alias, str)
+        ]
+        aliases = [alias for alias in aliases if alias]
+        matches = [
+            item for item in items
+            if any(alias.lower() in (item.get("title") or "").lower() for alias in aliases)
+        ]
+        matches.sort(key=lambda item: item.get("score") or 0, reverse=True)
+        entry["news"] = [
+            {"id": item["id"], "title": item["title"], "source": item["source"], "url": item["url"]}
+            for item in matches[:4]
+        ]
+        entry["newsCount"] = len(matches)
+        existing = by_id.get(entry["id"])
+        if existing:
+            existing.setdefault("news", entry["news"])
+            existing.setdefault("newsCount", entry["newsCount"])
+        else:
+            models.append(entry)
+            by_id[entry["id"]] = entry
+    models.sort(key=lambda entry: (entry.get("newsCount") or 0, entry.get("created") or ""), reverse=True)
+    return models[:40]
+
+
 def build_catalog(items: list[dict], timeout: int = 15, fallback_models: list[dict] | None = None) -> dict:
     models = build_model_catalog(items, timeout)
     if not models and fallback_models:
         # OpenRouter 的模型接口偶尔超时；保留上一份目录，不要让资料库突然变空。
         models = [dict(model) for model in fallback_models]
+    models = merge_curated_models(models, items)
     reviews = load_model_reviews()
     for model in models:
         review = reviews.get(model["id"])

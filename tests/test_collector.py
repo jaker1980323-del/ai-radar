@@ -160,5 +160,22 @@ class RoundupTests(unittest.TestCase):
         self.assertEqual(result, [entry])
 
 
+class CuratedModelTests(unittest.TestCase):
+    def test_deepseek_is_always_in_catalog(self):
+        item = make_item("ds", "DeepSeek V4.1 Flash release", "DeepSeek 公众号")
+        merged = C.merge_curated_models([], [item])
+        deepseek = [model for model in merged if model["id"] == "deepseek/deepseek-v4.1-flash-1017"]
+        self.assertEqual(len(deepseek), 1)
+        self.assertEqual(deepseek[0]["org"], "DeepSeek")
+        self.assertEqual(deepseek[0]["newsCount"], 1)
+        self.assertEqual(deepseek[0]["news"][0]["id"], "ds")
+
+    def test_curated_model_does_not_duplicate(self):
+        existing = [{"id": "deepseek/deepseek-v4.1-flash-1017", "name": "DeepSeek", "newsCount": 0}]
+        merged = C.merge_curated_models(existing, [])
+        matches = [model for model in merged if model["id"] == "deepseek/deepseek-v4.1-flash-1017"]
+        self.assertEqual(len(matches), 1)
+
+
 if __name__ == "__main__":
     unittest.main()

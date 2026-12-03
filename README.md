@@ -47,7 +47,8 @@
 | `sources/_global.json` | 全局过滤词、影响分析、保留天数 |
 | `proxy.json` | 可选；页面 ⚙ 生成，采集器自动套用到所有源 |
 | `catalog/hardware.json` | 硬件规格卡，人工维护，每个数字附来源链接 |
-| `catalog/models.json` | 模型卡，每次采集从 OpenRouter 公开接口生成 |
+| `catalog/models.json` | 模型卡，每次采集从 OpenRouter 公开接口 + curated 补充生成 |
+| `catalog/curated-models.json` | 常驻模型补充，避免当期新闻没提到完整模型名就消失（当前含 DeepSeek V4.1 Flash） |
 | `catalog/model-reviews.json` | 模型测评与反馈快照（BenchGecko / AA / LMArena / 公开报道） |
 | `config.example.json` | 可选的 LLM 润色配置（默认关闭） |
 | `更新资讯.bat` | 一键采集并打开页面（自动检测 Python） |
@@ -123,7 +124,7 @@
 
 **资料库**
 
-- 模型卡（约 30 个，每次采集按新闻匹配生成）：厂商、上下文、输入/输出/缓存价格、上线日期、相关资讯；卡片直接显示综合测评分，实体页有**测评结果**（BenchGecko / AA / LMArena）与**评价反馈**（优点、槽点、公开报道与社区讨论）
+- 模型卡（约 34 个，OpenRouter + 常驻补充）：厂商、上下文、输入/输出/缓存价格、上线日期、相关资讯；DeepSeek V4.1 Flash 常驻资料库，不依赖当期新闻是否提到完整模型名；卡片直接显示综合测评分，实体页有**测评结果**（BenchGecko / AA / LMArena）与**评价反馈**（优点、槽点、公开报道与社区讨论）
 - 测评快照在 `catalog/model-reviews.json`；只收录有可核验来源的型号，未收录的显示“暂无可靠公开测评”
 - 硬件卡（16 个）：GPU / NPU / PPU 的定位、制程、显存、带宽、算力、功耗、互联、价格、发布状态与官方来源；含昇腾 910B / 910C
 - **硬件仪表盘**：按 GPU / NPU / PPU / 系统 / 加速器统计与筛选，并列出本月硬件事件

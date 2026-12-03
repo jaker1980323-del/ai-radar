@@ -1,0 +1,26 @@
+{
+  "note": "资料库常驻模型补充：这些模型即使当期资讯没有出现完整模型名，也要出现在资料库中。价格/上下文来自 OpenRouter，更新时以官方为准。",
+  "models": [
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1017",
+      "name": "DeepSeek V4.1 Flash",
+      "org": "DeepSeek",
+      "context": 1048576,
+      "inputPrice": 0.02,
+      "outputPrice": 0.2,
+      "cachedPrice": 0.001,
+      "created": "2026-10-17",
+      "note": "OpenRouter 1017 快照；V4.1 Flash 最新快照，价格按百万 tokens。",
+      "aliases": [
+        "DeepSeek V4.1 Flash 1017",
+        "DeepSeek V4.1 Flash",
+        "DeepSeek V4.1",
+        "DeepSeek"
+      ],
+      "replaceIds": [
+        "deepseek/deepseek-v4.1-flash-1017",
+        "deepseek/deepseek-v4.1-flash"
+      ]
+    }
+  ]
+}

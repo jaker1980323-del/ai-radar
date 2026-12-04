@@ -2433,6 +2433,13 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
 .cat-modal{box-shadow:0 24px 70px rgba(18,16,12,.2)}
 .compare-table td.is-diff{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
+/* align 快讯 and 事件线 section rules on the same baseline */
+.stream-head{height:30px;box-sizing:border-box}
+.mbox{border-top:0;padding-top:0}
+.mbox h3{
+  display:flex;align-items:flex-end;height:30px;box-sizing:border-box;
+  margin:0 0 8px;padding:0 0 7px;border-bottom:2px solid var(--text);
+}
 /* hero: keep the action bar on the baseline instead of leaving a hole below it */
 .hero-card{display:flex;flex-direction:column;height:100%}
 .hero-actions{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}

@@ -2440,6 +2440,32 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   display:flex;align-items:flex-end;height:30px;box-sizing:border-box;
   margin:0 0 8px;padding:0 0 7px;border-bottom:2px solid var(--text);
 }
+/* hero insight: replace the single dry sentence with a compact evidence block */
+.hero-insight{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.hi-main{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start}
+.hi-label{
+  font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--accent);
+  padding-top:2px;text-transform:uppercase;
+}
+.hi-main p{margin:0;font-size:13px;line-height:1.7;color:var(--text);max-width:54ch}
+.hi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
+.hi-item>span{
+  display:block;margin-bottom:5px;font-size:9.5px;letter-spacing:.12em;
+  color:var(--dim-text);text-transform:uppercase;font-weight:600;
+}
+.hi-item p{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.hi-chips{display:flex;flex-wrap:wrap;gap:4px}
+.hi-chips b{
+  font-weight:500;font-size:10px;line-height:1.5;color:var(--muted);
+  padding:1px 6px;border:1px solid var(--line);border-radius:2px;
+}
+.hi-sources{
+  display:flex;align-items:center;flex-wrap:wrap;gap:6px;
+  margin-top:12px;padding-top:8px;border-top:1px solid var(--line);
+  font-size:10px;color:var(--dim-text);
+}
+.hi-sources span{letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.hi-sources i{font-style:normal;color:var(--line-strong)}
 /* hero: keep the action bar on the baseline instead of leaving a hole below it */
 .hero-card{display:flex;flex-direction:column;height:100%}
 .hero-actions{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
@@ -2501,6 +2527,9 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   html,body{overflow-x:hidden}
   .front-hero{grid-template-columns:minmax(0,1fr) !important;min-width:0}
   .front-hero > *,.front-body > *,.feature-card,.digest,.digest li{min-width:0}
+  .hi-main{grid-template-columns:1fr;gap:4px}
+  .hi-grid{grid-template-columns:1fr;gap:12px}
+  .hero-insight{margin-top:14px;padding-top:12px}
   .hero-title,.hero-title .title,.hero-sub,.hero-dek{
     word-break:normal !important;overflow-wrap:anywhere;white-space:normal;max-width:100%;
   }
@@ -5487,6 +5516,13 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   function whyFor(item) {
     var related = relatedCount(item);
     var focus = item.focus || [];
+    var text = String(item.title || "") + " " + String(item.summary || "");
+    if (/开源|open[- ]?source/i.test(text) && (item.category === "model" || item.kind === "release")) {
+      return "开源发布，选型多了一个可评估的选项；但还要看许可证、真实基准和实际推理成本。";
+    }
+    if (item.official && /api|sdk|版本|update|release|模型/i.test(text)) {
+      return "官方更新，最先影响已经在用这套接口或模型的团队；重点看兼容性和迁移成本。";
+    }
     if (item.official && related >= 2) {
       return "官方确认，已有 " + related + " 家媒体跟进，适合作为今天的事实基准。";
     }
@@ -5497,6 +5533,58 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     if (item.category === "hardware") return "硬件供给或产能变化，影响会传导到整机与云厂商。";
     if (item.category === "model") return "模型侧更新，可能改变接下来几周的选型与价格。";
     return "今天重要度靠前，适合先建立上下文。";
+  }
+
+  function heroSignals(item, event) {
+    var text = String(item.title || "") + " " + String(item.summary || "");
+    var signals = [];
+    if (relatedCount(item)) signals.push(relatedCount(item) + " 家报道");
+    else if (event && event.sourceCount > 1) signals.push(event.sourceCount + " 家来源");
+    if (event && event.count > 1) signals.push(event.count + " 条跟进");
+    if (item.official) signals.push("官方");
+    if (/开源|open[- ]?source/i.test(text)) signals.push("开源");
+    if (/多模态|multimodal/i.test(text)) signals.push("多模态");
+    if (/百万|1m|1,000,000/i.test(text)) signals.push("百万上下文");
+    var size = text.match(/\b\d+(?:\.\d+)?B(?:\s*[-–]\s*A\d+B)?/i);
+    if (size) signals.push(size[0].replace(/\s+/g, ""));
+    (item.tags || []).slice(0, 2).forEach(function (tag) {
+      if (signals.indexOf(tag) === -1) signals.push(tag);
+    });
+    return signals.filter(function (value, index) {
+      return value && signals.indexOf(value) === index;
+    }).slice(0, 5);
+  }
+
+  function heroImpact(item) {
+    var map = {
+      model: "影响模型选型、推理成本与开源生态",
+      hardware: "影响算力供给、云成本与部署方案",
+      tech: "影响技术路线与工程落地节奏",
+      practice: "影响团队落地方式与投入产出",
+      framework: "影响现有工程栈与迁移成本"
+    };
+    return map[item.category] || "影响接下来几周的选型与判断";
+  }
+
+  function heroNext(item) {
+    var map = {
+      model: "看基准成绩、许可证与实际推理成本",
+      hardware: "看量产、报价与云实例落地",
+      tech: "看复现结果与生产环境稳定性",
+      practice: "看可复制性与真实 ROI",
+      framework: "看版本兼容与迁移成本"
+    };
+    return map[item.category] || "看后续落地与同题跟进";
+  }
+
+  function heroSourceNames(item, event) {
+    var ids = event && event.itemIds && event.itemIds.length ? event.itemIds : [item.id];
+    var names = [];
+    ids.forEach(function (id) {
+      var member = byId.get(id);
+      if (member && member.source && names.indexOf(member.source) === -1) names.push(member.source);
+    });
+    return names.slice(0, 4);
   }
 
   function leadWeight(item) {
@@ -5587,6 +5675,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var summary = item.summary || "暂无摘要，点击标题查看原文。";
     var isToday = frontDay === todayKey();
     var why = (override && override.why) ? override.why : whyFor(item);
+    var signals = heroSignals(item, heroEvent);
+    var sources = heroSourceNames(item, heroEvent);
     var parts = heroTitleParts(item.title);
     var titleClass = String(parts[0] || "").length > 38 ? " is-long" : "";
     return '<article class="card hero-card' + (read ? " is-read" : "") + (star ? " is-star" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + (isToday ? "今日头条" : "最新头条") + '，' + esc(item.title) + '">' +
@@ -5601,7 +5691,20 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         esc(relTime(item.publishedAt)) + " " + esc(timeOf(item.publishedAt)) + "</span>" +
         (heroEvent && heroEvent.count > 1 ? "<span>·</span><span>事件 " + heroEvent.count + " 条</span>" : "") +
         (related ? "<span>·</span><span>" + related + " 家报道</span>" : "") + "</div>" +
-      '<p class="hero-why"><b>为什么重要</b>' + esc(why) + "</p>" +
+      '<div class="hero-insight">' +
+        '<div class="hi-main"><span class="hi-label">为什么重要</span><p>' + esc(why) + "</p></div>" +
+        '<div class="hi-grid">' +
+          '<div class="hi-item"><span>关键信号</span><div class="hi-chips">' +
+            (signals.length ? signals.map(function (signal) {
+              return '<b>' + esc(signal) + "</b>";
+            }).join("") : "<b>等待更多信号</b>") + "</div></div>" +
+          '<div class="hi-item"><span>影响面</span><p>' + esc(heroImpact(item)) + "</p></div>" +
+          '<div class="hi-item"><span>接下来</span><p>' + esc(heroNext(item)) + "</p></div>" +
+        "</div>" +
+        (sources.length > 1
+          ? '<div class="hi-sources"><span>跟进</span>' + sources.map(esc).join('<i>·</i>') + "</div>"
+          : "") +
+      "</div>" +
       '<div class="hero-actions">' +
         '<button type="button" data-act="insight">解读</button>' +
         '<button type="button" data-act="star">' + (star ? "已收藏" : "收藏") + "</button>" +

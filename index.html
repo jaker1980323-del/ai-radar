@@ -1968,6 +1968,291 @@ body.filters-advanced .rail-more::after{content:"−"}
 .data-rows,.data-rows b,.f-item .n,.src-item .n{font-size:var(--fs-caption)}
 .star-btn{font-size:14px}
 
+/* =========================================================
+   V2 · reader-first shell
+   1) 单列画布，筛选改为抽屉，数据状态收进顶栏
+   2) 首页头版：头条 / 60 秒 / 次要头条 / 快讯 / 事件线
+   3) 已读折叠，移动端底栏
+   ========================================================= */
+
+.topbar,.viewbar{max-width:1240px;margin-left:auto;margin-right:auto}
+.foot{max-width:1240px}
+.layout{display:block !important;max-width:1240px;margin:0 auto;padding:22px 26px 92px !important}
+.layout > .content{min-width:0}
+
+/* ---- filter sheet ---- */
+.rail.left{
+  position:fixed;top:0;left:0;bottom:0;z-index:210;
+  width:min(92vw,390px);max-height:none;
+  display:flex;flex-direction:column;gap:20px;
+  padding:18px 20px 40px;overflow-y:auto;
+  background:var(--bg);border-right:1px solid var(--line-strong);
+  transform:translateX(-102%);visibility:hidden;pointer-events:none;
+  transition:transform .2s ease,visibility .2s;
+}
+body.filters-open .rail.left{transform:none;visibility:visible;pointer-events:auto}
+body.filters-open{overflow:hidden}
+.filter-backdrop{
+  position:fixed;inset:0;z-index:200;display:none;
+  background:rgba(20,18,14,.42);backdrop-filter:none;
+}
+body.filters-open .filter-backdrop{display:block}
+.sheet-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-bottom:10px;border-bottom:1px solid var(--line);
+  font-size:13px;font-weight:600;color:var(--text);
+}
+.rail-close{
+  display:grid;place-items:center;width:32px;height:32px;
+  padding:0;border:1px solid var(--line);border-radius:3px;
+  background:transparent;color:var(--muted);
+  font-size:17px;line-height:1;
+}
+.rail-close:hover{color:var(--text);border-color:var(--line-strong)}
+.sheet-extra{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:2px}
+.sheet-extra .sheet-wide{grid-column:1 / -1}
+
+/* ---- header controls ---- */
+#mobileFilterBtn{display:inline-flex}
+body.view-weekly #mobileFilterBtn,body.view-catalog #mobileFilterBtn,
+body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
+.data-chip{
+  display:inline-flex;align-items:center;gap:6px;height:34px;
+  padding:0 9px;border:1px solid var(--line);border-radius:3px;
+  background:transparent;color:var(--muted);font-size:11px;white-space:nowrap;
+}
+.data-chip:hover{color:var(--text);border-color:var(--line-strong)}
+.data-chip .dot{width:5px;height:5px;border-radius:50%;background:var(--tech);flex:none}
+.data-chip b{font:600 10.5px var(--font-mono);color:var(--text)}
+.data-chip[aria-expanded="true"]{border-color:var(--line-strong);color:var(--text)}
+
+.data-pop{
+  position:absolute;top:calc(100% - 4px);right:max(26px, calc((100% - 1240px) / 2 + 26px));z-index:180;
+  width:320px;max-height:70vh;overflow:auto;
+  padding:14px 16px 16px;
+  background:var(--bg);border:1px solid var(--line-strong);border-radius:4px;
+  box-shadow:0 18px 50px rgba(18,16,12,.16);
+}
+.data-pop[hidden]{display:none}
+.data-pop-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.data-pop-head h2{margin:0;font-family:var(--font-display);font-size:16px;font-weight:600}
+.data-pop h3{
+  margin:16px 0 7px;font-size:10.5px;letter-spacing:.14em;
+  color:var(--dim-text);font-weight:600;text-transform:uppercase;
+}
+.data-pop .mini-btn{margin-top:12px;width:100%;border:1px solid var(--line)}
+
+/* ---- front page ---- */
+.front-page{display:block}
+.front-hero{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.72fr);
+  gap:48px;padding:30px 0 26px;border-bottom:1px solid var(--line);
+}
+.hero-card{border:0 !important;padding:0 !important;background:transparent !important}
+.hero-kicker{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:9.5px;letter-spacing:.14em;font-weight:700;text-transform:uppercase;color:var(--accent)}
+.hero-kicker .cat-tag{font-size:10px}
+.hero-title{
+  margin:12px 0 0;max-width:22ch;
+  font-family:var(--font-display);font-size:36px;line-height:1.3;
+  font-weight:700;letter-spacing:-.01em;
+  word-break:keep-all;line-break:strict;overflow-wrap:break-word;
+}
+.hero-title.is-long{font-size:30px;line-height:1.38}
+.hero-sub{
+  margin:8px 0 0;max-width:56ch;
+  font-family:var(--font-display);font-size:18px;line-height:1.55;
+  font-weight:600;color:var(--muted);
+}
+.hero-title .title{
+  display:block;overflow:visible;font:inherit;color:inherit;
+  -webkit-line-clamp:unset;-webkit-box-orient:initial;
+}
+.hero-title .title:hover{color:var(--accent)}
+.hero-dek{margin:14px 0 0;max-width:56ch;font-size:14px;line-height:1.85;color:var(--muted)}
+.hero-byline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px;font-size:11px;color:var(--dim-text)}
+.hero-byline b{color:var(--muted);font-weight:600}
+.hero-why{
+  margin:18px 0 0;padding:1px 0 1px 12px;max-width:56ch;
+  border-left:2px solid var(--accent);
+  font-size:12.5px;line-height:1.75;color:var(--muted);
+}
+.hero-why b{display:block;margin-bottom:3px;font-size:10px;letter-spacing:.14em;color:var(--accent)}
+.hero-actions{display:flex;align-items:center;gap:16px;margin-top:16px}
+.hero-actions button,.hero-actions a{
+  padding:0 0 1px;border-bottom:1px solid var(--line-strong);
+  font-size:11px;color:var(--muted);
+}
+.hero-actions button:hover,.hero-actions a:hover{color:var(--accent);border-color:var(--accent)}
+
+.front-brief{border-top:2px solid var(--text);padding-top:9px}
+.front-brief .digest{border:0;margin:0;padding:0}
+.front-brief .digest-head{margin-bottom:2px}
+.front-brief .digest ol{grid-template-columns:1fr;gap:0}
+.front-brief .digest li{padding:8px 0;font-size:12px;line-height:1.55}
+.front-brief .digest li:nth-child(-n+2){border-top:1px solid var(--line);padding-top:8px}
+.front-brief .digest li:first-child{border-top:0;padding-top:2px}
+.front-brief .digest-more{display:none}
+.front-brief .digest li:nth-child(n+3){display:flex !important}
+.front-brief .dg-cat{font-size:8.5px}
+.front-progress{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.front-progress .pl{display:flex;justify-content:space-between;font-size:10px;color:var(--dim-text);margin-bottom:5px}
+.front-progress .pl b{font:600 10px var(--font-mono);color:var(--muted)}
+.front-progress .bar{height:3px;background:var(--line);position:relative;overflow:hidden}
+.front-progress .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .2s}
+
+.front-secondary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  border-bottom:1px solid var(--line);
+}
+.feature-card{
+  border:0 !important;border-left:1px solid var(--line) !important;
+  border-radius:0 !important;background:transparent !important;
+  padding:18px 22px 20px !important;
+}
+.feature-card:first-child{border-left:0 !important;padding-left:0 !important}
+.feature-card:last-child{padding-right:0 !important}
+.feature-kicker{font-size:10px;letter-spacing:.06em;color:var(--dim-text);font-weight:600}
+.feature-kicker .cat-tag{font-size:10px;margin-right:4px}
+.feature-title{
+  margin:7px 0 0;font-family:var(--font-display);
+  font-size:19px;line-height:1.45;font-weight:600;
+}
+.feature-title .title{font:inherit;color:inherit}
+.feature-title .title:hover{color:var(--accent)}
+.feature-dek{
+  margin:7px 0 0;font-size:12px;line-height:1.7;color:var(--muted);
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.feature-meta{margin-top:8px;font-size:10px;color:var(--dim-text)}
+
+.front-body{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:44px;padding-top:24px}
+.stream-head{display:flex;align-items:baseline;gap:10px;border-bottom:2px solid var(--text);padding-bottom:7px}
+.stream-head h2{margin:0;font-family:var(--font-display);font-size:17px;font-weight:600}
+.stream-head span{font-size:10px;color:var(--dim-text)}
+.stream-head .more{margin-left:auto;font-size:10px;color:var(--muted);border-bottom:1px solid var(--line-strong);padding-bottom:1px}
+.stream-card{
+  display:grid;grid-template-columns:44px 56px minmax(0,1fr) 92px;gap:10px;
+  align-items:baseline;padding:10px 0 !important;border:0 !important;
+  border-bottom:1px solid var(--line) !important;border-radius:0 !important;
+  background:transparent !important;
+}
+.stream-time{font:10px var(--font-mono);color:var(--dim-text)}
+.stream-cat{font-size:9.5px;letter-spacing:.05em;font-weight:700}
+.stream-cat.model{color:var(--model)} .stream-cat.hardware{color:var(--hardware)}
+.stream-cat.tech{color:var(--tech)} .stream-cat.practice{color:var(--practice)}
+.stream-cat.framework{color:var(--framework)}
+.stream-main{min-width:0;display:block}
+.stream-title{
+  display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:13px;line-height:1.5;color:var(--text);
+}
+.stream-title:hover{color:var(--accent)}
+.stream-card .also{margin-left:6px;font-size:9.5px;color:var(--accent);white-space:nowrap}
+.stream-src{font-size:10px;color:var(--dim-text);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stream-open{font-size:10px;color:var(--dim-text);border-bottom:1px solid var(--line);padding-bottom:1px}
+.stream-open:hover{color:var(--accent);border-color:var(--accent)}
+.stream-more{display:flex;justify-content:center;padding:12px 0 0}
+.stream-more button{font-size:10.5px;color:var(--dim-text);border:1px dashed var(--line-strong);border-radius:3px;padding:6px 14px}
+.stream-more button:hover{color:var(--accent);border-color:var(--accent)}
+.front-empty{margin:18px 0 0;font-size:11.5px;color:var(--dim-text)}
+
+.front-margin{display:flex;flex-direction:column;gap:22px}
+.mbox{border-top:2px solid var(--text);padding-top:8px}
+.mbox h3{
+  margin:0 0 8px;font-size:10px;letter-spacing:.14em;
+  color:var(--dim-text);font-weight:600;text-transform:uppercase;
+}
+.event-row{
+  display:flex;align-items:baseline;gap:8px;width:100%;
+  padding:6px 0;border-bottom:1px solid var(--line);
+  font-size:11.5px;text-align:left;color:var(--text);
+}
+.event-row:last-child{border-bottom:0}
+.event-row .num{font:9px var(--font-mono);color:var(--accent);flex:none;width:15px}
+.event-row .name{flex:1;line-height:1.45}
+.event-row .cnt{font:9px var(--font-mono);color:var(--dim-text)}
+.event-row:hover .name{color:var(--accent)}
+.front-nums{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px}
+.front-nums b{display:block;font:600 22px var(--font-display);line-height:1;color:var(--text)}
+.front-nums span{display:block;margin-top:3px;font-size:9.5px;color:var(--dim-text)}
+.mbox .muted{font-size:10px;line-height:1.7;color:var(--dim-text);margin:8px 0 0}
+
+/* read: collapse instead of fade */
+.card.is-read{opacity:1}
+.card.is-read:not(.hero-card):not(.feature-card):not(.stream-card){
+  padding-top:10px !important;padding-bottom:10px !important;
+  height:auto !important;align-self:start;
+}
+.day-cards .card.is-read:not(.hero-card):not(.feature-card):not(.stream-card) .card-meta{margin-top:9px}
+.card.is-read:not(.hero-card):not(.feature-card):not(.stream-card) .summary{display:none}
+.card.is-read:not(.hero-card):not(.feature-card):not(.stream-card) .card-meta .tags,
+.card.is-read:not(.hero-card):not(.feature-card):not(.stream-card) .card-meta .also{display:none}
+.card.is-read:not(.hero-card):not(.feature-card):not(.stream-card) .card-title{font-size:15px}
+.card.is-read:not(.hero-card):not(.feature-card):not(.stream-card) .title{font-weight:500;color:var(--muted)}
+.card.is-read:not(.hero-card):not(.feature-card):not(.stream-card):hover .title{color:var(--accent)}
+.stream-card.is-read{opacity:.58}
+
+/* mobile bottom nav */
+.bottom-nav{display:none}
+@media (max-width:760px){
+  .viewbar{display:none}
+  .bottom-nav{
+    position:fixed;left:0;right:0;bottom:0;z-index:150;
+    display:grid;grid-template-columns:repeat(4,1fr);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    background:var(--bg);border-top:1px solid var(--line);
+  }
+  .bottom-nav button{
+    display:flex;flex-direction:column;align-items:center;gap:1px;
+    padding:5px 0;font-size:10.5px;color:var(--dim-text);
+  }
+  .bottom-nav button.active{color:var(--accent)}
+  .bottom-nav b{font:500 9px var(--font-mono);color:var(--dim-text)}
+  .bottom-nav button.active b{color:var(--accent)}
+  .back-top{bottom:74px}
+  .foot{padding-bottom:78px}
+}
+
+/* front page responsive */
+@media (max-width:1000px){
+  .front-hero{grid-template-columns:1fr;gap:24px;padding-top:22px}
+  .hero-title{font-size:32px;max-width:none}
+  .front-brief{margin-top:0}
+  .front-brief .digest ol{grid-template-columns:1fr 1fr;gap:0 24px}
+  .front-secondary{grid-template-columns:1fr}
+  .feature-card{border-left:0 !important;border-top:1px solid var(--line) !important;padding:14px 0 !important}
+  .feature-card:first-child{border-top:0 !important;padding-top:0 !important}
+  .front-body{grid-template-columns:1fr;gap:0}
+  .front-margin{display:none}
+}
+@media (max-width:760px){
+  .layout{padding:14px 16px 96px !important}
+  .hero-title{font-size:30px}
+  .hero-dek{font-size:13px}
+  .hero-kicker{font-size:9px}
+  .front-brief .digest ol{grid-template-columns:1fr}
+  .stream-card{grid-template-columns:38px 52px minmax(0,1fr)}
+  .stream-src{display:none}
+  .stream-title{white-space:normal;font-size:13px}
+  .stream-head .more{display:none}
+  .data-pop{left:12px;right:12px;width:auto;top:calc(100% - 2px);max-height:72vh}
+  .top-stats,#settingsBtn,#themeBtn{display:none}
+  .topbar{gap:10px}
+  .topbar .search{order:10;flex:1 0 100%;max-width:none;width:100%}
+  .drawer-panel{width:100% !important;max-width:100% !important}
+  .data-chip{padding:0 8px}
+}
+
+/* readability floor for legacy labels */
+.card-meta{font-size:11px}
+.summary{font-size:13px}
+.f-item{font-size:13px}
+.rail-section h3{font-size:10.5px}
+.data-rows,.health-row{font-size:11px}
+.tag{font-size:10px}
+.day .date,.day .count{font-size:11px}
+.view-hint{font-size:11px}
+
 </style>
 </head>
 <body>
@@ -1997,9 +2282,12 @@ body.filters-advanced .rail-more::after{content:"−"}
       <input id="search" type="search" placeholder="搜索标题、标签或来源" aria-label="搜索资讯" autocomplete="off">
       <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
     </label>
+    <button class="icon-btn" id="mobileFilterBtn" aria-label="打开筛选" aria-expanded="false" aria-controls="filterSheet">筛选</button>
+    <button class="data-chip" id="dataBtn" aria-expanded="false" aria-controls="dataPop" title="数据状态与来源健康度">
+      <i class="dot" id="dataChipDot"></i><b id="dataChip">—</b>
+    </button>
     <button class="icon-btn" id="settingsBtn" title="代理与源包设置">设置</button>
     <button class="icon-btn" id="themeBtn" title="切换明暗主题">夜间</button>
-    <button class="icon-btn mobile-filter-btn" id="mobileFilterBtn" aria-label="打开筛选" aria-expanded="false">筛选</button>
     <button class="btn" id="exportBtn" title="导出当前列表为 Markdown">导出</button>
   </div>
   <nav class="shell viewbar" aria-label="视图">
@@ -2010,12 +2298,25 @@ body.filters-advanced .rail-more::after{content:"−"}
     <button class="view-hint unread-hint" id="unreadHint" hidden></button>
     <span class="view-hint" id="updatedHint"></span>
   </nav>
+  <div class="data-pop" id="dataPop" role="region" aria-label="数据状态" hidden>
+    <div class="data-pop-head">
+      <h2>数据状态</h2>
+      <button type="button" class="dr-close" data-data-close aria-label="关闭">×</button>
+    </div>
+    <div class="data-rows" id="dataInfo"></div>
+    <h3>来源健康度</h3>
+    <div class="health" id="healthList"></div>
+    <button class="mini-btn" id="jsonBtn">导出数据 JSON</button>
+  </div>
 </header>
 
 <div class="shell layout">
-  <aside class="rail left" aria-label="筛选与排序">
-    <h2 class="sr-only">筛选与排序</h2>
-    <button class="rail-close" data-filter-close>关闭筛选 ×</button>
+  <aside class="rail left" id="filterSheet" role="dialog" aria-modal="true" aria-labelledby="filterTitle" aria-hidden="true">
+    <h2 class="sr-only" id="filterTitle">筛选与排序</h2>
+    <div class="sheet-head">
+      <span>筛选与排序</span>
+      <button class="rail-close" data-filter-close aria-label="关闭筛选">×</button>
+    </div>
     <section class="rail-section">
       <h3>分类</h3>
       <div class="f-list" id="catFilters"></div>
@@ -2068,13 +2369,18 @@ body.filters-advanced .rail-more::after{content:"−"}
       <input type="file" id="stateFileInput" accept="application/json" hidden>
     </section>
     <button class="rail-reset" id="resetBtn">重置全部筛选</button>
+    <div class="sheet-extra">
+      <button class="mini-btn" id="sheetThemeBtn" type="button">夜间模式</button>
+      <button class="mini-btn" id="sheetSettingsBtn" type="button">代理设置</button>
+      <button class="mini-btn sheet-wide" id="sheetExportBtn" type="button">导出当前列表</button>
+    </div>
   </aside>
 
   <main class="content" id="mainContent" tabindex="-1">
     <div id="feedView">
       <h2 class="sr-only">资讯流</h2>
       <div id="welcomeBar" class="welcome-bar" hidden>
-        <span>第一次来？先看「今日速览」；左侧「焦点」可只看昇腾 / 国产模型；带「官方」徽章的是厂商一手信息。</span>
+        <span>第一次来？先看「60 秒速览」；点「筛选」可只看昇腾 / 国产模型；带「官方」徽章的是厂商一手信息。</span>
         <button data-welcome-close type="button">知道了</button>
       </div>
       <div class="feed-actions">
@@ -2091,6 +2397,7 @@ body.filters-advanced .rail-more::after{content:"−"}
         </div>
         <span class="brief-hint" id="briefHint"></span>
       </div>
+      <section id="frontPage" class="front-page" aria-label="今日头版"></section>
       <div id="yesterdaySlot"></div>
       <div id="digestSlot"></div>
       <div id="feedList"></div>
@@ -2144,18 +2451,6 @@ body.filters-advanced .rail-more::after{content:"−"}
     </div>
   </main>
 
-  <aside class="rail right" aria-label="数据与来源">
-    <h2 class="sr-only">数据与来源</h2>
-    <section class="panel">
-      <h3>数据状态</h3>
-      <div class="data-rows" id="dataInfo"></div>
-      <button class="mini-btn" id="jsonBtn">导出数据 JSON</button>
-    </section>
-    <section class="panel">
-      <h3>来源健康度</h3>
-      <div class="health" id="healthList"></div>
-    </section>
-  </aside>
 </div>
 
 <footer class="shell foot">
@@ -2224,6 +2519,13 @@ body.filters-advanced .rail-more::after{content:"−"}
   </div>
 </div>
 
+<nav class="bottom-nav" aria-label="主导航">
+  <button type="button" data-view="feed" class="active" aria-current="page"><span>今日</span><b id="bnFeed">0</b></button>
+  <button type="button" data-view="weekly"><span>周总结</span><b id="bnWeek">0</b></button>
+  <button type="button" data-view="catalog"><span>资料库</span><b id="bnCatalog">0</b></button>
+  <button type="button" data-view="board"><span>看板</span></button>
+</nav>
+
 <button class="back-top" id="backTopBtn" aria-label="回到顶部">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="filter-backdrop" id="filterBackdrop"></div>
@@ -2280,6 +2582,7 @@ body.filters-advanced .rail-more::after{content:"−"}
   var toastTimer = null;
   var progressTimer = null;
   var activeCardId = null;
+  var frontStreamOpen = false;
   var expandedDays = new Set(storeGet("airadar:expandedDays", []));
   var feedDayItems = {};
   var feedDayLeads = {};
@@ -2509,7 +2812,8 @@ body.filters-advanced .rail-more::after{content:"−"}
   }
 
   /* ---------------- 渲染：今日速览 ---------------- */
-  function digestHtml() {
+  function digestPool(exclude) {
+    exclude = exclude || {};
     var today = todayKey();
     var pool = items.filter(function (item) { return dayKey(item.publishedAt) === today; });
     if (pool.length < 3) {
@@ -2522,12 +2826,15 @@ body.filters-advanced .rail-more::after{content:"−"}
       return (item.tags || []).indexOf("版本发布") === -1;
     });
     if (substantive.length >= 3) pool = substantive;
-    var sortedPool = pool.slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
+    var sortedPool = pool.slice().sort(function (a, b) {
+      return leadWeight(b) - leadWeight(a) || (b.score || 0) - (a.score || 0);
+    });
     var picked = [];
     var seenSource = {};
     var seenCategory = {};
     sortedPool.forEach(function (item) {
       if (picked.length >= 4) return;
+      if (exclude[item.id]) return;
       if (seenSource[item.sourceId]) return;
       if ((seenCategory[item.category] || 0) >= 2) return;
       picked.push(item);
@@ -2535,9 +2842,13 @@ body.filters-advanced .rail-more::after{content:"−"}
       seenCategory[item.category] = (seenCategory[item.category] || 0) + 1;
     });
     sortedPool.forEach(function (item) {
-      if (picked.length < 4 && picked.indexOf(item) === -1) picked.push(item);
+      if (picked.length < 4 && picked.indexOf(item) === -1 && !exclude[item.id]) picked.push(item);
     });
-    pool = picked;
+    return picked;
+  }
+
+  function digestHtml() {
+    var pool = digestPool();
     if (!pool.length) return "";
 
     var digestMore = pool.length > 2
@@ -2554,6 +2865,19 @@ body.filters-advanced .rail-more::after{content:"−"}
           '<span class="dg-cat ' + cat + '">' + CATS[cat] + "</span>" + esc(item.title) + "</a></li>";
       }).join("") +
       "</ol>" + digestMore + "</section>";
+  }
+
+  function frontBriefHtml(exclude) {
+    var pool = digestPool(exclude);
+    if (!pool.length) return "";
+    return '<section class="digest" aria-labelledby="frontBriefTitle">' +
+      '<div class="digest-head"><h2 class="digest-title" id="frontBriefTitle">60 秒速览</h2>' +
+      '<span class="digest-sub">按重要度 · ' + pool.length + " 条</span></div><ol>" +
+      pool.map(function (item) {
+        var cat = CATS[item.category] ? item.category : "tech";
+        return '<li><a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="dg-cat ' + cat + '">' + CATS[cat] + "</span>" + esc(item.title) + "</a></li>";
+      }).join("") + "</ol></section>";
   }
 
   /* ---------------- 昨日推荐 ---------------- */
@@ -3006,6 +3330,8 @@ body.filters-advanced .rail-more::after{content:"−"}
     $("#modelCount").textContent = models.length;
     $("#hardwareCount").textContent = hardware.length;
     $("#catalogCount").textContent = models.length + hardware.length;
+    var bnCatalogCount = $("#bnCatalog");
+    if (bnCatalogCount) bnCatalogCount.textContent = models.length + hardware.length;
 
     var list = catState.view === "models" ? models : hardware;
     var query = catState.q.trim().toLowerCase();
@@ -4052,7 +4378,7 @@ body.filters-advanced .rail-more::after{content:"−"}
   function clearNewMarkers() {
     newSet.clear();
     storeSet("airadar:newIds", []);
-    $$("#feedList .card.is-new").forEach(function (card) { card.classList.remove("is-new"); });
+    $$("#feedView .card.is-new").forEach(function (card) { card.classList.remove("is-new"); });
     $$("#feedList .new-dot").forEach(function (dot) { dot.remove(); });
     var bar = $("#newBar");
     if (bar) {
@@ -4088,7 +4414,7 @@ body.filters-advanced .rail-more::after{content:"−"}
 
   function jumpNextUnread() {
     var cards = visibleCards();
-    var active = document.querySelector("#feedList .card.is-active");
+    var active = document.querySelector("#feedView .card.is-active");
     var start = active ? cards.indexOf(active) + 1 : 0;
     var ordered = cards.slice(start).concat(cards.slice(0, Math.max(0, start)));
     var target = ordered.filter(function (card) {
@@ -4130,9 +4456,273 @@ body.filters-advanced .rail-more::after{content:"−"}
     return [lead].concat(group.filter(function (item) { return item.id !== lead.id; }));
   }
 
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+
+  function shortSummary(value, max) {
+    var text = String(value || "").replace(/\s+/g, " ").trim();
+    return text.length > max ? text.slice(0, max) + "…" : text;
+  }
+
+  function relatedCount(item) {
+    var impact = item.impact || {};
+    return ((impact.related || []).length) + ((item.also || []).length);
+  }
+
+  function whyFor(item) {
+    var related = relatedCount(item);
+    var focus = item.focus || [];
+    if (item.official && related >= 2) {
+      return "官方确认，已有 " + related + " 家媒体跟进，适合作为今天的事实基准。";
+    }
+    if (item.official) return "厂商一手信息，优先级高于二手转述。";
+    if (focus.indexOf("ascend") >= 0) return "落在国产算力链上，后续适配与订单变化值得跟踪。";
+    if (item.kind === "benchmark") return "带评测数据，可以直接横向比较模型能力。";
+    if (related >= 2) return "已有 " + related + " 家媒体跟进，说明不是孤立消息。";
+    if (item.category === "hardware") return "硬件供给或产能变化，影响会传导到整机与云厂商。";
+    if (item.category === "model") return "模型侧更新，可能改变接下来几周的选型与价格。";
+    return "今天重要度靠前，适合先建立上下文。";
+  }
+
+  function leadWeight(item) {
+    var factors = { model: 1, hardware: .97, tech: .93, practice: .82, framework: .86 };
+    var weight = (item.score || 0) * (factors[item.category] || .9);
+    if (item.official) weight += .006;
+    if (item.kind === "release") weight += .008;
+    if (item.kind === "benchmark") weight += .005;
+    if (item.kind === "opinion" || item.kind === "tutorial" || item.kind === "hands-on") weight -= .008;
+    weight += Math.min(relatedCount(item), 5) * .003;
+    if ((item.focus || []).length) weight += .006;
+    if (item.lang === "en") weight -= .004;
+    var titleLength = String(item.title || "").length;
+    if (titleLength > 30) weight -= Math.min((titleLength - 30) * .001, .012);
+    return weight;
+  }
+
+  function pickFrontPage(list) {
+    var candidates = list.filter(function (item) { return !item.codeUpdate; });
+    if (!candidates.length) candidates = list;
+    var sorted = candidates.slice().sort(function (a, b) {
+      return leadWeight(b) - leadWeight(a) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
+    });
+    var hero = sorted[0];
+    var features = [];
+    var used = {};
+    var sources = {};
+    var cats = {};
+    if (!hero) return { hero: null, features: [], rest: [] };
+    used[hero.id] = 1;
+    sources[hero.sourceId] = 1;
+    cats[hero.category] = 1;
+    sorted.forEach(function (item) {
+      if (features.length >= 3 || used[item.id]) return;
+      if (sources[item.sourceId]) return;
+      if ((cats[item.category] || 0) >= 2) return;
+      features.push(item);
+      used[item.id] = 1;
+      sources[item.sourceId] = 1;
+      cats[item.category] = (cats[item.category] || 0) + 1;
+    });
+    sorted.forEach(function (item) {
+      if (features.length >= 3 || used[item.id]) return;
+      features.push(item);
+      used[item.id] = 1;
+    });
+    var rest = list.filter(function (item) { return !used[item.id]; }).sort(function (a, b) {
+      return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
+    });
+    return { hero: hero, features: features, rest: rest };
+  }
+
+  function heroTitleParts(title) {
+    var text = String(title || "").trim();
+    var index = text.search(/[：:]/);
+    if (index > 4 && index < text.length - 3) {
+      var head = text.slice(0, index).trim();
+      var tail = text.slice(index + 1).trim();
+      if (head.length >= 6 && tail.length >= 4) return [head, tail];
+    }
+    return [text, ""];
+  }
+
+  function frontHeroHtml(item, frontDay) {
+    var cat = CATS[item.category] ? item.category : "tech";
+    var read = readSet.has(item.id);
+    var star = starSet.has(item.id);
+    var related = relatedCount(item);
+    var summary = item.summary || "暂无摘要，点击标题查看原文。";
+    var isToday = frontDay === todayKey();
+    var parts = heroTitleParts(item.title);
+    var titleClass = String(parts[0] || "").length > 38 ? " is-long" : "";
+    return '<article class="card hero-card' + (read ? " is-read" : "") + (star ? " is-star" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + (isToday ? "今日头条" : "最新头条") + '，' + esc(item.title) + '">' +
+      '<div class="hero-kicker"><span class="cat-tag ' + cat + '">' + CATS[cat] + "</span><span>" + (isToday ? "今日头条" : "最新头条 · " + esc(dayLabel(frontDay))) + "</span>" +
+        (item.official ? "<span>官方</span>" : "") + "</div>" +
+      '<h2 class="hero-title' + titleClass + '"><a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+        highlight(parts[0], state.q) + "</a></h2>" +
+      (parts[1] ? '<p class="hero-sub">' + highlight(parts[1], state.q) + "</p>" : "") +
+      '<p class="hero-dek">' + highlight(shortSummary(summary, 110), state.q) + "</p>" +
+      '<div class="hero-byline"><b>' + esc(item.source) + "</b><span>·</span><span>" +
+        esc(relTime(item.publishedAt)) + " " + esc(timeOf(item.publishedAt)) + "</span>" +
+        (related ? "<span>·</span><span>" + related + " 家报道</span>" : "") + "</div>" +
+      '<p class="hero-why"><b>为什么重要</b>' + esc(whyFor(item)) + "</p>" +
+      '<div class="hero-actions">' +
+        '<button type="button" data-act="insight">解读</button>' +
+        '<button type="button" data-act="star">' + (star ? "已收藏" : "收藏") + "</button>" +
+        '<button type="button" data-act="read">' + (read ? "已读" : "标为已读") + "</button>" +
+        '<a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">原文 ↗</a>' +
+      "</div></article>";
+  }
+
+  function frontFeatureHtml(item) {
+    var cat = CATS[item.category] ? item.category : "tech";
+    var related = relatedCount(item);
+    return '<article class="card feature-card" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + esc(item.title) + '，' + esc(item.source) + '">' +
+      '<div class="feature-kicker"><span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
+        esc(item.source) + " · " + esc(relTime(item.publishedAt)) + "</div>" +
+      '<h3 class="feature-title"><a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+        highlight(item.title, state.q) + "</a></h3>" +
+      '<p class="feature-dek">' + highlight(shortSummary(item.summary, 78), state.q) + "</p>" +
+      '<div class="feature-meta">' + (related ? related + " 家报道 · " : "") +
+        '<button type="button" data-act="insight" class="stream-open">解读</button></div>' +
+      "</article>";
+  }
+
+  function frontStreamHtml(item) {
+    var cat = CATS[item.category] ? item.category : "tech";
+    return '<article class="card stream-card' + (readSet.has(item.id) ? " is-read" : "") + '" data-id="' + esc(item.id) + '">' +
+      '<span class="stream-time">' + esc(timeOf(item.publishedAt)) + "</span>" +
+      '<span class="stream-cat ' + cat + '">' + CATS[cat] + "</span>" +
+      '<span class="stream-main"><a class="title stream-title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+        highlight(item.title, state.q) + "</a></span>" +
+      '<span class="stream-src">' + esc(item.source) + "</span></article>";
+  }
+
+  function frontProgressHtml(todayList, frontDay) {
+    var total = todayList.length;
+    var read = todayList.filter(function (item) { return readSet.has(item.id); }).length;
+    var pct = total ? Math.round(read / total * 100) : 0;
+    var label = frontDay === todayKey() ? "今日阅读进度" : "本日阅读进度";
+    return '<div class="front-progress" id="frontProgress" data-day="' + esc(frontDay) + '" role="progressbar" aria-label="' + esc(label) + '" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + read + '"><div class="pl"><span>' + label + '</span><b>' +
+      read + " / " + total + '</b></div><div class="bar"><i style="width:' + pct + '%"></i></div></div>';
+  }
+
+  function updateFrontProgress() {
+    var host = $("#frontProgress");
+    if (!host) return;
+    var day = host.getAttribute("data-day") || todayKey();
+    var total = 0;
+    var read = 0;
+    items.forEach(function (item) {
+      if (dayKey(item.publishedAt) !== day) return;
+      total += 1;
+      if (readSet.has(item.id)) read += 1;
+    });
+    var pct = total ? Math.round(read / total * 100) : 0;
+    var label = host.querySelector("b");
+    var bar = host.querySelector(".bar i");
+    if (label) label.textContent = read + " / " + total;
+    if (bar) bar.style.width = pct + "%";
+    host.setAttribute("aria-valuemax", String(total));
+    host.setAttribute("aria-valuenow", String(read));
+  }
+
+  function frontMarginHtml(todayList, frontDay) {
+    var stories = storyData.slice().sort(function (a, b) {
+      return Date.parse(b.last || b.first || 0) - Date.parse(a.last || a.first || 0);
+    }).slice(0, 4);
+    var rows = stories.map(function (story, index) {
+      var first = (story.items || [])[0];
+      if (!first) return "";
+      return '<button type="button" class="event-row" data-story-open="' + esc(first.id) + '">' +
+        '<span class="num">' + pad2(index + 1) + '</span><span class="name">' + esc(story.title) + "</span>" +
+        '<span class="cnt">' + (story.count || 0) + "</span></button>";
+    }).join("");
+    var storyCount = storyData.filter(function (story) {
+      return dayKey(story.last || story.first) === frontDay;
+    }).length;
+    var models = todayList.filter(function (item) { return item.category === "model"; }).length;
+    var hardware = todayList.filter(function (item) { return item.category === "hardware"; }).length;
+    var generated = DATA.generatedAt ? new Date(DATA.generatedAt) : null;
+    var ok = health.filter(function (entry) { return entry.ok; }).length;
+    return '<aside class="front-margin">' +
+      (rows ? '<section class="mbox"><h3>事件线</h3>' + rows + "</section>" : "") +
+      '<section class="mbox"><h3>今日数字</h3><div class="front-nums">' +
+        "<div><b>" + todayList.length + "</b><span>新增条目</span></div>" +
+        "<div><b>" + storyCount + "</b><span>事件</span></div>" +
+        "<div><b>" + models + "</b><span>模型</span></div>" +
+        "<div><b>" + hardware + "</b><span>硬件</span></div>" +
+      "</div></section>" +
+      '<section class="mbox"><h3>数据</h3><p class="muted">' + ok + " / " + health.length + " 源正常" +
+        (generated ? " · " + esc(relTime(generated)) + " 更新" : "") + "</p></section></aside>";
+  }
+
+  function frontPageHtml(todayList, frontDay) {
+    var pick = pickFrontPage(todayList);
+    if (!pick.hero) return "";
+    var used = {};
+    used[pick.hero.id] = 1;
+    pick.features.forEach(function (item) { used[item.id] = 1; });
+    var shown = frontStreamOpen ? pick.rest : pick.rest.slice(0, 10);
+    var more = pick.rest.length > shown.length
+      ? '<div class="stream-more"><button type="button" data-stream-more>展开其余 ' + (pick.rest.length - shown.length) + " 条</button></div>"
+      : "";
+    var storyCount = storyData.filter(function (story) {
+      return dayKey(story.last || story.first) === frontDay;
+    }).length;
+    var isToday = frontDay === todayKey();
+    return '<section class="front-hero">' + frontHeroHtml(pick.hero, frontDay) +
+        '<aside class="front-brief">' + frontBriefHtml(used) + frontProgressHtml(todayList, frontDay) + "</aside></section>" +
+      (pick.features.length
+        ? '<section class="front-secondary">' + pick.features.map(frontFeatureHtml).join("") + "</section>"
+        : "") +
+      '<div class="front-body"><section class="front-stream">' +
+        '<div class="stream-head"><h2>快讯</h2><span>' + (isToday ? "今日 " : "最新 ") + todayList.length + " 条 · " + storyCount + " 个事件</span></div>" +
+        shown.map(frontStreamHtml).join("") + more +
+      "</section>" + frontMarginHtml(todayList, frontDay) + "</div>";
+  }
+
+  function dayGroupsHtml(list, opts) {
+    opts = opts || {};
+    var groups = new Map();
+    list.forEach(function (item) {
+      var key = dayKey(item.publishedAt) || "未知日期";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    });
+    if (!groups.size) return "";
+    var html = "";
+    var forceExpand = !!opts.forceExpand;
+    var today = todayKey();
+    var defaultKey = groups.has(today) ? today : (groups.keys().next().value || "");
+    var anyCollapsed = false;
+    groups.forEach(function (group, key) {
+      var isToday = key === today;
+      var expanded = opts.collapseAll
+        ? expandedDays.has(key)
+        : (isToday || key === defaultKey || forceExpand || expandedDays.has(key));
+      if (!expanded) anyCollapsed = true;
+      var orderedGroup = leadFirst(group);
+      feedDayItems[key] = orderedGroup;
+      var dayLead = orderedGroup[0];
+      feedDayLeads[key] = dayLead ? dayLead.id : null;
+      var cardsHtml = expanded ? orderedGroup.map(function (item) {
+        return cardHtml(item, dayLead && item.id === dayLead.id);
+      }).join("") : "";
+      html += '<section class="day-group' + (expanded ? "" : " collapsed") + '" data-day-key="' + esc(key) + '">' +
+        '<h2 class="sr-only" aria-hidden="' + (expanded ? "false" : "true") + '">' + esc(isToday ? "今天，" + dayLabel(key) : dayLabel(key)) + "</h2>" +
+        dayHeader(key, group.length, expanded, isToday) +
+        '<div class="day-cards">' + cardsHtml + "</div></section>";
+    });
+    if (anyCollapsed) {
+      html += '<div class="feed-more"><button type="button" data-expand-all>展开全部较早日期</button></div>';
+    }
+    return html;
+  }
+
   function renderFeed() {
     var list = filteredItems();
     $("#feedCount").textContent = list.length;
+    var bnFeedCount = $("#bnFeed");
+    if (bnFeedCount) bnFeedCount.textContent = list.length;
     renderActiveFilters();
     updateUnreadHint();
     renderFreshness();
@@ -4142,8 +4732,15 @@ body.filters-advanced .rail-more::after{content:"−"}
 
     var digestSlot = $("#digestSlot");
     var yesterdaySlot = $("#yesterdaySlot");
+    var front = $("#frontPage");
+    var today = todayKey();
+    var todayList = list.filter(function (item) { return dayKey(item.publishedAt) === today; });
+    var latestKey = list.length ? dayKey(list[0].publishedAt) : today;
+    var frontDay = todayList.length >= 5 ? today : latestKey;
+    var frontList = list.filter(function (item) { return dayKey(item.publishedAt) === frontDay; });
     var showDigest = state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
       !state.unread && !state.star && !state.follow && state.packs.length === 0;
+    var showFront = showDigest && state.sort === "time" && state.briefTab === "today" && frontList.length >= 5;
     $("#feedScope").textContent = (showDigest ? "全部 " : "当前筛选 ") + list.length + " 条";
     var readAllBtn = $("#readAllBtn");
     var unreadInList = list.filter(function (item) { return !readSet.has(item.id); }).length;
@@ -4154,75 +4751,64 @@ body.filters-advanced .rail-more::after{content:"−"}
     var tab = "";
     if (showDigest) {
       if (state.briefTab === "yesterday" && hasYesterday) tab = "yesterday";
-      else if (digest) tab = "today";
+      else if (digest || showFront) tab = "today";
       else if (hasYesterday) tab = "yesterday";
     }
     $("#briefBar").hidden = !tab;
-    if (tab === "today") {
+    if (tab === "today" && showFront) {
+      front.innerHTML = frontPageHtml(frontList, frontDay);
+      digestSlot.innerHTML = "";
+      yesterdaySlot.style.display = "none";
+    } else if (tab === "today") {
+      front.innerHTML = "";
       digestSlot.innerHTML = digest;
       yesterdaySlot.style.display = "none";
     } else if (tab === "yesterday") {
+      front.innerHTML = "";
       digestSlot.innerHTML = "";
       yesterdaySlot.style.display = "";
     } else {
+      front.innerHTML = "";
       digestSlot.innerHTML = "";
       yesterdaySlot.style.display = "none";
     }
     if (tab === "today") {
       var todayCount = items.filter(function (item) { return dayKey(item.publishedAt) === todayKey(); }).length;
-      $("#briefHint").textContent = todayCount ? "今日 " + todayCount + " 条更新" : "今日暂无更新 · 下面是最近一天";
+      $("#briefHint").textContent = frontDay === today
+        ? (todayCount ? "今日 " + todayCount + " 条更新" : "今日暂无更新 · 下面是最近一天")
+        : "最新一天 · " + dayLabel(frontDay);
     } else if (tab === "yesterday") {
       $("#briefHint").textContent = "昨日回顾";
     }
     $$(".brief-tab").forEach(function (button) {
       button.classList.toggle("active", button.getAttribute("data-brief") === tab);
     });
+    var todayTab = $('.brief-tab[data-brief="today"]');
+    if (todayTab) todayTab.textContent = frontDay === today ? "今日" : "最新";
 
     var wrap = $("#feedList");
     if (!list.length) {
+      front.innerHTML = "";
       wrap.innerHTML = '<div class="empty"><p>没有匹配的资讯，试试清空搜索或换个筛选条件。</p>' +
         '<button data-act="reset">清空筛选</button></div>';
       return;
     }
 
     if (state.sort === "score") {
+      front.innerHTML = "";
       var scoreLead = leadFor(list);
       wrap.innerHTML = '<div class="day-cards">' + list.map(function (item) { return cardHtml(item, scoreLead && item.id === scoreLead.id); }).join("") + "</div>";
       return;
     }
 
-    var groups = new Map();
-    list.forEach(function (item) {
-      var key = dayKey(item.publishedAt) || "未知日期";
-      if (!groups.has(key)) groups.set(key, []);
-      groups.get(key).push(item);
-    });
-
-    var html = "";
-    var forceExpand = !showDigest;
-    var today = todayKey();
-    var defaultKey = groups.has(today) ? today : (groups.keys().next().value || "");
-    var anyCollapsed = false;
-    groups.forEach(function (group, key) {
-      var isToday = key === today;
-      var expanded = isToday || key === defaultKey || forceExpand || expandedDays.has(key);
-      if (!expanded) anyCollapsed = true;
-      var orderedGroup = leadFirst(group);
-      feedDayItems[key] = orderedGroup;
-      var dayLead = orderedGroup[0];
-      feedDayLeads[key] = dayLead ? dayLead.id : null;
-      var cardsHtml = expanded ? orderedGroup.map(function (item) {
-        return cardHtml(item, dayLead && item.id === dayLead.id);
-      }).join("") : "";
-      html += '<section class="day-group' + (expanded ? "" : " collapsed") + '" data-day-key="' + esc(key) + '">' +
-        '<h2 class="sr-only" aria-hidden="' + (expanded ? "false" : "true") + '">' + esc(isToday ? "今天，" + dayLabel(key) : dayLabel(key)) + '</h2>' +
-        dayHeader(key, group.length, expanded, isToday) +
-        '<div class="day-cards">' + cardsHtml + "</div></section>";
-    });
-    if (anyCollapsed) {
-      html += '<div class="feed-more"><button data-expand-all>展开全部较早日期</button></div>';
+    if (showFront && tab === "today") {
+      var older = list.filter(function (item) { return dayKey(item.publishedAt) !== frontDay; });
+      wrap.innerHTML = dayGroupsHtml(older, { collapseAll: true }) ||
+        '<p class="front-empty">今天的更新都在上面；更早的日期会在这里展开。</p>';
+      return;
     }
-    wrap.innerHTML = html;
+
+    wrap.innerHTML = dayGroupsHtml(list, { forceExpand: !showDigest });
   }
 
   /* ---------------- 渲染：周报 ---------------- */
@@ -4374,6 +4960,8 @@ body.filters-advanced .rail-more::after{content:"−"}
 
   function renderWeekly() {
     $("#weekCount").textContent = weeks.length;
+    var bnWeekCount = $("#bnWeek");
+    if (bnWeekCount) bnWeekCount.textContent = weeks.length;
     if (!weeks.length) {
       $("#weeklyKpi").innerHTML = "";
       $("#weekList").innerHTML = '<div class="empty"><p>还没有周报数据，先运行一次采集脚本。</p></div>';
@@ -4493,6 +5081,13 @@ body.filters-advanced .rail-more::after{content:"−"}
       "<div><span>来源</span><b>" + okCount + " / " + health.length + "</b></div>" +
       "<div><span>采集耗时</span><b>" + (stats.elapsedMs ? (stats.elapsedMs / 1000).toFixed(1) + "s" : "—") + "</b></div>";
 
+    var chip = $("#dataChip");
+    if (chip) chip.textContent = okCount + "/" + health.length;
+    var dataButton = $("#dataBtn");
+    if (dataButton) dataButton.setAttribute("aria-label", "数据状态，" + okCount + " / " + health.length + " 个来源正常");
+    var chipDot = $("#dataChipDot");
+    if (chipDot) chipDot.style.background = failed ? "var(--framework)" : "var(--tech)";
+
     if (generated) {
       var ageHours = (Date.now() - generated.getTime()) / 3600000;
       var text = "数据更新于 " + relTime(generated);
@@ -4524,6 +5119,22 @@ body.filters-advanced .rail-more::after{content:"−"}
       if (isCurrent) tab.setAttribute("aria-current", "page");
       else tab.removeAttribute("aria-current");
     });
+    $$(".bottom-nav [data-view]").forEach(function (button) {
+      var isCurrent = button.getAttribute("data-view") === state.view;
+      button.classList.toggle("active", isCurrent);
+      if (isCurrent) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
+    var bnFeed = $("#bnFeed");
+    var bnWeek = $("#bnWeek");
+    var bnCatalog = $("#bnCatalog");
+    if (bnFeed) bnFeed.textContent = $("#feedCount").textContent;
+    if (bnWeek) bnWeek.textContent = $("#weekCount").textContent;
+    if (bnCatalog) bnCatalog.textContent = $("#catalogCount").textContent;
+    var dataPop = $("#dataPop");
+    if (dataPop && !dataPop.hidden) dataPop.hidden = true;
+    var dataBtn = $("#dataBtn");
+    if (dataBtn) dataBtn.setAttribute("aria-expanded", "false");
     if (updateHash) {
       var hash = "#" + state.view;
       if (state.view === "entity" && entityRef) {
@@ -4559,19 +5170,19 @@ body.filters-advanced .rail-more::after{content:"−"}
   }
 
   function visibleCards() {
-    return $$("#feedList .card").filter(function (card) { return card.offsetParent !== null; });
+    return $$("#feedView .card").filter(function (card) { return card.offsetParent !== null; });
   }
 
   function setActiveCard(card, scroll) {
     if (!card) return;
-    $$("#feedList .card.is-active").forEach(function (node) { node.classList.remove("is-active"); });
+    $$("#feedView .card.is-active").forEach(function (node) { node.classList.remove("is-active"); });
     card.classList.add("is-active");
     activeCardId = card.getAttribute("data-id");
     if (scroll) card.scrollIntoView({ block: "center", behavior: "smooth" });
   }
 
   function currentCard() {
-    var active = document.querySelector("#feedList .card.is-active");
+    var active = document.querySelector("#feedView .card.is-active");
     if (active) return active;
     var cards = visibleCards();
     if (!cards.length) return null;
@@ -4589,7 +5200,7 @@ body.filters-advanced .rail-more::after{content:"−"}
   function moveActive(delta) {
     var cards = visibleCards();
     if (!cards.length) return;
-    var active = document.querySelector("#feedList .card.is-active");
+    var active = document.querySelector("#feedView .card.is-active");
     var index = active ? cards.indexOf(active) : -1;
     if (index < 0) {
       currentCard();
@@ -4612,6 +5223,7 @@ body.filters-advanced .rail-more::after{content:"−"}
     }
     removeNewMarker(id);
     updateUnreadHint();
+    updateFrontProgress();
   }
 
   function progressFilterKey() {
@@ -4662,12 +5274,20 @@ body.filters-advanced .rail-more::after{content:"−"}
     button.textContent = open ? "关闭" : "筛选";
     button.setAttribute("aria-label", open ? "关闭筛选" : "打开筛选");
     button.setAttribute("aria-expanded", open ? "true" : "false");
-    if (open && window.matchMedia("(max-width: 980px)").matches) {
+    var sheet = $("#filterSheet");
+    if (sheet) sheet.setAttribute("aria-hidden", open ? "false" : "true");
+    if (open) {
+      var dataPop = $("#dataPop");
+      if (dataPop) dataPop.hidden = true;
+      var dataButton = $("#dataBtn");
+      if (dataButton) dataButton.setAttribute("aria-expanded", "false");
+    }
+    if (open) {
       setTimeout(function () {
         var closeBtn = $(".rail.left .rail-close");
         if (closeBtn) closeBtn.focus({ preventScroll: true });
       }, 30);
-    } else if (wasOpen && !open) {
+    } else if (wasOpen) {
       button.focus({ preventScroll: true });
     }
   }
@@ -4683,9 +5303,11 @@ body.filters-advanced .rail-more::after{content:"−"}
     card.classList.toggle("is-star", star);
     var starBtn = card.querySelector('[data-act="star"]');
     var readBtn = card.querySelector('[data-act="read"]');
-    if (starBtn) starBtn.textContent = star ? "★" : "☆";
+    var hero = card.classList.contains("hero-card");
+    if (starBtn) starBtn.textContent = hero ? (star ? "已收藏" : "收藏") : (star ? "★" : "☆");
     if (readBtn) readBtn.textContent = read ? "已读" : "标为已读";
     updateUnreadHint();
+    updateFrontProgress();
   }
 
   function toggleRead(id) {
@@ -4696,6 +5318,7 @@ body.filters-advanced .rail-more::after{content:"−"}
       removeNewMarker(id);
     }
     persist();
+    updateFrontProgress();
     if (state.unread) renderFeed();
     else updateUnreadHint();
   }
@@ -4825,15 +5448,46 @@ body.filters-advanced .rail-more::after{content:"−"}
     setRailAdvanced(false);
   }
 
+  function toggleTheme() {
+    var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    $("#themeBtn").textContent = next === "dark" ? "日间" : "夜间";
+    var sheetBtn = $("#sheetThemeBtn");
+    if (sheetBtn) sheetBtn.textContent = next === "dark" ? "日间模式" : "夜间模式";
+    storeSet("airadar:theme", next);
+  }
+
   function bind() {
-    $("#themeBtn").addEventListener("click", function () {
-      var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      $("#themeBtn").textContent = next === "dark" ? "日间" : "夜间";
-      storeSet("airadar:theme", next);
+    $("#themeBtn").addEventListener("click", toggleTheme);
+    $("#sheetThemeBtn").addEventListener("click", toggleTheme);
+    $("#sheetSettingsBtn").addEventListener("click", function () {
+      setFiltersOpen(false);
+      openSettings();
     });
+    $("#sheetExportBtn").addEventListener("click", exportFeed);
 
     $("#settingsBtn").addEventListener("click", openSettings);
+
+    function setDataOpen(open) {
+      var pop = $("#dataPop");
+      var btn = $("#dataBtn");
+      if (!pop || !btn) return;
+      pop.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    $("#dataBtn").addEventListener("click", function (event) {
+      event.stopPropagation();
+      setDataOpen($("#dataPop").hidden);
+    });
+    $$("[data-data-close]").forEach(function (node) {
+      node.addEventListener("click", function () { setDataOpen(false); });
+    });
+    document.addEventListener("click", function (event) {
+      if ($("#dataPop").hidden) return;
+      if (event.target.closest("#dataPop") || event.target.closest("#dataBtn")) return;
+      setDataOpen(false);
+    });
+
     $("#backTopBtn").addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
@@ -5055,7 +5709,18 @@ body.filters-advanced .rail-more::after{content:"−"}
       renderFeed();
     });
 
-    $("#feedList").addEventListener("click", function (event) {
+    $("#feedView").addEventListener("click", function (event) {
+      if (event.target.closest("[data-stream-more]")) {
+        frontStreamOpen = !frontStreamOpen;
+        renderFeed();
+        return;
+      }
+      var storyOpen = event.target.closest("[data-story-open]");
+      if (storyOpen) {
+        markCardRead(storyOpen.closest(".card"));
+        openDrawer(storyOpen.getAttribute("data-story-open"));
+        return;
+      }
       var dayToggle = event.target.closest("[data-day-toggle]");
       if (dayToggle) {
         var dayKeyValue = dayToggle.getAttribute("data-day-toggle");
@@ -5308,6 +5973,13 @@ body.filters-advanced .rail-more::after{content:"−"}
         applyView(true);
       });
     });
+    $$(".bottom-nav [data-view]").forEach(function (button) {
+      button.addEventListener("click", function () {
+        state.view = button.getAttribute("data-view");
+        applyView(true);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "/" && !isTypingTarget(event.target)) {
@@ -5358,6 +6030,7 @@ body.filters-advanced .rail-more::after{content:"−"}
         if (!$("#drawer").hidden) closeDrawer();
         if (!$("#catalogModal").hidden) closeCatalog();
         if (!$("#settingsModal").hidden) closeSettings();
+        if ($("#dataPop") && !$("#dataPop").hidden) setDataOpen(false);
         setFiltersOpen(false);
         return;
       }
@@ -5431,7 +6104,18 @@ body.filters-advanced .rail-more::after{content:"−"}
     var today = todayKey();
     var todayItems = items.filter(function (item) { return dayKey(item.publishedAt) === today; });
     var official = todayItems.filter(function (item) { return item.official; }).length;
-    issueEl.textContent = "今日 " + todayItems.length + " 条 · 官方 " + official;
+    if (todayItems.length) {
+      issueEl.textContent = "今日 " + todayItems.length + " 条 · 官方 " + official;
+    } else {
+      var latestKeyValue = "";
+      items.forEach(function (item) {
+        var key = dayKey(item.publishedAt);
+        if (key && key > latestKeyValue) latestKeyValue = key;
+      });
+      var latestItems = items.filter(function (item) { return dayKey(item.publishedAt) === latestKeyValue; });
+      var latestOfficial = latestItems.filter(function (item) { return item.official; }).length;
+      issueEl.textContent = "最新 " + latestItems.length + " 条 · 官方 " + latestOfficial;
+    }
   }
 
   function init() {
@@ -5446,6 +6130,8 @@ body.filters-advanced .rail-more::after{content:"−"}
     }
     document.documentElement.setAttribute("data-theme", theme);
     $("#themeBtn").textContent = theme === "dark" ? "日间" : "夜间";
+    var sheetTheme = $("#sheetThemeBtn");
+    if (sheetTheme) sheetTheme.textContent = theme === "dark" ? "日间模式" : "夜间模式";
     var initialHash = location.hash || "";
     if (initialHash === "#weekly") {
       state.view = "weekly";

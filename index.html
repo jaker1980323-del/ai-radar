@@ -2081,6 +2081,10 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
 }
 .hero-title .title:hover{color:var(--accent)}
 .hero-dek{margin:14px 0 0;max-width:56ch;font-size:14px;line-height:1.85;color:var(--muted)}
+.hero-card{display:flex;flex-direction:column;height:100%}
+.hero-actions{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
+}
 .hero-byline{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:15px;font-size:11px;color:var(--dim-text)}
 .hero-byline b{color:var(--muted);font-weight:600}
 .hero-why{
@@ -2429,6 +2433,9 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
 .cat-modal{box-shadow:0 24px 70px rgba(18,16,12,.2)}
 .compare-table td.is-diff{background:color-mix(in srgb,var(--accent) 8%,transparent)}
 
+/* hero: keep the action bar on the baseline instead of leaving a hole below it */
+.hero-card{display:flex;flex-direction:column;height:100%}
+.hero-actions{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
 .card-meta{gap:8px}
 .card .tag,.feature-card .tag{
   padding:0;border:0;border-radius:0;background:transparent;

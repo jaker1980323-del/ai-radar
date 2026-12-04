@@ -2253,6 +2253,123 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
 .day .date,.day .count{font-size:11px}
 .view-hint{font-size:11px}
 
+/* ===== catalog research desk ===== */
+.cat-workbench{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;align-items:start}
+body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
+.cat-main{min-width:0}
+.cat-help{margin:8px 0 14px;font-size:10.5px;color:var(--dim-text)}
+.catalog-grid{display:block}
+.cat-table{width:100%;border-collapse:collapse;table-layout:auto}
+.cat-table th{
+  padding:0 6px 8px;border-bottom:1px solid var(--text);
+  text-align:left;vertical-align:bottom;white-space:nowrap;
+}
+.cat-table th button{
+  font-size:10px;letter-spacing:.08em;font-weight:600;color:var(--dim-text);
+  padding:4px 0;min-height:24px;border:0;background:transparent;
+}
+.cat-table th button:hover,.cat-table th button.on{color:var(--accent)}
+.cat-table th.ct-num,.cat-table td.ct-num{text-align:right}
+.cat-table td{
+  padding:11px 6px;border-bottom:1px solid var(--line);
+  vertical-align:middle;font-size:12px;color:var(--muted);
+}
+.cat-table tbody tr{cursor:pointer;transition:background .15s}
+.cat-table tbody tr:hover{background:var(--panel-2)}
+.cat-table tbody tr.is-selected{background:color-mix(in srgb,var(--accent) 7%,transparent)}
+.cat-table tbody tr:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ct-name{min-width:170px}
+.ct-name strong{
+  display:block;font-family:var(--font-display);font-size:15px;
+  line-height:1.35;font-weight:600;color:var(--text);
+}
+.ct-note{display:block;margin-top:2px;font-size:9.5px;line-height:1.45;color:var(--dim-text);max-width:30ch}
+.ct-org,.ct-type{font-size:11px;color:var(--dim-text);white-space:nowrap}
+.cat-table .ct-num{font-family:var(--font-mono);font-size:11px;white-space:nowrap}
+.ct-compare{
+  display:inline-grid;place-items:center;width:24px;height:24px;
+  border:1px solid var(--line-strong);border-radius:2px;
+  font:11px var(--font-mono);color:var(--muted);background:transparent;
+}
+.ct-compare:hover,.ct-compare.is-on{color:var(--accent);border-color:var(--accent)}
+.catalog-detail{
+  position:sticky;top:118px;max-height:calc(100vh - 140px);overflow:auto;
+  border-top:2px solid var(--text);padding:10px 0 20px;
+}
+.cd-head{position:relative;padding-right:24px}
+.cd-head .cat-tag{font-size:9px}
+.cd-head h2{
+  margin:6px 0 3px;font-family:var(--font-display);
+  font-size:22px;line-height:1.3;font-weight:600;
+}
+.cd-head p{margin:0;font-size:10.5px;color:var(--dim-text)}
+.cd-close{
+  position:absolute;right:0;top:0;width:24px;height:24px;
+  display:grid;place-items:center;border:1px solid var(--line);
+  border-radius:2px;color:var(--dim-text);font-size:15px;line-height:1;
+}
+.cd-close:hover{color:var(--accent);border-color:var(--accent)}
+.cd-specs{display:grid;grid-template-columns:1fr 1fr;gap:7px 14px;margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+.cd-specs div{min-width:0}
+.cd-specs span{display:block;font-size:9px;letter-spacing:.08em;color:var(--dim-text)}
+.cd-specs b{display:block;margin-top:1px;font:11.5px var(--font-mono);color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cd-news{margin-top:16px;border-top:1px solid var(--line);padding-top:9px}
+.cd-news h3{margin:0 0 5px;font-size:9.5px;letter-spacing:.14em;color:var(--dim-text);font-weight:600}
+.cd-news-list{list-style:none;margin:0;padding:0}
+.cd-news-list li{border-bottom:1px solid var(--line)}
+.cd-news-list button{display:block;width:100%;padding:7px 0;text-align:left;font-size:11px;line-height:1.45;color:var(--text)}
+.cd-news-list button:hover{color:var(--accent)}
+.cd-news-list span{display:block;font:9px var(--font-mono);color:var(--dim-text);margin-bottom:1px}
+.cd-empty{margin:4px 0;font-size:10.5px;color:var(--dim-text)}
+.cd-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.cd-actions .btn{height:32px;font-size:10.5px}
+.cat-detail-backdrop{
+  position:fixed;inset:0;z-index:215;display:none;
+  background:rgba(20,18,14,.42);
+}
+.hw-spec-lib{margin-top:18px}
+.spec-lib{border-top:1px solid var(--line);padding-top:10px}
+.spec-lib summary{cursor:pointer;font-size:10.5px;color:var(--dim-text);list-style:none}
+.spec-lib summary::-webkit-details-marker{display:none}
+.spec-lib summary::before{content:"+ ";color:var(--accent)}
+.spec-lib[open] summary::before{content:"− "}
+.spec-lib summary:hover{color:var(--text)}
+.spec-lib .cat-table{margin-top:10px}
+@media (max-width:1080px){
+  .cat-workbench,body.cat-detail-open .cat-workbench{grid-template-columns:1fr;gap:0}
+  .catalog-detail{
+    position:fixed;top:0;right:0;bottom:0;left:auto;z-index:220;
+    width:min(92vw,380px);max-height:none;overflow:auto;
+    background:var(--bg);border-left:1px solid var(--line-strong);
+    padding:18px 20px 30px;
+    transform:translateX(102%);visibility:hidden;transition:transform .2s,visibility .2s;
+  }
+  body.cat-detail-open .catalog-detail{transform:none;visibility:visible}
+  body.cat-detail-open{overflow:hidden}
+  .cat-detail-backdrop{display:none}
+  body.cat-detail-open .cat-detail-backdrop{display:block}
+}
+@media (max-width:760px){
+  .cat-table th,.cat-table td{padding-left:4px;padding-right:4px}
+  .cat-table.is-models th:nth-child(2),.cat-table.is-models td:nth-child(2),
+  .cat-table.is-models th:nth-child(4),.cat-table.is-models td:nth-child(4),
+  .cat-table.is-models th:nth-child(5),.cat-table.is-models td:nth-child(5),
+  .cat-table.is-models th:nth-child(6),.cat-table.is-models td:nth-child(6){display:none}
+  .cat-table.is-hardware th:nth-child(2),.cat-table.is-hardware td:nth-child(2),
+  .cat-table.is-hardware th:nth-child(3),.cat-table.is-hardware td:nth-child(3),
+  .cat-table.is-hardware th:nth-child(4),.cat-table.is-hardware td:nth-child(4),
+  .cat-table.is-hardware th:nth-child(5),.cat-table.is-hardware td:nth-child(5),
+  .cat-table.is-hardware th:nth-child(6),.cat-table.is-hardware td:nth-child(6){display:none}
+  .ct-name strong{font-size:14px}
+  .ct-note{display:none}
+  .bottom-nav{grid-template-columns:repeat(3,1fr)}
+  .board-tabs{width:100%;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .board-tabs::-webkit-scrollbar{display:none}
+  .board-tab{flex:none}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .kpi:nth-child(3){grid-column:1/-1}
+  .kpi.chart{grid-column:1/-1}
+}
 </style>
 </head>
 <body>
@@ -2291,10 +2408,9 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     <button class="btn" id="exportBtn" title="导出当前列表为 Markdown">导出</button>
   </div>
   <nav class="shell viewbar" aria-label="视图">
-    <button class="tab active" data-view="feed" aria-current="page">资讯流 <b id="feedCount">0</b></button>
-    <button class="tab" data-view="weekly">周总结 <b id="weekCount">0</b></button>
+    <button class="tab active" data-view="feed" aria-current="page">今日 <b id="feedCount">0</b></button>
     <button class="tab" data-view="catalog">资料库 <b id="catalogCount">0</b></button>
-    <button class="tab" data-view="board">看板</button>
+    <button class="tab" data-view="board">归档 <b id="archiveCount">0</b></button>
     <button class="view-hint unread-hint" id="unreadHint" hidden></button>
     <span class="view-hint" id="updatedHint"></span>
   </nav>
@@ -2402,11 +2518,6 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
       <div id="digestSlot"></div>
       <div id="feedList"></div>
     </div>
-    <div id="weeklyView" hidden>
-      <h2 class="sr-only">周总结</h2>
-      <div class="kpi-row" id="weeklyKpi"></div>
-      <div id="weekList"></div>
-    </div>
     <div id="catalogView" hidden>
       <h2 class="sr-only">资料库</h2>
       <div class="cat-toolbar">
@@ -2418,6 +2529,7 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
         <button class="cat-compare" id="followFilter">只看关注</button>
         <button class="cat-compare" id="compareBtn">对比</button>
       </div>
+      <p class="cat-help" id="catalogHelp">点表头排序；点行看右侧详情；「+」加入对比。</p>
       <div id="hardwareDash" hidden>
         <div class="hw-stats" id="hwStats"></div>
         <div class="hw-filters" id="hwFilters"></div>
@@ -2426,7 +2538,13 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
           <div class="hw-events" id="hwEvents"></div>
         </div>
       </div>
-      <div id="catalogGrid" class="catalog-grid"></div>
+      <div class="cat-workbench">
+        <div class="cat-main">
+          <div id="catalogGrid" class="catalog-grid"></div>
+          <div id="hwSpecLib" class="hw-spec-lib" hidden></div>
+        </div>
+        <aside id="catalogDetail" class="catalog-detail" aria-label="条目详情" hidden></aside>
+      </div>
       <div class="compare-bar" id="compareBar" hidden>
         <span id="compareCount">已选 0 / 4</span>
         <button class="btn primary" id="compareRun">查看对比</button>
@@ -2435,15 +2553,20 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     </div>
     <div id="entityView" hidden></div>
     <div id="boardView" hidden>
-      <h2 class="sr-only">看板</h2>
+      <h2 class="sr-only">归档</h2>
       <div class="board-tabs">
-        <button class="board-tab active" data-board="calendar">日历</button>
+        <button class="board-tab active" data-board="weekly">周总结</button>
+        <button class="board-tab" data-board="calendar">日历</button>
         <button class="board-tab" data-board="briefs">简报</button>
         <button class="board-tab" data-board="stories">事件</button>
         <button class="board-tab" data-board="benchmarks">基准</button>
         <button class="board-tab" data-board="practice">实践</button>
       </div>
-      <div id="boardCalendar" class="board-pane"></div>
+      <div id="boardWeekly" class="board-pane">
+        <div class="kpi-row" id="weeklyKpi"></div>
+        <div id="weekList"></div>
+      </div>
+      <div id="boardCalendar" class="board-pane" hidden></div>
       <div id="boardBriefs" class="board-pane" hidden></div>
       <div id="boardStories" class="board-pane" hidden></div>
       <div id="boardBenchmarks" class="board-pane" hidden></div>
@@ -2521,14 +2644,14 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
 
 <nav class="bottom-nav" aria-label="主导航">
   <button type="button" data-view="feed" class="active" aria-current="page"><span>今日</span><b id="bnFeed">0</b></button>
-  <button type="button" data-view="weekly"><span>周总结</span><b id="bnWeek">0</b></button>
   <button type="button" data-view="catalog"><span>资料库</span><b id="bnCatalog">0</b></button>
-  <button type="button" data-view="board"><span>看板</span></button>
+  <button type="button" data-view="board"><span>归档</span><b id="bnArchive">0</b></button>
 </nav>
 
 <button class="back-top" id="backTopBtn" aria-label="回到顶部">↑</button>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="filter-backdrop" id="filterBackdrop"></div>
+<div class="cat-detail-backdrop" id="catDetailBackdrop" hidden></div>
 
 <noscript><p style="padding:40px;text-align:center">需要启用 JavaScript 才能查看资讯。</p></noscript>
 
@@ -2547,7 +2670,7 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
   var storyData = Array.isArray(DATA.stories) ? DATA.stories : [];
   var benchmarkData = (DATA.benchmarks && typeof DATA.benchmarks === "object") ? DATA.benchmarks : {};
   var packsData = Array.isArray(DATA.packs) ? DATA.packs : [];
-  var boardState = { pane: "calendar", month: new Date(), selected: null, role: "model", practice: "all" };
+  var boardState = { pane: "weekly", month: new Date(), selected: null, role: "model", practice: "all" };
   var health = Array.isArray(DATA.health) ? DATA.health : [];
   var stats = DATA.stats || {};
   var byId = new Map(items.map(function (item) { return [item.id, item]; }));
@@ -2576,7 +2699,7 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     q: "",
     sort: "time"
   };
-  var catState = { view: "models", q: "" };
+  var catState = { view: "models", q: "", sort: "news", dir: "desc", selectedId: "" };
   var entityRef = null;
   var entityReturn = null;
   var toastTimer = null;
@@ -3222,7 +3345,8 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
   function fmtPrice(value) {
     if (value === null || value === undefined || value === "") return "?";
     var number = Number(value);
-    if (!isFinite(number)) return "?";
+    if (!isFinite(number) || number < 0) return "—";
+    if (number > 0 && number < 0.01) return "$" + number.toFixed(4).replace(/0+$/, "").replace(/\.$/, "");
     return "$" + (Math.abs(number) >= 10 ? number.toFixed(1) : number.toFixed(2));
   }
 
@@ -3324,6 +3448,174 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
       : '<span class="hw-empty">本月还没有硬件条目。</span>';
   }
 
+  function catNewsCount(entry) {
+    return entry.newsCount || (entry.news || []).length || 0;
+  }
+
+  function catSortValue(entry, kind, key) {
+    if (key === "name") return String(entry.name || "");
+    if (key === "org") return String(entry.org || entry.vendor || "");
+    if (key === "type") return String(entry.type || "");
+    if (key === "context") return Number(entry.context) || 0;
+    if (key === "input") return Number(entry.inputPrice) || 0;
+    if (key === "output") return Number(entry.outputPrice) || 0;
+    if (key === "review") return entry.review && entry.review.overall ? Number(entry.review.overall) : -1;
+    if (key === "news") return catNewsCount(entry);
+    if (key === "memory") return parseFloat(entry.memory) || 0;
+    if (key === "bandwidth") return parseFloat(entry.bandwidth) || 0;
+    if (key === "tdp") return parseFloat(entry.tdp) || 0;
+    if (key === "price") return parseFloat(String(entry.price || "").replace(/[^0-9.]/g, "")) || 0;
+    return 0;
+  }
+
+  function sortCatalog(list, kind) {
+    var dir = catState.dir === "asc" ? 1 : -1;
+    return list.slice().sort(function (a, b) {
+      var av = catSortValue(a, kind, catState.sort);
+      var bv = catSortValue(b, kind, catState.sort);
+      if (typeof av === "string" || typeof bv === "string") {
+        return String(av).localeCompare(String(bv), "zh") * dir;
+      }
+      return (av - bv) * dir;
+    });
+  }
+
+  function catSortHead(key, label, cls) {
+    var active = catState.sort === key;
+    var arrow = active ? (catState.dir === "asc" ? " ↑" : " ↓") : "";
+    var aria = active ? ' aria-sort="' + (catState.dir === "asc" ? "ascending" : "descending") + '"' : "";
+    return '<th class="' + (cls || "") + '"' + aria + '><button type="button" class="' +
+      (active ? "on" : "") + '" data-cat-sort="' + key + '">' + label + arrow + "</button></th>";
+  }
+
+  function catalogTable(kind, list) {
+    var isModel = kind === "models";
+    var head = "<thead><tr>" +
+      catSortHead("name", isModel ? "模型" : "名称", "ct-col-name") +
+      catSortHead("org", isModel ? "厂商" : "厂商", "ct-col-org") +
+      (isModel
+        ? catSortHead("context", "上下文", "ct-num") +
+          catSortHead("input", "输入", "ct-num") +
+          catSortHead("output", "输出", "ct-num") +
+          catSortHead("review", "测评", "ct-num") +
+          catSortHead("news", "资讯", "ct-num") +
+          "<th class=\"ct-num\">对比</th>"
+        : catSortHead("type", "类型", "ct-col-type") +
+          catSortHead("memory", "显存", "ct-num") +
+          catSortHead("bandwidth", "带宽", "ct-num") +
+          catSortHead("tdp", "功耗", "ct-num") +
+          catSortHead("price", "价格", "ct-num") +
+          catSortHead("news", "资讯", "ct-num")) +
+      "</tr></thead>";
+
+    var rows = list.map(function (entry) {
+      var selected = catState.selectedId === entry.id;
+      var compare = isModel && compareIds.indexOf(entry.id) !== -1;
+      var row = '<tr class="cat-row' + (selected ? " is-selected" : "") + '" data-cat-kind="' +
+        kind + '" data-cat-id="' + esc(entry.id) + '" tabindex="0" aria-label="' + esc(entry.name) + '">' +
+        '<td class="ct-name"><strong>' + esc(entry.name) + "</strong>" +
+          (entry.note ? '<span class="ct-note">' + esc(entry.note) + "</span>" : "") + "</td>" +
+        '<td class="ct-org">' + esc(entry.org || entry.vendor || "—") + "</td>";
+      if (isModel) {
+        row += '<td class="ct-num">' + fmtContext(entry.context) + "</td>" +
+          '<td class="ct-num">' + fmtPrice(entry.inputPrice) + "</td>" +
+          '<td class="ct-num">' + fmtPrice(entry.outputPrice) + "</td>" +
+          '<td class="ct-num">' + (entry.review && entry.review.overall
+            ? esc(entry.review.overall) + (entry.review.rank ? " · #" + esc(entry.review.rank) : "")
+            : "—") + "</td>" +
+          '<td class="ct-num">' + catNewsCount(entry) + "</td>" +
+          '<td class="ct-num"><button type="button" class="ct-compare' + (compare ? " is-on" : "") +
+            '" data-compare-id="' + esc(entry.id) + '" aria-label="' + (compare ? "移出对比" : "加入对比") + '">' +
+            (compare ? "✓" : "+") + "</button></td>";
+      } else {
+        row += '<td class="ct-type">' + esc(entry.type || "—") + "</td>" +
+          '<td class="ct-num">' + esc(entry.memory || "—") + "</td>" +
+          '<td class="ct-num">' + esc(entry.bandwidth || "—") + "</td>" +
+          '<td class="ct-num">' + esc(entry.tdp || "—") + "</td>" +
+          '<td class="ct-num">' + esc(entry.price || "—") + "</td>" +
+          '<td class="ct-num">' + catNewsCount(entry) + "</td>";
+      }
+      return row + "</tr>";
+    }).join("");
+
+    return '<table class="cat-table' + (isModel ? " is-models" : " is-hardware") + '">' + head +
+      "<tbody>" + rows + "</tbody></table>";
+  }
+
+  function catalogDetailHtml(entry, kind) {
+    var isModel = kind === "models";
+    var news = (entry.news || []).slice(0, 6);
+    var followed = followSet.has(kind + ":" + entry.id);
+    var compared = compareIds.indexOf(entry.id) !== -1;
+    var specs = isModel
+      ? [["上下文", fmtContext(entry.context)], ["输入", fmtPrice(entry.inputPrice)],
+         ["输出", fmtPrice(entry.outputPrice)], ["缓存", fmtPrice(entry.cachedPrice)],
+         ["上线", entry.created || "—"],
+         ["测评", entry.review && entry.review.overall ? entry.review.overall + (entry.review.rank ? " · #" + entry.review.rank : "") : "—"]]
+      : [["类型", entry.type || "—"], ["显存", entry.memory || "—"], ["带宽", entry.bandwidth || "—"],
+         ["功耗", entry.tdp || "—"], ["价格", entry.price || "—"], ["发布", entry.release || "—"]];
+    var newsHtml = news.length
+      ? '<ul class="cd-news-list">' + news.map(function (item) {
+          return '<li><button type="button" data-news-id="' + esc(item.id) + '">' +
+            '<span>' + esc(item.source) + " · " + esc(dayKey(item.publishedAt)) + "</span>" +
+            esc(item.title) + "</button></li>";
+        }).join("") + "</ul>"
+      : '<p class="cd-empty">暂无相关资讯。</p>';
+
+    return '<div class="cd-head"><span class="cat-tag ' + (isModel ? "model" : "hardware") + '">' +
+        (isModel ? "模型" : "硬件") + '</span><button type="button" class="cd-close" data-detail-close aria-label="关闭详情">×</button>' +
+        "<h2>" + esc(entry.name) + "</h2><p>" + esc(isModel ? (entry.org || "") : ((entry.vendor || "") + " · " + (entry.type || ""))) + "</p></div>" +
+      '<div class="cd-specs">' + specs.map(function (row) {
+        return "<div><span>" + esc(row[0]) + "</span><b>" + esc(row[1]) + "</b></div>";
+      }).join("") + "</div>" +
+      (entry.note ? '<p class="cat-note">' + esc(entry.note) + "</p>" : "") +
+      '<div class="cd-news"><h3>相关资讯</h3>' + newsHtml + "</div>" +
+      '<div class="cd-actions"><button type="button" class="btn primary" data-detail-open>打开完整页</button>' +
+        (isModel ? '<button type="button" class="btn" data-detail-compare>' + (compared ? "移出对比" : "加入对比") + "</button>" : "") +
+        '<button type="button" class="btn" data-detail-follow>' + (followed ? "已关注" : "关注") + "</button></div>";
+  }
+
+  function renderCatalogDetail(entry, kind) {
+    var host = $("#catalogDetail");
+    if (!host) return;
+    if (!entry) {
+      host.hidden = true;
+      host.innerHTML = "";
+      document.body.classList.remove("cat-detail-open");
+      return;
+    }
+    host.hidden = false;
+    host.innerHTML = catalogDetailHtml(entry, kind);
+  }
+
+  function closeCatalogDetail() {
+    catState.selectedId = "";
+    document.body.classList.remove("cat-detail-open");
+    var backdrop = $("#catDetailBackdrop");
+    if (backdrop) backdrop.hidden = true;
+    var host = $("#catalogDetail");
+    if (host) {
+      host.hidden = true;
+      host.innerHTML = "";
+    }
+    $$("#catalogGrid .cat-row.is-selected, #hwSpecLib .cat-row.is-selected").forEach(function (row) {
+      row.classList.remove("is-selected");
+    });
+  }
+
+  function selectCatalogEntry(kind, id) {
+    var entry = findEntity(kind, id);
+    if (!entry) return;
+    catState.selectedId = id;
+    renderCatalogDetail(entry, kind);
+    document.body.classList.add("cat-detail-open");
+    var backdrop = $("#catDetailBackdrop");
+    if (backdrop) backdrop.hidden = false;
+    $$("#catalogGrid .cat-row, #hwSpecLib .cat-row").forEach(function (row) {
+      row.classList.toggle("is-selected", row.getAttribute("data-cat-id") === id);
+    });
+  }
+
   function renderCatalog() {
     var models = catalog.models || [];
     var hardware = catalog.hardware || [];
@@ -3333,7 +3625,8 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     var bnCatalogCount = $("#bnCatalog");
     if (bnCatalogCount) bnCatalogCount.textContent = models.length + hardware.length;
 
-    var list = catState.view === "models" ? models : hardware;
+    var kind = catState.view;
+    var list = kind === "models" ? models : hardware;
     var query = catState.q.trim().toLowerCase();
     if (query) {
       list = list.filter(function (entry) {
@@ -3342,7 +3635,7 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
         return haystack.indexOf(query) !== -1;
       });
     }
-    if (catState.view === "hardware") {
+    if (kind === "hardware") {
       renderHardwareDash();
       if (hwType !== "all") {
         list = list.filter(function (entry) { return hwGroup(entry.type) === hwType; });
@@ -3351,18 +3644,46 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
       $("#hardwareDash").hidden = true;
     }
     if (followOnly) {
-      list = list.filter(function (entry) { return followSet.has(catState.view + ":" + entry.id); });
+      list = list.filter(function (entry) { return followSet.has(kind + ":" + entry.id); });
     }
     $("#followFilter").classList.toggle("active", followOnly);
+    list = sortCatalog(list, kind);
+
+    var withNews = kind === "hardware"
+      ? list.filter(function (entry) { return catNewsCount(entry) > 0; })
+      : list;
+    var withoutNews = kind === "hardware"
+      ? list.filter(function (entry) { return catNewsCount(entry) === 0; })
+      : [];
+
     var grid = $("#catalogGrid");
-    if (!list.length) {
-      grid.innerHTML = '<div class="catalog-empty">没有匹配的模型或硬件。试试换个关键词。</div>';
-      updateCompareBar();
-      return;
+    if (!withNews.length) {
+      grid.innerHTML = '<div class="catalog-empty">' +
+        (list.length ? "这些条目还没有相关资讯，已归入下方规格库。" : "没有匹配的模型或硬件。试试换个关键词。") +
+        "</div>";
+    } else {
+      grid.innerHTML = catalogTable(kind, withNews);
     }
-    grid.innerHTML = list.map(function (entry) {
-      return catalogCard(entry, catState.view);
-    }).join("");
+
+    var specLib = $("#hwSpecLib");
+    if (!withoutNews.length) {
+      specLib.hidden = true;
+      specLib.innerHTML = "";
+    } else {
+      specLib.hidden = false;
+      specLib.innerHTML = '<details class="spec-lib"' + (withNews.length < 3 ? " open" : "") +
+        "><summary>规格库 · 暂无资讯的硬件 " + withoutNews.length + " 款</summary>" +
+        catalogTable(kind, withoutNews) + "</details>";
+    }
+
+    var help = $("#catalogHelp");
+    if (help) help.textContent = kind === "models"
+      ? "点表头排序；点行看右侧详情；「+」加入对比。"
+      : "点表头排序；点行看右侧详情；0 资讯的条目收在规格库。";
+
+    var selected = catState.selectedId ? findEntity(kind, catState.selectedId) : null;
+    if (selected) renderCatalogDetail(selected, kind);
+    else renderCatalogDetail(null, kind);
     updateCompareBar();
   }
 
@@ -3753,12 +4074,14 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     $$(".board-tab").forEach(function (tab) {
       tab.classList.toggle("active", tab.getAttribute("data-board") === boardState.pane);
     });
+    $("#boardWeekly").hidden = boardState.pane !== "weekly";
     $("#boardCalendar").hidden = boardState.pane !== "calendar";
     $("#boardBriefs").hidden = boardState.pane !== "briefs";
     $("#boardStories").hidden = boardState.pane !== "stories";
     $("#boardBenchmarks").hidden = boardState.pane !== "benchmarks";
     $("#boardPractice").hidden = boardState.pane !== "practice";
-    if (boardState.pane === "calendar") renderCalendar();
+    if (boardState.pane === "weekly") renderWeekly();
+    else if (boardState.pane === "calendar") renderCalendar();
     else if (boardState.pane === "briefs") renderBriefs();
     else if (boardState.pane === "stories") renderStories();
     else if (boardState.pane === "practice") renderPractice();
@@ -4959,9 +5282,10 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
   }
 
   function renderWeekly() {
-    $("#weekCount").textContent = weeks.length;
-    var bnWeekCount = $("#bnWeek");
-    if (bnWeekCount) bnWeekCount.textContent = weeks.length;
+    var archiveCount = $("#archiveCount");
+    if (archiveCount) archiveCount.textContent = weeks.length;
+    var bnArchiveCount = $("#bnArchive");
+    if (bnArchiveCount) bnArchiveCount.textContent = weeks.length;
     if (!weeks.length) {
       $("#weeklyKpi").innerHTML = "";
       $("#weekList").innerHTML = '<div class="empty"><p>还没有周报数据，先运行一次采集脚本。</p></div>';
@@ -5102,16 +5426,15 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
 
   /* ---------------- 交互 ---------------- */
   function applyView(updateHash) {
-    document.body.classList.toggle("view-weekly", state.view === "weekly");
     document.body.classList.toggle("view-catalog", state.view === "catalog");
     document.body.classList.toggle("view-entity", state.view === "entity");
     document.body.classList.toggle("view-board", state.view === "board");
     $("#feedView").hidden = state.view !== "feed";
-    $("#weeklyView").hidden = state.view !== "weekly";
     $("#catalogView").hidden = state.view !== "catalog";
     $("#entityView").hidden = state.view !== "entity";
     $("#boardView").hidden = state.view !== "board";
     if (state.view === "board") renderBoard();
+    if (state.view !== "catalog") closeCatalogDetail();
     if (state.view !== "feed") setFiltersOpen(false);
     $$(".tab").forEach(function (tab) {
       var isCurrent = tab.getAttribute("data-view") === state.view;
@@ -5126,17 +5449,18 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
       else button.removeAttribute("aria-current");
     });
     var bnFeed = $("#bnFeed");
-    var bnWeek = $("#bnWeek");
     var bnCatalog = $("#bnCatalog");
     if (bnFeed) bnFeed.textContent = $("#feedCount").textContent;
-    if (bnWeek) bnWeek.textContent = $("#weekCount").textContent;
     if (bnCatalog) bnCatalog.textContent = $("#catalogCount").textContent;
+    var bnArchive = $("#bnArchive");
+    if (bnArchive) bnArchive.textContent = $("#archiveCount") ? $("#archiveCount").textContent : weeks.length;
     var dataPop = $("#dataPop");
     if (dataPop && !dataPop.hidden) dataPop.hidden = true;
     var dataBtn = $("#dataBtn");
     if (dataBtn) dataBtn.setAttribute("aria-expanded", "false");
     if (updateHash) {
       var hash = "#" + state.view;
+      if (state.view === "board" && boardState.pane === "weekly") hash = "#weekly";
       if (state.view === "entity" && entityRef) {
         hash = "#entity/" + entityRef.kind + "/" + encodeURIComponent(entityRef.id);
       }
@@ -5795,7 +6119,7 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
       }
     });
 
-    $("#weeklyView").addEventListener("click", function (event) {
+    $("#boardWeekly").addEventListener("click", function (event) {
       var button = event.target.closest('[data-act="export-week"]');
       if (!button) return;
       var card = button.closest(".week-card");
@@ -5820,14 +6144,73 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     $("#drCopy").addEventListener("click", copyDrawerMarkdown);
 
     $("#catalogGrid").addEventListener("click", function (event) {
-      var card = event.target.closest("[data-cat-kind]");
-      if (!card) return;
-      if (compareMode && catState.view === "models") {
-        toggleCompare(card.getAttribute("data-cat-id"));
+      var sort = event.target.closest("[data-cat-sort]");
+      if (sort) {
+        var key = sort.getAttribute("data-cat-sort");
+        if (catState.sort === key) catState.dir = catState.dir === "asc" ? "desc" : "asc";
+        else {
+          catState.sort = key;
+          catState.dir = ["name", "org", "type"].indexOf(key) !== -1 ? "asc" : "desc";
+        }
+        renderCatalog();
         return;
       }
-      openEntity(card.getAttribute("data-cat-kind"), card.getAttribute("data-cat-id"));
+      var compare = event.target.closest("[data-compare-id]");
+      if (compare) {
+        event.preventDefault();
+        if (!compareMode) compareMode = true;
+        toggleCompare(compare.getAttribute("data-compare-id"));
+        return;
+      }
+      var row = event.target.closest("[data-cat-kind]");
+      if (!row) return;
+      selectCatalogEntry(row.getAttribute("data-cat-kind"), row.getAttribute("data-cat-id"));
     });
+
+    $("#catalogGrid").addEventListener("keydown", function (event) {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      if (event.target.closest("button")) return;
+      var row = event.target.closest(".cat-row");
+      if (!row) return;
+      event.preventDefault();
+      selectCatalogEntry(row.getAttribute("data-cat-kind"), row.getAttribute("data-cat-id"));
+    });
+
+    $("#hwSpecLib").addEventListener("click", function (event) {
+      var row = event.target.closest("[data-cat-kind]");
+      if (!row) return;
+      selectCatalogEntry(row.getAttribute("data-cat-kind"), row.getAttribute("data-cat-id"));
+    });
+
+    $("#catalogDetail").addEventListener("click", function (event) {
+      if (event.target.closest("[data-detail-close]")) {
+        closeCatalogDetail();
+        return;
+      }
+      var news = event.target.closest("[data-news-id]");
+      if (news) {
+        openDrawer(news.getAttribute("data-news-id"));
+        return;
+      }
+      var open = event.target.closest("[data-detail-open]");
+      if (open) {
+        var entry = findEntity(catState.view, catState.selectedId);
+        if (!entry) return;
+        closeCatalogDetail();
+        openEntity(catState.view, entry.id);
+        return;
+      }
+      if (event.target.closest("[data-detail-compare]")) {
+        if (!compareMode) compareMode = true;
+        toggleCompare(catState.selectedId);
+        return;
+      }
+      if (event.target.closest("[data-detail-follow]")) {
+        toggleFollow(catState.view, catState.selectedId);
+      }
+    });
+
+    $("#catDetailBackdrop").addEventListener("click", closeCatalogDetail);
 
     $("#entityView").addEventListener("click", function (event) {
       var follow = event.target.closest("[data-follow-kind]");
@@ -5898,6 +6281,10 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     $$(".cat-seg").forEach(function (segment) {
       segment.addEventListener("click", function () {
         catState.view = segment.getAttribute("data-cat-view");
+        catState.selectedId = "";
+        catState.sort = catState.view === "models" ? "news" : "name";
+        catState.dir = catState.view === "models" ? "desc" : "asc";
+        closeCatalogDetail();
         if (catState.view !== "models") compareMode = false;
         $$(".cat-seg").forEach(function (node) {
           node.classList.toggle("active", node === segment);
@@ -5948,11 +6335,19 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     });
 
     $("#exportBtn").addEventListener("click", function () {
-      if (state.view === "weekly") {
-        if (weeks.length) exportWeek(weeks[0].key);
-      } else {
-        exportFeed();
+      if (state.view === "catalog") {
+        toast("资料库请用顶栏「34/34」弹层里的「导出数据 JSON」");
+        return;
       }
+      if (state.view === "board") {
+        if (boardState.pane === "weekly") {
+          if (weeks.length) exportWeek(weeks[0].key);
+        } else {
+          toast("归档页请切到「周总结」再导出");
+        }
+        return;
+      }
+      exportFeed();
     });
 
     $("#jsonBtn").addEventListener("click", function () {
@@ -6031,6 +6426,7 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
         if (!$("#catalogModal").hidden) closeCatalog();
         if (!$("#settingsModal").hidden) closeSettings();
         if ($("#dataPop") && !$("#dataPop").hidden) setDataOpen(false);
+        if (document.body.classList.contains("cat-detail-open")) closeCatalogDetail();
         setFiltersOpen(false);
         return;
       }
@@ -6133,12 +6529,14 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
     var sheetTheme = $("#sheetThemeBtn");
     if (sheetTheme) sheetTheme.textContent = theme === "dark" ? "日间模式" : "夜间模式";
     var initialHash = location.hash || "";
-    if (initialHash === "#weekly") {
-      state.view = "weekly";
+    if (initialHash === "#weekly" || initialHash === "#archive") {
+      state.view = "board";
+      boardState.pane = "weekly";
     } else if (initialHash === "#catalog") {
       state.view = "catalog";
     } else if (initialHash === "#board") {
       state.view = "board";
+      boardState.pane = "calendar";
     } else {
       var entityMatch = initialHash.match(/^#entity\/(models|hardware)\/(.+)$/);
       if (entityMatch) {

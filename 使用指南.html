@@ -66,7 +66,7 @@
   <div class="hero">
     <h2>解压，双击，开始阅读</h2>
     <div class="lead">
-      <p>本地 AI 资讯聚合页：模型 / 硬件（GPU · NPU · PPU）/ 技术 / 实践 / 框架，含资料库、看板与周总结。</p>
+      <p>本地 AI 资讯聚合页：模型 / 硬件（GPU · NPU · PPU）/ 技术 / 实践 / 框架，含资料库与归档（周总结 / 日历 / 简报 / 事件 / 基准 / 实践）。</p>
       <span class="tag">Windows · 离线可读</span>
     </div>
   </div>
@@ -82,12 +82,12 @@
     <tr><th>需求</th><th>怎么做</th></tr>
     <tr><td class="want">只看资讯，不折腾环境</td><td class="do">双击 <code>index.html</code> 或 <code>打开页面.bat</code>；数据停留在打包日期</td></tr>
     <tr><td class="want">看 GPU / NPU / PPU 动态</td><td class="do">点顶栏「筛选」→ 硬件，或搜索 GPU / NPU / PPU / HBM / 昇腾 / 真武</td></tr>
-    <tr><td class="want">查模型价格 / 上下文</td><td class="do">顶部「资料库」→ 模型；点卡片进实体页，可关注</td></tr>
-    <tr><td class="want">对比几个模型</td><td class="do">资料库点「对比」，选 2–4 个，再点「查看对比」</td></tr>
-    <tr><td class="want">看发布 / 传闻日历</td><td class="do">顶部「看板」→ 日历；圆点区分模型/硬件/发布/传闻</td></tr>
-    <tr><td class="want">发一份今日简报</td><td class="do">看板 → 简报，选模型/硬件/工程，导出 Markdown</td></tr>
-    <tr><td class="want">看同一事件的多方报道</td><td class="do">看板 → 事件，展开一组看不同来源</td></tr>
-    <tr><td class="want">看模型用量榜</td><td class="do">看板 → 基准，OpenRouter 周用量与环比</td></tr>
+    <tr><td class="want">查模型价格 / 上下文</td><td class="do">顶部「资料库」→ 模型；点行看右侧详情，可打开完整页、关注</td></tr>
+    <tr><td class="want">对比几个模型</td><td class="do">资料库表格点「+」选 2–4 个，再点「查看对比」</td></tr>
+    <tr><td class="want">看发布 / 传闻日历</td><td class="do">顶部「归档」→ 日历；圆点区分模型/硬件/发布/传闻</td></tr>
+    <tr><td class="want">发一份今日简报</td><td class="do">归档 → 简报，选模型/硬件/工程，导出 Markdown</td></tr>
+    <tr><td class="want">看同一事件的多方报道</td><td class="do">归档 → 事件，展开一组看不同来源</td></tr>
+    <tr><td class="want">看模型用量榜</td><td class="do">归档 → 基准，OpenRouter 周用量与环比</td></tr>
     <tr><td class="want">只看某类来源</td><td class="do">筛选抽屉 →「来源包」勾选模型/硬件/专家/媒体等，可组合</td></tr>
     <tr><td class="want">更新到今天</td><td class="do">双击 <code>更新资讯.bat</code>；失败会保留上次快照</td></tr>
   </table>
@@ -95,11 +95,11 @@
   <h3>六个区域 <span class="en">WHAT YOU SEE</span></h3>
   <div class="grid2">
     <div class="card"><b><i></i>资讯流</b><p>首页头版（头条 + 60 秒速览 + 次要头条 + 快讯 + 事件线）；按天分组；顶栏「筛选」抽屉里按分类/时间/来源筛选。</p></div>
-    <div class="card h"><b><i></i>资料库</b><p>30+ 个模型卡（上下文、价格、上线日期、测评与反馈）+ 16 个硬件卡（显存、带宽、功耗、价格）；硬件按 GPU/NPU/PPU 分组，含本月事件。</p></div>
-    <div class="card p"><b><i></i>看板 · 日历 / 事件 / 基准</b><p>按月看发布与传闻；多源事件聚合；OpenRouter 周用量榜（token、份额、环比），标注数据日期。</p></div>
-    <div class="card g"><b><i></i>看板 · 简报 / 实践</b><p>模型/硬件/工程三版每日 5 条 + 今日必读，可导出；专家实践流按实测/教程/访谈/代码/播客筛选。</p></div>
+    <div class="card h"><b><i></i>资料库</b><p>可排序表格：模型 / 厂商 / 上下文 / 价格 / 测评 / 资讯；点行看右侧详情；硬件按 GPU/NPU/PPU 分组，0 资讯收进规格库。</p></div>
+    <div class="card p"><b><i></i>归档 · 日历 / 事件 / 基准</b><p>按月看发布与传闻；多源事件聚合；OpenRouter 周用量榜（token、份额、环比），标注数据日期。</p></div>
+    <div class="card g"><b><i></i>归档 · 简报 / 实践</b><p>模型/硬件/工程三版每日 5 条 + 今日必读，可导出；专家实践流按实测/教程/访谈/代码/播客筛选。</p></div>
     <div class="card"><b><i></i>昨日推荐 / 解读</b><p>每天 4 条推荐，理由来自多家媒体或 HN 讨论；点「解读」看摘要、影响判断、社区讨论与多方报道，可复制 Markdown。</p></div>
-    <div class="card"><b><i></i>周总结 / 我的视图</b><p>按 ISO 周汇总五类内容、趋势与观察，导出 Markdown；筛选抽屉里可保存「分类+来源+关键词+关注+来源包」快捷视图。</p></div>
+    <div class="card"><b><i></i>归档 · 周总结 / 我的视图</b><p>按 ISO 周汇总五类内容、趋势与观察，导出 Markdown；筛选抽屉里可保存「分类+来源+关键词+关注+来源包」快捷视图。</p></div>
   </div>
 
   <div class="split">

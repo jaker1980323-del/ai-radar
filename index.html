@@ -2715,6 +2715,19 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
     if (!item) return null;
     return (item.eventId && eventById.get(item.eventId)) || eventByItem.get(item.id) || null;
   }
+  function uniqueEventCount(list) {
+    var seen = {};
+    var count = 0;
+    (list || []).forEach(function (item) {
+      var event = eventFor(item);
+      if (event && event.count > 1) {
+        if (seen[event.id]) return;
+        seen[event.id] = 1;
+      }
+      count += 1;
+    });
+    return count;
+  }
   function openEventInArchive(eventId) {
     if (!eventId) return;
     state.view = "board";
@@ -5189,7 +5202,9 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
     var showDigest = state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
       !state.unread && !state.star && !state.follow && state.packs.length === 0;
     var showFront = showDigest && state.sort === "time" && state.briefTab === "today" && frontList.length >= 5;
-    $("#feedScope").textContent = (showDigest ? "全部 " : "当前筛选 ") + list.length + " 条";
+    var uniqueCount = uniqueEventCount(list);
+    $("#feedScope").textContent = (showDigest ? "全部 " : "当前筛选 ") + list.length + " 条" +
+      (uniqueCount < list.length ? " · 合并为 " + uniqueCount + " 个事件" : "");
     var readAllBtn = $("#readAllBtn");
     var unreadInList = list.filter(function (item) { return !readSet.has(item.id); }).length;
     readAllBtn.disabled = !unreadInList;

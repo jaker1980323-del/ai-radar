@@ -1,0 +1,16 @@
+﻿<!doctype html><meta charset="utf-8">
+<body style="margin:0;overflow:hidden">
+<iframe id="f" src="index.html" width="390" height="844" style="border:0;display:block"></iframe>
+<script>
+  var f = document.getElementById('f');
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      var d = f.contentDocument;
+      var t = d.querySelector('.hero-title .title');
+      var range=d.createRange(); range.selectNodeContents(t);
+      var rects=Array.from(range.getClientRects()).map(function(r){return Math.round(r.left)+','+Math.round(r.top)+' '+Math.round(r.width)+'x'+Math.round(r.height);});
+      document.title = 'rects='+rects.join('|')+'|tw='+t.getBoundingClientRect().width;
+    }, 800);
+  });
+</script>
+</body>

@@ -1,0 +1,19 @@
+﻿<!doctype html><meta charset="utf-8">
+<body style="margin:0;overflow:hidden">
+<iframe id="f" src="index.html" width="1440" height="1000" style="border:0;display:block"></iframe>
+<script>
+  var f = document.getElementById('f');
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      var d = f.contentDocument, w = f.defaultView;
+      d.documentElement.setAttribute('data-theme','dark');
+      setTimeout(function () {
+        var e = d.querySelector('.hero-title .title');
+        var cs = w.getComputedStyle(e);
+        var b = w.getComputedStyle(d.body);
+        document.title = 'root='+w.getComputedStyle(d.documentElement).getPropertyValue('--text')+'|body='+b.color+'|title='+cs.color+'|bg='+b.backgroundColor;
+      }, 500);
+    }, 600);
+  });
+</script>
+</body>

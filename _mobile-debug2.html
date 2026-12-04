@@ -1,0 +1,14 @@
+﻿<!doctype html><meta charset="utf-8">
+<body style="margin:0;overflow:hidden">
+<iframe id="f" src="index.html" width="390" height="844" style="border:0;display:block"></iframe>
+<script>
+  var f = document.getElementById('f');
+  f.addEventListener('load', function () {
+    setTimeout(function () {
+      var d = f.contentDocument;
+      var btns = d.querySelectorAll('.bottom-nav button');
+      document.title = Array.from(btns).map(function(b){var r=b.getBoundingClientRect();return b.textContent.trim()+':'+Math.round(r.left)+'-'+Math.round(r.right);}).join('|');
+    }, 800);
+  });
+</script>
+</body>

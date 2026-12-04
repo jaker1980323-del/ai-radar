@@ -39,6 +39,7 @@ TZ = timezone(timedelta(hours=8))
 ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_JS = os.path.join(ROOT, "data.js")
 DATA_JSON = os.path.join(ROOT, "data.json")
+EDITORIAL_PATH = os.path.join(ROOT, "catalog", "lead-overrides.json")
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -2817,6 +2818,20 @@ def llm_polish_week(summary: dict, items: list[dict], config: dict) -> None:
 # ---------------------------------------------------------------------------
 
 
+def load_editorial() -> dict:
+    """读取人工头条覆盖：{"YYYY-MM-DD": {"lead": "item-id", "why": "一句话"}}。"""
+    if not os.path.isfile(EDITORIAL_PATH):
+        return {}
+    try:
+        with open(EDITORIAL_PATH, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return {str(key): value for key, value in data.items() if isinstance(value, dict)}
+
+
 def load_previous() -> dict | None:
     for path in (DATA_JSON, DATA_JS):
         if not os.path.exists(path):
@@ -3196,6 +3211,7 @@ def main() -> int:
     catalog = {"generatedAt": None, "models": [], "hardware": []}
     events = []
     stories = []
+    editorial = load_editorial()
     benchmarks = {}
     if not args.dry_run:
         fallback_models = ((previous_snapshot or {}).get("catalog") or {}).get("models") or []
@@ -3219,6 +3235,7 @@ def main() -> int:
         "catalog": catalog,
         "events": events,
         "stories": stories,
+        "editorial": editorial,
         "benchmarks": benchmarks,
         "packs": config.get("packs") or [],
         "health": health,

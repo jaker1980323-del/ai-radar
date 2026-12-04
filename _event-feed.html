@@ -4,7 +4,12 @@
 <script>
   var f = document.getElementById('f');
   f.addEventListener('load', function () {
-    setTimeout(function () { f.contentDocument.getElementById('mobileFilterBtn').click(); }, 600);
+    setTimeout(function () {
+      var d = f.contentDocument;
+      var q = d.getElementById('search');
+      q.value = 'MiniMax M4';
+      q.dispatchEvent(new Event('input', {bubbles:true}));
+    }, 700);
   });
 </script>
 </body>

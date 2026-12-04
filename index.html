@@ -2141,7 +2141,8 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
 .stream-cat.model{color:var(--model)} .stream-cat.hardware{color:var(--hardware)}
 .stream-cat.tech{color:var(--tech)} .stream-cat.practice{color:var(--practice)}
 .stream-cat.framework{color:var(--framework)}
-.stream-main{min-width:0;display:block}
+.stream-main{min-width:0;display:flex;align-items:baseline;gap:6px}
+.stream-title{flex:1;min-width:0}
 .stream-title{
   display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
   font-size:13px;line-height:1.5;color:var(--text);
@@ -2149,6 +2150,25 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
 .stream-title:hover{color:var(--accent)}
 .stream-card .also{margin-left:6px;font-size:9.5px;color:var(--accent);white-space:nowrap}
 .stream-src{font-size:10px;color:var(--dim-text);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.event-chip{
+  padding:1px 5px;border:1px solid rgba(163,58,43,.28);border-radius:2px;
+  color:var(--accent);font-size:9.5px;line-height:1.5;white-space:nowrap;
+}
+.event-chip:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
+.stream-event{
+  margin-left:6px;padding:0 4px;border:1px solid rgba(163,58,43,.28);
+  border-radius:2px;color:var(--accent);font:9px var(--font-mono);vertical-align:1px;
+}
+.stream-event:hover{border-color:var(--accent)}
+.story-bulk{margin-top:16px;border-top:1px solid var(--text);padding-top:10px}
+.story-bulk > summary{
+  cursor:pointer;list-style:none;padding:6px 0;font-size:10.5px;
+  letter-spacing:.06em;color:var(--dim-text);
+}
+.story-bulk > summary::-webkit-details-marker{display:none}
+.story-bulk > summary::before{content:"+ ";color:var(--accent)}
+.story-bulk[open] > summary::before{content:"− "}
+.story-bulk > summary:hover{color:var(--text)}
 .stream-open{font-size:10px;color:var(--dim-text);border-bottom:1px solid var(--line);padding-bottom:1px}
 .stream-open:hover{color:var(--accent);border-color:var(--accent)}
 .stream-more{display:flex;justify-content:center;padding:12px 0 0}
@@ -2668,6 +2688,47 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   if (!Array.isArray(catalog.models)) catalog.models = [];
   if (!Array.isArray(catalog.hardware)) catalog.hardware = [];
   var storyData = Array.isArray(DATA.stories) ? DATA.stories : [];
+  var eventData = Array.isArray(DATA.events) ? DATA.events : [];
+  var eventById = new Map();
+  var eventByItem = new Map();
+  if (!eventData.length && storyData.length) {
+    eventData = storyData.map(function (story) {
+      return {
+        id: story.id,
+        title: story.title,
+        category: story.category,
+        kind: story.kind,
+        count: (story.items || []).length || story.count || 0,
+        sourceCount: story.count || 0,
+        sources: story.sources || [],
+        first: story.first,
+        last: story.last,
+        itemIds: (story.items || []).map(function (item) { return item.id; })
+      };
+    });
+  }
+  eventData.forEach(function (event) {
+    eventById.set(event.id, event);
+    (event.itemIds || []).forEach(function (id) { eventByItem.set(id, event); });
+  });
+  function eventFor(item) {
+    if (!item) return null;
+    return (item.eventId && eventById.get(item.eventId)) || eventByItem.get(item.id) || null;
+  }
+  function openEventInArchive(eventId) {
+    if (!eventId) return;
+    state.view = "board";
+    boardState.pane = "stories";
+    applyView(true);
+    setTimeout(function () {
+      var target = document.querySelector('#boardStories [data-event-id="' + eventId.replace(/"/g, "") + '"]');
+      if (!target) return;
+      var bulk = target.closest(".story-bulk");
+      if (bulk) bulk.open = true;
+      if (target.tagName === "DETAILS") target.open = true;
+      target.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, 80);
+  }
   var benchmarkData = (DATA.benchmarks && typeof DATA.benchmarks === "object") ? DATA.benchmarks : {};
   var packsData = Array.isArray(DATA.packs) ? DATA.packs : [];
   var boardState = { pane: "weekly", month: new Date(), selected: null, role: "model", practice: "all" };
@@ -2894,6 +2955,10 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
         (focus === "ascend" ? "昇腾" : "国产模型") + "</span>";
     }).join("");
     var officialChip = item.official ? '<span class="official-chip">官方</span>' : "";
+    var event = eventFor(item);
+    var eventChip = event && event.count > 1
+      ? '<button class="event-chip" type="button" data-act="event" data-event-id="' + esc(event.id) + '" title="同题聚合，共 ' + event.count + ' 条">事件 ' + event.count + "</button>"
+      : "";
 
     return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + (isNew ? " is-new" : "") + (lead ? " is-lead" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + esc(item.title + "，" + item.source) + '">' +
       '<div class="card-head">' +
@@ -2915,6 +2980,7 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
         '<button class="read-btn" data-act="read">' + (read ? "已读" : "标为已读") + "</button>" +
         insightBtn +
         heatChip +
+        eventChip +
         also +
         '<span class="tags">' + tags + "</span>" +
       "</div>" +
@@ -2955,17 +3021,25 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
     var picked = [];
     var seenSource = {};
     var seenCategory = {};
+    var seenEvent = {};
     sortedPool.forEach(function (item) {
       if (picked.length >= 4) return;
       if (exclude[item.id]) return;
+      var event = eventFor(item);
+      if (event && event.count > 1 && seenEvent[event.id]) return;
       if (seenSource[item.sourceId]) return;
       if ((seenCategory[item.category] || 0) >= 2) return;
       picked.push(item);
       seenSource[item.sourceId] = 1;
       seenCategory[item.category] = (seenCategory[item.category] || 0) + 1;
+      if (event && event.count > 1) seenEvent[event.id] = 1;
     });
     sortedPool.forEach(function (item) {
-      if (picked.length < 4 && picked.indexOf(item) === -1 && !exclude[item.id]) picked.push(item);
+      if (picked.length >= 4 || picked.indexOf(item) !== -1 || exclude[item.id]) return;
+      var event = eventFor(item);
+      if (event && event.count > 1 && seenEvent[event.id]) return;
+      picked.push(item);
+      if (event && event.count > 1) seenEvent[event.id] = 1;
     });
     return picked;
   }
@@ -4297,23 +4371,44 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
 
   function renderStories() {
     var el = $("#boardStories");
-    if (!storyData.length) {
-      el.innerHTML = '<div class="board-empty">还没有形成多源事件。等采集到同一事件的多家报道后会自动出现。</div>';
+    var list = eventData.length ? eventData : storyData.map(function (story) {
+      return {
+        id: story.id, title: story.title, count: (story.items || []).length || story.count || 0,
+        sourceCount: story.count || 0, first: story.first, last: story.last,
+        itemIds: (story.items || []).map(function (item) { return item.id; })
+      };
+    });
+    if (!list.length) {
+      el.innerHTML = '<div class="board-empty">还没有形成事件。等采集到可聚合的条目后会自动出现。</div>';
       return;
     }
-    el.innerHTML = '<p class="bench-note" style="margin:0 0 10px">按“实体 + 标题相似度 + 72 小时窗口”聚合，同一事件的多家报道、专家观点与社区讨论会并到一组。</p>' +
-      storyData.map(function (story) {
-        var meta = ["<b>" + story.count + "</b> 家报道"];
-        if (story.experts) meta.push("<b>" + story.experts + "</b> 位专家");
-        if (story.hn) meta.push("HN <b>" + story.hn + "</b>");
-        return '<details class="story"><summary><span class="story-hint">展开 ›</span><div class="story-title">' + esc(story.title) + "</div>" +
-          '<div class="story-meta">' + meta.join(" · ") + " · " + esc(story.first.slice(0, 10)) + "</div></summary>" +
-          '<div class="story-items">' + (story.items || []).map(function (item) {
-            return '<a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
-              '<span class="src">' + esc(item.source) + " · " + esc(item.publishedAt.slice(0, 10)) + "</span>" +
-              esc(item.title) + "</a>";
-          }).join("") + "</div></details>";
-      }).join("");
+    var multiList = list.filter(function (event) { return (event.sourceCount || 0) >= 2; });
+    var singleList = list.filter(function (event) { return (event.sourceCount || 0) < 2; });
+    var totalItems = list.reduce(function (sum, event) { return sum + (event.count || 0); }, 0);
+    function renderEvent(event) {
+      var eventItems = (event.itemIds || []).map(function (id) { return byId.get(id); }).filter(Boolean);
+      var meta = ["<b>" + (event.count || eventItems.length) + "</b> 条"];
+      if (event.sourceCount) meta.push("<b>" + event.sourceCount + "</b> 家来源");
+      var sources = (event.sources || []).slice(0, 3).join(" / ");
+      if (sources) meta.push(esc(sources));
+      return '<details class="story" data-event-id="' + esc(event.id) + '"><summary><span class="story-hint">展开 ›</span>' +
+        '<div class="story-title">' + esc(event.title) + "</div>" +
+        '<div class="story-meta">' + meta.join(" · ") + " · " + esc(String(event.first || event.last || "").slice(0, 10)) +
+        "</div></summary>" +
+        '<div class="story-items">' + eventItems.map(function (item) {
+          return '<a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+            '<span class="src">' + esc(item.source) + " · " + esc(String(item.publishedAt || "").slice(0, 10)) + "</span>" +
+            esc(item.title) + "</a>";
+        }).join("") + "</div></details>";
+    }
+    el.innerHTML = '<p class="bench-note" style="margin:0 0 12px">全量同题聚合：<b>' + list.length +
+      "</b> 个事件，覆盖 <b>" + totalItems + "</b> 条；其中多源 <b>" + multiList.length + "</b> 个、单源 <b>" +
+      singleList.length + "</b> 个。按实体、标题相似度与 72 小时窗口聚合，单源事件也保留。</p>" +
+      multiList.map(renderEvent).join("") +
+      (singleList.length
+        ? '<details class="story-bulk"' + (multiList.length ? "" : " open") + "><summary>单源事件 " +
+          singleList.length + " 个 · 展开</summary>" + singleList.map(renderEvent).join("") + "</details>"
+        : "");
   }
 
   function renderBenchmarks() {
@@ -4830,27 +4925,40 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
     var hero = sorted[0];
     var features = [];
     var used = {};
+    var usedEvents = {};
     var sources = {};
     var cats = {};
     if (!hero) return { hero: null, features: [], rest: [] };
     used[hero.id] = 1;
     sources[hero.sourceId] = 1;
     cats[hero.category] = 1;
+    var heroEvent = eventFor(hero);
+    if (heroEvent && heroEvent.count > 1) usedEvents[heroEvent.id] = 1;
     sorted.forEach(function (item) {
       if (features.length >= 3 || used[item.id]) return;
+      var event = eventFor(item);
+      if (event && event.count > 1 && usedEvents[event.id]) return;
       if (sources[item.sourceId]) return;
       if ((cats[item.category] || 0) >= 2) return;
       features.push(item);
       used[item.id] = 1;
       sources[item.sourceId] = 1;
       cats[item.category] = (cats[item.category] || 0) + 1;
+      if (event && event.count > 1) usedEvents[event.id] = 1;
     });
     sorted.forEach(function (item) {
       if (features.length >= 3 || used[item.id]) return;
+      var event = eventFor(item);
+      if (event && event.count > 1 && usedEvents[event.id]) return;
       features.push(item);
       used[item.id] = 1;
+      if (event && event.count > 1) usedEvents[event.id] = 1;
     });
-    var rest = list.filter(function (item) { return !used[item.id]; }).sort(function (a, b) {
+    var rest = list.filter(function (item) {
+      if (used[item.id]) return false;
+      var event = eventFor(item);
+      return !(event && event.count > 1 && usedEvents[event.id]);
+    }).sort(function (a, b) {
       return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
     });
     return { hero: hero, features: features, rest: rest };
@@ -4872,6 +4980,7 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
     var read = readSet.has(item.id);
     var star = starSet.has(item.id);
     var related = relatedCount(item);
+    var heroEvent = eventFor(item);
     var summary = item.summary || "暂无摘要，点击标题查看原文。";
     var isToday = frontDay === todayKey();
     var parts = heroTitleParts(item.title);
@@ -4885,6 +4994,7 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
       '<p class="hero-dek">' + highlight(shortSummary(summary, 110), state.q) + "</p>" +
       '<div class="hero-byline"><b>' + esc(item.source) + "</b><span>·</span><span>" +
         esc(relTime(item.publishedAt)) + " " + esc(timeOf(item.publishedAt)) + "</span>" +
+        (heroEvent && heroEvent.count > 1 ? "<span>·</span><span>事件 " + heroEvent.count + " 条</span>" : "") +
         (related ? "<span>·</span><span>" + related + " 家报道</span>" : "") + "</div>" +
       '<p class="hero-why"><b>为什么重要</b>' + esc(whyFor(item)) + "</p>" +
       '<div class="hero-actions">' +
@@ -4898,24 +5008,31 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   function frontFeatureHtml(item) {
     var cat = CATS[item.category] ? item.category : "tech";
     var related = relatedCount(item);
+    var event = eventFor(item);
+    var eventMeta = event && event.count > 1 ? "事件 " + event.count + " 条 · " : "";
     return '<article class="card feature-card" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + esc(item.title) + '，' + esc(item.source) + '">' +
       '<div class="feature-kicker"><span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
         esc(item.source) + " · " + esc(relTime(item.publishedAt)) + "</div>" +
       '<h3 class="feature-title"><a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
         highlight(item.title, state.q) + "</a></h3>" +
       '<p class="feature-dek">' + highlight(shortSummary(item.summary, 78), state.q) + "</p>" +
-      '<div class="feature-meta">' + (related ? related + " 家报道 · " : "") +
+      '<div class="feature-meta">' + eventMeta + (related ? related + " 家报道 · " : "") +
         '<button type="button" data-act="insight" class="stream-open">解读</button></div>' +
       "</article>";
   }
 
   function frontStreamHtml(item) {
     var cat = CATS[item.category] ? item.category : "tech";
+    var event = eventFor(item);
+    var eventChip = event && event.count > 1
+      ? '<button class="stream-event" type="button" data-act="event" data-event-id="' + esc(event.id) + '">' +
+        event.count + " 条</button>"
+      : "";
     return '<article class="card stream-card' + (readSet.has(item.id) ? " is-read" : "") + '" data-id="' + esc(item.id) + '">' +
       '<span class="stream-time">' + esc(timeOf(item.publishedAt)) + "</span>" +
       '<span class="stream-cat ' + cat + '">' + CATS[cat] + "</span>" +
       '<span class="stream-main"><a class="title stream-title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
-        highlight(item.title, state.q) + "</a></span>" +
+        highlight(item.title, state.q) + "</a>" + eventChip + "</span>" +
       '<span class="stream-src">' + esc(item.source) + "</span></article>";
   }
 
@@ -5023,7 +5140,15 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
         ? expandedDays.has(key)
         : (isToday || key === defaultKey || forceExpand || expandedDays.has(key));
       if (!expanded) anyCollapsed = true;
-      var orderedGroup = leadFirst(group);
+      var seenEvents = {};
+      var visibleGroup = group.filter(function (item) {
+        var event = eventFor(item);
+        if (!event || event.count <= 1) return true;
+        if (seenEvents[event.id]) return false;
+        seenEvents[event.id] = true;
+        return true;
+      });
+      var orderedGroup = leadFirst(visibleGroup);
       feedDayItems[key] = orderedGroup;
       var dayLead = orderedGroup[0];
       feedDayLeads[key] = dayLead ? dayLead.id : null;
@@ -5120,7 +5245,15 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
     if (state.sort === "score") {
       front.innerHTML = "";
       var scoreLead = leadFor(list);
-      wrap.innerHTML = '<div class="day-cards">' + list.map(function (item) { return cardHtml(item, scoreLead && item.id === scoreLead.id); }).join("") + "</div>";
+      var seenScoreEvents = {};
+      var scoreList = list.filter(function (item) {
+        var event = eventFor(item);
+        if (!event || event.count <= 1) return true;
+        if (seenScoreEvents[event.id]) return false;
+        seenScoreEvents[event.id] = true;
+        return true;
+      });
+      wrap.innerHTML = '<div class="day-cards">' + scoreList.map(function (item) { return cardHtml(item, scoreLead && item.id === scoreLead.id); }).join("") + "</div>";
       return;
     }
 
@@ -6086,6 +6219,11 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
       if (action) {
         var act = action.getAttribute("data-act");
         if (act === "reset") { resetFilters(); return; }
+        if (act === "event") {
+          event.preventDefault();
+          openEventInArchive(action.getAttribute("data-event-id"));
+          return;
+        }
         if (act === "insight") {
           event.preventDefault();
           var hostCard = action.closest(".card");

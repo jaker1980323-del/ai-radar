@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T09:42:36+08:00",
+  "generatedAt": "2026-12-04T11:09:49+08:00",
   "items": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -23,6 +23,12 @@
       ],
       "news": [
         {
+          "id": "24dcb9e9ca6d",
+          "title": "刚刚，DeepSeek改写规则！不是所有模型都能开源",
+          "source": "芯东西",
+          "url": "https://zhidx.com/p/617144.html"
+        },
+        {
           "id": "8310591a018f",
           "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
           "source": "DeepSeek 公众号",
@@ -39,15 +45,9 @@
           "title": "DeepSeek 发布全家桶应用 API",
           "source": "DeepSeek 公众号",
           "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485910&idx=1&sn=529f50ba3b37e39319dad1faf7a122cf"
-        },
-        {
-          "id": "f352fcff9dbd",
-          "title": "DeepSeek 开源推理框架：走向真正普惠的未来",
-          "source": "DeepSeek 公众号",
-          "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485884&idx=1&sn=d457981abe7db1f1b5d600fc109dc836"
         }
       ],
-      "newsCount": 13,
+      "newsCount": 14,
       "review": {
         "id": "deepseek/deepseek-v4.1-flash",
         "name": "DeepSeek V4.1 Flash",
@@ -1457,6 +1457,129 @@
           "https://www.cnet.com/tech/openais-gpt-6-2-sol-backlash-early-testers/"
         ]
       }
+    },
+    {
+      "id": "google/gemini-4-hydrogen",
+      "name": "Gemini 4 Hydrogen",
+      "org": "Google",
+      "context": 1048576,
+      "inputPrice": 1.5,
+      "outputPrice": 7.5,
+      "cachedPrice": 0.075,
+      "created": "2026-11-13",
+      "news": [
+        {
+          "id": "5c1649979d19",
+          "title": "Google Search gets a major upgrade with Gemini 4 Hydrogen",
+          "source": "Google AI",
+          "url": "https://blog.google/products-and-platforms/products/search/gemini-4-hydrogen-search-upgrade/"
+        }
+      ],
+      "newsCount": 1,
+      "review": {
+        "id": "google/gemini-4-hydrogen",
+        "name": "Gemini 4 Hydrogen",
+        "aliases": [
+          "~google/gemini-hydrogen-latest"
+        ],
+        "overall": 80.6,
+        "rank": 21,
+        "of": 333,
+        "asOf": "2026-11-30",
+        "verdict": "中等思考档的性价比型号：综合 80.6，Agent 任务 62 分，价格 $1.5 / $7.5。",
+        "summary": "数学和知识项很高，但综合分低于 Neon / Carbon；更适合成本敏感的大批量任务。",
+        "pros": [
+          "$1.5 / $7.5 每百万 tokens",
+          "GPQA 99.69%、ARC-AGI 98.5%",
+          "1M 上下文"
+        ],
+        "cons": [
+          "综合 80.6，低于 Neon 93.9 / Carbon 88.2",
+          "Agent 任务排名 #39",
+          "公开实测反馈少"
+        ],
+        "benchmarks": [
+          {
+            "name": "OTIS Mock AIME 2024-2025",
+            "value": "100.00%",
+            "category": "math",
+            "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "GPQA diamond",
+            "value": "99.69%",
+            "category": "knowledge",
+            "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Dtbench",
+            "value": "98.67%",
+            "category": "general",
+            "source": "https://benchgecko.ai/benchmark/dtbench",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "ARC-AGI",
+            "value": "98.50%",
+            "category": "reasoning",
+            "source": "https://benchgecko.ai/benchmark/arc-agi",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "FrontierMath-Tiers-1-3-v2-Private",
+            "value": "92.71%",
+            "category": "math",
+            "source": "https://benchgecko.ai/benchmark/frontiermath-tiers-1-3-v2-private",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "ARC-AGI-2",
+            "value": "92.50%",
+            "category": "reasoning",
+            "source": "https://benchgecko.ai/benchmark/arc-agi-2",
+            "date": "2026-11-30"
+          },
+          {
+            "name": "Agent 任务",
+            "value": "62.0（#39）",
+            "category": "外部",
+            "source": "https://benchmarks.chatbench.org/models/google-gemini-4-hydrogen-medium",
+            "date": "2026-11-27"
+          }
+        ],
+        "feedback": [
+          {
+            "source": "ChatBench",
+            "text": "从 AA 公开榜同步；Agent 任务 62 分、排名第 39。",
+            "url": "https://benchmarks.chatbench.org/models/google-gemini-4-hydrogen-medium"
+          }
+        ],
+        "sources": [
+          "https://benchgecko.ai/model/gemini-4-hydrogen",
+          "https://benchmarks.chatbench.org/models/google-gemini-4-hydrogen-medium"
+        ]
+      }
+    },
+    {
+      "id": "google/gemini-omni-1.2-flash",
+      "name": "Gemini Omni 1.2 Flash",
+      "org": "Google",
+      "context": 131072,
+      "inputPrice": 1.5,
+      "outputPrice": 9.0,
+      "cachedPrice": 0.0,
+      "created": "2026-11-06",
+      "news": [
+        {
+          "id": "78f2db16a022",
+          "title": "Gemini Omni 1.2 Flash: Fast and cost-effective with longer clips",
+          "source": "Google AI",
+          "url": "https://blog.google/innovation-and-ai/technology/developers-tools/introducing-gemini-omni-1-2-flash/"
+        }
+      ],
+      "newsCount": 1
     },
     {
       "id": "minimax/minimax-m3.1-flash",

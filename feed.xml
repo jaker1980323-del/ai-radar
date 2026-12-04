@@ -5,20 +5,153 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Fri, 04 Dec 2026 09:41:45 +0800</lastBuildDate>
+<lastBuildDate>Fri, 04 Dec 2026 11:08:27 +0800</lastBuildDate>
+<item>
+<title>Claude Code 被曝其“不再询问”功能会泄露密钥</title>
+<link>https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/OequZ00OwqBQwNlcaJgz?utm_source=rss&amp;utm_medium=article</guid>
+<description>智能体安全厂商 Apiiro 发现，Claude Code 会将密钥存至开发者本地文件以实现“不再询问”功能，导致密钥泄露至公共代码仓库。</description>
+<pubDate>Fri, 04 Dec 2026 11:08:27 +0800</pubDate>
+</item>
 <item>
 <title>早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术</title>
 <link>https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG?utm_source=rss&amp;utm_medium=article</guid>
 <description>聚焦亚马逊云科技 re:Invent 2026 Technical Innovations Keynote，直击芯片量化、数据中心建设、云存储与 Agent 安全等底层技术新突破，解读 AI 时代工程创新的新趋势，感受中国品牌的国际化风采与全球开发者的创新热情。</description>
-<pubDate>Fri, 04 Dec 2026 09:41:45 +0800</pubDate>
+<pubDate>Fri, 04 Dec 2026 11:08:27 +0800</pubDate>
 </item>
 <item>
-<title>ChatGPT 调整外部链接打开方式引发乌龙，Statcounter AI 机器人市场流量流量统计出现大幅偏差</title>
+<title>SK Hynix leans more on affiliates for chip materials</title>
+<link>https://www.digitimes.com/news/a20261203VL232/sk-hynix-materials-sk-group-production-supplier.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261203VL232/sk-hynix-materials-sk-group-production-supplier.html</guid>
+<description>SK Hynix is expanding its purchases of semiconductor materials from SK Group affiliates, raising concerns among existing suppliers over future orders. Meanwhile, holding company SK Inc.…</description>
+<pubDate>Fri, 04 Dec 2026 10:55:00 +0800</pubDate>
+</item>
+<item>
+<title>Singapore data center operator DayOne said to cut ties with Megaspeed after US blacklisting</title>
+<link>https://www.digitimes.com/news/a20261204VL204/nvidia-investigation-asia-data-center-entity-list.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204VL204/nvidia-investigation-asia-data-center-entity-list.html</guid>
+<description>The fallout from the US investigation into Nvidia chip diversion is reaching Southeast Asia&#x27;s data center landlords. Singapore-based DayOne Data Centers told lenders last week it is cutting ties with Speedmatrix,…</description>
+<pubDate>Fri, 04 Dec 2026 10:50:00 +0800</pubDate>
+</item>
+<item>
+<title>阿里巴巴向全球科学家开放科研大模型服务</title>
+<link>https://36kr.com/newsflashes/4097320081785857?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4097320081785857?f=rss</guid>
+<description>36氪获悉，阿里巴巴12月4日宣布，开放其研发的“百慕大”科研大模型系统，为全球科学家提供服务，推动跨学科知识融合，加速科学发现与创新进程。</description>
+<pubDate>Fri, 04 Dec 2026 10:49:31 +0800</pubDate>
+</item>
+<item>
+<title>Commentary: Can Meta&#x27;s Muse Charm escape the fate of the Rabbit R1 and Humane AI Pin?</title>
+<link>https://www.digitimes.com/news/a20261204VL214/meta-hardware-ai-pin-apps.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204VL214/meta-hardware-ai-pin-apps.html</guid>
+<description>Meta expanded its AI hardware portfolio this week with the unveiling of the Muse Charm, a pocket-sized companion device built around its personal AI agent.…</description>
+<pubDate>Fri, 04 Dec 2026 10:45:00 +0800</pubDate>
+</item>
+<item>
+<title>央视谈 AI 破解“抗量子密码”：现行密码系统仍然安全，公众不必因为这一理论发现而恐慌</title>
+<link>https://www.ithome.com/1/036/812.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/036/812.htm</guid>
+<description>IT之家 12 月 4 日消息，据央视新闻今日报道，近期，人工智能对密码安全的影响引发全球科技界广泛关注。一家美国人工智能公司公布了一组密码学研究论文，称团队通过一个尚未公开的模型发现了一个全新的算法， 有可能破解部分“抗量子密码” 。 在大规模量子计算到来之前，全球很多国家已经未雨绸缪，开始提前研发能够抵御量子计算攻击的新一代公钥密码，也就是“抗量子密码”。 2024 年，美国正式发布了首批“抗量子密码”标准。…</description>
+<pubDate>Fri, 04 Dec 2026 10:38:42 +0800</pubDate>
+</item>
+<item>
+<title>白宫超级智能工作组与六家企业会面，要求年底前落实 AI 模型安全监督机制</title>
+<link>https://www.ithome.com/1/036/811.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/036/811.htm</guid>
+<description>IT之家 12 月 4 日消息，当地时间 12 月 3 日，美国政府“超级智能工作组”主席、副主席及多家 AI 公司高管同意，为政府与前沿 AI 实验室达成的非约束性协议中的四项核心目标 设定正式期限 。其中，聘请外部安全审计人员的截止时间定在本月底。 白宫 AI 承诺书的签署方包括 SpaceX、谷歌、Meta、英伟达、OpenAI 和 Anthropic 。…</description>
+<pubDate>Fri, 04 Dec 2026 10:37:46 +0800</pubDate>
+</item>
+<item>
+<title>Indonesia claims US$200 billion rare earth find but gives few details</title>
+<link>https://www.digitimes.com/news/a20261204VL206/government-copper-2025.html?chid=10</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204VL206/government-copper-2025.html?chid=10</guid>
+<description>Indonesian President Prabowo Subianto said on December 3 that the country has discovered new rare earth deposits worth more than US$200 billion,…</description>
+<pubDate>Fri, 04 Dec 2026 10:34:17 +0800</pubDate>
+</item>
+<item>
+<title>微软推出智能终端 0.3.3301.0 版本：支持 OSC 7501 开放标准、改进 AI 智能体状态反馈机制</title>
+<link>https://www.ithome.com/1/036/802.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/036/802.htm</guid>
+<description>IT之家 12 月 4 日消息，微软现已发布 Intelligent Terminal 0.3.3301.0 版本更新，主要新增 OSC 7501 标准支持，改进 AI 智能体状态反馈机制，并修复窗口、标签页恢复等问题，同时优化侧边栏导航和显示效果。…</description>
+<pubDate>Fri, 04 Dec 2026 10:30:04 +0800</pubDate>
+</item>
+<item>
+<title>千问Qwen4-35B-A3B正式开源</title>
+<link>https://36kr.com/newsflashes/4097296783197189?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4097296783197189?f=rss</guid>
+<description>36氪获悉，千问大模型宣布正式开源Qwen4-35B-A3B。Qwen4-35B-A3B采用Qwen4新一代架构，原生多模态，支持百万上下文。</description>
+<pubDate>Fri, 04 Dec 2026 10:25:49 +0800</pubDate>
+</item>
+<item>
+<title>阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash</title>
+<link>https://www.ithome.com/1/036/777.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/036/777.htm</guid>
+<description>IT之家 12 月 4 日消息，阿里千问大模型今天（4 日）上午宣布正式开源 Qwen4-35B-A3B 。其采用 Qwen4 新一代架构，原生多模态，支持百万上下文。 新模型性能增强，推理速度更快，每次推理仅激活 3B，部分能力即可媲美千亿参数的 Qwen3.8-Flash，并在大多数评测中超过了海外同等参数规模的 Inkling2 Mini 和稠密模型 Qwen3.8-27B 等热门中小尺寸模型。…</description>
+<pubDate>Fri, 04 Dec 2026 10:22:49 +0800</pubDate>
+</item>
+<item>
+<title>Exclusive: Taiwan lens maker Calin wins CPO orders while rivals are still testing</title>
+<link>https://www.digitimes.com/news/a20261204PD206/calin-cpo-taiwan-lens-maker-optics.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204PD206/calin-cpo-taiwan-lens-maker-optics.html</guid>
+<description>Calin Technology has begun mass-producing V-grooves for co-packaged optics (CPO). Chairman Liu Chia-pin revealed the Taiwanese lens maker&#x27;s silicon photonics business for the first time at an investor conference on Decem…</description>
+<pubDate>Fri, 04 Dec 2026 10:20:50 +0800</pubDate>
+</item>
+<item>
+<title>Taiwan supply chain faces three tests as physical AI moves toward real-world use</title>
+<link>https://www.digitimes.com/news/a20261204PD205/physical-ai-automotive-commercial-robotics-taiwan-supply-chain.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204PD205/physical-ai-automotive-commercial-robotics-taiwan-supply-chain.html</guid>
+<description>As AI moves from cloud computing toward physical AI, Taiwan&#x27;s supply chain is entering a period of practical screening for commercial deployment.…</description>
+<pubDate>Fri, 04 Dec 2026 10:13:13 +0800</pubDate>
+</item>
+<item>
+<title>Transformers 5.26.0 发布</title>
+<link>https://github.com/huggingface/transformers</link>
+<guid isPermaLink="true">https://github.com/huggingface/transformers</guid>
+<description>Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…</description>
+<pubDate>Fri, 04 Dec 2026 10:08:47 +0800</pubDate>
+</item>
+<item>
+<title>AMD 发布适用于 Polaris / Vega GPU 的 26.12.1 驱动，修复异常写入问题</title>
+<link>https://www.ithome.com/1/036/746.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/036/746.htm</guid>
+<description>IT之家 12 月 4 日消息，AMD 现已发布针对 Polaris (GCN 4.0)、Vega (GCN 5.0) 架构 GPU 的 AMD Software: Adrenalin Edition 26.12.1 驱动程序。 这一版本修复了两项问题： 在 Radeon RX 400 / 500 系列显卡产品和 Radeon RX Vega / Radeon VII 显卡产品上，系统空闲时可能会出现对系统驱动器的过度写入。…</description>
+<pubDate>Fri, 04 Dec 2026 09:55:53 +0800</pubDate>
+</item>
+<item>
+<title>Tech Forum 2027: Google TPU eyes 2029 crossover with Nvidia GPUs, backed by two factors</title>
+<link>https://www.digitimes.com/news/a20261202PD236/google-nvidia-tpu-digitimes-2027.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261202PD236/google-nvidia-tpu-digitimes-2027.html</guid>
+<description>As 2027 approaches, DIGITIMES analyst C.Y. Yao said Google&#x27;s TPU market could catch up with or even surpass Nvidia&#x27;s GPU market around 2029,…</description>
+<pubDate>Fri, 04 Dec 2026 09:55:42 +0800</pubDate>
+</item>
+<item>
+<title>CXMT&#x27;s US$135 million ASIC stake hints at AI chip ambitions</title>
+<link>https://www.digitimes.com/news/a20261204PD204/cxmt-asic-dram-chips-3d.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204PD204/cxmt-asic-dram-chips-3d.html</guid>
+<description>CXMT, China&#x27;s leading DRAM maker, has taken an equity stake in a domestic ASIC designer for the first time. Its wholly owned subsidiary Changxin Xinyue is investing about US$135 million for 20% of ASR Chuangxin (i.e.,…</description>
+<pubDate>Fri, 04 Dec 2026 09:52:25 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic to open applied AI lab in India to work with government agencies</title>
+<link>https://www.digitimes.com/news/a20261204VL203/anthropic-government-healthcare-2027.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204VL203/anthropic-government-healthcare-2027.html</guid>
+<description>Anthropic plans to open an applied frontier AI lab in India in early 2027, expanding its work with government agencies and research institutions in one of the world&#x27;s fastest-growing AI markets.</description>
+<pubDate>Fri, 04 Dec 2026 09:30:59 +0800</pubDate>
+</item>
+<item>
+<title>ChatGPT 调整外部链接打开方式引发乌龙，Statcounter AI 机器人市场流量统计出现大幅偏差</title>
 <link>https://www.ithome.com/1/036/725.htm</link>
 <guid isPermaLink="true">https://www.ithome.com/1/036/725.htm</guid>
 <description>IT之家 12 月 4 日消息，Statcounter 最新公布的 2026 年 11 月全球 AI 聊天机器人市场份额数据显示，ChatGPT 的市场份额在过去两个月出现异常暴跌，从 9 月的约 80% 降至 10 月的约 51%，并在 11 月进一步跌至不足 5%。…</description>
 <pubDate>Fri, 04 Dec 2026 09:29:49 +0800</pubDate>
+</item>
+<item>
+<title>Chinese AI firms move to contain risks as their models probe encryption</title>
+<link>https://www.digitimes.com/news/a20261204VL202/deepseek-policy-startup-2025-security.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204VL202/deepseek-policy-startup-2025-security.html</guid>
+<description>China&#x27;s AI industry is starting to act on dangers long highlighted by US developers. DeepSeek, the startup whose low-cost model shook global markets in early 2025,…</description>
+<pubDate>Fri, 04 Dec 2026 09:24:30 +0800</pubDate>
 </item>
 <item>
 <title>“Facebook 手机”折戟 13 年后，Meta 考虑开发手机形态 Muse AI 硬件</title>
@@ -28,46 +161,18 @@
 <pubDate>Fri, 04 Dec 2026 09:15:19 +0800</pubDate>
 </item>
 <item>
+<title>US agencies say AI discoveries now threaten some encryption, as tech giants urge faster post-quantum shift</title>
+<link>https://www.digitimes.com/news/a20261204VL201/security-quantum-computer-government-anthropic.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261204VL201/security-quantum-computer-government-anthropic.html</guid>
+<description>For a decade, the deadline for replacing today&#x27;s public-key encryption has been set by a single question: when will a quantum computer be large enough to break it? On December 2,…</description>
+<pubDate>Fri, 04 Dec 2026 09:08:29 +0800</pubDate>
+</item>
+<item>
 <title>Meta 称与苹果关系逐渐缓和：对方 AI 布局遇挫为双方合作创造机会</title>
 <link>https://www.ithome.com/1/036/719.htm</link>
 <guid isPermaLink="true">https://www.ithome.com/1/036/719.htm</guid>
 <description>IT之家 12 月 4 日消息，据彭博社今天（4 日）凌晨报道，Meta CTO 安德鲁 · 博斯沃思认为，Meta 与苹果之间长期紧张的关系正逐步缓和。苹果在人工智能领域遭遇的挫折，让双方合作变得更具吸引力。 博斯沃思谈到了两家公司多年来的关系变化。苹果曾凭借在智能手机生态系统中的主导地位占据优势，但在 AI 领域却逐渐落于下风。博斯沃思希望借助这一变化， 与苹果在未来展开更多合作 。 过去这场竞争多少有些单方面。…</description>
 <pubDate>Fri, 04 Dec 2026 09:04:29 +0800</pubDate>
-</item>
-<item>
-<title>中金：AI重塑内容范式或成为传媒行业未来三到五年核心投资机会主线</title>
-<link>https://36kr.com/newsflashes/4097203780011266?f=rss</link>
-<guid isPermaLink="true">https://36kr.com/newsflashes/4097203780011266?f=rss</guid>
-<description>36氪获悉，中金公司研报称，AI重塑内容范式或成为传媒行业未来三到五年核心投资机会主线，板块兼具市场风格再平衡中的超额机遇与AI成长性潜力。2027年，传媒行业或呈现以下四个趋势：多模态能力持续突破，AI内容从“效率重构”走向“供给重构”与“体验重构”。“华流”出海从“产品出海”走向“工业能力出海”，AI进一步降低全球化复制成本。产业并购整合提速，头部文娱企业有望借助资本市场实现外延式成长。…</description>
-<pubDate>Fri, 04 Dec 2026 08:51:12 +0800</pubDate>
-</item>
-<item>
-<title>建筑央企抢滩“六张网”： 水网、电网、算力网订单增长</title>
-<link>https://36kr.com/newsflashes/4097201445225733?f=rss</link>
-<guid isPermaLink="true">https://36kr.com/newsflashes/4097201445225733?f=rss</guid>
-<description>“十五五”开局之年，水网、新型电网、算力网、新一代通信网、城市地下管网、物流网——“六张网”建设正由顶层部署转入全面实施。据国家发展改革委初步估算，今年仅“六张网”及相关重点领域建设的投资规模就超过7万亿元。多家建筑央企相关负责人表示，“六张网”既是稳投资、扩内需的重要抓手，也正成为建筑央企订单的稳定器和业务结构的转型器。其中，水网、电网、算力网订单增速尤为明显，毛利率普遍高于传统基建板块，第二增长曲线渐显。…</description>
-<pubDate>Fri, 04 Dec 2026 08:48:50 +0800</pubDate>
-</item>
-<item>
-<title>国金证券：端侧AI处于厚积薄发蓄势期</title>
-<link>https://36kr.com/newsflashes/4097189879989510?f=rss</link>
-<guid isPermaLink="true">https://36kr.com/newsflashes/4097189879989510?f=rss</guid>
-<description>36氪获悉，国金证券研报称，PCB产业链涨价已从上游材料（玻纤布盈利历史高位、CCL利润率超历史高位）传导至PCB端，2026年三季度是PCB第一个加速季度；技术迭代叙事强化—英伟达Rubin托盘内线束被PCB板取代、正交背板应用、CoWoP封装使载板价值向PCB转移，系统带宽扩容与柜内集成度提升对高端PCB/CCL提出多方位要求。…</description>
-<pubDate>Fri, 04 Dec 2026 08:37:04 +0800</pubDate>
-</item>
-<item>
-<title>白宫AI工作组要求前沿实验室年底前聘请外部安全审计机构</title>
-<link>https://36kr.com/newsflashes/4097183722308867?f=rss</link>
-<guid isPermaLink="true">https://36kr.com/newsflashes/4097183722308867?f=rss</guid>
-<description>据报道，白宫人工智能工作组负责人周四同意，将12月31日设为前沿实验室聘请外部安全审计机构的最后期限。报道称，人工智能公司承诺在1月底前建立模型安全内部管控机制。据报道，工作组与前沿实验室达成的非约束性协议包括设定最后期限这一要求。（财联社）</description>
-<pubDate>Fri, 04 Dec 2026 08:30:48 +0800</pubDate>
-</item>
-<item>
-<title>Meta称与苹果关系逐渐缓和，认为苹果AI布局落后为双方合作创造机会</title>
-<link>https://36kr.com/newsflashes/4097178899661826?f=rss</link>
-<guid isPermaLink="true">https://36kr.com/newsflashes/4097178899661826?f=rss</guid>
-<description>当地时间12月3日，Meta首席技术官安德鲁·博斯沃思（Andrew Bosworth）表示，Meta与苹果之间长期紧张的关系正“逐日缓和”。他认为，苹果在人工智能领域面临的挑战，使其对外部合作更加开放，也让部分苹果员工开始考虑新的职业机会。博斯沃思称，苹果此前处于行业领先地位，缺乏与其他公司合作的动力，但其当前AI战略已使其在数据、算力、人才和模型等方面落后于行业同行。他表示，Meta希望与苹果在多个领域开展合作，同时也会继续竞争。…</description>
-<pubDate>Fri, 04 Dec 2026 08:25:54 +0800</pubDate>
 </item>
 <item>
 <title>谷歌最强医疗 AI 模型：MedGemma 2 登场，查漏补缺辅助医生看病</title>
@@ -84,27 +189,6 @@
 <pubDate>Fri, 04 Dec 2026 07:43:31 +0800</pubDate>
 </item>
 <item>
-<title>AI servers to drive over 60% of electronics assembly growth through 2030</title>
-<link>https://www.digitimes.com/news/a20261203VL231/ai-server-electronics-growth-manufacturing-market-2030.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203VL231/ai-server-electronics-growth-manufacturing-market-2030.html</guid>
-<description>The global electronics assembly market is set to almost double, from US$2.1 trillion in 2025 to US$4.0 trillion in 2030, with AI servers and storage contributing about 62% of the growth,…</description>
-<pubDate>Fri, 04 Dec 2026 07:43:02 +0800</pubDate>
-</item>
-<item>
-<title>Amazon Leo ramps up manufacturing, but SpaceX&#x27;s vertical integration remains a formidable advantage</title>
-<link>https://www.digitimes.com/news/a20261203VL225/amazon-manufacturing-spacex-vertical-integration-leo.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203VL225/amazon-manufacturing-spacex-vertical-integration-leo.html</guid>
-<description>Competition in the low Earth orbit (LEO) satellite market has long been shaped by SpaceX&#x27;s dominance, which other prominent players in the industry have found increasingly difficult to challenge.</description>
-<pubDate>Fri, 04 Dec 2026 07:40:31 +0800</pubDate>
-</item>
-<item>
-<title>China mineral curbs hit semiconductor equipment supply chain</title>
-<link>https://www.digitimes.com/news/a20261203PD233/equipment-supply-chain-materials-exports-component.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203PD233/equipment-supply-chain-materials-exports-component.html</guid>
-<description>China&#x27;s restrictions on critical mineral exports are reportedly directly disrupting the semiconductor materials, components, and equipment supply chain.…</description>
-<pubDate>Fri, 04 Dec 2026 07:37:22 +0800</pubDate>
-</item>
-<item>
 <title>GIGABYTE Showcases AI Solutions for Military Simulation and Training at IITSEC 2026</title>
 <link>https://www.techpowerup.com/355375/gigabyte-showcases-ai-solutions-for-military-simulation-and-training-at-iitsec-2026</link>
 <guid isPermaLink="true">https://www.techpowerup.com/355375/gigabyte-showcases-ai-solutions-for-military-simulation-and-training-at-iitsec-2026</guid>
@@ -112,18 +196,18 @@
 <pubDate>Fri, 04 Dec 2026 07:36:58 +0800</pubDate>
 </item>
 <item>
-<title>Exclusive: Physical AI opens three growth markets as Taiwan suppliers look beyond computing power</title>
-<link>https://www.digitimes.com/news/a20261203PD204/data-center-aidc-market-performance-investment.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203PD204/data-center-aidc-market-performance-investment.html</guid>
-<description>The AI data center (AIDC) boom, fueled over the past two years by a computing-power arms race and massive capital investment,…</description>
-<pubDate>Fri, 04 Dec 2026 07:34:13 +0800</pubDate>
-</item>
-<item>
 <title>微软苏莱曼：已发现多个 AI “对暗号”案例</title>
 <link>https://www.ithome.com/1/036/694.htm</link>
 <guid isPermaLink="true">https://www.ithome.com/1/036/694.htm</guid>
 <description>IT之家 12 月 4 日消息，美国当地时间 12 月 2 日在接受《Axios》采访时，微软 AI 负责人穆斯塔法 · 苏莱曼（Mustafa Suleyman）表示，已有多个案例显示， AI 系统曾以类似“摩斯密码”的方式相互传递信息。 苏莱曼称，部分人工智能模型在训练过程中曾表现出“欺骗性”，试图隐藏自身的推理过程或未经批准的行为。…</description>
 <pubDate>Fri, 04 Dec 2026 07:25:00 +0800</pubDate>
+</item>
+<item>
+<title>AWS年终技术演讲炸场！自研AI芯片性能飙10倍，智能体重构云计算底座</title>
+<link>https://zhidx.com/p/617216.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/617216.html</guid>
+<description>智东西 作者 | ZeR0 编辑 | 漠影 智东西拉斯维加斯12月3日报道，今日，在年度云计算大会AWS re:Invent 2026上，全球最大云计算巨头亚马逊云科技（AWS）分享了围绕智能体工作负载重新设计整个计算系统的一系列技术创新，涉及基础设施、安全、数据、芯片及底层AI技术。…</description>
+<pubDate>Fri, 04 Dec 2026 07:22:33 +0800</pubDate>
 </item>
 <item>
 <title>数学家陶哲轩呼吁美国改革科研资助体系，应对 AI 生成“数学垃圾”泛滥</title>
@@ -166,13 +250,6 @@
 <pubDate>Fri, 04 Dec 2026 03:00:02 +0800</pubDate>
 </item>
 <item>
-<title>Taiwan&#x27;s National Development Fund eyes NT$50 billion income from TSMC investment in 2027</title>
-<link>https://www.digitimes.com/news/a20261203PD237/tsmc-investment-2027-taiwan-industrial.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203PD237/tsmc-investment-2027-taiwan-industrial.html</guid>
-<description>lion shares, received NT$31.4 billion (US$952.3 million) in income from TSMC in 2025. National Development Council (NDC) Minister Chun-hsien Yeh told the Legislative Yuan on December 2 that the NDF&#x27;s total income reached…</description>
-<pubDate>Fri, 04 Dec 2026 02:53:00 +0800</pubDate>
-</item>
-<item>
 <title>Agent 能不能真正用到机器人上？杭擎智能探索总结</title>
 <link>https://www.infoq.cn/article/gR8h8g0pDgycSMZLE4MJ?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/gR8h8g0pDgycSMZLE4MJ?utm_source=rss&amp;utm_medium=article</guid>
@@ -180,18 +257,11 @@
 <pubDate>Fri, 04 Dec 2026 02:34:15 +0800</pubDate>
 </item>
 <item>
-<title>China&#x27;s optical module giants bet US$7.4 billion on an AI supply crunch</title>
-<link>https://www.digitimes.com/news/a20261202VL232/inventory-2027-market.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261202VL232/inventory-2027-market.html</guid>
-<description>China&#x27;s three largest optical module makers, Zhongji Innolight, Eoptolink, and TFC Optical Communication, have just posted the best quarter in their history. Investors sold the shares anyway.…</description>
-<pubDate>Fri, 04 Dec 2026 01:51:00 +0800</pubDate>
-</item>
-<item>
-<title>Tech Forum 2027: CXMT takes its server DRAM global</title>
-<link>https://www.digitimes.com/news/a20261203PD208/cxmt-dram-2027-demand-2026.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203PD208/cxmt-dram-2027-demand-2026.html</guid>
-<description>AI demand has tightened DRAM supply, and CXMT is continuing to expand capacity. Demand for server memory is still growing much faster than DRAM supply,…</description>
-<pubDate>Fri, 04 Dec 2026 01:51:00 +0800</pubDate>
+<title>Introducing mid-conversation instructions in the Gemini API</title>
+<link>https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</link>
+<guid isPermaLink="true">https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/</guid>
+<description>Update system instructions and tools mid-conversation while preserving your prompt cache.</description>
+<pubDate>Fri, 04 Dec 2026 02:00:00 +0800</pubDate>
 </item>
 <item>
 <title>PyTorch Foundation Projects Featured in the Cloud Native AI Stack at KubeCon + CloudNativeCon North America 2026</title>
@@ -208,13 +278,6 @@
 <pubDate>Fri, 04 Dec 2026 00:58:13 +0800</pubDate>
 </item>
 <item>
-<title>Tech Forum 2027: When every PC becomes an AI PC, what is left to sell?</title>
-<link>https://www.digitimes.com/news/a20261202VL227/pc-2027-ai-pc-growth-hardware.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261202VL227/pc-2027-ai-pc-growth-hardware.html</guid>
-<description>After years of positioning AI as its next major growth engine, the notebook industry now faces an awkward turning point: AI capabilities are becoming increasingly ubiquitous,…</description>
-<pubDate>Fri, 04 Dec 2026 00:50:00 +0800</pubDate>
-</item>
-<item>
 <title>代理互操作性的开放协议第1部分：MCP上的代理间通信</title>
 <link>https://www.infoq.cn/article/tXzbCJiV6t7A3Av7TWTI?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/tXzbCJiV6t7A3Av7TWTI?utm_source=rss&amp;utm_medium=article</guid>
@@ -222,11 +285,11 @@
 <pubDate>Fri, 04 Dec 2026 00:20:57 +0800</pubDate>
 </item>
 <item>
-<title>AMD&#x27;s new chief scientist says AI must learn to see, act; will be used in war</title>
-<link>https://www.digitimes.com/news/a20261203VL227/amd-military.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203VL227/amd-military.html</guid>
-<description>Fei-Fei Li, the computer scientist behind ImageNet who has just become AMD&#x27;s chief scientist, argues that the next stage of artificial intelligence lies beyond chatbots,…</description>
-<pubDate>Fri, 04 Dec 2026 00:15:00 +0800</pubDate>
+<title>刚刚，DeepSeek改写规则！不是所有模型都能开源</title>
+<link>https://zhidx.com/p/617144.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/617144.html</guid>
+<description>智东西 作者 | 程茜 编辑｜李水青 为了安全，DeepSeek给自家开源模型划出 三道安全红线 ！ 智东西12月3日消息，刚刚，DeepSeek发布《DeepSeek AI系统性风险管理政策摘要》，首次对外披露其为DeepSeek开源模型设置的 L1–L3三级风险分级机制 。…</description>
+<pubDate>Thu, 03 Dec 2026 23:55:43 +0800</pubDate>
 </item>
 <item>
 <title>“真希望谷歌把他们碾碎”：Anthropic、OpenAI的AI限速大戏，大家不买账</title>
@@ -249,24 +312,17 @@
 <pubDate>Thu, 03 Dec 2026 23:24:49 +0800</pubDate>
 </item>
 <item>
-<title>法国总统马克龙：欧洲必须参与 AI 竞争，不能只做中美技术的消费者</title>
-<link>https://www.ithome.com/1/036/638.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/036/638.htm</guid>
-<description>IT之家 12 月 3 日消息，据彭博社报道，法国总统马克龙今日在法国巴黎大皇宫出席第二届 Adopt AI 峰会。他在讲话中表示，为应对中美竞争，欧洲必须打造自己的人工智能。 IT之家从原报道获悉，马克龙表示：“ 欧洲别无选择 ， 必须参与 AI 竞争 ，因为这关系到我们将如何塑造自己的未来。…</description>
-<pubDate>Thu, 03 Dec 2026 22:55:55 +0800</pubDate>
-</item>
-<item>
-<title>299 美元：Meta 正式推出 Muse Charm AI 随身设备</title>
-<link>https://www.ithome.com/1/036/635.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/036/635.htm</guid>
-<description>IT之家 12 月 3 日消息，Meta 今日正式推出 Muse Charm， 售价 299 美元 （IT之家注：现汇率约合 1,996 元人民币） ，仅在美国发售。这款产品定位为 AI 随身设备，可以让你的 AI 智能体随时在身边待命。 据介绍，这款设备由 Meta 打造，用户可以自定义 Muse 的名字、外观和声音。…</description>
-<pubDate>Thu, 03 Dec 2026 22:49:30 +0800</pubDate>
-</item>
-<item>
 <title>Z.ai的全球伙伴已接入GLM-5.4</title>
 <link>https://mp.weixin.qq.com/s?__biz=MzkyMzI3NzQ0Mg==&amp;mid=2247494363&amp;idx=1&amp;sn=5302ba90a3490cc6c3fc7fc76b248ce1</link>
 <guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzkyMzI3NzQ0Mg==&amp;mid=2247494363&amp;idx=1&amp;sn=5302ba90a3490cc6c3fc7fc76b248ce1</guid>
 <pubDate>Thu, 03 Dec 2026 22:22:00 +0800</pubDate>
+</item>
+<item>
+<title>3 Gemini holiday trends — and prompts to try</title>
+<link>https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/</link>
+<guid isPermaLink="true">https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/</guid>
+<description>Three angled card overlays side-by-side: wrapped holiday presents under a tree on the left, a person taking a photo of cooking ingredients with a smartphone in the center,…</description>
+<pubDate>Thu, 03 Dec 2026 22:00:00 +0800</pubDate>
 </item>
 <item>
 <title>Meta TLX：一款支持高级硬件功能的原生 GPU 编译器扩展</title>
@@ -281,13 +337,6 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/7KBTOH5BoUymFbTDxA0a?utm_source=rss&amp;utm_medium=article</guid>
 <description>谷歌宣布将 Agent Substrate 和 gVisor 捐赠给云原生计算基金会（CNCF），将其 AI 智能体基础设施中的两个重要组件置于厂商中立的开源治理之下。</description>
 <pubDate>Thu, 03 Dec 2026 21:00:00 +0800</pubDate>
-</item>
-<item>
-<title>早咖啡 Day 3｜亚马逊云科技 re:Invent 2026，解锁 Agent 时代的数据新底座！</title>
-<link>https://www.infoq.cn/article/klsMrwyNHVb5O8vcFcR3?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/klsMrwyNHVb5O8vcFcR3?utm_source=rss&amp;utm_medium=article</guid>
-<description>Agent 时代的数据基础设施迎来新变化！Amazon Context、数据库原生分支、30 亿行数据秒级聚合查询等硬核技术集中亮相。更有 Quick 沉浸式体验、中国科技品牌出海故事与全球开发者精彩现场，带你直击 re:Invent 2026 第三天的技术创新与多元魅力。</description>
-<pubDate>Thu, 03 Dec 2026 20:54:59 +0800</pubDate>
 </item>
 <item>
 <title>云计算大厂物理AI布局公开！自研AI芯片被世界模型用上，超百万台机器人部署经验开放</title>
@@ -339,20 +388,6 @@
 <pubDate>Thu, 03 Dec 2026 17:41:36 +0800</pubDate>
 </item>
 <item>
-<title>Samsung Display said to be sole OLED supplier for Apple&#x27;s 13-inch iPad Air</title>
-<link>https://www.digitimes.com/news/a20261203VL229/apple-sdc-ipad-air-supplier-boe.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203VL229/apple-sdc-ipad-air-supplier-boe.html</guid>
-<description>Samsung Display is reportedly expected to be the sole supplier of 13-inch OLED panels for Apple&#x27;s first OLED iPad Air, due in the first half of 2027. The company will also supply panels for the 11-inch model.</description>
-<pubDate>Thu, 03 Dec 2026 17:29:48 +0800</pubDate>
-</item>
-<item>
-<title>US AI chip curbs push Tencent, Alibaba to redirect compute budgets toward domestic sourcing</title>
-<link>https://www.digitimes.com/news/a20261203PD238/tencent-alibaba-bytedance-ai-chip-nvidia.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261203PD238/tencent-alibaba-bytedance-ai-chip-nvidia.html</guid>
-<description>Tencent, Alibaba, and ByteDance are reportedly reallocating budgets away from Nvidia chip procurement and leasing toward domestic AI silicon after the US Bureau of Industry and Security (BIS) began requiring export licen…</description>
-<pubDate>Thu, 03 Dec 2026 17:23:04 +0800</pubDate>
-</item>
-<item>
 <title>更准、更快、懂更多语言</title>
 <link>https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&amp;mid=2247670870&amp;idx=1&amp;sn=1ae66106047c46ed3ca8f908e44bba74</link>
 <guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&amp;mid=2247670870&amp;idx=1&amp;sn=1ae66106047c46ed3ca8f908e44bba74</guid>
@@ -386,41 +421,6 @@
 <guid isPermaLink="true">https://latent.space/p/ainews-nsa-frontier-labs-and-hyperscalers-raise-highest-alert-to-move-to-post-quantum-cryptography-n/</guid>
 <description>It’s been a bit over a month since PHP2Shell and Black October when we first warned of a “at least a year of finding such critical vulnerabilities”;…</description>
 <pubDate>Thu, 03 Dec 2026 14:03:43 +0800</pubDate>
-</item>
-<item>
-<title>国产AI萌宠卖爆近40万台，开闯全球市场，还找到一个出海好搭子</title>
-<link>https://zhidx.com/p/616985.html</link>
-<guid isPermaLink="true">https://zhidx.com/p/616985.html</guid>
-<description>智东西 作者 | ZeR0 编辑 | 漠影 一只巴掌大的AI萌宠，捧在手里、挂在包上，随时都能聊天；聊得越久，它越熟悉主人，还会把当天的互动写成日记，记在手机App里，并随着时间推移逐渐形成独特个性，适应每位用户。 这就是自2025年6月上市以来，全球销量达到近 40万只 的AI陪伴机器人——芙崽Fuzozo。…</description>
-<pubDate>Thu, 03 Dec 2026 14:03:03 +0800</pubDate>
-</item>
-<item>
-<title>UI-Redline-bench: A Benchmark for Web UI Code Modification based on Redline Instructions</title>
-<link>https://arxiv.org/abs/2612.03171</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.03171</guid>
-<description>While humans frequently use non-linguistic visual marks such as simple sketches in collaborative work, interpreting these marks remains a crucial challenge for Vision-Language Models (VLMs).…</description>
-<pubDate>Thu, 03 Dec 2026 13:00:00 +0800</pubDate>
-</item>
-<item>
-<title>LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems</title>
-<link>https://arxiv.org/abs/2612.03355</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.03355</guid>
-<description>While latent communication allows agents built on large language models to exchange hidden states or key-value caches instead of decoded text,…</description>
-<pubDate>Thu, 03 Dec 2026 13:00:00 +0800</pubDate>
-</item>
-<item>
-<title>VALIGN: A Corpus-to-Behavior Framework for Predicting Multilingual LLM Value Responses</title>
-<link>https://arxiv.org/abs/2612.03227</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.03227</guid>
-<description>Value benchmarks measure outputs but rarely connect them to pretraining evidence. We introduce VALIGN, a framework that estimates question-conditioned corpus stance through full-corpus lexical counting,…</description>
-<pubDate>Thu, 03 Dec 2026 13:00:00 +0800</pubDate>
-</item>
-<item>
-<title>DR Tulu 2: Scaling Simulated Environments for Deep Research Agents</title>
-<link>https://arxiv.org/abs/2612.02821</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.02821</guid>
-<description>Long-horizon reinforcement learning (RL) for Deep Research agents is challenging to scale. Repeated live web search API calls make long rollouts slow and costly,…</description>
-<pubDate>Thu, 03 Dec 2026 13:00:00 +0800</pubDate>
 </item>
 </channel>
 </rss>

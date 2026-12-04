@@ -2243,6 +2243,15 @@ def build_benchmarks(catalog: dict, timeout: int = 15) -> dict:
     }
 
 
+TITLE_STOPWORDS = {
+    "上线", "发布", "开源", "模型", "正式", "更新", "推出", "支持", "免费", "预览",
+    "全新", "基于", "新版", "今日", "消息", "报道", "表示", "宣布", "介绍",
+    "openrouter", "free", "new", "launch", "launches", "release", "releases",
+    "available", "model", "models", "update", "updates", "introducing", "announcing",
+    "the", "and", "for", "with", "from", "what", "during", "week", "today", "news",
+}
+
+
 def title_tokens(title: str) -> set[str]:
     text = re.sub(r"[^0-9a-zA-Z\u4e00-\u9fff]+", " ", (title or "").lower())
     tokens: set[str] = set()
@@ -2252,21 +2261,37 @@ def title_tokens(title: str) -> set[str]:
         if re.search(r"[\u4e00-\u9fff]", word):
             for index in range(len(word) - 1):
                 tokens.add(word[index:index + 2])
-    return tokens
+    return tokens - TITLE_STOPWORDS
 
 
-def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int = 24) -> list[dict]:
+def _cluster_items(
+    items: list[dict],
+    catalog: dict,
+    days: int | None = None,
+    include_openrouter: bool = False,
+) -> list[dict]:
+    """把标题相似、实体重叠、72 小时内发布的条目聚成事件簇。
+
+    days=None 表示不按时间截断，用于全量事件索引；build_stories 仍只看最近 14 天。
+    """
     company_entities = [
         "NVIDIA", "英伟达", "AMD", "英特尔", "Intel", "台积电", "三星", "OpenAI", "Anthropic",
         "Google", "谷歌", "微软", "亚马逊", "Meta", "阿里", "腾讯", "字节", "华为", "昇腾",
         "寒武纪", "摩尔线程", "壁仞", "燧原", "天数智芯", "SK海力士", "美光",
+        "SpaceX", "xAI", "Grok", "DeepSeek", "MiniMax", "Kimi", "月之暗面", "智谱", "GLM",
+        "Qwen", "通义", "文心", "ERNIE", "混元", "StepFun", "阶跃星辰", "Mistral", "Cohere",
+        "Perplexity", "Hugging Face", "OpenRouter", "PyTorch", "vLLM", "SGLang", "Llama",
+        "Gemini", "Claude", "GPT",
     ]
-    cutoff = now_tz() - timedelta(days=days)
-    pool = [
-        item for item in items
-        if item.get("sourceId") != "openrouter"
-        and (parse_datetime(item["publishedAt"]) or now_tz()) >= cutoff
-    ]
+    cutoff = now_tz() - timedelta(days=days) if days is not None else None
+    pool = []
+    for item in items:
+        if not include_openrouter and item.get("sourceId") == "openrouter":
+            continue
+        if cutoff is not None and (parse_datetime(item["publishedAt"]) or now_tz()) < cutoff:
+            continue
+        pool.append(item)
+
     entries = []
     for model in catalog.get("models") or []:
         entries.append({"name": model["name"], "aliases": [model["name"]]})
@@ -2283,6 +2308,25 @@ def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int =
             if alias_in_title(company, item["title"]):
                 item["_entities"].add(company)
         item["_tokens"] = title_tokens(item["title"])
+        item["_models"] = {
+            entry["name"]
+            for entry in entries
+            if any(alias_in_title(alias, item["title"]) for alias in entry["aliases"])
+        }
+        item["_urls"] = set()
+        own_url = canon_url(item.get("url") or "")
+        if own_url:
+            item["_urls"].add(own_url)
+        for related in (item.get("impact") or {}).get("related") or []:
+            if related.get("url"):
+                related_url = canon_url(related["url"])
+                if related_url:
+                    item["_urls"].add(related_url)
+        for also in item.get("also") or []:
+            if isinstance(also, dict) and also.get("url"):
+                also_url = canon_url(also["url"])
+                if also_url:
+                    item["_urls"].add(also_url)
 
     clusters: list[dict] = []
     for item in sorted(pool, key=lambda entry: entry["publishedAt"]):
@@ -2293,10 +2337,18 @@ def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int =
             if abs((moment - cluster["_last"]).total_seconds()) > 72 * 3600:
                 continue
             shared = item["_entities"] & cluster["_entities"]
+            shared_models = item["_models"] & cluster["_models"]
             union = item["_tokens"] | cluster["_tokens"]
             similarity = len(item["_tokens"] & cluster["_tokens"]) / max(1, len(union))
-            if len(shared) >= 2 or (shared and similarity >= 0.3) or similarity >= 0.45:
-                score = len(shared) * 2 + similarity
+            url_overlap = bool(item["_urls"] & cluster["_urls"])
+            same_topic = (
+                (bool(shared_models) and (similarity >= 0.12 or url_overlap))
+                or (url_overlap and (bool(shared) or similarity >= 0.2))
+                or (bool(shared) and similarity >= 0.32)
+                or similarity >= 0.45
+            )
+            if same_topic:
+                score = len(shared) * 2 + similarity + (3 if url_overlap else 0)
                 if score > best_score:
                     best = cluster
                     best_score = score
@@ -2305,7 +2357,9 @@ def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int =
                 {
                     "_last": moment,
                     "_entities": set(item["_entities"]),
+                    "_models": set(item["_models"]),
                     "_tokens": set(item["_tokens"]),
+                    "_urls": set(item["_urls"]),
                     "items": [item],
                 }
             )
@@ -2313,8 +2367,63 @@ def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int =
             best["items"].append(item)
             best["_last"] = moment
             best["_entities"] |= item["_entities"]
+            best["_models"] |= item["_models"]
             best["_tokens"] |= item["_tokens"]
+            best["_urls"] |= item["_urls"]
 
+    for item in pool:
+        item.pop("_entities", None)
+        item.pop("_models", None)
+        item.pop("_tokens", None)
+        item.pop("_urls", None)
+    return clusters
+
+
+def build_events(items: list[dict], catalog: dict) -> list[dict]:
+    """全量同题事件：覆盖所有条目，单源事件也保留。"""
+    clusters = _cluster_items(items, catalog, days=None, include_openrouter=True)
+    events: list[dict] = []
+    for cluster in clusters:
+        members = cluster["items"]
+        if not members:
+            continue
+        members.sort(key=lambda entry: (
+            0 if entry.get("officialPriority") else 1,
+            -float(entry.get("score") or 0),
+            entry["publishedAt"],
+        ))
+        top = members[0]
+        sources = []
+        for member in members:
+            source = member.get("source") or "未知来源"
+            if source not in sources:
+                sources.append(source)
+        dates = [member["publishedAt"] for member in members]
+        event_id = "event-" + top["id"]
+        event = {
+            "id": event_id,
+            "title": top["title"],
+            "category": top.get("category", "tech"),
+            "kind": top.get("kind", "news"),
+            "count": len(members),
+            "sourceCount": len(sources),
+            "sources": sources[:8],
+            "first": min(dates),
+            "last": max(dates),
+            "itemIds": [member["id"] for member in sorted(members, key=lambda entry: entry["publishedAt"])],
+        }
+        for member in members:
+            member["eventId"] = event_id
+        events.append(event)
+
+    # 多源事件优先，其次按条目数、最后按时间；稳定排序保留组内顺序。
+    events.sort(key=lambda event: event["last"], reverse=True)
+    events.sort(key=lambda event: (0 if event["sourceCount"] >= 2 else 1, -event["count"]))
+    return events
+
+
+def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int = 24) -> list[dict]:
+    clusters = _cluster_items(items, catalog, days=days, include_openrouter=False)
     results = []
     for cluster in clusters:
         members = cluster["items"]
@@ -2395,9 +2504,6 @@ def build_stories(items: list[dict], catalog: dict, days: int = 14, limit: int =
             }
         )
     results.sort(key=lambda story: (story["count"], story["last"]), reverse=True)
-    for item in pool:
-        item.pop("_entities", None)
-        item.pop("_tokens", None)
     return results[:limit]
 
 
@@ -3081,14 +3187,19 @@ def main() -> int:
     last_7 = sum(1 for item in items if (parse_datetime(item["publishedAt"]) or now_tz()) >= week_ago)
 
     catalog = {"generatedAt": None, "models": [], "hardware": []}
+    events = []
     stories = []
     benchmarks = {}
     if not args.dry_run:
         fallback_models = ((previous_snapshot or {}).get("catalog") or {}).get("models") or []
         catalog = build_catalog(items, max(8, args.timeout - 6), fallback_models=fallback_models)
         log("资料库：模型 %d 个，硬件 %d 个" % (len(catalog["models"]), len(catalog["hardware"])))
+        events = build_events(items, catalog)
         stories = build_stories(items, catalog)
-        log("事件聚类：%d 个多源事件" % len(stories))
+        log(
+            "事件聚类：%d 个事件（%d 个多源；%d 个单源）"
+            % (len(events), sum(1 for e in events if e["sourceCount"] >= 2), sum(1 for e in events if e["sourceCount"] < 2))
+        )
         benchmarks = build_benchmarks(catalog, max(8, args.timeout - 6))
         log("基准：%s 周，前 %d 个模型" % (benchmarks.get("week") or "?", len(benchmarks.get("items") or [])))
 
@@ -3099,6 +3210,7 @@ def main() -> int:
         "weeks": weeks,
         "days": days,
         "catalog": catalog,
+        "events": events,
         "stories": stories,
         "benchmarks": benchmarks,
         "packs": config.get("packs") or [],

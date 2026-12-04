@@ -67,6 +67,38 @@ class StoryTests(unittest.TestCase):
         self.assertEqual(stories, [])
 
 
+class EventTests(unittest.TestCase):
+    def test_all_items_get_an_event(self):
+        items = [
+            make_item("a", "NVIDIA H200 供货紧张，云厂商加价采购", "Source A", "a"),
+            make_item("b", "苹果发布 macOS 27.3 开发者预览版", "Source B", "b", minutes=20),
+        ]
+        events = C.build_events(items, {"models": [], "hardware": []})
+        self.assertEqual(len(events), 2)
+        self.assertEqual(sum(event["count"] for event in events), 2)
+        self.assertTrue(all(item.get("eventId") for item in items))
+        self.assertEqual({event["sourceCount"] for event in events}, {1})
+
+    def test_single_source_event_is_kept(self):
+        items = [make_item("a", "一条暂时没有同题报道的消息", "Only Source", "a")]
+        events = C.build_events(items, {"models": [], "hardware": []})
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["count"], 1)
+        self.assertEqual(events[0]["sourceCount"], 1)
+        self.assertEqual(events[0]["itemIds"], ["a"])
+
+    def test_same_event_merges_sources(self):
+        items = [
+            make_item("a", "NVIDIA H200 供货紧张，云厂商加价采购", "Source A", "a"),
+            make_item("b", "NVIDIA H200 供货紧张 云厂商加价采购", "Source B", "b", minutes=30),
+        ]
+        events = C.build_events(items, {"models": [], "hardware": []})
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["count"], 2)
+        self.assertEqual(events[0]["sourceCount"], 2)
+        self.assertEqual(len(set(events[0]["itemIds"])), 2)
+
+
 class TitleTokenTests(unittest.TestCase):
     def test_chinese_bigrams(self):
         tokens = C.title_tokens("英伟达 H200 供货紧张")

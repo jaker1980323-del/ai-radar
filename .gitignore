@@ -5,6 +5,8 @@ backup/
 .preview/
 __pycache__/
 *.pyc
+_*.html
+_*.png
 runtime/
 proxy.json
 publish.log

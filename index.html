@@ -2466,6 +2466,15 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   font-family:var(--font-display);font-size:22px;line-height:1;color:var(--line-strong);
 }
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* 卡片用内嵌左标记，避免整圈焦点框和分栏线错位 */
+.card:focus-visible,.hero-card:focus-visible,.feature-card:focus-visible,.stream-card:focus-visible{
+  outline:0 !important;outline-offset:0 !important;
+  box-shadow:inset 3px 0 0 var(--accent);
+}
+.card:focus-visible .title,.hero-card:focus-visible .title,
+.feature-card:focus-visible .title,.stream-card:focus-visible .title{
+  text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:3px;
+}
 html[data-theme="dark"] .hero-title,
 html[data-theme="dark"] .feature-title,
 html[data-theme="dark"] .stream-title,

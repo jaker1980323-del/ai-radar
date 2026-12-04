@@ -2261,6 +2261,10 @@ def title_tokens(title: str) -> set[str]:
         if re.search(r"[\u4e00-\u9fff]", word):
             for index in range(len(word) - 1):
                 tokens.add(word[index:index + 2])
+        # 中文和拉丁字母连写时，单独保留 qwen4 / 35b / a3b 这类型号片段。
+        for part in re.findall(r"[a-z0-9]+(?:\.[0-9]+)?", word):
+            if len(part) >= 2:
+                tokens.add(part)
     return tokens - TITLE_STOPWORDS
 
 
@@ -2339,10 +2343,13 @@ def _cluster_items(
             shared = item["_entities"] & cluster["_entities"]
             shared_models = item["_models"] & cluster["_models"]
             union = item["_tokens"] | cluster["_tokens"]
-            similarity = len(item["_tokens"] & cluster["_tokens"]) / max(1, len(union))
+            overlap_tokens = item["_tokens"] & cluster["_tokens"]
+            similarity = len(overlap_tokens) / max(1, len(union))
+            strong_tokens = {token for token in overlap_tokens if re.search(r"\d", token) and len(token) >= 3}
             url_overlap = bool(item["_urls"] & cluster["_urls"])
             same_topic = (
                 (bool(shared_models) and (similarity >= 0.12 or url_overlap))
+                or (bool(strong_tokens) and (bool(shared) or len(strong_tokens) >= 2) and similarity >= 0.1)
                 or (url_overlap and (bool(shared) or similarity >= 0.2))
                 or (bool(shared) and similarity >= 0.32)
                 or similarity >= 0.45

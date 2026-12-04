@@ -1,7 +1,7 @@
 /* AI 雷达数据 · 由 collector.py 自动生成，请勿手工编辑 */
 window.NEWS_DATA = {
  "schema": 1,
- "generatedAt": "2026-12-04T11:09:50+08:00",
+ "generatedAt": "2026-12-04T11:20:13+08:00",
  "items": [
   {
    "id": "0a3ea813e169",
@@ -308,7 +308,7 @@ window.NEWS_DATA = {
      }
     ]
    },
-   "eventId": "event-2d6c2429488c"
+   "eventId": "event-527708670458"
   },
   {
    "id": "527708670458",
@@ -11346,6 +11346,24 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-527708670458",
+   "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
+   "category": "model",
+   "kind": "release",
+   "count": 2,
+   "sourceCount": 2,
+   "sources": [
+    "IT之家",
+    "36氪"
+   ],
+   "first": "2026-12-04T10:22:49+08:00",
+   "last": "2026-12-04T10:25:49+08:00",
+   "itemIds": [
+    "527708670458",
+    "2d6c2429488c"
+   ]
+  },
+  {
    "id": "event-b37e22244068",
    "title": "MiniMax M4: 算力约束下的智能前沿",
    "category": "model",
@@ -11626,38 +11644,6 @@ window.NEWS_DATA = {
    "last": "2026-12-04T10:30:04+08:00",
    "itemIds": [
     "dd028d636275"
-   ]
-  },
-  {
-   "id": "event-2d6c2429488c",
-   "title": "千问Qwen4-35B-A3B正式开源",
-   "category": "model",
-   "kind": "release",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "36氪"
-   ],
-   "first": "2026-12-04T10:25:49+08:00",
-   "last": "2026-12-04T10:25:49+08:00",
-   "itemIds": [
-    "2d6c2429488c"
-   ]
-  },
-  {
-   "id": "event-527708670458",
-   "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
-   "category": "model",
-   "kind": "release",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "IT之家"
-   ],
-   "first": "2026-12-04T10:22:49+08:00",
-   "last": "2026-12-04T10:22:49+08:00",
-   "itemIds": [
-    "527708670458"
    ]
   },
   {

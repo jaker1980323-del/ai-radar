@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T11:09:49+08:00",
+  "generatedAt": "2026-12-04T11:19:41+08:00",
   "items": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -146,117 +146,6 @@
           "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
         ]
       }
-    },
-    {
-      "id": "tencent/hy4",
-      "name": "Hy4",
-      "org": "腾讯",
-      "context": 1048576,
-      "inputPrice": 0.417,
-      "outputPrice": 1.25,
-      "cachedPrice": 0.021,
-      "created": "2026-11-04",
-      "news": [
-        {
-          "id": "60d3a7fb8cfe",
-          "title": "让 Hy4 flash 吐字提速 4.2 倍，混元 DFly2 开源",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499116&idx=1&sn=5e8af49c48d4b3c1d7e06b98d6114160"
-        },
-        {
-          "id": "4dc0c2f657e2",
-          "title": "Hy4 flash 本地部署：让大模型跑在个人设备上",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499086&idx=1&sn=2621d76c5d058dc9b5b0236f602c4895"
-        },
-        {
-          "id": "24a5bb8f9c2b",
-          "title": "Hy4 正式开源，发布 System Card",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499031&idx=1&sn=10a95d625d11a9a2a3f7dcf5541e298a"
-        },
-        {
-          "id": "01241ccc8b1b",
-          "title": "Hy4 flash 开源",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499017&idx=1&sn=422e46cb1848e0e129b30a9c71aec355"
-        }
-      ],
-      "newsCount": 6
-    },
-    {
-      "id": "tencent/hy4-flash",
-      "name": "Hy4 flash",
-      "org": "腾讯",
-      "context": 1048576,
-      "inputPrice": 0.07,
-      "outputPrice": 0.281,
-      "cachedPrice": 0.003,
-      "created": "2026-11-16",
-      "news": [
-        {
-          "id": "60d3a7fb8cfe",
-          "title": "让 Hy4 flash 吐字提速 4.2 倍，混元 DFly2 开源",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499116&idx=1&sn=5e8af49c48d4b3c1d7e06b98d6114160"
-        },
-        {
-          "id": "4dc0c2f657e2",
-          "title": "Hy4 flash 本地部署：让大模型跑在个人设备上",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499086&idx=1&sn=2621d76c5d058dc9b5b0236f602c4895"
-        },
-        {
-          "id": "01241ccc8b1b",
-          "title": "Hy4 flash 开源",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499017&idx=1&sn=422e46cb1848e0e129b30a9c71aec355"
-        },
-        {
-          "id": "7e27e3bd4827",
-          "title": "Hy4 flash 发布：日常工作的极致性价比模型",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499006&idx=1&sn=519fe6d2987d39a281519089539a1f8d"
-        }
-      ],
-      "newsCount": 4
-    },
-    {
-      "id": "openrouter/fusion",
-      "name": "Fusion",
-      "org": "openrouter",
-      "context": 1000000,
-      "inputPrice": -1000000.0,
-      "outputPrice": -1000000.0,
-      "cachedPrice": 0.0,
-      "created": "2026-06-14",
-      "news": [
-        {
-          "id": "c109c45ac5c9",
-          "title": "LIM-Fuse: Automatic Lexical Hate Speech Detection through Anchor Identification and Multi-Source Fusion",
-          "source": "arXiv cs.CL",
-          "url": "https://arxiv.org/abs/2612.02832"
-        },
-        {
-          "id": "bea57dea9a38",
-          "title": "SCOPE: Decoupling Condition Scaffolds from Diffusion Targets for Probabilistic Traffic Imputation",
-          "source": "arXiv cs.LG",
-          "url": "https://arxiv.org/abs/2612.02463"
-        },
-        {
-          "id": "a986072ee4ca",
-          "title": "Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting",
-          "source": "arXiv cs.LG",
-          "url": "https://arxiv.org/abs/2612.02640"
-        },
-        {
-          "id": "c6f2da93a497",
-          "title": "CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning",
-          "source": "arXiv cs.LG",
-          "url": "https://arxiv.org/abs/2612.02746"
-        }
-      ],
-      "newsCount": 4
     },
     {
       "id": "stepfun/step-5",
@@ -501,6 +390,37 @@
           "https://m.sohu.com/a/1103277222_413981/"
         ]
       }
+    },
+    {
+      "id": "openrouter/fusion",
+      "name": "Fusion",
+      "org": "openrouter",
+      "context": 1000000,
+      "inputPrice": -1000000.0,
+      "outputPrice": -1000000.0,
+      "cachedPrice": 0.0,
+      "created": "2026-06-14",
+      "news": [
+        {
+          "id": "bea57dea9a38",
+          "title": "SCOPE: Decoupling Condition Scaffolds from Diffusion Targets for Probabilistic Traffic Imputation",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.02463"
+        },
+        {
+          "id": "a986072ee4ca",
+          "title": "Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.02640"
+        },
+        {
+          "id": "c6f2da93a497",
+          "title": "CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.02746"
+        }
+      ],
+      "newsCount": 3
     },
     {
       "id": "minimax/minimax-m4",
@@ -1735,25 +1655,6 @@
           "title": "Thinking Machines: Inkling 2 Mini 上线 OpenRouter",
           "source": "OpenRouter 新模型",
           "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini"
-        }
-      ],
-      "newsCount": 1
-    },
-    {
-      "id": "tencent/hy3",
-      "name": "Hy3",
-      "org": "腾讯",
-      "context": 262144,
-      "inputPrice": 0.132,
-      "outputPrice": 0.528,
-      "cachedPrice": 0.033,
-      "created": "2026-07-06",
-      "news": [
-        {
-          "id": "03e62edc0ea0",
-          "title": "混元 Hy3D 3.6 发布：专业级 3D 资产生成再进一步",
-          "source": "腾讯混元",
-          "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499159&idx=1&sn=95de07805aca28681c983f8a73bdb8e9"
         }
       ],
       "newsCount": 1

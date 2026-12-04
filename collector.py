@@ -3154,6 +3154,10 @@ def main() -> int:
 
     items = dedupe(raw_items)
     items = merge_previous(items, previous, int(config.get("retentionDays", 45)))
+    previous_total = len((previous_snapshot or {}).get("items") or [])
+    if previous_total >= 50 and len(items) < previous_total * 0.88:
+        log("数据量异常下降：%d → %d（低于上次的 88%%），保留上次快照，本轮不写入" % (previous_total, len(items)))
+        return 0
 
     # 历史条目也按当前过滤规则清洗，避免改过 filters 后旧噪声残留
     noise_rx = build_noise_rx(config)

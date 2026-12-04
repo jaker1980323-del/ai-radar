@@ -2070,8 +2070,9 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
   word-break:keep-all;line-break:strict;overflow-wrap:break-word;
 }
 .hero-title.is-long{font-size:30px;line-height:1.38}
+.hero-title.is-short{font-size:clamp(40px,3.7vw,52px);line-height:1.22;letter-spacing:-.02em}
 .hero-sub{
-  margin:8px 0 0;max-width:56ch;
+  margin:8px 0 0;max-width:none;
   font-family:var(--font-display);font-size:18px;line-height:1.55;
   font-weight:600;color:var(--muted);
 }
@@ -2080,7 +2081,7 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
   -webkit-line-clamp:unset;-webkit-box-orient:initial;
 }
 .hero-title .title:hover{color:var(--accent)}
-.hero-dek{margin:14px 0 0;max-width:56ch;font-size:14px;line-height:1.85;color:var(--muted)}
+.hero-dek{margin:14px 0 0;max-width:none;font-size:13.5px;line-height:1.8;color:var(--muted)}
 .hero-card{display:flex;flex-direction:column;height:100%}
 .hero-actions{
   margin-top:auto;padding-top:14px;border-top:1px solid var(--line);
@@ -2447,7 +2448,7 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--accent);
   padding-top:2px;text-transform:uppercase;
 }
-.hi-main p{margin:0;font-size:13px;line-height:1.7;color:var(--text);max-width:54ch}
+.hi-main p{margin:0;font-size:13px;line-height:1.7;color:var(--text);max-width:none}
 .hi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:14px}
 .hi-item>span{
   display:block;margin-bottom:5px;font-size:9.5px;letter-spacing:.12em;
@@ -2533,6 +2534,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   .hero-title,.hero-title .title,.hero-sub,.hero-dek{
     word-break:normal !important;overflow-wrap:anywhere;white-space:normal;max-width:100%;
   }
+  .hero-title.is-short{font-size:34px;line-height:1.25}
   .topbar{height:auto;min-height:58px;padding:8px 14px 6px;gap:8px}
   .brand h1{font-size:19px}
   .brand p{display:none}
@@ -5678,7 +5680,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var signals = heroSignals(item, heroEvent);
     var sources = heroSourceNames(item, heroEvent);
     var parts = heroTitleParts(item.title);
-    var titleClass = String(parts[0] || "").length > 38 ? " is-long" : "";
+    var titleLength = String(parts[0] || "").length;
+    var titleClass = titleLength > 38 ? " is-long" : (titleLength <= 26 ? " is-short" : "");
     return '<article class="card hero-card' + (read ? " is-read" : "") + (star ? " is-star" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + (isToday ? "今日头条" : "最新头条") + '，' + esc(item.title) + '">' +
       '<div class="hero-kicker"><span class="cat-tag ' + cat + '">' + CATS[cat] + "</span><span>" + (isToday ? "今日头条" : "最新头条 · " + esc(dayLabel(frontDay))) + "</span>" +
         (override ? "<span>编辑置顶</span>" : "") +

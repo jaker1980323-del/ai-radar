@@ -9,11 +9,9 @@
   html, body { margin:0; padding:0; background:#fff; }
   body { font-family:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif; color:#1a2030; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   code { font-family:"Cascadia Mono",Consolas,monospace; font-size:.92em; background:#f1f2f8; border:1px solid #e6e8f0; border-radius:4px; padding:0 3px; white-space:nowrap; }
-  .page { width:210mm; min-height:297mm; padding:14mm 16mm 12mm; position:relative; background:
-    radial-gradient(520px 220px at 100% 0%, rgba(109,92,240,.09), transparent 65%),
-    radial-gradient(420px 200px at 0% 0%, rgba(255,143,107,.08), transparent 60%); }
+  .page { width:210mm; min-height:297mm; padding:14mm 16mm 12mm; position:relative; background:#fbf8f1; }
   .top { display:flex; align-items:center; gap:11px; padding-bottom:10px; border-bottom:1px solid #e6e8f0; }
-  .logo { width:32px; height:32px; border-radius:9px; flex:none; background:linear-gradient(135deg,#8b7cff,#3fd6a4); color:#fff; font-weight:800; font-size:12px; display:grid; place-items:center; }
+  .logo { width:32px; height:32px; border-radius:4px; flex:none; background:#a33a2b; color:#fff; font-weight:800; font-size:12px; display:grid; place-items:center; }
   .top h1 { margin:0; font-size:16px; letter-spacing:.3px; }
   .top .sub { margin:1px 0 0; font-size:8px; color:#7b8498; letter-spacing:.14em; }
   .top .meta { margin-left:auto; text-align:right; font-size:8px; color:#7b8498; line-height:1.6; }
@@ -22,13 +20,13 @@
   .hero h2 { margin:0 0 4px; font-size:23px; letter-spacing:-.6px; line-height:1.2; }
   .hero .lead { display:flex; align-items:center; gap:12px; }
   .hero p { margin:0; font-size:9.2px; color:#667085; }
-  .hero .tag { margin-left:auto; font-size:8px; color:#6d5cf0; border:1px solid rgba(109,92,240,.3); background:rgba(109,92,240,.07); padding:2px 8px; border-radius:999px; white-space:nowrap; flex:none; }
+  .hero .tag { margin-left:auto; font-size:8px; color:#a33a2b; border:1px solid rgba(163,58,43,.3); background:rgba(163,58,43,.06); padding:2px 8px; border-radius:999px; white-space:nowrap; flex:none; }
   .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:7px; margin-bottom:12px; }
-  .step { border:1px solid #e6e8f0; border-radius:9px; padding:8px 10px; background:#fbfbfe; }
-  .step .n { font-size:8.5px; font-weight:700; color:#fff; background:linear-gradient(135deg,#8b7cff,#6d5cf0); width:16px; height:16px; border-radius:5px; display:grid; place-items:center; margin-bottom:4px; }
+  .step { border:1px solid #e6e8f0; border-radius:4px; padding:8px 10px; background:#fbfbfe; }
+  .step .n { font-size:8.5px; font-weight:700; color:#fff; background:#a33a2b; width:16px; height:16px; border-radius:5px; display:grid; place-items:center; margin-bottom:4px; }
   .step b { display:block; font-size:10px; margin-bottom:2px; }
   .step span { font-size:8.7px; color:#667085; line-height:1.55; }
-  h3 { font-size:9px; letter-spacing:.16em; color:#6d5cf0; margin:0 0 5px; font-weight:700; }
+  h3 { font-size:9px; letter-spacing:.16em; color:#a33a2b; margin:0 0 5px; font-weight:700; }
   h3 .en { color:#a7aec1; font-weight:500; letter-spacing:.06em; }
   table { width:100%; border-collapse:collapse; font-size:8.7px; margin-bottom:10px; }
   th, td { text-align:left; padding:4px 7px; border-bottom:1px solid #eef0f6; vertical-align:top; line-height:1.5; }
@@ -36,18 +34,18 @@
   td.want { width:33%; font-weight:600; }
   td.do { color:#4b5568; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-bottom:9px; }
-  .card { border:1px solid #e6e8f0; border-radius:9px; padding:8px 10px; }
+  .card { border:1px solid #e6e8f0; border-radius:4px; padding:8px 10px; }
   .card b { font-size:9.6px; display:flex; align-items:center; gap:5px; margin-bottom:2px; }
-  .card b i { width:6px; height:6px; border-radius:50%; background:#6d5cf0; display:inline-block; flex:none; }
-  .card.h b i { background:#ff8f6b; }
-  .card.p b i { background:#3fd6a4; }
-  .card.g b i { background:#b58cff; }
+  .card b i { width:6px; height:6px; border-radius:50%; background:#a33a2b; display:inline-block; flex:none; }
+  .card.h b i { background:#96572f; }
+  .card.p b i { background:#2f6b57; }
+  .card.g b i { background:#6b4f73; }
   .card p { margin:0; font-size:8.6px; color:#5b6478; line-height:1.55; }
   .split { display:grid; grid-template-columns:1.08fr 1fr; gap:12px; margin-bottom:8px; }
   ul { margin:0; padding-left:13px; }
   li { font-size:8.7px; color:#4b5568; line-height:1.7; margin-bottom:1px; }
   li b { color:#1a2030; }
-  .callout { border-left:2px solid #6d5cf0; background:#f7f6ff; padding:7px 10px; border-radius:0 7px 7px 0; font-size:8.7px; color:#4b5568; line-height:1.6; margin-bottom:8px; }
+  .callout { border-left:2px solid #a33a2b; background:#f7f6ff; padding:7px 10px; border-radius:0 7px 7px 0; font-size:8.7px; color:#4b5568; line-height:1.6; margin-bottom:8px; }
   .callout b { color:#1a2030; }
   .callout.share { background:#f6fbf9; border-left-color:#0f9d76; }
   .files { display:grid; grid-template-columns:1fr 1fr; gap:5px; }
@@ -62,7 +60,7 @@
   <div class="top">
     <div class="logo">AI</div>
     <div><h1>AI 雷达 · 使用指南</h1><p class="sub">MODELS · HARDWARE · PRACTICE</p></div>
-    <div class="meta">数据快照 <b>2026-12-01</b>约 180 条资讯 · 26 个源</div>
+    <div class="meta">数据快照 <b>2026-12-04</b>258 条资讯 · 34 个源</div>
   </div>
 
   <div class="hero">
@@ -83,25 +81,25 @@
   <table>
     <tr><th>需求</th><th>怎么做</th></tr>
     <tr><td class="want">只看资讯，不折腾环境</td><td class="do">双击 <code>index.html</code> 或 <code>打开页面.bat</code>；数据停留在打包日期</td></tr>
-    <tr><td class="want">看 GPU / NPU / PPU 动态</td><td class="do">左侧选「硬件」，或搜索 GPU / NPU / PPU / HBM / 昇腾 / 真武</td></tr>
+    <tr><td class="want">看 GPU / NPU / PPU 动态</td><td class="do">点顶栏「筛选」→ 硬件，或搜索 GPU / NPU / PPU / HBM / 昇腾 / 真武</td></tr>
     <tr><td class="want">查模型价格 / 上下文</td><td class="do">顶部「资料库」→ 模型；点卡片进实体页，可关注</td></tr>
     <tr><td class="want">对比几个模型</td><td class="do">资料库点「对比」，选 2–4 个，再点「查看对比」</td></tr>
     <tr><td class="want">看发布 / 传闻日历</td><td class="do">顶部「看板」→ 日历；圆点区分模型/硬件/发布/传闻</td></tr>
     <tr><td class="want">发一份今日简报</td><td class="do">看板 → 简报，选模型/硬件/工程，导出 Markdown</td></tr>
     <tr><td class="want">看同一事件的多方报道</td><td class="do">看板 → 事件，展开一组看不同来源</td></tr>
     <tr><td class="want">看模型用量榜</td><td class="do">看板 → 基准，OpenRouter 周用量与环比</td></tr>
-    <tr><td class="want">只看某类来源</td><td class="do">左侧「来源包」勾选模型/硬件/专家/媒体等，可组合</td></tr>
+    <tr><td class="want">只看某类来源</td><td class="do">筛选抽屉 →「来源包」勾选模型/硬件/专家/媒体等，可组合</td></tr>
     <tr><td class="want">更新到今天</td><td class="do">双击 <code>更新资讯.bat</code>；失败会保留上次快照</td></tr>
   </table>
 
   <h3>六个区域 <span class="en">WHAT YOU SEE</span></h3>
   <div class="grid2">
-    <div class="card"><b><i></i>资讯流</b><p>按天分组；五个分类 + 时间/来源/来源包筛选；内容类型（发布、评测、爆料、实测、教程、访谈、观点），爆料标「未证实」。</p></div>
-    <div class="card h"><b><i></i>资料库</b><p>约 30 个模型卡（上下文、价格、上线日期、测评与反馈）+ 14 个硬件卡（显存、带宽、功耗、价格）；硬件按 GPU/NPU/PPU 分组，含本月事件。</p></div>
+    <div class="card"><b><i></i>资讯流</b><p>首页头版（头条 + 60 秒速览 + 次要头条 + 快讯 + 事件线）；按天分组；顶栏「筛选」抽屉里按分类/时间/来源筛选。</p></div>
+    <div class="card h"><b><i></i>资料库</b><p>30+ 个模型卡（上下文、价格、上线日期、测评与反馈）+ 16 个硬件卡（显存、带宽、功耗、价格）；硬件按 GPU/NPU/PPU 分组，含本月事件。</p></div>
     <div class="card p"><b><i></i>看板 · 日历 / 事件 / 基准</b><p>按月看发布与传闻；多源事件聚合；OpenRouter 周用量榜（token、份额、环比），标注数据日期。</p></div>
     <div class="card g"><b><i></i>看板 · 简报 / 实践</b><p>模型/硬件/工程三版每日 5 条 + 今日必读，可导出；专家实践流按实测/教程/访谈/代码/播客筛选。</p></div>
     <div class="card"><b><i></i>昨日推荐 / 解读</b><p>每天 4 条推荐，理由来自多家媒体或 HN 讨论；点「解读」看摘要、影响判断、社区讨论与多方报道，可复制 Markdown。</p></div>
-    <div class="card"><b><i></i>周总结 / 我的视图</b><p>按 ISO 周汇总五类内容、趋势与观察，导出 Markdown；左侧可保存「分类+来源+关键词+关注+来源包」快捷视图。</p></div>
+    <div class="card"><b><i></i>周总结 / 我的视图</b><p>按 ISO 周汇总五类内容、趋势与观察，导出 Markdown；筛选抽屉里可保存「分类+来源+关键词+关注+来源包」快捷视图。</p></div>
   </div>
 
   <div class="split">
@@ -133,7 +131,7 @@
 
   <div class="foot">
     <span>AI 雷达 · 便携版</span><span>·</span><span>详细说明见 README.md</span>
-    <span class="right">数据快照 2026-12-01</span>
+    <span class="right">数据快照 2026-12-04</span>
   </div>
 </div>
 </body>

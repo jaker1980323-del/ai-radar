@@ -5,41 +5,48 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Tue, 08 Dec 2026 15:30:25 +0800</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 15:38:21 +0800</lastBuildDate>
 <item>
 <title>GPU 没凑齐，训练就先等？KubeRay 如何借助 Kubernetes 调度器让一组 Pod 一起启动</title>
 <link>https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</guid>
 <description>CNCF 接纳 KubeRay 为沙箱项目。</description>
-<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:38:21 +0800</pubDate>
 </item>
 <item>
 <title>亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业</title>
 <link>https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</guid>
 <description>亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。</description>
-<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:38:21 +0800</pubDate>
 </item>
 <item>
 <title>Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型</title>
 <link>https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</guid>
 <description>Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。</description>
-<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:38:21 +0800</pubDate>
 </item>
 <item>
 <title>AgentLoop 实践：用观测、评估与实验驱动 Agent 持续优化｜AICon北京</title>
 <link>https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&amp;utm_medium=article</guid>
 <description>分享将重点讨论轨迹组装、超长与多模态数据处理、评分稳定性等工程难点，并介绍如何沉淀和复用经验，让评估结果持续用于下一轮改进。</description>
-<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:38:21 +0800</pubDate>
 </item>
 <item>
 <title>从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？</title>
 <link>https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</guid>
 <description>OS 永远不会过时，可能过时的是旧的 OS。</description>
-<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:38:21 +0800</pubDate>
+</item>
+<item>
+<title>联想来酷 FlowClip 耳夹式蓝牙耳机发售：12mm 双磁钛动圈、支持 AI 同传翻译，499 元</title>
+<link>https://www.ithome.com/1/038/617.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/038/617.htm</guid>
+<description>IT之家 12 月 8 日消息，联想来酷旗下 FlowClip 耳夹式蓝牙耳机现已在京东发售，新品采用 12mm 双磁钛动圈，支持 AI 同传翻译，提供曜石黑 / 星沐金两种配色， 售价 499 元 。 京东 联想来酷 FlowClip 耳夹式蓝牙耳机 499 元 直达链接 据介绍，这款耳机搭载恒玄旗舰芯片，配备 12mm 双磁钛动圈，号称“三频均衡”，支持双麦克风 +VPU 骨传导拾音降噪。…</description>
+<pubDate>Tue, 08 Dec 2026 15:23:37 +0800</pubDate>
 </item>
 <item>
 <title>中方是否支持各国协作讨论暂停AI开发的有关机制？外交部回应</title>
@@ -61,6 +68,13 @@
 <guid isPermaLink="true">https://www.ithome.com/1/038/579.htm</guid>
 <description>IT之家 12 月 8 日消息，人工智能音乐生成企业 Suno 在其当地时间昨日发布的一篇博客中就 YouTube 等流媒体平台近期 取消完全由 AI 生产的音乐曲目的收益化资格 进行回应，并就如何展示 AI 辅助创作中的人类价值发表了看法。 Suno 对 YouTube 做法的初衷表示赞同。其认为音乐 盈利模式应该以奖励人类的艺术才华和创造力为核心 ；音乐的 盈利能力应该取决于人类的努力和意图 ，而不是与使用的工具直接绑定。…</description>
 <pubDate>Tue, 08 Dec 2026 15:05:57 +0800</pubDate>
+</item>
+<item>
+<title>Astera Labs to expand Taiwan operations with new Hsinchu site</title>
+<link>https://www.digitimes.com/news/a20261208PD219/astera-labs-design-taipei-taiwan.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261208PD219/astera-labs-design-taipei-taiwan.html</guid>
+<description>Astera Labs plans to open a second site in Taiwan, expand its local engineering teams from three to five, and substantially increase its laboratory capacity,…</description>
+<pubDate>Tue, 08 Dec 2026 15:02:09 +0800</pubDate>
 </item>
 <item>
 <title>Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管</title>
@@ -376,6 +390,13 @@
 <pubDate>Tue, 08 Dec 2026 05:35:04 +0800</pubDate>
 </item>
 <item>
+<title>LiteLLM 1.112.3 发布</title>
+<link>https://docs.litellm.ai</link>
+<guid isPermaLink="true">https://docs.litellm.ai</guid>
+<description>Library to easily interface with LLM API providers</description>
+<pubDate>Tue, 08 Dec 2026 05:02:44 +0800</pubDate>
+</item>
+<item>
 <title>瞄准智能体算力底座：Arm AGI CPU 与 OpenCloudOS 9 完成兼容认证</title>
 <link>https://www.infoq.cn/article/4zlJkqCU4hYoyeEkPNZE?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/4zlJkqCU4hYoyeEkPNZE?utm_source=rss&amp;utm_medium=article</guid>
@@ -402,27 +423,6 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/jKU9MO29OZJRYs9HGfLs?utm_source=rss&amp;utm_medium=article</guid>
 <description>2026 年 12 月 2 日至 3 日，由阿里云、Qoder、InfoQ 联合主办的码上有「解」开发者挑战赛，在“码上 2027”AI Coding 嘉年华期间成功举办。赛事围绕 REBUILD、DELIVER、RECOVER 三大赛道，聚焦企业真实工程问题，参赛团队以 Qoder 为核心开发工具，在 20 小时内完成开发与成果展示，共同探索 AI Coding 从代码生成走向工程交付的更多可能</description>
 <pubDate>Tue, 08 Dec 2026 02:32:58 +0800</pubDate>
-</item>
-<item>
-<title>Transformers 5.27.0 发布</title>
-<link>https://github.com/huggingface/transformers</link>
-<guid isPermaLink="true">https://github.com/huggingface/transformers</guid>
-<description>Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…</description>
-<pubDate>Tue, 08 Dec 2026 01:05:09 +0800</pubDate>
-</item>
-<item>
-<title>从真实 Agent 负载到超节点推理：M890 优化与 ASpeed 集群协同｜AICon北京</title>
-<link>https://www.infoq.cn/article/DMgUaQlAwmMqi3F2mBsp?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/DMgUaQlAwmMqi3F2mBsp?utm_source=rss&amp;utm_medium=article</guid>
-<description>以 Abench、M890P加速卡 与 ASpeed 为主线，介绍贯穿评测、执行和调度的优化方法。</description>
-<pubDate>Tue, 08 Dec 2026 00:39:27 +0800</pubDate>
-</item>
-<item>
-<title>2 万张国产 GPU 交进同一个集群，摩尔线程刷新单体交付纪录</title>
-<link>https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB?utm_source=rss&amp;utm_medium=article</guid>
-<description>2026年竞争的重心从“流片成功”转向了“集群点亮”，从“单卡性能”转向了“万卡工程的确定性”。</description>
-<pubDate>Tue, 08 Dec 2026 00:25:58 +0800</pubDate>
 </item>
 </channel>
 </rss>

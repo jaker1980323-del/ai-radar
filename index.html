@@ -2389,6 +2389,8 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   color:var(--text);border-bottom-color:var(--accent);font-weight:600;
   background:transparent !important;
 }
+.board-tab b{font:9.5px var(--font-mono);color:var(--dim-text);margin-left:3px;font-weight:500}
+.board-tab.active b{color:var(--accent)}
 
 .cat-toolbar{
   gap:8px;align-items:center;margin-bottom:14px;
@@ -2769,7 +2771,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     </div>
   </div>
   <nav class="shell viewbar" aria-label="视图">
-    <button class="tab active" data-view="feed" aria-current="page">今日 <b id="feedCount">0</b></button>
+    <button class="tab active" data-view="feed" aria-current="page"><span id="feedTabLabel">今日</span> <b id="feedCount">0</b></button>
     <button class="tab" data-view="catalog">资料库 <b id="catalogCount">0</b></button>
     <button class="tab" data-view="board">归档 <b id="archiveCount">0</b></button>
     <button class="view-hint unread-hint" id="unreadHint" hidden></button>
@@ -2934,7 +2936,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         <button class="board-tab" data-board="briefs">简报</button>
         <button class="board-tab" data-board="stories">事件</button>
         <button class="board-tab" data-board="benchmarks">基准</button>
-        <button class="board-tab" data-board="research">研究</button>
+        <button class="board-tab" data-board="research">研究 <b id="researchTabCount">0</b></button>
         <button class="board-tab" data-board="practice">实践</button>
       </div>
       <div id="boardWeekly" class="board-pane">
@@ -4846,6 +4848,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     $$(".board-tab").forEach(function (tab) {
       tab.classList.toggle("active", tab.getAttribute("data-board") === boardState.pane);
     });
+    var researchCount = $("#researchTabCount");
+    if (researchCount) researchCount.textContent = items.filter(isPaper).length;
     $("#boardWeekly").hidden = boardState.pane !== "weekly";
     $("#boardCalendar").hidden = boardState.pane !== "calendar";
     $("#boardBriefs").hidden = boardState.pane !== "briefs";
@@ -6038,7 +6042,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         ? '<section class="front-secondary">' + pick.features.map(frontFeatureHtml).join("") + "</section>"
         : "") +
       '<div class="front-body"><section class="front-stream">' +
-        '<div class="stream-head"><h2>快讯</h2><span>' + (isToday ? "今日 " : "最新 ") + newsList.length + " 条 · " + storyCount + " 个事件</span>" +
+        '<div class="stream-head"><h2>快讯</h2><span>' + (isToday ? "今日 " : "最新 ") + newsList.length + " 条新闻 · " + storyCount + " 个事件</span>" +
           (paperCount ? '<button class="stream-research" type="button" data-act="research">研究 ' + paperCount + " 篇</button>" : "") +
         "</div>" +
         shown.map(frontStreamHtml).join("") + more +
@@ -6093,9 +6097,6 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
 
   function renderFeed() {
     var list = filteredItems();
-    $("#feedCount").textContent = list.length;
-    var bnFeedCount = $("#bnFeed");
-    if (bnFeedCount) bnFeedCount.textContent = list.length;
     renderActiveFilters();
     updateUnreadHint();
     renderFreshness();
@@ -6147,8 +6148,21 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       digestSlot.innerHTML = "";
       yesterdaySlot.style.display = "none";
     }
+    var todayCount = items.filter(function (item) { return dayKey(item.publishedAt) === todayKey(); }).length;
+    var displayCount = list.length;
+    var tabLabel = frontDay === today ? "今日" : "最新";
+    if (showDigest && tab === "today") {
+      displayCount = frontDay === today ? todayCount : frontList.length;
+    } else if (showDigest && tab === "yesterday") {
+      var yesterdayKey = dayKey(new Date(Date.now() - 86400000).toISOString());
+      displayCount = items.filter(function (item) { return dayKey(item.publishedAt) === yesterdayKey; }).length;
+      tabLabel = "昨日";
+    }
+    $("#feedCount").textContent = displayCount;
+    $("#feedTabLabel").textContent = tabLabel;
+    var bnFeedCount = $("#bnFeed");
+    if (bnFeedCount) bnFeedCount.textContent = todayCount;
     if (tab === "today") {
-      var todayCount = items.filter(function (item) { return dayKey(item.publishedAt) === todayKey(); }).length;
       $("#briefHint").textContent = frontDay === today
         ? (todayCount ? "今日 " + todayCount + " 条更新" : "今日暂无更新 · 下面是最近一天")
         : "最新一天 · " + dayLabel(frontDay);
@@ -7758,7 +7772,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var todayItems = items.filter(function (item) { return dayKey(item.publishedAt) === today; });
     var official = todayItems.filter(function (item) { return item.official; }).length;
     if (todayItems.length) {
-      issueEl.textContent = "今日 " + todayItems.length + " 条 · 官方 " + official;
+      issueEl.textContent = "今日 " + todayItems.length + " 条" + (official ? " · 官方 " + official : "");
     } else {
       var latestKeyValue = "";
       items.forEach(function (item) {

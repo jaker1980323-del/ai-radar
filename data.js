@@ -1,7 +1,7 @@
 /* AI 雷达数据 · 由 collector.py 自动生成，请勿手工编辑 */
 window.NEWS_DATA = {
  "schema": 1,
- "generatedAt": "2026-12-08T15:31:48+08:00",
+ "generatedAt": "2026-12-08T15:38:33+08:00",
  "items": [
   {
    "id": "7f0dada2e7d4",
@@ -13,7 +13,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "CNCF 接纳 KubeRay 为沙箱项目。",
-   "publishedAt": "2026-12-08T15:30:25+08:00",
+   "publishedAt": "2026-12-08T15:38:21+08:00",
    "lang": "zh",
    "extra": {},
    "category": "hardware",
@@ -51,7 +51,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。",
-   "publishedAt": "2026-12-08T15:30:25+08:00",
+   "publishedAt": "2026-12-08T15:38:21+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -89,7 +89,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。",
-   "publishedAt": "2026-12-08T15:30:25+08:00",
+   "publishedAt": "2026-12-08T15:38:21+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -116,7 +116,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "分享将重点讨论轨迹组装、超长与多模态数据处理、评分稳定性等工程难点，并介绍如何沉淀和复用经验，让评估结果持续用于下一轮改进。",
-   "publishedAt": "2026-12-08T15:30:25+08:00",
+   "publishedAt": "2026-12-08T15:38:21+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -142,7 +142,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "OS 永远不会过时，可能过时的是旧的 OS。",
-   "publishedAt": "2026-12-08T15:30:25+08:00",
+   "publishedAt": "2026-12-08T15:38:21+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -156,6 +156,41 @@ window.NEWS_DATA = {
    "score": 0.69,
    "also": [],
    "eventId": "event-a67cffe63037"
+  },
+  {
+   "id": "bb7dfe439f85",
+   "title": "联想来酷 FlowClip 耳夹式蓝牙耳机发售：12mm 双磁钛动圈、支持 AI 同传翻译，499 元",
+   "url": "https://www.ithome.com/1/038/617.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，联想来酷旗下 FlowClip 耳夹式蓝牙耳机现已在京东发售，新品采用 12mm 双磁钛动圈，支持 AI 同传翻译，提供曜石黑 / 星沐金两种配色， 售价 499 元 。 京东 联想来酷 FlowClip 耳夹式蓝牙耳机 499 元 直达链接 据介绍，这款耳机搭载恒玄旗舰芯片，配备 12mm 双磁钛动圈，号称“三频均衡”，支持双麦克风 +VPU 骨传导拾音降噪。…",
+   "publishedAt": "2026-12-08T15:23:37+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.76,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:32+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-bb7dfe439f85"
   },
   {
    "id": "94aff4b48696",
@@ -177,6 +212,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.65,
+   "also": [],
    "eventId": "event-94aff4b48696"
   },
   {
@@ -199,6 +235,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.7,
+   "also": [],
    "eventId": "event-8b8683cf5dab"
   },
   {
@@ -223,7 +260,30 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.73,
+   "also": [],
    "eventId": "event-0f84cceb5ea5"
+  },
+  {
+   "id": "4eb7e66e3183",
+   "title": "Astera Labs to expand Taiwan operations with new Hsinchu site",
+   "url": "https://www.digitimes.com/news/a20261208PD219/astera-labs-design-taipei-taiwan.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Astera Labs plans to open a second site in Taiwan, expand its local engineering teams from three to five, and substantially increase its laboratory capacity,…",
+   "publishedAt": "2026-12-08T15:02:09+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-4eb7e66e3183"
   },
   {
    "id": "42b228b74d73",
@@ -391,6 +451,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-7921d25b79e4"
   },
   {
@@ -524,6 +585,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.78,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:31+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-cafa41e760ea"
   },
   {
@@ -1146,7 +1218,27 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.78,
    "also": [],
-   "eventId": "event-65a636d2d473"
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:30+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "算力与硬件"
+    ],
+    "summary": "1 家媒体跟进同一事件。关注点集中在算力与硬件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "Phoronix",
+      "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+      "url": "https://www.phoronix.com/news/LLVM-Begins-Landing-Intel-PISA",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-b08b4ba320e3"
   },
   {
    "id": "288313976e00",
@@ -1207,7 +1299,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.8,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:31:39+08:00",
     "heat": "none",
@@ -1219,6 +1310,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-c8dcda206ad9"
   },
   {
@@ -1663,7 +1755,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.8,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:31:41+08:00",
     "heat": "none",
@@ -1690,6 +1781,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-75945e661589"
   },
   {
@@ -1738,6 +1830,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.8,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:30+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-4099012b7693"
   },
   {
@@ -1763,7 +1866,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.81,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:31:36+08:00",
     "heat": "none",
@@ -1806,7 +1908,49 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-b08b4ba320e3"
+  },
+  {
+   "id": "6ee63f11dda7",
+   "title": "LiteLLM 1.112.3 发布",
+   "url": "https://docs.litellm.ai",
+   "source": "框架版本",
+   "sourceId": "pypi",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Library to easily interface with LLM API providers",
+   "publishedAt": "2026-12-08T05:02:44+08:00",
+   "lang": "en",
+   "extra": {
+    "package": "litellm",
+    "version": "1.112.3",
+    "bump": ""
+   },
+   "bump": "",
+   "category": "framework",
+   "kind": "release",
+   "rumor": false,
+   "pack": "framework",
+   "tags": [
+    "版本发布",
+    "工具链"
+   ],
+   "focus": [],
+   "score": 0.91,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:31+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-6ee63f11dda7"
   },
   {
    "id": "e8f6c1d90529",
@@ -1831,7 +1975,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.81,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:31:37+08:00",
     "heat": "none",
@@ -1843,6 +1986,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-e8f6c1d90529"
   },
   {
@@ -1932,6 +2076,78 @@ window.NEWS_DATA = {
    "eventId": "event-c96584215293"
   },
   {
+   "id": "556a5950cbd1",
+   "title": "Co-RAG: Cognitive-Distortion-Aware Retrieval-Augmented Generation for Emotional Support",
+   "url": "https://arxiv.org/abs/2612.11526v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Retrieval-augmented generation can leverage historical support cases for emotional-support response generation. Yet semantic similarity between complete cases is only an indirect retrieval objective: event and topic over…",
+   "publishedAt": "2026-12-08T01:19:46+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "RAG"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-556a5950cbd1"
+  },
+  {
+   "id": "b1ca42a0e923",
+   "title": "Can AI Do Visually Grounded Scientific Reasoning in Counterfactual Worlds?",
+   "url": "https://arxiv.org/abs/2612.11521v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Most scientific discoveries begin with abduction -- identifying an anomaly and then formulating a hypothesis to explain it.…",
+   "publishedAt": "2026-12-08T01:17:57+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-b1ca42a0e923"
+  },
+  {
+   "id": "5498b4f382df",
+   "title": "Correcting AdamW Momentum with Feed-Forward Output Displacements",
+   "url": "https://arxiv.org/abs/2612.11502v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "An AdamW step changes both projections of a feed-forward network (FFN). We evaluate how their accumulated momentum would change the FFN output,…",
+   "publishedAt": "2026-12-08T01:06:22+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-5498b4f382df"
+  },
+  {
    "id": "e498c09e3007",
    "title": "Transformers 5.27.0 发布",
    "url": "https://github.com/huggingface/transformers",
@@ -1959,8 +2175,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.91,
-   "also": [],
-   "eventId": "event-e498c09e3007",
    "impact": {
     "enrichedAt": "2026-12-08T15:31:42+08:00",
     "heat": "none",
@@ -1978,7 +2192,75 @@ window.NEWS_DATA = {
       "time": ""
      }
     ]
-   }
+   },
+   "also": [],
+   "eventId": "event-e498c09e3007"
+  },
+  {
+   "id": "98f89ccf2fe6",
+   "title": "Decomposing Language Priors and Visual Contributions in 3DQA: Where Do Answers Come From?",
+   "url": "https://arxiv.org/abs/2612.11495v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Aggregate accuracy in 3D question answering (3DQA) obscures how models use language and visual inputs. We separate evidence at three scopes.…",
+   "publishedAt": "2026-12-08T01:03:55+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-98f89ccf2fe6"
+  },
+  {
+   "id": "d07d09c11ea6",
+   "title": "One Character at a Time: Frustratingly Simple and Cost-Efficient Black-Box Model Equality Testing",
+   "url": "https://arxiv.org/abs/2612.11470v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Users of third-party large language model APIs may have little direct evidence that the served model matches the advertised one.…",
+   "publishedAt": "2026-12-08T00:54:10+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-d07d09c11ea6"
+  },
+  {
+   "id": "361e55d31b45",
+   "title": "Syntheto: Optimizing the Utility of Differentially Private Synthetic Text with Pipeline Search",
+   "url": "https://arxiv.org/abs/2612.11466v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Differentially private (DP) synthetic text enables data sharing and LLM development on private data while providing a formal privacy guarantee to data owners.…",
+   "publishedAt": "2026-12-08T00:52:40+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-361e55d31b45"
   },
   {
    "id": "56a8ee7a0c20",
@@ -2006,6 +2288,81 @@ window.NEWS_DATA = {
    "score": 0.76,
    "also": [],
    "eventId": "event-56a8ee7a0c20"
+  },
+  {
+   "id": "91a131bc3457",
+   "title": "Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs",
+   "url": "https://arxiv.org/abs/2612.11435v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Recent work has shown that frozen large language models (LLMs) can correct their own predictions by re-executing a block of their own layers.…",
+   "publishedAt": "2026-12-08T00:36:41+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "训练",
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "eventId": "event-91a131bc3457"
+  },
+  {
+   "id": "8ea401896886",
+   "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
+   "url": "https://arxiv.org/abs/2612.11416v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Multimodal agents operating in digital and physical environments must repeatedly choose among alternatives grounded in the current observation, from interface elements on a screen to feasible robot trajectories.…",
+   "publishedAt": "2026-12-08T00:28:11+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "多模态",
+    "Agent",
+    "机器人"
+   ],
+   "focus": [],
+   "score": 0.77,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:30+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "2 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "量子位",
+      "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+      "url": "https://www.qbitai.com/2026/12/515914.html",
+      "time": ""
+     },
+     {
+      "source": "DigiTimes",
+      "title": "Japan targets physical AI leadership as Nvidia, Qualcomm expand robotics push",
+      "url": "https://www.digitimes.com/news/a20261208PD208/nvidia-qualcomm-market-manufacturing-growth.html",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-8ea401896886"
   },
   {
    "id": "0f6f9f7afa4d",
@@ -2068,6 +2425,112 @@ window.NEWS_DATA = {
    "score": 0.69,
    "also": [],
    "eventId": "event-e058752c1be4"
+  },
+  {
+   "id": "5d7f4043abb9",
+   "title": "SitCom: Scaling Egocentric Multi-Party Spoken Dialogue for Situated Communication Assistance",
+   "url": "https://arxiv.org/abs/2612.11378v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Multi-party spoken communication pervades daily life, yet even attentive participants routinely lose track of who said what, miss a turn, or struggle to recall something said minutes earlier.…",
+   "publishedAt": "2026-12-08T00:11:25+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-5d7f4043abb9"
+  },
+  {
+   "id": "526cef661b95",
+   "title": "Callboard: Agent-Assisted Venue Recommendation, Publication Planning and Deadline Tracking",
+   "url": "https://arxiv.org/abs/2612.11364v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Researchers choose publication venues, plan fallback options and track submission deadlines by hand, often before the dates of the next edition are announced.…",
+   "publishedAt": "2026-12-08T00:04:03+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.76,
+   "eventId": "event-526cef661b95"
+  },
+  {
+   "id": "6f6f699a4b43",
+   "title": "Examining Phone Interpolation in Text-to-Speech Continua for Speech Perception Research: A Test of the Ganong Effect",
+   "url": "https://arxiv.org/abs/2612.11353v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Text-to-speech (TTS) technology has increasingly been used and investigated in speech research. Here we pursue and evaluate a novel application of TTS: the generation of phonetic continua for speech perception research b…",
+   "publishedAt": "2026-12-07T23:56:24+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "多模态",
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:30+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-6f6f699a4b43"
+  },
+  {
+   "id": "5faf2565e603",
+   "title": "cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding",
+   "url": "https://arxiv.org/abs/2612.11346v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Causal diffusion language models (DLMs) combine the parallel decoding of diffusion with the tractability of autoregressive models.…",
+   "publishedAt": "2026-12-07T23:53:46+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "代码"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-5faf2565e603"
   },
   {
    "id": "a341dfba0165",
@@ -2211,7 +2674,66 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.65,
-   "eventId": "event-467fc8c7dc39"
+   "eventId": "event-467fc8c7dc39",
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:32+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   }
+  },
+  {
+   "id": "275019341470",
+   "title": "Post-Answer Rumination, Not Long Reasoning: Same-Trace Steering for Large Reasoning Models",
+   "url": "https://arxiv.org/abs/2612.11290v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Long reasoning helps large reasoning models solve difficult problems, but models often continue verifying after their answers stabilize.…",
+   "publishedAt": "2026-12-07T23:21:28+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-275019341470"
+  },
+  {
+   "id": "0f0110f4482d",
+   "title": "Where the Weights Are: Embedding-Aware Pruning, Distillation, and Quantization of BiLSTM Sentiment Classifiers for CPU Deployment",
+   "url": "https://arxiv.org/abs/2612.11281v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Deep learning models perform well across many tasks, but they are computationally heavy and memory-hungry, which makes them difficult to deploy on edge devices such as phones and embedded boards.…",
+   "publishedAt": "2026-12-07T23:18:45+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "量化"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-0f0110f4482d"
   },
   {
    "id": "4bc54b0a3284",
@@ -2330,6 +2852,28 @@ window.NEWS_DATA = {
    "eventId": "event-4bc54b0a3284"
   },
   {
+   "id": "bb8c5e6493dd",
+   "title": "Universality in LLM representations",
+   "url": "https://arxiv.org/abs/2612.11262v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "It was recently observed that the inner representations of LLMs processing inputs in semantic correspondence, such as translations, develop a similar neighborhood structure, namely, they become ``locally aligned''.…",
+   "publishedAt": "2026-12-07T23:10:00+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-bb8c5e6493dd"
+  },
+  {
    "id": "a71e334c6664",
    "title": "AI 订阅服务的留存率较低",
    "url": "https://www.solidot.org/story?sid=86103",
@@ -2350,7 +2894,42 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.64,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:32+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-a71e334c6664"
+  },
+  {
+   "id": "e609e49b7e55",
+   "title": "Less Is More: Generating High-Impact Essay Feedback via Ranked LLM Revisions",
+   "url": "https://arxiv.org/abs/2612.11256v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Large language models can generate individualized feedback on essays, but simple prompting often yields overwhelming, unprioritized advice that students struggle to act on, thereby limiting the feedback's impact.…",
+   "publishedAt": "2026-12-07T23:07:48+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-e609e49b7e55"
   },
   {
    "id": "319beaffe10b",
@@ -2386,6 +2965,208 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    }
+  },
+  {
+   "id": "b59ce31ab414",
+   "title": "OmniDeBERTa: Replacing Modality Towers with One Efficient Encoder that Embeds, Decides and Writes across Text, Images and Speech",
+   "url": "https://arxiv.org/abs/2612.11176v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Multimodal embedding models are usually built from separate towers, with a language model, a vision encoder and an audio encoder that together run hundreds of millions of parameters per input.…",
+   "publishedAt": "2026-12-07T22:23:18+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "代码",
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:30+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-b59ce31ab414"
+  },
+  {
+   "id": "20a862f5b1eb",
+   "title": "Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths",
+   "url": "https://arxiv.org/abs/2612.11172v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "LLMs are highly capable, yet they may still be imperfect with respect to a variety of success criteria, such as safety, contextual faithfulness, or reasoning.…",
+   "publishedAt": "2026-12-07T22:21:55+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "代码",
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "eventId": "event-20a862f5b1eb"
+  },
+  {
+   "id": "94394dbeb0c3",
+   "title": "Where, When, and How to Steer Diffusion Language Models",
+   "url": "https://arxiv.org/abs/2612.11158v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Activation steering edits language model generations without additional training. Compared to autoregressive models, diffusion language models (DLMs) work by unmasking tokens over multiple denoising steps;…",
+   "publishedAt": "2026-12-07T22:11:34+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "tutorial",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-94394dbeb0c3"
+  },
+  {
+   "id": "ac3db9c19ee6",
+   "title": "Morpheme Boundary Marker Placement in Korean-English Neural Machine Translation",
+   "url": "https://arxiv.org/abs/2612.11146v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Segmenting Korean words into morphemes before applying Byte Pair Encoding (BPE) has been shown to benefit neural machine translation (NMT),…",
+   "publishedAt": "2026-12-07T22:02:07+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "代码"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-ac3db9c19ee6"
+  },
+  {
+   "id": "5af2dd7d354f",
+   "title": "ExactLLM: Exhaustively Evaluated Language-Model Games for Benchmarking Shapley Value and Interaction Estimators",
+   "url": "https://arxiv.org/abs/2612.11095v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Shapley values and Shapley interactions of large language model (LLM) inputs are computed by estimators that query the model on a few hundred coalitions,…",
+   "publishedAt": "2026-12-07T21:48:00+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "benchmark",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-5af2dd7d354f"
+  },
+  {
+   "id": "c216ba411698",
+   "title": "Cross-model Refusal Transfer",
+   "url": "https://arxiv.org/abs/2612.11053v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Safety alignment in large language models normally requires post-training repeated from scratch for every new model family.…",
+   "publishedAt": "2026-12-07T21:28:11+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "对齐",
+    "训练"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-c216ba411698"
+  },
+  {
+   "id": "2708ca1e2018",
+   "title": "TAIL: Efficient Task-Specific Fine-Tuning Data Selection via Token-Level Attention-Guided In-Context Learning",
+   "url": "https://arxiv.org/abs/2612.11042v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Task-specific fine-tuning improves the practical utility of large language models, but training on the full task dataset can be computationally expensive.…",
+   "publishedAt": "2026-12-07T21:20:32+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "微调"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-2708ca1e2018"
+  },
+  {
+   "id": "c00af08c7fda",
+   "title": "PaperAvocado: Text-to-SVG Generation for Academic Illustrations",
+   "url": "https://arxiv.org/abs/2612.11037v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Academic methodology diagrams are widely used to illustrate model architectures and algorithmic workflows. However, existing generation methods often rely on raster images and iterative visual refinement,…",
+   "publishedAt": "2026-12-07T21:18:14+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.6,
+   "eventId": "event-c00af08c7fda"
   },
   {
    "id": "093607b092f5",
@@ -2459,6 +3240,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.66,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:38:30+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-d7d2383e45ee"
   },
   {
@@ -2647,7 +3439,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.69,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:31:42+08:00",
     "heat": "none",
@@ -2684,6 +3475,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-7efc0e04107d"
   },
   {
@@ -8242,7 +9034,6 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.83,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:31:44+08:00",
     "heat": "none",
@@ -8288,6 +9079,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-8310591a018f"
   },
   {
@@ -10743,6 +11535,35 @@ window.NEWS_DATA = {
    "eventId": "event-e4be427053c3"
   },
   {
+   "id": "a2758c91fe01",
+   "title": "LangChain 1.5.2 发布",
+   "url": "https://github.com/langchain-ai/langchain/releases?q=tag%3A%22langchain%3D%3D1%22",
+   "source": "框架版本",
+   "sourceId": "pypi",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Building applications with LLMs through composability",
+   "publishedAt": "2026-11-19T06:30:28+08:00",
+   "lang": "en",
+   "extra": {
+    "package": "langchain",
+    "version": "1.5.2",
+    "bump": ""
+   },
+   "bump": "",
+   "category": "framework",
+   "kind": "release",
+   "rumor": false,
+   "pack": "framework",
+   "tags": [
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "eventId": "event-a2758c91fe01"
+  },
+  {
    "id": "4f2d1f17047f",
    "title": "The Gemini app is now available on lower-memory Android devices.",
    "url": "https://blog.google/innovation-and-ai/products/gemini-app/gemini-lower-memory-devices/",
@@ -12068,17 +12889,17 @@ window.NEWS_DATA = {
    "end": "2026-12-13",
    "startText": "12.07",
    "endText": "12.13",
-   "count": 108,
+   "count": 135,
    "byCategory": {
     "model": 14,
-    "hardware": 24,
-    "tech": 62,
+    "hardware": 25,
+    "tech": 87,
     "practice": 7,
-    "framework": 1
+    "framework": 2
    },
    "daily": [
-    47,
     61,
+    74,
     0,
     0,
     0,
@@ -12088,33 +12909,33 @@ window.NEWS_DATA = {
    "topTags": [
     {
      "tag": "Agent",
-     "count": 19,
-     "delta": -8
-    },
-    {
-     "tag": "芯片算力",
-     "count": 16,
-     "delta": -15
+     "count": 21,
+     "delta": -6
     },
     {
      "tag": "多模态",
-     "count": 13,
-     "delta": -2
+     "count": 18,
+     "delta": 3
     },
     {
-     "tag": "GPU",
-     "count": 10,
-     "delta": -18
+     "tag": "芯片算力",
+     "count": 17,
+     "delta": -14
     },
     {
      "tag": "推理",
-     "count": 9,
-     "delta": 9
+     "count": 12,
+     "delta": 12
     },
     {
      "tag": "评测",
-     "count": 9,
-     "delta": 9
+     "count": 12,
+     "delta": 12
+    },
+    {
+     "tag": "代码",
+     "count": 11,
+     "delta": -7
     }
    ],
    "highlights": [
@@ -12327,48 +13148,58 @@ window.NEWS_DATA = {
      "rumor": false,
      "url": "https://github.com/huggingface/transformers",
      "score": 0.91
+    },
+    {
+     "id": "6ee63f11dda7",
+     "title": "LiteLLM 1.112.3 发布",
+     "source": "框架版本",
+     "category": "framework",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://docs.litellm.ai",
+     "score": 0.91
     }
    ],
    "papers": [
     {
-     "id": "315ad03b7248",
-     "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+     "id": "8ea401896886",
+     "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
      "source": "arXiv cs.CL",
      "category": "tech",
      "kind": "news",
      "rumor": false,
-     "url": "https://arxiv.org/abs/2612.10794v1",
-     "score": 0.71
+     "url": "https://arxiv.org/abs/2612.11416v1",
+     "score": 0.77
     },
     {
-     "id": "5c27f75396bb",
-     "title": "Student-Aware Distillation for Retrieval-Augmented Generation via Joint Fine-Tuning",
+     "id": "526cef661b95",
+     "title": "Callboard: Agent-Assisted Venue Recommendation, Publication Planning and Deadline Tracking",
      "source": "arXiv cs.CL",
      "category": "tech",
      "kind": "news",
      "rumor": false,
-     "url": "https://arxiv.org/abs/2612.10638v1",
-     "score": 0.67
+     "url": "https://arxiv.org/abs/2612.11364v1",
+     "score": 0.76
     },
     {
-     "id": "140b6efe13b0",
-     "title": "Pikaia Chord: Strictly Causal Cross-Architecture Stereo Transformers for Full-Duplex Turn-Taking",
+     "id": "20a862f5b1eb",
+     "title": "Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths",
      "source": "arXiv cs.CL",
      "category": "tech",
      "kind": "news",
      "rumor": false,
-     "url": "https://arxiv.org/abs/2612.10640v1",
-     "score": 0.67
+     "url": "https://arxiv.org/abs/2612.11172v1",
+     "score": 0.73
     }
    ],
-   "overview": "本周共收录 108 条 AI 资讯：模型 14 条、硬件 24 条、技术 62 条、实践 7 条、框架 1 条，较上周 -80 条，高频主题 Agent(19)、芯片算力(16)、多模态(13)，最受关注「阶跃首席科学家张祥雨：Coding 是物理世界的一种表征」。",
+   "overview": "本周共收录 135 条 AI 资讯：模型 14 条、硬件 25 条、技术 87 条、实践 7 条、框架 2 条，较上周 -53 条，高频主题 Agent(21)、多模态(18)、芯片算力(17)，最受关注「阶跃首席科学家张祥雨：Coding 是物理世界的一种表征」。",
    "insights": [
-    "模型 14 条、硬件 24 条、技术 62 条、实践 7 条、框架 1 条，以研究与实践为主。",
-    "热度上升：推理 +9、评测 +9。",
-    "框架侧 1 个版本迭代：Transformers 5.27.0。"
+    "模型 14 条、硬件 25 条、技术 87 条、实践 7 条、框架 2 条，以研究与实践为主。",
+    "热度上升：多模态 +3、推理 +12、评测 +12。",
+    "框架侧 2 个版本迭代：Transformers 5.27.0、LiteLLM 1.112.3。"
    ],
    "prevCount": 188,
-   "delta": -80,
+   "delta": -53,
    "partial": true,
    "sparse": false,
    "generatedBy": "rule"
@@ -12968,13 +13799,13 @@ window.NEWS_DATA = {
     }
    ],
    "papers": [],
-   "overview": "本周共收录 33 条 AI 资讯：模型 16 条、硬件 4 条、技术 2 条、实践 10 条、框架 1 条，较上周 -7 条，高频主题 代码(9)、开源(7)、推理(6)，最受关注「文心 5.5 Flash Preview 正式开源」。",
+   "overview": "本周共收录 33 条 AI 资讯：模型 16 条、硬件 4 条、技术 2 条、实践 10 条、框架 1 条，较上周 -8 条，高频主题 代码(9)、开源(7)、推理(6)，最受关注「文心 5.5 Flash Preview 正式开源」。",
    "insights": [
     "模型 16 条、硬件 4 条、技术 2 条、实践 10 条、框架 1 条，发布与工程并重。",
     "热度上升：代码 +2、开源 +4、推理 +3。"
    ],
-   "prevCount": 40,
-   "delta": -7,
+   "prevCount": 41,
+   "delta": -8,
    "partial": false,
    "sparse": false,
    "generatedBy": "rule"
@@ -12988,19 +13819,19 @@ window.NEWS_DATA = {
    "end": "2026-11-22",
    "startText": "11.16",
    "endText": "11.22",
-   "count": 40,
+   "count": 41,
    "byCategory": {
     "model": 18,
     "hardware": 3,
     "tech": 17,
     "practice": 1,
-    "framework": 1
+    "framework": 2
    },
    "daily": [
     3,
     7,
     13,
-    4,
+    5,
     6,
     4,
     3
@@ -13217,17 +14048,27 @@ window.NEWS_DATA = {
      "rumor": false,
      "url": "https://docs.vllm.ai/en/latest/",
      "score": 0.77
+    },
+    {
+     "id": "a2758c91fe01",
+     "title": "LangChain 1.5.2 发布",
+     "source": "框架版本",
+     "category": "framework",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://github.com/langchain-ai/langchain/releases?q=tag%3A%22langchain%3D%3D1%22",
+     "score": 0.73
     }
    ],
    "papers": [],
-   "overview": "本周共收录 40 条 AI 资讯：模型 18 条、硬件 3 条、技术 17 条、实践 1 条、框架 1 条，较上周 +26 条，高频主题 代码(7)、多模态(5)、评测(5)，最受关注「混元团队 AMA 进行时，这次我们「有问必答」」。",
+   "overview": "本周共收录 41 条 AI 资讯：模型 18 条、硬件 3 条、技术 17 条、实践 1 条、框架 2 条，较上周 +27 条，高频主题 代码(7)、多模态(5)、评测(5)，最受关注「混元团队 AMA 进行时，这次我们「有问必答」」。",
    "insights": [
-    "模型 18 条、硬件 3 条、技术 17 条、实践 1 条、框架 1 条，发布与工程并重。",
+    "模型 18 条、硬件 3 条、技术 17 条、实践 1 条、框架 2 条，发布与工程并重。",
     "热度上升：代码 +6、多模态 +2、评测 +5。",
-    "框架侧 1 个版本迭代：vLLM 0.34.0。"
+    "框架侧 2 个版本迭代：vLLM 0.34.0、LangChain 1.5.2。"
    ],
    "prevCount": 14,
-   "delta": 26,
+   "delta": 27,
    "partial": false,
    "sparse": false,
    "generatedBy": "rule"
@@ -13873,15 +14714,15 @@ window.NEWS_DATA = {
    "date": "2026-12-08",
    "label": "12 月 8 日",
    "weekday": "周二",
-   "count": 61,
+   "count": 74,
    "byCategory": {
     "model": 9,
-    "hardware": 19,
-    "tech": 28,
+    "hardware": 20,
+    "tech": 39,
     "practice": 4,
-    "framework": 1
+    "framework": 2
    },
-   "overview": "共 61 条：模型 9、硬件 19、技术 28、实践 4、框架 1。推荐先看「Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管」，5 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 74 条：模型 9、硬件 20、技术 39、实践 4、框架 2。推荐先看「Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管」，5 家媒体跟进。另有 3 条值得回看。",
    "picks": [
     {
      "id": "42b228b74d73",
@@ -13933,15 +14774,15 @@ window.NEWS_DATA = {
    "date": "2026-12-07",
    "label": "12 月 7 日",
    "weekday": "周一",
-   "count": 47,
+   "count": 61,
    "byCategory": {
     "model": 5,
     "hardware": 5,
-    "tech": 34,
+    "tech": 48,
     "practice": 3,
     "framework": 0
    },
-   "overview": "共 47 条：模型 5、硬件 5、技术 34、实践 3、框架 0。推荐先看「MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成…」，3 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 61 条：模型 5、硬件 5、技术 48、实践 3、框架 0。推荐先看「MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成…」，3 家媒体跟进。另有 3 条值得回看。",
    "picks": [
     {
      "id": "4bc54b0a3284",
@@ -14291,7 +15132,7 @@ window.NEWS_DATA = {
   }
  ],
  "catalog": {
-  "generatedAt": "2026-12-08T15:31:46+08:00",
+  "generatedAt": "2026-12-08T15:38:32+08:00",
   "models": [
    {
     "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -14477,6 +15318,43 @@ window.NEWS_DATA = {
     "newsCount": 7
    },
    {
+    "id": "openrouter/fusion",
+    "name": "Fusion",
+    "org": "openrouter",
+    "context": 1000000,
+    "inputPrice": -1000000.0,
+    "outputPrice": -1000000.0,
+    "cachedPrice": 0.0,
+    "created": "2026-06-14",
+    "news": [
+     {
+      "id": "5faf2565e603",
+      "title": "cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding",
+      "source": "arXiv cs.CL",
+      "url": "https://arxiv.org/abs/2612.11346v1"
+     },
+     {
+      "id": "94394dbeb0c3",
+      "title": "Where, When, and How to Steer Diffusion Language Models",
+      "source": "arXiv cs.CL",
+      "url": "https://arxiv.org/abs/2612.11158v1"
+     },
+     {
+      "id": "c109c45ac5c9",
+      "title": "LIM-Fuse: Automatic Lexical Hate Speech Detection through Anchor Identification and Multi-Source Fusion",
+      "source": "arXiv cs.CL",
+      "url": "https://arxiv.org/abs/2612.02832"
+     },
+     {
+      "id": "bea57dea9a38",
+      "title": "SCOPE: Decoupling Condition Scaffolds from Diffusion Targets for Probabilistic Traffic Imputation",
+      "source": "arXiv cs.LG",
+      "url": "https://arxiv.org/abs/2612.02463"
+     }
+    ],
+    "newsCount": 6
+   },
+   {
     "id": "tencent/hy4-flash",
     "name": "Hy4 flash",
     "org": "腾讯",
@@ -14509,43 +15387,6 @@ window.NEWS_DATA = {
       "title": "Hy4 flash 发布：日常工作的极致性价比模型",
       "source": "腾讯混元",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499006&idx=1&sn=519fe6d2987d39a281519089539a1f8d"
-     }
-    ],
-    "newsCount": 4
-   },
-   {
-    "id": "openrouter/fusion",
-    "name": "Fusion",
-    "org": "openrouter",
-    "context": 1000000,
-    "inputPrice": -1000000.0,
-    "outputPrice": -1000000.0,
-    "cachedPrice": 0.0,
-    "created": "2026-06-14",
-    "news": [
-     {
-      "id": "c109c45ac5c9",
-      "title": "LIM-Fuse: Automatic Lexical Hate Speech Detection through Anchor Identification and Multi-Source Fusion",
-      "source": "arXiv cs.CL",
-      "url": "https://arxiv.org/abs/2612.02832"
-     },
-     {
-      "id": "bea57dea9a38",
-      "title": "SCOPE: Decoupling Condition Scaffolds from Diffusion Targets for Probabilistic Traffic Imputation",
-      "source": "arXiv cs.LG",
-      "url": "https://arxiv.org/abs/2612.02463"
-     },
-     {
-      "id": "a986072ee4ca",
-      "title": "Enabling Denoising Score Matching Type Training for Manifold Diffusion Model via Momentum and Splitting",
-      "source": "arXiv cs.LG",
-      "url": "https://arxiv.org/abs/2612.02640"
-     },
-     {
-      "id": "c6f2da93a497",
-      "title": "CHORD: Rollout-Free Off-Policy Replay of the Denoising Chain for Sample-Efficient Diffusion-Policy Reinforcement Learning",
-      "source": "arXiv cs.LG",
-      "url": "https://arxiv.org/abs/2612.02746"
      }
     ],
     "newsCount": 4
@@ -16690,6 +17531,25 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-b08b4ba320e3",
+   "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+   "summary": "This year Intel's GPU software developers have been working a lot on PISA as their new GPU portable ISA.…",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 2,
+   "sourceCount": 2,
+   "sources": [
+    "Phoronix",
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T05:35:04+08:00",
+   "last": "2026-12-08T11:06:39+08:00",
+   "itemIds": [
+    "b08b4ba320e3",
+    "65a636d2d473"
+   ]
+  },
+  {
    "id": "event-b37e22244068",
    "title": "MiniMax M4: 算力约束下的智能前沿",
    "summary": "“它不在任何地图上。真正的地方从来都不在。”—— 梅尔维尔《白鲸》 我们来介绍下 MiniMax M4，一个拥有 2.74 万亿参数、单 Token 激活 660 亿参数 、支持百万 Token 上下文的原生多模态模型，也是我们迄今训练过的最智能的模型。…",
@@ -16829,8 +17689,8 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:30:25+08:00",
-   "last": "2026-12-08T15:30:25+08:00",
+   "first": "2026-12-08T15:38:21+08:00",
+   "last": "2026-12-08T15:38:21+08:00",
    "itemIds": [
     "7f0dada2e7d4"
    ]
@@ -16846,8 +17706,8 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:30:25+08:00",
-   "last": "2026-12-08T15:30:25+08:00",
+   "first": "2026-12-08T15:38:21+08:00",
+   "last": "2026-12-08T15:38:21+08:00",
    "itemIds": [
     "d258cc1eda7b"
    ]
@@ -16863,8 +17723,8 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:30:25+08:00",
-   "last": "2026-12-08T15:30:25+08:00",
+   "first": "2026-12-08T15:38:21+08:00",
+   "last": "2026-12-08T15:38:21+08:00",
    "itemIds": [
     "c39db5f99465"
    ]
@@ -16880,8 +17740,8 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:30:25+08:00",
-   "last": "2026-12-08T15:30:25+08:00",
+   "first": "2026-12-08T15:38:21+08:00",
+   "last": "2026-12-08T15:38:21+08:00",
    "itemIds": [
     "608b14836e6b"
    ]
@@ -16897,10 +17757,27 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:30:25+08:00",
-   "last": "2026-12-08T15:30:25+08:00",
+   "first": "2026-12-08T15:38:21+08:00",
+   "last": "2026-12-08T15:38:21+08:00",
    "itemIds": [
     "a67cffe63037"
+   ]
+  },
+  {
+   "id": "event-bb7dfe439f85",
+   "title": "联想来酷 FlowClip 耳夹式蓝牙耳机发售：12mm 双磁钛动圈、支持 AI 同传翻译，499 元",
+   "summary": "IT之家 12 月 8 日消息，联想来酷旗下 FlowClip 耳夹式蓝牙耳机现已在京东发售，新品采用 12mm 双磁钛动圈，支持 AI 同传翻译，提供曜石黑 / 星沐金两种配色， 售价 499 元 。…",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T15:23:37+08:00",
+   "last": "2026-12-08T15:23:37+08:00",
+   "itemIds": [
+    "bb7dfe439f85"
    ]
   },
   {
@@ -16952,6 +17829,23 @@ window.NEWS_DATA = {
    "last": "2026-12-08T15:05:57+08:00",
    "itemIds": [
     "0f84cceb5ea5"
+   ]
+  },
+  {
+   "id": "event-4eb7e66e3183",
+   "title": "Astera Labs to expand Taiwan operations with new Hsinchu site",
+   "summary": "Astera Labs plans to open a second site in Taiwan, expand its local engineering teams from three to five, and substantially increase its laboratory capacity,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T15:02:09+08:00",
+   "last": "2026-12-08T15:02:09+08:00",
+   "itemIds": [
+    "4eb7e66e3183"
    ]
   },
   {
@@ -17380,23 +18274,6 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-65a636d2d473",
-   "title": "Intel EMIB-T to ramp production in 2027 as EMIB targets 14 reticles",
-   "summary": "Intel Foundry has begun producing EMIB packages measuring approximately 120x120mm, equivalent to nine reticle sizes,…",
-   "category": "hardware",
-   "kind": "hardware",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "DigiTimes"
-   ],
-   "first": "2026-12-08T11:06:39+08:00",
-   "last": "2026-12-08T11:06:39+08:00",
-   "itemIds": [
-    "65a636d2d473"
-   ]
-  },
-  {
    "id": "event-288313976e00",
    "title": "Nvidia's general counsel reveals how many GPUs it's tracking, and who's really behind its Singapore revenue",
    "summary": "Nvidia cannot say where every export-controlled GPU it has shipped abroad is today, general counsel Tim Teter told US lawmakers under oath.…",
@@ -17652,20 +18529,20 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-b08b4ba320e3",
-   "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
-   "summary": "This year Intel's GPU software developers have been working a lot on PISA as their new GPU portable ISA.…",
-   "category": "hardware",
-   "kind": "hardware",
+   "id": "event-6ee63f11dda7",
+   "title": "LiteLLM 1.112.3 发布",
+   "summary": "Library to easily interface with LLM API providers",
+   "category": "framework",
+   "kind": "release",
    "count": 1,
    "sourceCount": 1,
    "sources": [
-    "Phoronix"
+    "框架版本"
    ],
-   "first": "2026-12-08T05:35:04+08:00",
-   "last": "2026-12-08T05:35:04+08:00",
+   "first": "2026-12-08T05:02:44+08:00",
+   "last": "2026-12-08T05:02:44+08:00",
    "itemIds": [
-    "b08b4ba320e3"
+    "6ee63f11dda7"
    ]
   },
   {
@@ -17737,6 +18614,57 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-556a5950cbd1",
+   "title": "Co-RAG: Cognitive-Distortion-Aware Retrieval-Augmented Generation for Emotional Support",
+   "summary": "Retrieval-augmented generation can leverage historical support cases for emotional-support response generation.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T01:19:46+08:00",
+   "last": "2026-12-08T01:19:46+08:00",
+   "itemIds": [
+    "556a5950cbd1"
+   ]
+  },
+  {
+   "id": "event-b1ca42a0e923",
+   "title": "Can AI Do Visually Grounded Scientific Reasoning in Counterfactual Worlds?",
+   "summary": "Most scientific discoveries begin with abduction -- identifying an anomaly and then formulating a hypothesis to explain it.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T01:17:57+08:00",
+   "last": "2026-12-08T01:17:57+08:00",
+   "itemIds": [
+    "b1ca42a0e923"
+   ]
+  },
+  {
+   "id": "event-5498b4f382df",
+   "title": "Correcting AdamW Momentum with Feed-Forward Output Displacements",
+   "summary": "An AdamW step changes both projections of a feed-forward network (FFN). We evaluate how their accumulated momentum would change the FFN output,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T01:06:22+08:00",
+   "last": "2026-12-08T01:06:22+08:00",
+   "itemIds": [
+    "5498b4f382df"
+   ]
+  },
+  {
    "id": "event-e498c09e3007",
    "title": "Transformers 5.27.0 发布",
    "summary": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…",
@@ -17754,6 +18682,57 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-98f89ccf2fe6",
+   "title": "Decomposing Language Priors and Visual Contributions in 3DQA: Where Do Answers Come From?",
+   "summary": "Aggregate accuracy in 3D question answering (3DQA) obscures how models use language and visual inputs. We separate evidence at three scopes.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T01:03:55+08:00",
+   "last": "2026-12-08T01:03:55+08:00",
+   "itemIds": [
+    "98f89ccf2fe6"
+   ]
+  },
+  {
+   "id": "event-d07d09c11ea6",
+   "title": "One Character at a Time: Frustratingly Simple and Cost-Efficient Black-Box Model Equality Testing",
+   "summary": "Users of third-party large language model APIs may have little direct evidence that the served model matches the advertised one.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T00:54:10+08:00",
+   "last": "2026-12-08T00:54:10+08:00",
+   "itemIds": [
+    "d07d09c11ea6"
+   ]
+  },
+  {
+   "id": "event-361e55d31b45",
+   "title": "Syntheto: Optimizing the Utility of Differentially Private Synthetic Text with Pipeline Search",
+   "summary": "Differentially private (DP) synthetic text enables data sharing and LLM development on private data while providing a formal privacy guarantee to data owners.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T00:52:40+08:00",
+   "last": "2026-12-08T00:52:40+08:00",
+   "itemIds": [
+    "361e55d31b45"
+   ]
+  },
+  {
    "id": "event-56a8ee7a0c20",
    "title": "从真实 Agent 负载到超节点推理：M890 优化与 ASpeed 集群协同｜AICon北京",
    "summary": "以 Abench、M890P加速卡 与 ASpeed 为主线，介绍贯穿评测、执行和调度的优化方法。",
@@ -17768,6 +18747,40 @@ window.NEWS_DATA = {
    "last": "2026-12-08T00:39:27+08:00",
    "itemIds": [
     "56a8ee7a0c20"
+   ]
+  },
+  {
+   "id": "event-91a131bc3457",
+   "title": "Latent Depth Recursion Reveals Post-Training Dynamics in Multimodal LLMs",
+   "summary": "Recent work has shown that frozen large language models (LLMs) can correct their own predictions by re-executing a block of their own layers.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T00:36:41+08:00",
+   "last": "2026-12-08T00:36:41+08:00",
+   "itemIds": [
+    "91a131bc3457"
+   ]
+  },
+  {
+   "id": "event-8ea401896886",
+   "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
+   "summary": "Multimodal agents operating in digital and physical environments must repeatedly choose among alternatives grounded in the current observation,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T00:28:11+08:00",
+   "last": "2026-12-08T00:28:11+08:00",
+   "itemIds": [
+    "8ea401896886"
    ]
   },
   {
@@ -17802,6 +18815,74 @@ window.NEWS_DATA = {
    "last": "2026-12-08T00:25:18+08:00",
    "itemIds": [
     "e058752c1be4"
+   ]
+  },
+  {
+   "id": "event-5d7f4043abb9",
+   "title": "SitCom: Scaling Egocentric Multi-Party Spoken Dialogue for Situated Communication Assistance",
+   "summary": "Multi-party spoken communication pervades daily life, yet even attentive participants routinely lose track of who said what, miss a turn,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T00:11:25+08:00",
+   "last": "2026-12-08T00:11:25+08:00",
+   "itemIds": [
+    "5d7f4043abb9"
+   ]
+  },
+  {
+   "id": "event-526cef661b95",
+   "title": "Callboard: Agent-Assisted Venue Recommendation, Publication Planning and Deadline Tracking",
+   "summary": "Researchers choose publication venues, plan fallback options and track submission deadlines by hand, often before the dates of the next edition are announced.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-08T00:04:03+08:00",
+   "last": "2026-12-08T00:04:03+08:00",
+   "itemIds": [
+    "526cef661b95"
+   ]
+  },
+  {
+   "id": "event-6f6f699a4b43",
+   "title": "Examining Phone Interpolation in Text-to-Speech Continua for Speech Perception Research: A Test of the Ganong Effect",
+   "summary": "Text-to-speech (TTS) technology has increasingly been used and investigated in speech research.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T23:56:24+08:00",
+   "last": "2026-12-07T23:56:24+08:00",
+   "itemIds": [
+    "6f6f699a4b43"
+   ]
+  },
+  {
+   "id": "event-5faf2565e603",
+   "title": "cd1: Reinforcing Causal Diffusion Language Models with Exact Likelihood Policy Optimization over Contiguous Parallel Decoding",
+   "summary": "Causal diffusion language models (DLMs) combine the parallel decoding of diffusion with the tractability of autoregressive models.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T23:53:46+08:00",
+   "last": "2026-12-07T23:53:46+08:00",
+   "itemIds": [
+    "5faf2565e603"
    ]
   },
   {
@@ -17873,6 +18954,57 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-275019341470",
+   "title": "Post-Answer Rumination, Not Long Reasoning: Same-Trace Steering for Large Reasoning Models",
+   "summary": "Long reasoning helps large reasoning models solve difficult problems, but models often continue verifying after their answers stabilize.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T23:21:28+08:00",
+   "last": "2026-12-07T23:21:28+08:00",
+   "itemIds": [
+    "275019341470"
+   ]
+  },
+  {
+   "id": "event-0f0110f4482d",
+   "title": "Where the Weights Are: Embedding-Aware Pruning, Distillation, and Quantization of BiLSTM Sentiment Classifiers for CPU Deployment",
+   "summary": "Deep learning models perform well across many tasks, but they are computationally heavy and memory-hungry,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T23:18:45+08:00",
+   "last": "2026-12-07T23:18:45+08:00",
+   "itemIds": [
+    "0f0110f4482d"
+   ]
+  },
+  {
+   "id": "event-bb8c5e6493dd",
+   "title": "Universality in LLM representations",
+   "summary": "It was recently observed that the inner representations of LLMs processing inputs in semantic correspondence, such as translations,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T23:10:00+08:00",
+   "last": "2026-12-07T23:10:00+08:00",
+   "itemIds": [
+    "bb8c5e6493dd"
+   ]
+  },
+  {
    "id": "event-a71e334c6664",
    "title": "AI 订阅服务的留存率较低",
    "summary": "哈佛商学院教授 Mark Egan 领导的团队发表论文《Competition in Generative AI: Evidence from Consumer Demand（尚未经过同行评审）》，分析了 1.74 亿消费者和 1140 亿笔交易的信用卡及借记卡数据。…",
@@ -17890,6 +19022,23 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-e609e49b7e55",
+   "title": "Less Is More: Generating High-Impact Essay Feedback via Ranked LLM Revisions",
+   "summary": "Large language models can generate individualized feedback on essays, but simple prompting often yields overwhelming,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T23:07:48+08:00",
+   "last": "2026-12-07T23:07:48+08:00",
+   "itemIds": [
+    "e609e49b7e55"
+   ]
+  },
+  {
    "id": "event-319beaffe10b",
    "title": "给智能体换模型，不如让更强的 AI 来找错？微软让 AI 提修改建议，人来决定能否上线",
    "summary": "Microsoft Foundry 为生产环境中的智能体加入优化闭环。",
@@ -17904,6 +19053,142 @@ window.NEWS_DATA = {
    "last": "2026-12-07T23:00:00+08:00",
    "itemIds": [
     "319beaffe10b"
+   ]
+  },
+  {
+   "id": "event-b59ce31ab414",
+   "title": "OmniDeBERTa: Replacing Modality Towers with One Efficient Encoder that Embeds, Decides and Writes across Text, Images and Speech",
+   "summary": "Multimodal embedding models are usually built from separate towers, with a language model,…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T22:23:18+08:00",
+   "last": "2026-12-07T22:23:18+08:00",
+   "itemIds": [
+    "b59ce31ab414"
+   ]
+  },
+  {
+   "id": "event-20a862f5b1eb",
+   "title": "Q-Filtered Decoding: Tuning LLMs While Retaining Their Strengths",
+   "summary": "LLMs are highly capable, yet they may still be imperfect with respect to a variety of success criteria, such as safety, contextual faithfulness, or reasoning.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T22:21:55+08:00",
+   "last": "2026-12-07T22:21:55+08:00",
+   "itemIds": [
+    "20a862f5b1eb"
+   ]
+  },
+  {
+   "id": "event-94394dbeb0c3",
+   "title": "Where, When, and How to Steer Diffusion Language Models",
+   "summary": "Activation steering edits language model generations without additional training. Compared to autoregressive models,…",
+   "category": "tech",
+   "kind": "tutorial",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T22:11:34+08:00",
+   "last": "2026-12-07T22:11:34+08:00",
+   "itemIds": [
+    "94394dbeb0c3"
+   ]
+  },
+  {
+   "id": "event-ac3db9c19ee6",
+   "title": "Morpheme Boundary Marker Placement in Korean-English Neural Machine Translation",
+   "summary": "Segmenting Korean words into morphemes before applying Byte Pair Encoding (BPE) has been shown to benefit neural machine translation (NMT),…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T22:02:07+08:00",
+   "last": "2026-12-07T22:02:07+08:00",
+   "itemIds": [
+    "ac3db9c19ee6"
+   ]
+  },
+  {
+   "id": "event-5af2dd7d354f",
+   "title": "ExactLLM: Exhaustively Evaluated Language-Model Games for Benchmarking Shapley Value and Interaction Estimators",
+   "summary": "Shapley values and Shapley interactions of large language model (LLM) inputs are computed by estimators that query the model on a few hundred coalitions,…",
+   "category": "tech",
+   "kind": "benchmark",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T21:48:00+08:00",
+   "last": "2026-12-07T21:48:00+08:00",
+   "itemIds": [
+    "5af2dd7d354f"
+   ]
+  },
+  {
+   "id": "event-c216ba411698",
+   "title": "Cross-model Refusal Transfer",
+   "summary": "Safety alignment in large language models normally requires post-training repeated from scratch for every new model family.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T21:28:11+08:00",
+   "last": "2026-12-07T21:28:11+08:00",
+   "itemIds": [
+    "c216ba411698"
+   ]
+  },
+  {
+   "id": "event-2708ca1e2018",
+   "title": "TAIL: Efficient Task-Specific Fine-Tuning Data Selection via Token-Level Attention-Guided In-Context Learning",
+   "summary": "Task-specific fine-tuning improves the practical utility of large language models, but training on the full task dataset can be computationally expensive.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T21:20:32+08:00",
+   "last": "2026-12-07T21:20:32+08:00",
+   "itemIds": [
+    "2708ca1e2018"
+   ]
+  },
+  {
+   "id": "event-c00af08c7fda",
+   "title": "PaperAvocado: Text-to-SVG Generation for Academic Illustrations",
+   "summary": "Academic methodology diagrams are widely used to illustrate model architectures and algorithmic workflows.…",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T21:18:14+08:00",
+   "last": "2026-12-07T21:18:14+08:00",
+   "itemIds": [
+    "c00af08c7fda"
    ]
   },
   {
@@ -22242,6 +23527,23 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-a2758c91fe01",
+   "title": "LangChain 1.5.2 发布",
+   "summary": "Building applications with LLMs through composability",
+   "category": "framework",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "框架版本"
+   ],
+   "first": "2026-11-19T06:30:28+08:00",
+   "last": "2026-11-19T06:30:28+08:00",
+   "itemIds": [
+    "a2758c91fe01"
+   ]
+  },
+  {
    "id": "event-4f2d1f17047f",
    "title": "The Gemini app is now available on lower-memory Android devices.",
    "summary": "The Google Gemini app now supports lower-memory Android devices. Access Gemini Live and custom image creation on your phone. Download the app today.",
@@ -23138,6 +24440,81 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "story-b08b4ba320e3",
+   "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 6,
+   "sources": [
+    "Phoronix",
+    "DigiTimes",
+    "llvm.org",
+    "github.com",
+    "releases.llvm.org",
+    "llvm.org.cn"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T05:35:04+08:00",
+   "last": "2026-12-08T11:06:39+08:00",
+   "items": [
+    {
+     "id": "b08b4ba320e3",
+     "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+     "source": "Phoronix",
+     "url": "https://www.phoronix.com/news/LLVM-Begins-Landing-Intel-PISA",
+     "publishedAt": "2026-12-08T05:35:04+08:00",
+     "kind": "hardware",
+     "pack": "hardware"
+    },
+    {
+     "id": "65a636d2d473",
+     "title": "Intel EMIB-T to ramp production in 2027 as EMIB targets 14 reticles",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261207PD236/intel-intel-foundry-production-packaging-2027.html",
+     "publishedAt": "2026-12-08T11:06:39+08:00",
+     "kind": "hardware",
+     "pack": "china-chips"
+    },
+    {
+     "id": "related-https-llvm-org-",
+     "title": "The LLVM Compiler Infrastructure Project",
+     "source": "llvm.org",
+     "url": "https://llvm.org/",
+     "publishedAt": "2026-12-08T05:35:04+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-github-com-llvm-llvm-project",
+     "title": "GitHub - llvm/llvm-project: The LLVM Project is a collection of …",
+     "source": "github.com",
+     "url": "https://github.com/llvm/llvm-project",
+     "publishedAt": "2026-12-08T05:35:04+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-releases-llvm-org-download-html",
+     "title": "LLVM Download Page",
+     "source": "releases.llvm.org",
+     "url": "https://releases.llvm.org/download.html",
+     "publishedAt": "2026-12-08T05:35:04+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-http-llvm-org-cn-",
+     "title": "LLVM 编译器基础设施项目 - LLVM 项目",
+     "source": "llvm.org.cn",
+     "url": "http://llvm.org.cn/",
+     "publishedAt": "2026-12-08T05:35:04+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-ab8ba6f9a8d8",
    "title": "PyTorch Foundation Projects Featured in the Cloud Native AI Stack at KubeCon + CloudNativeCon North America 2026",
    "category": "framework",
@@ -23810,71 +25187,6 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "story-b08b4ba320e3",
-   "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
-   "category": "hardware",
-   "kind": "hardware",
-   "count": 5,
-   "sources": [
-    "Phoronix",
-    "llvm.org",
-    "github.com",
-    "releases.llvm.org",
-    "llvm.org.cn"
-   ],
-   "experts": 0,
-   "hn": 0,
-   "first": "2026-12-08T05:35:04+08:00",
-   "last": "2026-12-08T05:35:04+08:00",
-   "items": [
-    {
-     "id": "b08b4ba320e3",
-     "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
-     "source": "Phoronix",
-     "url": "https://www.phoronix.com/news/LLVM-Begins-Landing-Intel-PISA",
-     "publishedAt": "2026-12-08T05:35:04+08:00",
-     "kind": "hardware",
-     "pack": "hardware"
-    },
-    {
-     "id": "related-https-llvm-org-",
-     "title": "The LLVM Compiler Infrastructure Project",
-     "source": "llvm.org",
-     "url": "https://llvm.org/",
-     "publishedAt": "2026-12-08T05:35:04+08:00",
-     "kind": "related",
-     "pack": "external"
-    },
-    {
-     "id": "related-https-github-com-llvm-llvm-project",
-     "title": "GitHub - llvm/llvm-project: The LLVM Project is a collection of …",
-     "source": "github.com",
-     "url": "https://github.com/llvm/llvm-project",
-     "publishedAt": "2026-12-08T05:35:04+08:00",
-     "kind": "related",
-     "pack": "external"
-    },
-    {
-     "id": "related-https-releases-llvm-org-download-html",
-     "title": "LLVM Download Page",
-     "source": "releases.llvm.org",
-     "url": "https://releases.llvm.org/download.html",
-     "publishedAt": "2026-12-08T05:35:04+08:00",
-     "kind": "related",
-     "pack": "external"
-    },
-    {
-     "id": "related-http-llvm-org-cn-",
-     "title": "LLVM 编译器基础设施项目 - LLVM 项目",
-     "source": "llvm.org.cn",
-     "url": "http://llvm.org.cn/",
-     "publishedAt": "2026-12-08T05:35:04+08:00",
-     "kind": "related",
-     "pack": "external"
-    }
-   ]
-  },
-  {
    "id": "story-7efc0e04107d",
    "title": "App Store变“Agent Store”？曝苹果高管拒绝为AI重做iOS",
    "category": "tech",
@@ -24389,6 +25701,51 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "story-8ea401896886",
+   "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
+   "category": "tech",
+   "kind": "news",
+   "count": 3,
+   "sources": [
+    "arXiv cs.CL",
+    "量子位",
+    "DigiTimes"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T00:28:11+08:00",
+   "last": "2026-12-08T00:28:11+08:00",
+   "items": [
+    {
+     "id": "8ea401896886",
+     "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
+     "source": "arXiv cs.CL",
+     "url": "https://arxiv.org/abs/2612.11416v1",
+     "publishedAt": "2026-12-08T00:28:11+08:00",
+     "kind": "news",
+     "pack": "papers"
+    },
+    {
+     "id": "related-https-www-qbitai-com-2026-12-515914-html",
+     "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+     "source": "量子位",
+     "url": "https://www.qbitai.com/2026/12/515914.html",
+     "publishedAt": "2026-12-08T00:28:11+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-ualcomm-market-manufacturing-growth-html",
+     "title": "Japan targets physical AI leadership as Nvidia, Qualcomm expand robotics push",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261208PD208/nvidia-qualcomm-market-manufacturing-growth.html",
+     "publishedAt": "2026-12-08T00:28:11+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-1fbd493fb87a",
    "title": "Personal Agent 的下一站是人身上：认知共生体需要怎样的系统架构",
    "category": "tech",
@@ -24473,51 +25830,6 @@ window.NEWS_DATA = {
      "source": "arXiv cs.CL",
      "url": "https://arxiv.org/abs/2612.10794v1",
      "publishedAt": "2026-12-07T05:52:58+08:00",
-     "kind": "related",
-     "pack": "external"
-    }
-   ]
-  },
-  {
-   "id": "story-ae9a98b96189",
-   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
-   "category": "practice",
-   "kind": "opinion",
-   "count": 3,
-   "sources": [
-    "Simon Willison",
-    "InfoQ",
-    "TechPowerUp"
-   ],
-   "experts": 1,
-   "hn": 0,
-   "first": "2026-12-06T07:57:34+08:00",
-   "last": "2026-12-06T07:57:34+08:00",
-   "items": [
-    {
-     "id": "ae9a98b96189",
-     "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
-     "source": "Simon Willison",
-     "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
-     "publishedAt": "2026-12-06T07:57:34+08:00",
-     "kind": "opinion",
-     "pack": "experts"
-    },
-    {
-     "id": "related-rLXsbG-utm_source-rss-utm_medium-article",
-     "title": "早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术",
-     "source": "InfoQ",
-     "url": "https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG?utm_source=rss&utm_medium=article",
-     "publishedAt": "2026-12-06T07:57:34+08:00",
-     "kind": "related",
-     "pack": "external"
-    },
-    {
-     "id": "related-e-tile-nova-lake-s-chips-on-the-same-day",
-     "title": "Intel Reportedly Launching All Single-Tile Nova Lake-S Chips on the Same Day",
-     "source": "TechPowerUp",
-     "url": "https://www.techpowerup.com/355494/intel-reportedly-launching-all-single-tile-nova-lake-s-chips-on-the-same-day",
-     "publishedAt": "2026-12-06T07:57:34+08:00",
      "kind": "related",
      "pack": "external"
     }
@@ -24647,7 +25959,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 25,
-   "ms": 1089,
+   "ms": 254,
    "error": ""
   },
   {
@@ -24655,8 +25967,8 @@ window.NEWS_DATA = {
    "name": "arXiv cs.CL",
    "pack": "papers",
    "ok": true,
-   "count": 23,
-   "ms": 2344,
+   "count": 24,
+   "ms": 498,
    "error": ""
   },
   {
@@ -24665,7 +25977,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 18,
-   "ms": 2075,
+   "ms": 121,
    "error": ""
   },
   {
@@ -24674,7 +25986,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 13,
-   "ms": 6521,
+   "ms": 258,
    "error": ""
   },
   {
@@ -24683,7 +25995,16 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "ok": true,
    "count": 12,
-   "ms": 780,
+   "ms": 674,
+   "error": ""
+  },
+  {
+   "id": "google-ai",
+   "name": "Google AI",
+   "pack": "models",
+   "ok": true,
+   "count": 11,
+   "ms": 206,
    "error": ""
   },
   {
@@ -24692,7 +26013,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "ok": true,
    "count": 11,
-   "ms": 399,
+   "ms": 1729,
    "error": ""
   },
   {
@@ -24701,7 +26022,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 10,
-   "ms": 8486,
+   "ms": 403,
    "error": ""
   },
   {
@@ -24710,7 +26031,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "ok": true,
    "count": 10,
-   "ms": 604,
+   "ms": 448,
    "error": ""
   },
   {
@@ -24719,7 +26040,16 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 10,
-   "ms": 11385,
+   "ms": 182,
+   "error": ""
+  },
+  {
+   "id": "wenxin-wechat",
+   "name": "百度文心",
+   "pack": "models",
+   "ok": true,
+   "count": 9,
+   "ms": 155,
    "error": ""
   },
   {
@@ -24728,7 +26058,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 8,
-   "ms": 880,
+   "ms": 331,
    "error": ""
   },
   {
@@ -24737,7 +26067,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "ok": true,
    "count": 8,
-   "ms": 1982,
+   "ms": 3156,
    "error": ""
   },
   {
@@ -24746,7 +26076,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 8,
-   "ms": 3565,
+   "ms": 192,
    "error": ""
   },
   {
@@ -24755,7 +26085,7 @@ window.NEWS_DATA = {
    "pack": "framework",
    "ok": true,
    "count": 7,
-   "ms": 8071,
+   "ms": 263,
    "error": ""
   },
   {
@@ -24764,16 +26094,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 7,
-   "ms": 3240,
-   "error": ""
-  },
-  {
-   "id": "leiphone",
-   "name": "雷峰网",
-   "pack": "china-chips",
-   "ok": true,
-   "count": 6,
-   "ms": 3486,
+   "ms": 158,
    "error": ""
   },
   {
@@ -24782,7 +26103,25 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 6,
-   "ms": 4051,
+   "ms": 73,
+   "error": ""
+  },
+  {
+   "id": "pypi",
+   "name": "框架版本",
+   "pack": "framework",
+   "ok": true,
+   "count": 6,
+   "ms": 342,
+   "error": ""
+  },
+  {
+   "id": "leiphone",
+   "name": "雷峰网",
+   "pack": "china-chips",
+   "ok": true,
+   "count": 6,
+   "ms": 3971,
    "error": ""
   },
   {
@@ -24791,7 +26130,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "ok": true,
    "count": 6,
-   "ms": 569,
+   "ms": 4015,
    "error": ""
   },
   {
@@ -24800,25 +26139,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 5,
-   "ms": 1386,
-   "error": ""
-  },
-  {
-   "id": "36kr",
-   "name": "36氪",
-   "pack": "media",
-   "ok": true,
-   "count": 4,
-   "ms": 790,
-   "error": ""
-  },
-  {
-   "id": "stepfun-wechat",
-   "name": "阶跃星辰",
-   "pack": "models",
-   "ok": true,
-   "count": 4,
-   "ms": 2279,
+   "ms": 257,
    "error": ""
   },
   {
@@ -24827,7 +26148,25 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 4,
-   "ms": 12860,
+   "ms": 305,
+   "error": ""
+  },
+  {
+   "id": "stepfun-wechat",
+   "name": "阶跃星辰",
+   "pack": "models",
+   "ok": true,
+   "count": 4,
+   "ms": 145,
+   "error": ""
+  },
+  {
+   "id": "36kr",
+   "name": "36氪",
+   "pack": "media",
+   "ok": true,
+   "count": 3,
+   "ms": 3217,
    "error": ""
   },
   {
@@ -24836,7 +26175,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 2,
-   "ms": 1069,
+   "ms": 305,
    "error": ""
   },
   {
@@ -24845,7 +26184,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 2,
-   "ms": 1205,
+   "ms": 121,
    "error": ""
   },
   {
@@ -24854,7 +26193,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 2,
-   "ms": 823,
+   "ms": 388,
    "error": ""
   },
   {
@@ -24863,7 +26202,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 1582,
+   "ms": 214,
    "error": ""
   },
   {
@@ -24872,7 +26211,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 3444,
+   "ms": 148,
    "error": ""
   },
   {
@@ -24881,7 +26220,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "ok": true,
    "count": 2,
-   "ms": 1346,
+   "ms": 45,
    "error": ""
   },
   {
@@ -24890,16 +26229,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 1,
-   "ms": 1636,
-   "error": ""
-  },
-  {
-   "id": "solidot",
-   "name": "Solidot",
-   "pack": "media",
-   "ok": true,
-   "count": 1,
-   "ms": 560,
+   "ms": 269,
    "error": ""
   },
   {
@@ -24908,17 +26238,17 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 1,
-   "ms": 14865,
+   "ms": 172,
    "error": ""
   },
   {
-   "id": "pypi",
-   "name": "框架版本",
-   "pack": "framework",
+   "id": "solidot",
+   "name": "Solidot",
+   "pack": "media",
    "ok": true,
-   "count": 0,
-   "ms": 20062,
-   "error": "部分包失败:langchain:URLError,vllm:URLError,triton:URLError,pypi:timeout"
+   "count": 1,
+   "ms": 1619,
+   "error": ""
   },
   {
    "id": "anthropic",
@@ -24926,41 +26256,23 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 0,
-   "ms": 39802,
+   "ms": 1844,
    "error": ""
-  },
-  {
-   "id": "google-ai",
-   "name": "Google AI",
-   "pack": "models",
-   "ok": false,
-   "count": 0,
-   "ms": 17412,
-   "error": "URLError: <urlopen error _ssl.c:1064: The handshake operation timed out>"
-  },
-  {
-   "id": "wenxin-wechat",
-   "name": "百度文心",
-   "pack": "models",
-   "ok": false,
-   "count": 0,
-   "ms": 15531,
-   "error": "RemoteDisconnected: Remote end closed connection without response"
   }
  ],
  "stats": {
-  "total": 397,
+  "total": 425,
   "byCategory": {
    "model": 106,
-   "hardware": 80,
-   "tech": 160,
+   "hardware": 81,
+   "tech": 185,
    "practice": 42,
-   "framework": 9
+   "framework": 11
   },
-  "last7days": 280,
+  "last7days": 307,
   "weeks": 8,
   "sources": 34,
-  "sourcesOk": 32,
-  "elapsedMs": 92266
+  "sourcesOk": 34,
+  "elapsedMs": 15922
  }
 };

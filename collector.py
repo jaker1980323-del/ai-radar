@@ -176,7 +176,11 @@ def http_get(url: str, timeout: int = 18, proxy: str | None = None,
     last_error: Exception | None = None
     for attempt in range(retries + 1):
         try:
-            request = Request(url, headers=HEADERS)
+            headers = dict(HEADERS)
+            github_token = os.environ.get("GITHUB_TOKEN", "").strip()
+            if github_token and "api.github.com" in url:
+                headers["Authorization"] = "Bearer " + github_token
+            request = Request(url, headers=headers)
             with opener.open(request, timeout=timeout) as response:
                 return response.read(max_bytes), response.geturl(), response.headers.get("content-type", "")
         except (HTTPError, URLError, TimeoutError, OSError) as exc:

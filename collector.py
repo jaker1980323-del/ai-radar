@@ -3232,6 +3232,11 @@ def main() -> int:
             % (len(events), sum(1 for e in events if e["sourceCount"] >= 2), sum(1 for e in events if e["sourceCount"] < 2))
         )
         benchmarks = build_benchmarks(catalog, max(8, args.timeout - 6))
+        if not benchmarks.get("items") and (previous_snapshot or {}).get("benchmarks", {}).get("items"):
+            old_benchmarks = (previous_snapshot or {}).get("benchmarks") or {}
+            benchmarks = dict(old_benchmarks)
+            benchmarks["note"] = "本轮榜单接口暂不可用，保留上一份榜单；下一次采集会自动重试。"
+            log("基准接口暂不可用，保留上一份榜单")
         log("基准：%s 周，前 %d 个模型" % (benchmarks.get("week") or "?", len(benchmarks.get("items") or [])))
 
     payload = {

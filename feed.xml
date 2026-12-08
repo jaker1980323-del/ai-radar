@@ -5,34 +5,48 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Tue, 08 Dec 2026 15:00:08 +0800</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 15:09:07 +0800</lastBuildDate>
 <item>
 <title>GPU 没凑齐，训练就先等？KubeRay 如何借助 Kubernetes 调度器让一组 Pod 一起启动</title>
 <link>https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</guid>
 <description>CNCF 接纳 KubeRay 为沙箱项目。</description>
-<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
 </item>
 <item>
 <title>亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业</title>
 <link>https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</guid>
 <description>亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。</description>
-<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
 </item>
 <item>
 <title>Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型</title>
 <link>https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</guid>
 <description>Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。</description>
-<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
+</item>
+<item>
+<title>AgentLoop 实践：用观测、评估与实验驱动 Agent 持续优化｜AICon北京</title>
+<link>https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&amp;utm_medium=article</guid>
+<description>分享将重点讨论轨迹组装、超长与多模态数据处理、评分稳定性等工程难点，并介绍如何沉淀和复用经验，让评估结果持续用于下一轮改进。</description>
+<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
 </item>
 <item>
 <title>从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？</title>
 <link>https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</guid>
 <description>OS 永远不会过时，可能过时的是旧的 OS。</description>
-<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
+</item>
+<item>
+<title>Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管</title>
+<link>https://www.ithome.com/1/038/563.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/038/563.htm</guid>
+<description>IT之家 12 月 8 日消息，Kimi 智能助手官微今天（8 日）下午宣布，Kimi Code 桌面版推出「内置浏览器」功能，把任务中的网页放进了会话栏右侧。Agent 查资料、点链接、下载文件时，你能看到它在做什么，并随时接管。看到哪里不对，直接在页面上圈出来、写一句，Agent 就能接着改。 IT之家从官方介绍获悉，用户可以更加方便、自然地在 Kimi Code 中进行交互，就像一个 Agent 专属的网页操作台。…</description>
+<pubDate>Tue, 08 Dec 2026 14:57:37 +0800</pubDate>
 </item>
 <item>
 <title>消息称蚂蚁整合灵光阿宝，加码个人智能体</title>
@@ -410,20 +424,6 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/FCT0EP1AoKt8ELKeU8Dz?utm_source=rss&amp;utm_medium=article</guid>
 <description>一个全天在场、跨设备、主动开口又懂得沉默的 AI，对系统架构提出了与任务型 Agent 很不一样的要求。</description>
 <pubDate>Mon, 07 Dec 2026 23:29:27 +0800</pubDate>
-</item>
-<item>
-<title>印度码农神话破灭？AI逼停20年“免学费包分配”软件学院：他们找不到工作了</title>
-<link>https://www.infoq.cn/article/LmMG95V1p5ucrUUhJ5xi?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/LmMG95V1p5ucrUUhJ5xi?utm_source=rss&amp;utm_medium=article</guid>
-<description>印度 IT 行业依靠相对低廉的人力成本参与全球竞争，如今则被迫转向出售解决业务问题的能力。</description>
-<pubDate>Mon, 07 Dec 2026 23:21:31 +0800</pubDate>
-</item>
-<item>
-<title>MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%</title>
-<link>https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&amp;mid=2247489435&amp;idx=1&amp;sn=dd73cab95e7fea6e8cae6d23a27f41aa</link>
-<guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&amp;mid=2247489435&amp;idx=1&amp;sn=dd73cab95e7fea6e8cae6d23a27f41aa</guid>
-<description>今天，我们正式开源 MiniMax M4 依赖的高性能加速基础组件 MFlashKV，可以实现加速器直接发起的远端 NVMe SSD 中 KVBlock 异步读写能力。 稀疏注意力机制是目前大模型常见的加速方式，它让 KVCache 有了冷热之分，而 MFlashKV 作为完整的生产级解决方案，在 PD 分离架构的基础上实现了 Decoding 侧基于 SSD 的动态 KV 加载， 既增大了总 KV 缓存容量 ，…</description>
-<pubDate>Mon, 07 Dec 2026 23:11:00 +0800</pubDate>
 </item>
 </channel>
 </rss>

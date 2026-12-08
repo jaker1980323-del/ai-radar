@@ -1,7 +1,7 @@
 /* AI 雷达数据 · 由 collector.py 自动生成，请勿手工编辑 */
 window.NEWS_DATA = {
  "schema": 1,
- "generatedAt": "2026-12-08T15:02:08+08:00",
+ "generatedAt": "2026-12-08T15:11:05+08:00",
  "items": [
   {
    "id": "7f0dada2e7d4",
@@ -13,7 +13,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "CNCF 接纳 KubeRay 为沙箱项目。",
-   "publishedAt": "2026-12-08T15:00:08+08:00",
+   "publishedAt": "2026-12-08T15:09:07+08:00",
    "lang": "zh",
    "extra": {},
    "category": "hardware",
@@ -28,6 +28,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.85,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:18+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-7f0dada2e7d4"
   },
   {
@@ -40,7 +51,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。",
-   "publishedAt": "2026-12-08T15:00:08+08:00",
+   "publishedAt": "2026-12-08T15:09:07+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -55,6 +66,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.82,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:20+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-d258cc1eda7b"
   },
   {
@@ -67,7 +89,7 @@ window.NEWS_DATA = {
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。",
-   "publishedAt": "2026-12-08T15:00:08+08:00",
+   "publishedAt": "2026-12-08T15:09:07+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -85,16 +107,16 @@ window.NEWS_DATA = {
    "eventId": "event-c39db5f99465"
   },
   {
-   "id": "a67cffe63037",
-   "title": "从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？",
-   "url": "https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&utm_medium=article",
+   "id": "608b14836e6b",
+   "title": "AgentLoop 实践：用观测、评估与实验驱动 Agent 持续优化｜AICon北京",
+   "url": "https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&utm_medium=article",
    "source": "InfoQ",
    "sourceId": "infoq",
    "official": false,
    "officialPriority": false,
    "codeUpdate": false,
-   "summary": "OS 永远不会过时，可能过时的是旧的 OS。",
-   "publishedAt": "2026-12-08T15:00:08+08:00",
+   "summary": "分享将重点讨论轨迹组装、超长与多模态数据处理、评分稳定性等工程难点，并介绍如何沉淀和复用经验，让评估结果持续用于下一轮改进。",
+   "publishedAt": "2026-12-08T15:09:07+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -106,7 +128,103 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.69,
+   "eventId": "event-608b14836e6b"
+  },
+  {
+   "id": "a67cffe63037",
+   "title": "从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？",
+   "url": "https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "OS 永远不会过时，可能过时的是旧的 OS。",
+   "publishedAt": "2026-12-08T15:09:07+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.69,
+   "also": [],
    "eventId": "event-a67cffe63037"
+  },
+  {
+   "id": "42b228b74d73",
+   "title": "Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管",
+   "url": "https://www.ithome.com/1/038/563.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，Kimi 智能助手官微今天（8 日）下午宣布，Kimi Code 桌面版推出「内置浏览器」功能，把任务中的网页放进了会话栏右侧。Agent 查资料、点链接、下载文件时，你能看到它在做什么，并随时接管。看到哪里不对，直接在页面上圈出来、写一句，Agent 就能接着改。 IT之家从官方介绍获悉，用户可以更加方便、自然地在 Kimi Code 中进行交互，就像一个 Agent 专属的网页操作台。…",
+   "publishedAt": "2026-12-08T14:57:37+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "代码",
+    "Agent"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.95,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:18+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "能力与场景"
+    ],
+    "summary": "5 家媒体跟进同一事件。关注点集中在能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "kimi.ai",
+      "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding ...",
+      "url": "https://www.kimi.ai/",
+      "time": ""
+     },
+     {
+      "source": "kimi.com",
+      "title": "Kimi｜Kimi+广场",
+      "url": "https://www.kimi.com/kimiplus-square",
+      "time": ""
+     },
+     {
+      "source": "platform.kimi.com",
+      "title": "Kimi API 开放平台",
+      "url": "https://platform.kimi.com/",
+      "time": ""
+     },
+     {
+      "source": "kimii.hl.cn",
+      "title": "Kimi | 智能对话助手_多端同步_深度思考",
+      "url": "https://kimii.hl.cn/",
+      "time": ""
+     },
+     {
+      "source": "platform.kimi.com",
+      "title": "Kimi K3 - Kimi API 开放平台",
+      "url": "https://platform.kimi.com/docs/guide/kimi-k3-quickstart",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-42b228b74d73"
   },
   {
    "id": "ee8936797939",
@@ -130,6 +248,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-ee8936797939"
   },
   {
@@ -156,7 +275,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.84,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:01:55+08:00",
     "heat": "none",
@@ -168,6 +286,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-95cc99a9af7e"
   },
   {
@@ -495,6 +614,50 @@ window.NEWS_DATA = {
    ],
    "score": 0.97,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:19+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "能力与场景"
+    ],
+    "summary": "5 家媒体跟进同一事件。关注点集中在能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "minimax.io",
+      "title": "MiniMax",
+      "url": "https://www.minimax.io/",
+      "time": ""
+     },
+     {
+      "source": "minimax.me",
+      "title": "MiniMax AI — 免费使用，无需注册",
+      "url": "https://minimax.me/zh/",
+      "time": ""
+     },
+     {
+      "source": "知乎",
+      "title": "盘点，国内“大模型五虎”之——①MiniMax - 知乎",
+      "url": "https://zhuanlan.zhihu.com/p/690401718",
+      "time": ""
+     },
+     {
+      "source": "minimax.io",
+      "title": "MiniMax H3: An Open Model Breaking the Boundaries Between …",
+      "url": "https://www.minimax.io/blog/minimax-h3",
+      "time": ""
+     },
+     {
+      "source": "design.minimax.io",
+      "title": "MiniMax Design — 多模态创作 Agent，你的AI创作工作室",
+      "url": "https://design.minimax.io/zh-cn",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-4bc54b0a3284"
   },
   {
@@ -711,7 +874,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.85,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:01:54+08:00",
     "heat": "none",
@@ -736,6 +898,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-b49af50fa0ba"
   },
   {
@@ -855,6 +1018,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.84,
+   "also": [],
    "eventId": "event-7bc9a826621f"
   },
   {
@@ -903,7 +1067,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.85,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:01:54+08:00",
     "heat": "none",
@@ -915,6 +1078,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-288313976e00"
   },
   {
@@ -966,6 +1130,48 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.91,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:32+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "om-ai.com",
+      "title": "OmAI",
+      "url": "https://om-ai.com/",
+      "time": ""
+     },
+     {
+      "source": "github.com",
+      "title": "OmAI Lab - GitHub",
+      "url": "https://github.com/om-ai-lab",
+      "time": ""
+     },
+     {
+      "source": "news.sina.cn",
+      "title": "端侧原生AI产品化落地可穿戴设备：OmAI联汇发布Homer好 ...",
+      "url": "https://news.sina.cn/sx/2026-11-11/detail-iniykehc2327842.d.html?vt=4",
+      "time": ""
+     },
+     {
+      "source": "om-ai.com",
+      "title": "About Us | OmAI",
+      "url": "https://om-ai.com/en/about/",
+      "time": ""
+     },
+     {
+      "source": "omai.it",
+      "title": "OMAI - SHOP THE NEW COLLECTION ONLINE",
+      "url": "https://omai.it/en",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-ee9b0e23a23f"
   },
   {
@@ -1283,6 +1489,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.84,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:17+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-0e0405af2b0d"
   },
   {
@@ -1355,6 +1572,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.8,
+   "also": [],
    "eventId": "event-4099012b7693"
   },
   {
@@ -1433,7 +1651,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.91,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:01:52+08:00",
     "heat": "none",
@@ -1445,6 +1662,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-5f9f2687af36"
   },
   {
@@ -1576,7 +1794,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.87,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:01:53+08:00",
     "heat": "none",
@@ -1588,6 +1805,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-0f6f9f7afa4d"
   },
   {
@@ -1918,6 +2136,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.6,
+   "also": [],
    "eventId": "event-093607b092f5"
   },
   {
@@ -1942,6 +2161,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-b157ef352979"
   },
   {
@@ -1967,6 +2187,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.66,
+   "also": [],
    "eventId": "event-d7d2383e45ee"
   },
   {
@@ -2020,6 +2241,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-d90d147139ae"
   },
   {
@@ -2044,6 +2266,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-2a6b48e3faca"
   },
   {
@@ -2066,6 +2289,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.6,
+   "also": [],
    "eventId": "event-7b5bc9f61980"
   },
   {
@@ -2090,6 +2314,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-69ac6138e667"
   },
   {
@@ -2115,6 +2340,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-7ab47daf5170"
   },
   {
@@ -2162,6 +2388,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.6,
+   "also": [],
    "eventId": "event-e9569da9bf41"
   },
   {
@@ -2186,6 +2413,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-23566f1e3b78"
   },
   {
@@ -2208,6 +2436,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.6,
+   "also": [],
    "eventId": "event-e66db51e6d61"
   },
   {
@@ -2232,6 +2461,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-b05040937106"
   },
   {
@@ -2258,6 +2488,25 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.71,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:22+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "1 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "Latent Space",
+      "title": "The Case for AI Systems Engineering",
+      "url": "https://latent.space/p/aisys/",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-315ad03b7248"
   },
   {
@@ -2282,6 +2531,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-28f51c31a5e4"
   },
   {
@@ -2330,6 +2580,18 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.78,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:24+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-a430523532c9"
   },
   {
@@ -2422,6 +2684,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-b758a27301fa"
   },
   {
@@ -2444,6 +2707,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.6,
+   "also": [],
    "eventId": "event-b9b8ec96dc4a"
   },
   {
@@ -2469,6 +2733,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-c5e8e503bb6c"
   },
   {
@@ -2493,6 +2758,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-1431fa7c2625"
   },
   {
@@ -2518,6 +2784,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-7f900087adb5"
   },
   {
@@ -2543,6 +2810,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-140b6efe13b0"
   },
   {
@@ -2568,6 +2836,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-5c27f75396bb"
   },
   {
@@ -2592,6 +2861,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-aa93cd497080"
   },
   {
@@ -2616,6 +2886,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-fb5d510775e2"
   },
   {
@@ -2729,6 +3000,18 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.74,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:31+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-ee1094677de5"
   },
   {
@@ -2752,6 +3035,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.71,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:22+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-15d87518f758"
   },
   {
@@ -2776,7 +3070,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.8,
-   "eventId": "event-e0bc6b22c9fb",
    "impact": {
     "enrichedAt": "2026-12-08T15:01:57+08:00",
     "heat": "none",
@@ -2787,7 +3080,9 @@ window.NEWS_DATA = {
     "lobsters": null,
     "bilibili": null,
     "related": []
-   }
+   },
+   "also": [],
+   "eventId": "event-e0bc6b22c9fb"
   },
   {
    "id": "1479c5e859f9",
@@ -2812,7 +3107,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.84,
-   "eventId": "event-1479c5e859f9",
    "impact": {
     "enrichedAt": "2026-12-08T15:01:56+08:00",
     "heat": "none",
@@ -2823,7 +3117,9 @@ window.NEWS_DATA = {
     "lobsters": null,
     "bilibili": null,
     "related": []
-   }
+   },
+   "also": [],
+   "eventId": "event-1479c5e859f9"
   },
   {
    "id": "07a384c2b139",
@@ -2845,6 +3141,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.62,
+   "also": [],
    "eventId": "event-07a384c2b139"
   },
   {
@@ -2869,7 +3166,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.73,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:01:59+08:00",
     "heat": "none",
@@ -2912,6 +3208,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-a751be43303e"
   },
   {
@@ -2935,6 +3232,44 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.7,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:24+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "能力与场景"
+    ],
+    "summary": "4 家媒体跟进同一事件。关注点集中在能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "case.org",
+      "title": "Homepage | CASE",
+      "url": "https://www.case.org/",
+      "time": ""
+     },
+     {
+      "source": "blog.csdn.net",
+      "title": "C语言Switch语句的case用法详解 - CSDN博客",
+      "url": "https://blog.csdn.net/qq_42151074/article/details/130786001",
+      "time": ""
+     },
+     {
+      "source": "blog.csdn.net",
+      "title": "switch case语句用法详解-CSDN博客",
+      "url": "https://blog.csdn.net/BestEternity/article/details/90403632",
+      "time": ""
+     },
+     {
+      "source": "arXiv cs.CL",
+      "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+      "url": "https://arxiv.org/abs/2612.10794v1",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-b8c71e96a63b"
   },
   {
@@ -3049,7 +3384,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.73,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:01:59+08:00",
     "heat": "none",
@@ -3092,6 +3426,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-3226f8637c71"
   },
   {
@@ -3117,7 +3452,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.87,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:02:00+08:00",
     "heat": "none",
@@ -3129,6 +3463,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-66b4e34acff9"
   },
   {
@@ -3251,7 +3586,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.84,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:02:01+08:00",
     "heat": "none",
@@ -3263,6 +3597,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-3522001058ba"
   },
   {
@@ -3567,6 +3902,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-5e7b6d80acbb"
   },
   {
@@ -3640,7 +3976,6 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.85,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:02:04+08:00",
     "heat": "none",
@@ -3652,6 +3987,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-005b70df2985"
   },
   {
@@ -3679,6 +4015,17 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.89,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:33+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-2ffb2e46e0f4"
   },
   {
@@ -3967,6 +4314,48 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.81,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:39+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "merriam-webster.com",
+      "title": "TINSEL Definition & Meaning - Merriam-Webster",
+      "url": "https://www.merriam-webster.com/dictionary/tinsel",
+      "time": ""
+     },
+     {
+      "source": "dictionary.cambridge.org",
+      "title": "TINSEL | English meaning - Cambridge Dictionary",
+      "url": "https://dictionary.cambridge.org/dictionary/english/tinsel",
+      "time": ""
+     },
+     {
+      "source": "amazon.co.uk",
+      "title": "Amazon.co.uk: Tinsel - Tinsel / Christmas: Home & Kitchen",
+      "url": "https://www.amazon.co.uk/Tinsel/b?node=3028700031",
+      "time": ""
+     },
+     {
+      "source": "amazon.com",
+      "title": "Amazon.com: Tinsel",
+      "url": "https://www.amazon.com/tinsel/s?k=tinsel",
+      "time": ""
+     },
+     {
+      "source": "mentalfloss.com",
+      "title": "The Tumultuous History of Tinsel - Mental Floss",
+      "url": "https://www.mentalfloss.com/holidays/christmas/christmas-tree-tinsel-history",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-c4d712e66dfb"
   },
   {
@@ -4403,7 +4792,6 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:02:03+08:00",
     "heat": "none",
@@ -4415,6 +4803,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-474437856055"
   },
   {
@@ -5086,7 +5475,34 @@ window.NEWS_DATA = {
    ],
    "score": 0.96,
    "also": [],
-   "eventId": "event-24dcb9e9ca6d"
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:32+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "开源与许可",
+     "能力与场景"
+    ],
+    "summary": "2 家媒体跟进同一事件。关注点集中在开源与许可、能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "DeepSeek 公众号",
+      "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485923&idx=1&sn=f40cec241cef77420101c605af8e202b",
+      "time": ""
+     },
+     {
+      "source": "DeepSeek GitHub",
+      "title": "DeepSeek 代码更新：update: inference runtime, dependencies and docs",
+      "url": "https://github.com/deepseek-ai/DeepInfer/commit/700814822b63fd04b73146b7deb346380cd90351",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-8310591a018f"
   },
   {
    "id": "4038bae49f56",
@@ -5581,7 +5997,6 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.99,
-   "also": [],
    "impact": {
     "enrichedAt": "2026-12-08T15:02:03+08:00",
     "heat": "none",
@@ -5593,6 +6008,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-771a7e9f302b"
   },
   {
@@ -6825,6 +7241,50 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.82,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:38+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "能力与场景"
+    ],
+    "summary": "5 家媒体跟进同一事件。关注点集中在能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "github.com",
+      "title": "GitHub - meta-pytorch/torchcodec: Media decoding and …",
+      "url": "https://github.com/meta-pytorch/torchcodec",
+      "time": ""
+     },
+     {
+      "source": "help.aliyun.com",
+      "title": "TorchCodec使用说明（v2.1）-真武 PPU 云服务 (ppu)-阿里 ...",
+      "url": "https://help.aliyun.com/zh/document_detail/3032001.html",
+      "time": ""
+     },
+     {
+      "source": "download.pytorch.org",
+      "title": "Links for torchcodec",
+      "url": "https://download.pytorch.org/whl/torchcodec/",
+      "time": ""
+     },
+     {
+      "source": "github.com",
+      "title": "Releases · meta-pytorch/torchcodec · GitHub",
+      "url": "https://github.com/meta-pytorch/torchcodec/releases",
+      "time": ""
+     },
+     {
+      "source": "blog.csdn.net",
+      "title": "torchcodec is not available问题_ffmpeg is not properly install",
+      "url": "https://blog.csdn.net/qq_52184520/article/details/157258925",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-b49d8550033a"
   },
   {
@@ -7287,7 +7747,34 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.88,
-   "eventId": "event-8e0dae1487d9"
+   "eventId": "event-8310591a018f",
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:34+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "开源与许可",
+     "能力与场景"
+    ],
+    "summary": "2 家媒体跟进同一事件。关注点集中在开源与许可、能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "DeepSeek 公众号",
+      "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
+      "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485923&idx=1&sn=f40cec241cef77420101c605af8e202b",
+      "time": ""
+     },
+     {
+      "source": "芯东西",
+      "title": "刚刚，DeepSeek改写规则！不是所有模型都能开源",
+      "url": "https://zhidx.com/p/617144.html",
+      "time": ""
+     }
+    ]
+   }
   },
   {
    "id": "f725539a29f0",
@@ -7401,6 +7888,46 @@ window.NEWS_DATA = {
    "score": 0.83,
    "also": [],
    "eventId": "event-9e1d1c3b857d"
+  },
+  {
+   "id": "f63fe5dbf5a2",
+   "title": "Claude Corps",
+   "url": "https://www.anthropic.com/news/claude-corps",
+   "source": "Anthropic",
+   "sourceId": "anthropic",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "",
+   "publishedAt": "2026-12-02T11:00:59+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [],
+   "focus": [],
+   "score": 0.86,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:26+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "1 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "知乎",
+      "title": "为什么英文里corps的发音这么奇怪 ？是外来词吗？ - 知乎",
+      "url": "https://www.zhihu.com/question/645608634",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-f63fe5dbf5a2"
   },
   {
    "id": "134e4a41f6d2",
@@ -7631,6 +8158,48 @@ window.NEWS_DATA = {
    "focus": [],
    "score": 0.84,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:10:37+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "amazon.com",
+      "title": "Amazon.com. Spend less. Smile more.",
+      "url": "https://www.amazon.com/",
+      "time": ""
+     },
+     {
+      "source": "amazon.com",
+      "title": "Amazon.com",
+      "url": "https://www.amazon.com/gp/css/homepage.html",
+      "time": ""
+     },
+     {
+      "source": "amc.amazon.com",
+      "title": "Amazon Sign-In",
+      "url": "https://amc.amazon.com/",
+      "time": ""
+     },
+     {
+      "source": "amazon.com",
+      "title": "Amazon.com: Homepage",
+      "url": "https://www.amazon.com/stores/Homepage/page/1C97BE5A-7354-49E3-828D-1A49B8513E5E",
+      "time": ""
+     },
+     {
+      "source": "amazon.co.uk",
+      "title": "Amazon.co.uk:",
+      "url": "https://www.amazon.co.uk/stores/node/3957811031",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-f997be419f8b"
   },
   {
@@ -8018,6 +8587,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.84,
+   "also": [],
    "eventId": "event-984bb721dde8"
   },
   {
@@ -11097,17 +11667,17 @@ window.NEWS_DATA = {
    "end": "2026-12-13",
    "startText": "12.07",
    "endText": "12.13",
-   "count": 102,
+   "count": 104,
    "byCategory": {
-    "model": 12,
+    "model": 13,
     "hardware": 24,
-    "tech": 58,
+    "tech": 59,
     "practice": 7,
     "framework": 1
    },
    "daily": [
     47,
-    55,
+    57,
     0,
     0,
     0,
@@ -11117,8 +11687,8 @@ window.NEWS_DATA = {
    "topTags": [
     {
      "tag": "Agent",
-     "count": 17,
-     "delta": -10
+     "count": 19,
+     "delta": -8
     },
     {
      "tag": "芯片算力",
@@ -11390,14 +11960,14 @@ window.NEWS_DATA = {
      "score": 0.67
     }
    ],
-   "overview": "本周共收录 102 条 AI 资讯：模型 12 条、硬件 24 条、技术 58 条、实践 7 条、框架 1 条，较上周 -85 条，高频主题 Agent(17)、芯片算力(16)、多模态(12)，最受关注「阶跃首席科学家张祥雨：Coding 是物理世界的一种表征」。",
+   "overview": "本周共收录 104 条 AI 资讯：模型 13 条、硬件 24 条、技术 59 条、实践 7 条、框架 1 条，较上周 -84 条，高频主题 Agent(19)、芯片算力(16)、多模态(12)，最受关注「阶跃首席科学家张祥雨：Coding 是物理世界的一种表征」。",
    "insights": [
-    "模型 12 条、硬件 24 条、技术 58 条、实践 7 条、框架 1 条，以研究与实践为主。",
+    "模型 13 条、硬件 24 条、技术 59 条、实践 7 条、框架 1 条，以研究与实践为主。",
     "热度上升：推理 +9、评测 +9。",
     "框架侧 1 个版本迭代：Transformers 5.27.0。"
    ],
-   "prevCount": 187,
-   "delta": -85,
+   "prevCount": 188,
+   "delta": -84,
    "partial": true,
    "sparse": false,
    "generatedBy": "rule"
@@ -11411,9 +11981,9 @@ window.NEWS_DATA = {
    "end": "2026-12-06",
    "startText": "11.30",
    "endText": "12.06",
-   "count": 187,
+   "count": 188,
    "byCategory": {
-    "model": 40,
+    "model": 41,
     "hardware": 46,
     "tech": 79,
     "practice": 17,
@@ -11422,7 +11992,7 @@ window.NEWS_DATA = {
    "daily": [
     5,
     20,
-    27,
+    28,
     69,
     48,
     10,
@@ -11734,14 +12304,14 @@ window.NEWS_DATA = {
      "score": 0.66
     }
    ],
-   "overview": "本周共收录 187 条 AI 资讯：模型 40 条、硬件 46 条、技术 79 条、实践 17 条、框架 5 条，较上周 +154 条，高频主题 芯片算力(31)、GPU(28)、Agent(27)，最受关注「阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力」。",
+   "overview": "本周共收录 188 条 AI 资讯：模型 41 条、硬件 46 条、技术 79 条、实践 17 条、框架 5 条，较上周 +155 条，高频主题 芯片算力(31)、GPU(28)、Agent(27)，最受关注「阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力」。",
    "insights": [
-    "模型 40 条、硬件 46 条、技术 79 条、实践 17 条、框架 5 条，发布与工程并重。",
+    "模型 41 条、硬件 46 条、技术 79 条、实践 17 条、框架 5 条，发布与工程并重。",
     "热度上升：芯片算力 +31、GPU +28、Agent +22。",
     "框架侧 1 个版本迭代：SGLang 1.0.0。"
    ],
    "prevCount": 33,
-   "delta": 154,
+   "delta": 155,
    "partial": false,
    "sparse": false,
    "generatedBy": "rule"
@@ -12902,16 +13472,27 @@ window.NEWS_DATA = {
    "date": "2026-12-08",
    "label": "12 月 8 日",
    "weekday": "周二",
-   "count": 55,
+   "count": 57,
    "byCategory": {
-    "model": 7,
+    "model": 8,
     "hardware": 19,
-    "tech": 24,
+    "tech": 25,
     "practice": 4,
     "framework": 1
    },
-   "overview": "共 55 条：模型 7、硬件 19、技术 24、实践 4、框架 1。推荐先看「ByteDance, Alibaba Cloud expand AI workl…」，5 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 57 条：模型 8、硬件 19、技术 25、实践 4、框架 1。推荐先看「Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管」，5 家媒体跟进。另有 3 条值得回看。",
    "picks": [
+    {
+     "id": "42b228b74d73",
+     "title": "Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管",
+     "source": "IT之家",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.ithome.com/1/038/563.htm",
+     "score": 0.95,
+     "reason": "5 家媒体跟进"
+    },
     {
      "id": "5762c9dc1126",
      "title": "ByteDance, Alibaba Cloud expand AI workloads on domestic chips",
@@ -12933,17 +13514,6 @@ window.NEWS_DATA = {
      "url": "https://www.qbitai.com/2026/12/515883.html",
      "score": 0.89,
      "reason": "2 家媒体跟进"
-    },
-    {
-     "id": "fd8e657bebce",
-     "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
-     "source": "IT之家",
-     "category": "model",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://www.ithome.com/1/038/388.htm",
-     "score": 0.78,
-     "reason": "5 家媒体跟进"
     },
     {
      "id": "391330cec66f",
@@ -13235,6 +13805,17 @@ window.NEWS_DATA = {
      "reason": "5 家媒体跟进"
     },
     {
+     "id": "b49d8550033a",
+     "title": "TorchCodec 1.0: The Media Layer of PyTorch",
+     "source": "PyTorch",
+     "category": "framework",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/",
+     "score": 0.82,
+     "reason": "5 家媒体跟进"
+    },
+    {
      "id": "442e82c9c633",
      "title": "Z.ai的全球伙伴已接入GLM-5.4",
      "source": "智谱",
@@ -13244,17 +13825,6 @@ window.NEWS_DATA = {
      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMzI3NzQ0Mg==&mid=2247494363&idx=1&sn=5302ba90a3490cc6c3fc7fc76b248ce1",
      "score": 0.86,
      "reason": "重要度 0.86"
-    },
-    {
-     "id": "0d124806a558",
-     "title": "3 Gemini holiday trends — and prompts to try",
-     "source": "Google AI",
-     "category": "model",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
-     "score": 0.82,
-     "reason": "重要度 0.82"
     }
    ]
   },
@@ -13262,15 +13832,15 @@ window.NEWS_DATA = {
    "date": "2026-12-02",
    "label": "12 月 2 日",
    "weekday": "周三",
-   "count": 27,
+   "count": 28,
    "byCategory": {
-    "model": 9,
+    "model": 10,
     "hardware": 8,
     "tech": 9,
     "practice": 1,
     "framework": 0
    },
-   "overview": "共 27 条：模型 9、硬件 8、技术 9、实践 1、框架 0。推荐先看「Kimi 与 16 家互联网企业的 Agent 落地观察：写给 AI 转型期的企…」，5 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 28 条：模型 10、硬件 8、技术 9、实践 1、框架 0。推荐先看「Kimi 与 16 家互联网企业的 Agent 落地观察：写给 AI 转型期的企…」，5 家媒体跟进。另有 3 条值得回看。",
    "picks": [
     {
      "id": "f744af750060",
@@ -13320,7 +13890,7 @@ window.NEWS_DATA = {
   }
  ],
  "catalog": {
-  "generatedAt": "2026-12-08T15:02:07+08:00",
+  "generatedAt": "2026-12-08T15:10:41+08:00",
   "models": [
    {
     "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -15694,6 +16264,26 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-8310591a018f",
+   "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
+   "category": "model",
+   "kind": "hardware",
+   "count": 3,
+   "sourceCount": 3,
+   "sources": [
+    "DeepSeek 公众号",
+    "芯东西",
+    "量子位"
+   ],
+   "first": "2026-12-01T20:22:00+08:00",
+   "last": "2026-12-03T23:55:43+08:00",
+   "itemIds": [
+    "8310591a018f",
+    "8e0dae1487d9",
+    "24dcb9e9ca6d"
+   ]
+  },
+  {
    "id": "event-b37e22244068",
    "title": "MiniMax M4: 算力约束下的智能前沿",
    "category": "model",
@@ -15858,8 +16448,8 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:00:08+08:00",
-   "last": "2026-12-08T15:00:08+08:00",
+   "first": "2026-12-08T15:09:07+08:00",
+   "last": "2026-12-08T15:09:07+08:00",
    "itemIds": [
     "7f0dada2e7d4"
    ]
@@ -15874,8 +16464,8 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:00:08+08:00",
-   "last": "2026-12-08T15:00:08+08:00",
+   "first": "2026-12-08T15:09:07+08:00",
+   "last": "2026-12-08T15:09:07+08:00",
    "itemIds": [
     "d258cc1eda7b"
    ]
@@ -15890,10 +16480,26 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:00:08+08:00",
-   "last": "2026-12-08T15:00:08+08:00",
+   "first": "2026-12-08T15:09:07+08:00",
+   "last": "2026-12-08T15:09:07+08:00",
    "itemIds": [
     "c39db5f99465"
+   ]
+  },
+  {
+   "id": "event-608b14836e6b",
+   "title": "AgentLoop 实践：用观测、评估与实验驱动 Agent 持续优化｜AICon北京",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T15:09:07+08:00",
+   "last": "2026-12-08T15:09:07+08:00",
+   "itemIds": [
+    "608b14836e6b"
    ]
   },
   {
@@ -15906,10 +16512,26 @@ window.NEWS_DATA = {
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T15:00:08+08:00",
-   "last": "2026-12-08T15:00:08+08:00",
+   "first": "2026-12-08T15:09:07+08:00",
+   "last": "2026-12-08T15:09:07+08:00",
    "itemIds": [
     "a67cffe63037"
+   ]
+  },
+  {
+   "id": "event-42b228b74d73",
+   "title": "Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T14:57:37+08:00",
+   "last": "2026-12-08T14:57:37+08:00",
+   "itemIds": [
+    "42b228b74d73"
    ]
   },
   {
@@ -18297,22 +18919,6 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-24dcb9e9ca6d",
-   "title": "刚刚，DeepSeek改写规则！不是所有模型都能开源",
-   "category": "model",
-   "kind": "release",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "芯东西"
-   ],
-   "first": "2026-12-03T23:55:43+08:00",
-   "last": "2026-12-03T23:55:43+08:00",
-   "itemIds": [
-    "24dcb9e9ca6d"
-   ]
-  },
-  {
    "id": "event-4038bae49f56",
    "title": "“真希望谷歌把他们碾碎”：Anthropic、OpenAI的AI限速大戏，大家不买账",
    "category": "tech",
@@ -19545,22 +20151,6 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-8e0dae1487d9",
-   "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
-   "category": "model",
-   "kind": "release",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "量子位"
-   ],
-   "first": "2026-12-02T14:22:10+08:00",
-   "last": "2026-12-02T14:22:10+08:00",
-   "itemIds": [
-    "8e0dae1487d9"
-   ]
-  },
-  {
    "id": "event-2a6020c250bc",
    "title": "刚刚，安谋科技与清华AIR合作启航，聚焦视觉感知前沿技术",
    "category": "tech",
@@ -19590,6 +20180,22 @@ window.NEWS_DATA = {
    "last": "2026-12-02T11:25:51+08:00",
    "itemIds": [
     "9e1d1c3b857d"
+   ]
+  },
+  {
+   "id": "event-f63fe5dbf5a2",
+   "title": "Claude Corps",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Anthropic"
+   ],
+   "first": "2026-12-02T11:00:59+08:00",
+   "last": "2026-12-02T11:00:59+08:00",
+   "itemIds": [
+    "f63fe5dbf5a2"
    ]
   },
   {
@@ -19830,22 +20436,6 @@ window.NEWS_DATA = {
    "last": "2026-12-01T21:09:18+08:00",
    "itemIds": [
     "b619169f74ba"
-   ]
-  },
-  {
-   "id": "event-8310591a018f",
-   "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
-   "category": "model",
-   "kind": "hardware",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "DeepSeek 公众号"
-   ],
-   "first": "2026-12-01T20:22:00+08:00",
-   "last": "2026-12-01T20:22:00+08:00",
-   "itemIds": [
-    "8310591a018f"
    ]
   },
   {
@@ -21595,6 +22185,91 @@ window.NEWS_DATA = {
  ],
  "stories": [
   {
+   "id": "story-8310591a018f",
+   "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
+   "category": "model",
+   "kind": "hardware",
+   "count": 7,
+   "sources": [
+    "DeepSeek 公众号",
+    "芯东西",
+    "量子位",
+    "deepseek.com",
+    "platform.deepseek.com",
+    "deepseeky.com.cn",
+    "api-docs.deepseek.com"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-01T20:22:00+08:00",
+   "last": "2026-12-03T23:55:43+08:00",
+   "items": [
+    {
+     "id": "8310591a018f",
+     "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
+     "source": "DeepSeek 公众号",
+     "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485923&idx=1&sn=f40cec241cef77420101c605af8e202b",
+     "publishedAt": "2026-12-01T20:22:00+08:00",
+     "kind": "hardware",
+     "pack": "models"
+    },
+    {
+     "id": "24dcb9e9ca6d",
+     "title": "刚刚，DeepSeek改写规则！不是所有模型都能开源",
+     "source": "芯东西",
+     "url": "https://zhidx.com/p/617144.html",
+     "publishedAt": "2026-12-03T23:55:43+08:00",
+     "kind": "release",
+     "pack": "china-chips"
+    },
+    {
+     "id": "8e0dae1487d9",
+     "title": "刚刚，「云计算一哥」首个开源大模型发布！有美版DeepSeek那味儿了",
+     "source": "量子位",
+     "url": "https://www.qbitai.com/2026/12/514404.html",
+     "publishedAt": "2026-12-02T14:22:10+08:00",
+     "kind": "release",
+     "pack": "media"
+    },
+    {
+     "id": "related-https-www-deepseek-com-",
+     "title": "DeepSeek | Into the Unknown",
+     "source": "deepseek.com",
+     "url": "https://www.deepseek.com/",
+     "publishedAt": "2026-12-01T20:22:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-www-deepseek-com-platform-",
+     "title": "DeepSeek | API 开放平台",
+     "source": "deepseek.com",
+     "url": "https://www.deepseek.com/platform/",
+     "publishedAt": "2026-12-01T20:22:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-platform-deepseek-com-",
+     "title": "DeepSeek",
+     "source": "platform.deepseek.com",
+     "url": "https://platform.deepseek.com/",
+     "publishedAt": "2026-12-01T20:22:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-deepseeky-com-cn-",
+     "title": "DeepSeek 通用人工智能模型与产品矩阵",
+     "source": "deepseeky.com.cn",
+     "url": "https://deepseeky.com.cn/",
+     "publishedAt": "2026-12-01T20:22:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-ab8ba6f9a8d8",
    "title": "PyTorch Foundation Projects Featured in the Cloud Native AI Stack at KubeCon + CloudNativeCon North America 2026",
    "category": "framework",
@@ -21859,6 +22534,71 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "story-42b228b74d73",
+   "title": "Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管",
+   "category": "model",
+   "kind": "news",
+   "count": 5,
+   "sources": [
+    "IT之家",
+    "kimi.ai",
+    "kimi.com",
+    "platform.kimi.com",
+    "kimii.hl.cn"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T14:57:37+08:00",
+   "last": "2026-12-08T14:57:37+08:00",
+   "items": [
+    {
+     "id": "42b228b74d73",
+     "title": "Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管",
+     "source": "IT之家",
+     "url": "https://www.ithome.com/1/038/563.htm",
+     "publishedAt": "2026-12-08T14:57:37+08:00",
+     "kind": "news",
+     "pack": "media"
+    },
+    {
+     "id": "related-https-www-kimi-ai-",
+     "title": "Kimi AI Official Site | K3.1 Pro Launches with Upgraded Coding ...",
+     "source": "kimi.ai",
+     "url": "https://www.kimi.ai/",
+     "publishedAt": "2026-12-08T14:57:37+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-www-kimi-com-kimiplus-square",
+     "title": "Kimi｜Kimi+广场",
+     "source": "kimi.com",
+     "url": "https://www.kimi.com/kimiplus-square",
+     "publishedAt": "2026-12-08T14:57:37+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-platform-kimi-com-",
+     "title": "Kimi API 开放平台",
+     "source": "platform.kimi.com",
+     "url": "https://platform.kimi.com/",
+     "publishedAt": "2026-12-08T14:57:37+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-kimii-hl-cn-",
+     "title": "Kimi | 智能对话助手_多端同步_深度思考",
+     "source": "kimii.hl.cn",
+     "url": "https://kimii.hl.cn/",
+     "publishedAt": "2026-12-08T14:57:37+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-4bc54b0a3284",
    "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
    "category": "model",
@@ -22072,6 +22812,71 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "story-ee9b0e23a23f",
+   "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+   "category": "model",
+   "kind": "release",
+   "count": 5,
+   "sources": [
+    "量子位",
+    "om-ai.com",
+    "github.com",
+    "news.sina.cn",
+    "omai.it"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T10:50:12+08:00",
+   "last": "2026-12-08T10:50:12+08:00",
+   "items": [
+    {
+     "id": "ee9b0e23a23f",
+     "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+     "source": "量子位",
+     "url": "https://www.qbitai.com/2026/12/515914.html",
+     "publishedAt": "2026-12-08T10:50:12+08:00",
+     "kind": "release",
+     "pack": "media"
+    },
+    {
+     "id": "related-https-om-ai-com-",
+     "title": "OmAI",
+     "source": "om-ai.com",
+     "url": "https://om-ai.com/",
+     "publishedAt": "2026-12-08T10:50:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-github-com-om-ai-lab",
+     "title": "OmAI Lab - GitHub",
+     "source": "github.com",
+     "url": "https://github.com/om-ai-lab",
+     "publishedAt": "2026-12-08T10:50:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-11-11-detail-iniykehc2327842-d-html-vt-4",
+     "title": "端侧原生AI产品化落地可穿戴设备：OmAI联汇发布Homer好 ...",
+     "source": "news.sina.cn",
+     "url": "https://news.sina.cn/sx/2026-11-11/detail-iniykehc2327842.d.html?vt=4",
+     "publishedAt": "2026-12-08T10:50:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-om-ai-com-en-about-",
+     "title": "About Us | OmAI",
+     "source": "om-ai.com",
+     "url": "https://om-ai.com/en/about/",
+     "publishedAt": "2026-12-08T10:50:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-fd8e657bebce",
    "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
    "category": "model",
@@ -22267,71 +23072,6 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "story-8310591a018f",
-   "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
-   "category": "model",
-   "kind": "hardware",
-   "count": 5,
-   "sources": [
-    "DeepSeek 公众号",
-    "deepseek.com",
-    "platform.deepseek.com",
-    "deepseeky.com.cn",
-    "api-docs.deepseek.com"
-   ],
-   "experts": 0,
-   "hn": 0,
-   "first": "2026-12-01T20:22:00+08:00",
-   "last": "2026-12-01T20:22:00+08:00",
-   "items": [
-    {
-     "id": "8310591a018f",
-     "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
-     "source": "DeepSeek 公众号",
-     "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485923&idx=1&sn=f40cec241cef77420101c605af8e202b",
-     "publishedAt": "2026-12-01T20:22:00+08:00",
-     "kind": "hardware",
-     "pack": "models"
-    },
-    {
-     "id": "related-https-www-deepseek-com-",
-     "title": "DeepSeek | Into the Unknown",
-     "source": "deepseek.com",
-     "url": "https://www.deepseek.com/",
-     "publishedAt": "2026-12-01T20:22:00+08:00",
-     "kind": "related",
-     "pack": "external"
-    },
-    {
-     "id": "related-https-www-deepseek-com-platform-",
-     "title": "DeepSeek | API 开放平台",
-     "source": "deepseek.com",
-     "url": "https://www.deepseek.com/platform/",
-     "publishedAt": "2026-12-01T20:22:00+08:00",
-     "kind": "related",
-     "pack": "external"
-    },
-    {
-     "id": "related-https-platform-deepseek-com-",
-     "title": "DeepSeek",
-     "source": "platform.deepseek.com",
-     "url": "https://platform.deepseek.com/",
-     "publishedAt": "2026-12-01T20:22:00+08:00",
-     "kind": "related",
-     "pack": "external"
-    },
-    {
-     "id": "related-https-deepseeky-com-cn-",
-     "title": "DeepSeek 通用人工智能模型与产品矩阵",
-     "source": "deepseeky.com.cn",
-     "url": "https://deepseeky.com.cn/",
-     "publishedAt": "2026-12-01T20:22:00+08:00",
-     "kind": "related",
-     "pack": "external"
-    }
-   ]
-  },
-  {
    "id": "story-31687d6a2d3e",
    "title": "MiniMax Research：重新思考软件保护的新范式",
    "category": "model",
@@ -22452,6 +23192,70 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "story-b49d8550033a",
+   "title": "TorchCodec 1.0: The Media Layer of PyTorch",
+   "category": "framework",
+   "kind": "news",
+   "count": 4,
+   "sources": [
+    "PyTorch",
+    "github.com",
+    "help.aliyun.com",
+    "download.pytorch.org"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-03T03:17:45+08:00",
+   "last": "2026-12-03T03:17:45+08:00",
+   "items": [
+    {
+     "id": "b49d8550033a",
+     "title": "TorchCodec 1.0: The Media Layer of PyTorch",
+     "source": "PyTorch",
+     "url": "https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/",
+     "publishedAt": "2026-12-03T03:17:45+08:00",
+     "kind": "news",
+     "pack": "framework"
+    },
+    {
+     "id": "related-https-github-com-meta-pytorch-torchcodec",
+     "title": "GitHub - meta-pytorch/torchcodec: Media decoding and …",
+     "source": "github.com",
+     "url": "https://github.com/meta-pytorch/torchcodec",
+     "publishedAt": "2026-12-03T03:17:45+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-iyun-com-zh-document_detail-3032001-html",
+     "title": "TorchCodec使用说明（v2.1）-真武 PPU 云服务 (ppu)-阿里 ...",
+     "source": "help.aliyun.com",
+     "url": "https://help.aliyun.com/zh/document_detail/3032001.html",
+     "publishedAt": "2026-12-03T03:17:45+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-tps-download-pytorch-org-whl-torchcodec-",
+     "title": "Links for torchcodec",
+     "source": "download.pytorch.org",
+     "url": "https://download.pytorch.org/whl/torchcodec/",
+     "publishedAt": "2026-12-03T03:17:45+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-hub-com-meta-pytorch-torchcodec-releases",
+     "title": "Releases · meta-pytorch/torchcodec · GitHub",
+     "source": "github.com",
+     "url": "https://github.com/meta-pytorch/torchcodec/releases",
+     "publishedAt": "2026-12-03T03:17:45+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-b49af50fa0ba",
    "title": "Taiwan weighs tighter AI chip controls after Nvidia transshipment concerns",
    "category": "hardware",
@@ -22491,6 +23295,51 @@ window.NEWS_DATA = {
      "source": "letstaiwan.com",
      "url": "https://letstaiwan.com/zh/",
      "publishedAt": "2026-12-08T11:17:22+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-b8c71e96a63b",
+   "title": "The Case for AI Systems Engineering",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 3,
+   "sources": [
+    "Latent Space",
+    "case.org",
+    "arXiv cs.CL"
+   ],
+   "experts": 1,
+   "hn": 0,
+   "first": "2026-12-07T05:52:58+08:00",
+   "last": "2026-12-07T05:52:58+08:00",
+   "items": [
+    {
+     "id": "b8c71e96a63b",
+     "title": "The Case for AI Systems Engineering",
+     "source": "Latent Space",
+     "url": "https://latent.space/p/aisys/",
+     "publishedAt": "2026-12-07T05:52:58+08:00",
+     "kind": "opinion",
+     "pack": "experts"
+    },
+    {
+     "id": "related-https-www-case-org-",
+     "title": "Homepage | CASE",
+     "source": "case.org",
+     "url": "https://www.case.org/",
+     "publishedAt": "2026-12-07T05:52:58+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-arxiv-org-abs-2612-10794v1",
+     "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+     "source": "arXiv cs.CL",
+     "url": "https://arxiv.org/abs/2612.10794v1",
+     "publishedAt": "2026-12-07T05:52:58+08:00",
      "kind": "related",
      "pack": "external"
     }
@@ -22721,114 +23570,35 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "story-2c2b845a386f",
-   "title": "NVIDIA Reportedly Halts All Server Shipments for Export Compliance Re-Checks",
-   "category": "hardware",
-   "kind": "hardware",
-   "count": 2,
-   "sources": [
-    "TechPowerUp",
-    "DigiTimes"
-   ],
-   "experts": 0,
-   "hn": 0,
-   "first": "2026-12-06T08:55:59+08:00",
-   "last": "2026-12-06T08:55:59+08:00",
-   "items": [
-    {
-     "id": "2c2b845a386f",
-     "title": "NVIDIA Reportedly Halts All Server Shipments for Export Compliance Re-Checks",
-     "source": "TechPowerUp",
-     "url": "https://www.techpowerup.com/355523/nvidia-reportedly-halts-all-server-shipments-for-export-compliance-re-checks",
-     "publishedAt": "2026-12-06T08:55:59+08:00",
-     "kind": "hardware",
-     "pack": "hardware"
-    },
-    {
-     "id": "related-oud-data-center-asean-market-html-chid-2",
-     "title": "Huawei servers and Huawei Cloud expand ASEAN footprint, driving overseas Kunpeng chip server growth",
-     "source": "DigiTimes",
-     "url": "https://www.digitimes.com/news/a20261120RS400/huawei-cloud-data-center-asean-market.html?chid=2",
-     "publishedAt": "2026-12-06T08:55:59+08:00",
-     "kind": "related",
-     "pack": "external"
-    }
-   ]
-  },
-  {
-   "id": "story-527708670458",
-   "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
-   "category": "model",
-   "kind": "release",
-   "count": 2,
-   "sources": [
-    "IT之家",
-    "36氪"
-   ],
-   "experts": 0,
-   "hn": 0,
-   "first": "2026-12-04T10:22:49+08:00",
-   "last": "2026-12-04T10:25:49+08:00",
-   "items": [
-    {
-     "id": "527708670458",
-     "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
-     "source": "IT之家",
-     "url": "https://www.ithome.com/1/036/777.htm",
-     "publishedAt": "2026-12-04T10:22:49+08:00",
-     "kind": "release",
-     "pack": "media"
-    },
-    {
-     "id": "2d6c2429488c",
-     "title": "千问Qwen4-35B-A3B正式开源",
-     "source": "36氪",
-     "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
-     "publishedAt": "2026-12-04T10:25:49+08:00",
-     "kind": "release",
-     "pack": "media"
-    },
-    {
-     "id": "related-r-com-newsflashes-4097296783197189-f-rss",
-     "title": "千问Qwen4-35B-A3B正式开源",
-     "source": "36氪",
-     "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
-     "publishedAt": "2026-12-04T10:22:49+08:00",
-     "kind": "related",
-     "pack": "external"
-    }
-   ]
-  },
-  {
-   "id": "story-ea53d56aba6c",
-   "title": "From Models to Moments: What Developers Built During ExecuTorch Hackathon",
+   "id": "story-315ad03b7248",
+   "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
    "category": "tech",
    "kind": "news",
    "count": 2,
    "sources": [
-    "PyTorch",
-    "DeepSeek GitHub"
+    "arXiv cs.CL",
+    "Latent Space"
    ],
    "experts": 0,
    "hn": 0,
-   "first": "2026-12-04T03:00:02+08:00",
-   "last": "2026-12-04T03:00:02+08:00",
+   "first": "2026-12-07T18:32:32+08:00",
+   "last": "2026-12-07T18:32:32+08:00",
    "items": [
     {
-     "id": "ea53d56aba6c",
-     "title": "From Models to Moments: What Developers Built During ExecuTorch Hackathon",
-     "source": "PyTorch",
-     "url": "https://pytorch.org/blog/from-models-to-moments-what-developers-built-during-executorch-hackathon/",
-     "publishedAt": "2026-12-04T03:00:02+08:00",
+     "id": "315ad03b7248",
+     "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+     "source": "arXiv cs.CL",
+     "url": "https://arxiv.org/abs/2612.10794v1",
+     "publishedAt": "2026-12-07T18:32:32+08:00",
      "kind": "news",
-     "pack": "framework"
+     "pack": "papers"
     },
     {
-     "id": "related-68f0edbe7f273b2465303b014a5b763b0d3643df",
-     "title": "DeepSeek 代码更新：fix: disable NPU task queue during initialization",
-     "source": "DeepSeek GitHub",
-     "url": "https://github.com/deepseek-ai/DeepInfer/commit/68f0edbe7f273b2465303b014a5b763b0d3643df",
-     "publishedAt": "2026-12-04T03:00:02+08:00",
+     "id": "related-https-latent-space-p-aisys-",
+     "title": "The Case for AI Systems Engineering",
+     "source": "Latent Space",
+     "url": "https://latent.space/p/aisys/",
+     "publishedAt": "2026-12-07T18:32:32+08:00",
      "kind": "related",
      "pack": "external"
     }
@@ -22958,7 +23728,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 25,
-   "ms": 1026,
+   "ms": 1382,
    "error": ""
   },
   {
@@ -22967,7 +23737,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "ok": true,
    "count": 23,
-   "ms": 17225,
+   "ms": 4375,
    "error": ""
   },
   {
@@ -22976,7 +23746,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 18,
-   "ms": 1939,
+   "ms": 7942,
    "error": ""
   },
   {
@@ -22985,7 +23755,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 13,
-   "ms": 4356,
+   "ms": 3854,
    "error": ""
   },
   {
@@ -22994,7 +23764,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "ok": true,
    "count": 12,
-   "ms": 2741,
+   "ms": 789,
    "error": ""
   },
   {
@@ -23002,8 +23772,8 @@ window.NEWS_DATA = {
    "name": "InfoQ",
    "pack": "media",
    "ok": true,
-   "count": 12,
-   "ms": 456,
+   "count": 11,
+   "ms": 451,
    "error": ""
   },
   {
@@ -23012,7 +23782,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 11,
-   "ms": 2728,
+   "ms": 4814,
    "error": ""
   },
   {
@@ -23021,7 +23791,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 10,
-   "ms": 7870,
+   "ms": 20668,
    "error": ""
   },
   {
@@ -23030,7 +23800,16 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 10,
-   "ms": 4836,
+   "ms": 9375,
+   "error": ""
+  },
+  {
+   "id": "ithome",
+   "name": "IT之家",
+   "pack": "media",
+   "ok": true,
+   "count": 9,
+   "ms": 595,
    "error": ""
   },
   {
@@ -23039,7 +23818,16 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 9,
-   "ms": 2648,
+   "ms": 2862,
+   "error": ""
+  },
+  {
+   "id": "interconnects",
+   "name": "Interconnects",
+   "pack": "experts",
+   "ok": true,
+   "count": 8,
+   "ms": 1098,
    "error": ""
   },
   {
@@ -23048,16 +23836,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "ok": true,
    "count": 8,
-   "ms": 1677,
-   "error": ""
-  },
-  {
-   "id": "ithome",
-   "name": "IT之家",
-   "pack": "media",
-   "ok": true,
-   "count": 8,
-   "ms": 594,
+   "ms": 1130,
    "error": ""
   },
   {
@@ -23066,16 +23845,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 8,
-   "ms": 2652,
-   "error": ""
-  },
-  {
-   "id": "pytorch",
-   "name": "PyTorch",
-   "pack": "framework",
-   "ok": true,
-   "count": 7,
-   "ms": 4819,
+   "ms": 2400,
    "error": ""
   },
   {
@@ -23084,16 +23854,25 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 7,
-   "ms": 3415,
+   "ms": 2800,
    "error": ""
   },
   {
-   "id": "simonwillison",
-   "name": "Simon Willison",
-   "pack": "experts",
+   "id": "pytorch",
+   "name": "PyTorch",
+   "pack": "framework",
+   "ok": true,
+   "count": 7,
+   "ms": 22505,
+   "error": ""
+  },
+  {
+   "id": "leiphone",
+   "name": "雷峰网",
+   "pack": "china-chips",
    "ok": true,
    "count": 6,
-   "ms": 1365,
+   "ms": 3217,
    "error": ""
   },
   {
@@ -23102,7 +23881,16 @@ window.NEWS_DATA = {
    "pack": "media",
    "ok": true,
    "count": 6,
-   "ms": 410,
+   "ms": 452,
+   "error": ""
+  },
+  {
+   "id": "simonwillison",
+   "name": "Simon Willison",
+   "pack": "experts",
+   "ok": true,
+   "count": 6,
+   "ms": 13479,
    "error": ""
   },
   {
@@ -23111,7 +23899,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 5,
-   "ms": 1322,
+   "ms": 1017,
    "error": ""
   },
   {
@@ -23120,7 +23908,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "ok": true,
    "count": 5,
-   "ms": 807,
+   "ms": 819,
    "error": ""
   },
   {
@@ -23129,7 +23917,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 4,
-   "ms": 1074,
+   "ms": 1111,
    "error": ""
   },
   {
@@ -23138,7 +23926,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 4,
-   "ms": 2880,
+   "ms": 2780,
    "error": ""
   },
   {
@@ -23147,7 +23935,7 @@ window.NEWS_DATA = {
    "pack": "framework",
    "ok": true,
    "count": 3,
-   "ms": 20073,
+   "ms": 20063,
    "error": "部分包失败:pypi:timeout"
   },
   {
@@ -23156,7 +23944,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 2,
-   "ms": 932,
+   "ms": 1014,
    "error": ""
   },
   {
@@ -23165,7 +23953,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 2,
-   "ms": 881,
+   "ms": 1157,
    "error": ""
   },
   {
@@ -23174,7 +23962,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 2,
-   "ms": 950,
+   "ms": 956,
    "error": ""
   },
   {
@@ -23183,7 +23971,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 2121,
+   "ms": 5046,
    "error": ""
   },
   {
@@ -23192,7 +23980,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 3515,
+   "ms": 2956,
    "error": ""
   },
   {
@@ -23201,7 +23989,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "ok": true,
    "count": 2,
-   "ms": 3246,
+   "ms": 2309,
    "error": ""
   },
   {
@@ -23210,7 +23998,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 1,
-   "ms": 1727,
+   "ms": 2051,
    "error": ""
   },
   {
@@ -23219,7 +24007,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 1,
-   "ms": 13321,
+   "ms": 2611,
    "error": ""
   },
   {
@@ -23228,7 +24016,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "ok": true,
    "count": 1,
-   "ms": 6371,
+   "ms": 577,
    "error": ""
   },
   {
@@ -23237,41 +24025,23 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 1,
-   "ms": 76322,
+   "ms": 58426,
    "error": ""
-  },
-  {
-   "id": "interconnects",
-   "name": "Interconnects",
-   "pack": "experts",
-   "ok": false,
-   "count": 0,
-   "ms": 3557,
-   "error": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
-  },
-  {
-   "id": "leiphone",
-   "name": "雷峰网",
-   "pack": "china-chips",
-   "ok": false,
-   "count": 0,
-   "ms": 52085,
-   "error": "TimeoutError: The read operation timed out"
   }
  ],
  "stats": {
-  "total": 390,
+  "total": 393,
   "byCategory": {
-   "model": 103,
+   "model": 105,
    "hardware": 80,
-   "tech": 156,
+   "tech": 157,
    "practice": 42,
    "framework": 9
   },
-  "last7days": 273,
+  "last7days": 276,
   "weeks": 8,
   "sources": 34,
-  "sourcesOk": 32,
-  "elapsedMs": 130536
+  "sourcesOk": 34,
+  "elapsedMs": 126598
  }
 };

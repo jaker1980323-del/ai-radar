@@ -49,7 +49,9 @@ jobs:
         run: python -m unittest discover -s tests
 
       - name: Collect latest news
-        run: python collector.py --fresh
+        # 合并上次快照：保留历史，只追加/更新本次抓到的条目。
+        # 不能用 --fresh，否则每次只统计本次窗口，容易触发“数据量下降”保护后长期不更新。
+        run: python collector.py
 
       - name: Validate snapshot
         run: python scripts/validate_snapshot.py --min-items 40

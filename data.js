@@ -1,8 +1,2831 @@
 /* AI 雷达数据 · 由 collector.py 自动生成，请勿手工编辑 */
 window.NEWS_DATA = {
  "schema": 1,
- "generatedAt": "2026-12-04T11:20:13+08:00",
+ "generatedAt": "2026-12-08T14:24:04+08:00",
  "items": [
+  {
+   "id": "7f0dada2e7d4",
+   "title": "GPU 没凑齐，训练就先等？KubeRay 如何借助 Kubernetes 调度器让一组 Pod 一起启动",
+   "url": "https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "CNCF 接纳 KubeRay 为沙箱项目。",
+   "publishedAt": "2026-12-08T14:22:11+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "GPU",
+    "芯片算力",
+    "训练"
+   ],
+   "focus": [],
+   "score": 0.85,
+   "eventId": "event-7f0dada2e7d4"
+  },
+  {
+   "id": "d258cc1eda7b",
+   "title": "亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业",
+   "url": "https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。",
+   "publishedAt": "2026-12-08T14:22:11+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "release",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "开源",
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.78,
+   "eventId": "event-d258cc1eda7b"
+  },
+  {
+   "id": "c39db5f99465",
+   "title": "Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型",
+   "url": "https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。",
+   "publishedAt": "2026-12-08T14:22:11+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "release",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "开源"
+   ],
+   "focus": [],
+   "score": 0.75,
+   "eventId": "event-c39db5f99465"
+  },
+  {
+   "id": "95cc99a9af7e",
+   "title": "机构：GPU与ASIC加速竞逐，AI芯片液冷渗透率将逾60%",
+   "url": "https://36kr.com/newsflashes/4103176982775561?f=rss",
+   "source": "36氪",
+   "sourceId": "36kr",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "36氪获悉，根据TrendForce集邦咨询最新分析，尽管2026年末市场出现一些变化，但是考虑到云端服务供应商（CSP）等对于Agentic AI、大语言模型训练及AI推理等需求仍有一定支撑，估计2027年全球AI芯片出货量可望维持双位数成长，以GPU、ASIC两大AI阵营竞争将日趋白热化。…",
+   "publishedAt": "2026-12-08T14:07:28+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "芯片算力",
+    "Agent",
+    "训练"
+   ],
+   "focus": [],
+   "score": 0.84,
+   "eventId": "event-95cc99a9af7e"
+  },
+  {
+   "id": "391330cec66f",
+   "title": "《纽约时报》起诉马斯克旗下公司，指控其盗用文章训练Grok",
+   "url": "https://36kr.com/newsflashes/4103159631644420?f=rss",
+   "source": "36氪",
+   "sourceId": "36kr",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "《纽约时报》起诉埃隆・马斯克旗下SpaceXSI，指控该公司未经许可滥用数百万篇文章，用于训练AI聊天机器人Grok。（财联社）",
+   "publishedAt": "2026-12-08T13:49:49+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "训练",
+    "机器人"
+   ],
+   "focus": [],
+   "score": 0.83,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:28+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-391330cec66f"
+  },
+  {
+   "id": "afbe97df7b0c",
+   "title": "Huawei servers and Huawei Cloud expand ASEAN footprint, driving overseas Kunpeng chip server growth",
+   "url": "https://www.digitimes.com/news/a20261120RS400/huawei-cloud-data-center-asean-market.html?chid=2",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "How is Huawei expanding its cloud infrastructure and server hardware footprint across Southeast Asia amid US export restrictions? This report examines Huawei Cloud's direct connection nodes,…",
+   "publishedAt": "2026-12-08T13:49:35+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-afbe97df7b0c"
+  },
+  {
+   "id": "73fd43253b7d",
+   "title": "山东：开展“人工智能+制造”先锋应用城市“揭榜挂帅”，对成效突出的给予1000万元支持",
+   "url": "https://36kr.com/newsflashes/4103145364064003?f=rss",
+   "source": "36氪",
+   "sourceId": "36kr",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "36氪获悉，山东省人民政府办公厅近日印发《关于支持先进制造业高质量发展的若干措施》。其中提出，纵深推进“人工智能+制造”。开展“人工智能+制造”先锋应用城市“揭榜挂帅”，对成效突出的给予1000万元支持。培育一批工业大模型、智能制造典型应用场景、人工智能赋能中心，按规定分别给予每个最高100万元、150万元、200万元支持。推广“一行业一服务军团”模式，“一业一策”优化智能化转型服务。",
+   "publishedAt": "2026-12-08T13:35:18+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.65,
+   "eventId": "event-73fd43253b7d"
+  },
+  {
+   "id": "2aa785b1b336",
+   "title": "曝海光信息本月发布国产高端 GPU 深算四号，新一代超节点有望对标国际主流旗舰级产品",
+   "url": "https://www.ithome.com/1/038/490.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，据财联社今日报道，接近海光信息人士透露， 海光信息将于本月发布新一代国产高端 GPU 深算四号（DCU-4G） 。 该人士透露，基于该款 GPU 打造的新一代超节点， 综合性能有望对标国际主流旗舰级超节点产品 ，具体产品规格及性能表现尚待正式发布。 IT之家查询公开资料获悉，海光信息技术股份有限公司成立于 2014 年，主要从事高端处理器、加速器等计算芯片产品和系统的研究、开发。…",
+   "publishedAt": "2026-12-08T12:53:45+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "leak",
+   "rumor": true,
+   "pack": "media",
+   "tags": [
+    "版本发布",
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.89,
+   "eventId": "event-2aa785b1b336"
+  },
+  {
+   "id": "cafa41e760ea",
+   "title": "Commentary: AI data center demand squeezes automotive chips, but TSMC remains industry's hidden anchor",
+   "url": "https://www.digitimes.com/news/a20261208PD221/tsmc-automotive-chips-data-center-demand.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "As the global build-out of AI data centers triggers a new warning of automotive semiconductor supply-chain disruptions, TSMC has emerged as an unseen anchor for the industry.…",
+   "publishedAt": "2026-12-08T12:51:25+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.78,
+   "eventId": "event-cafa41e760ea"
+  },
+  {
+   "id": "763a95e51133",
+   "title": "海光信息本月将发布国产高端GPU深算四号，性能有望对标海外大厂旗舰产品",
+   "url": "https://36kr.com/newsflashes/4103095220225799?f=rss",
+   "source": "36氪",
+   "sourceId": "36kr",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "从接近海光信息人士处获悉，海光信息将于本月发布新一代国产高端GPU深算四号（DCU-4G）。该人士透露，基于该款GPU打造的新一代超节点，综合性能有望对标国际主流旗舰级超节点产品，具体产品规格及性能表现尚待正式发布。（财联社）",
+   "publishedAt": "2026-12-08T12:44:17+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.74,
+   "eventId": "event-763a95e51133"
+  },
+  {
+   "id": "e77ceb06fe98",
+   "title": "US$7.5B in US funding said to fuel Southeast Asia data centers serving Chinese AI firms",
+   "url": "https://www.digitimes.com/news/a20261208VL213/data-asia-data-center-investment-nvidia.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "US chip export controls meant to slow China's AI development have instead turned parts of Southeast Asia into a vast computing hub for Chinese tech firms, helped along by American investors,…",
+   "publishedAt": "2026-12-08T12:41:07+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "business",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "推理加速"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "eventId": "event-e77ceb06fe98"
+  },
+  {
+   "id": "3226f8637c71",
+   "title": "[AINews] Top 100 Papers of 2026 and NeurIPS 2026 field report",
+   "url": "https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "The largest AI conference in the world is in full swing in Sydney, with 30,709 main-track submissions, up 42% from last year.…",
+   "publishedAt": "2026-12-08T12:26:52+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [],
+   "focus": [],
+   "score": 0.76,
+   "eventId": "event-3226f8637c71"
+  },
+  {
+   "id": "0d1102e3d228",
+   "title": "联想来酷挂耳式 AI 耳机 FlowOpen 开售：支持 SBC / AAC 高清音频解码，599 元",
+   "url": "https://www.ithome.com/1/038/486.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，联想来酷 FlowOpen 耳挂式 AI 耳机今日正式开售，定价为 599 元。 京东 来酷（Lecoo）FlowOpen 耳挂式 AI 耳机 599 元 直达链接 作为面向商务人群打造的开放式耳挂耳机，来酷 FlowOpen 采用不入耳设计，搭配可拆卸磁吸唛杆，可直抵嘴边精准收音，大幅过滤环境底噪，只传递用户的清晰原声；唛杆支持 60° 转轴调节，左右耳通用，收纳时可隐藏在鹅卵石造型的充电仓内。…",
+   "publishedAt": "2026-12-08T12:09:21+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-0d1102e3d228"
+  },
+  {
+   "id": "69053f8b6865",
+   "title": "索尼新专利曝光：PS6 有望靠 AI 实现 4K 120FPS 游戏体验",
+   "url": "https://www.ithome.com/1/038/482.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，科技媒体 Wccftech 昨日（12 月 7 日）发布博文，报道称索尼互动娱乐（SIE）获批公示一项新专利， 描述了自适应超分辨率技术系统，未来有望让 PlayStation 6 游戏主机实现 4K 120FPS。 该专利编号为 US 2026/0388001 A1，描述构想了名为“自适应超分辨率”的图像增强技术。IT之家翻译专利摘要内容如下： 本文描述了一种利用计算机提升游戏画面资源清晰度的方法。…",
+   "publishedAt": "2026-12-08T11:53:28+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "leak",
+   "rumor": true,
+   "pack": "media",
+   "tags": [
+    "版本发布",
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.77,
+   "eventId": "event-69053f8b6865"
+  },
+  {
+   "id": "fe8727079387",
+   "title": "Japan broadens semiconductor revival strategy, rebuilding materials, equipment, power chips, and regional clusters in tandem",
+   "url": "https://www.digitimes.com/news/a20261207PD231/japan-power-semiconductors-equipment-materials-policy-subsidies-wafer.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Japan is expanding its semiconductor policy beyond subsidies for major wafer fabs to encompass materials, equipment, power semiconductors, workforce development, regional infrastructure, and environmental management.…",
+   "publishedAt": "2026-12-08T11:51:33+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-fe8727079387"
+  },
+  {
+   "id": "7f3b8314e407",
+   "title": "Malaysia says US AI chip controls have not slowed foreign investment",
+   "url": "https://www.digitimes.com/news/a20261208PD209/investment-government-chips-google-data-center.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Malaysia's government said US restrictions on advanced computing chips had not significantly affected investment commitments in the country, including Google's US$15 billion project.…",
+   "publishedAt": "2026-12-08T11:45:00+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-7f3b8314e407"
+  },
+  {
+   "id": "2d20d32e7313",
+   "title": "MiniMax delays release of AI model weights over encryption risks",
+   "url": "https://www.digitimes.com/news/a20261208VL212/minimax-anthropic-foundation-models-security.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Chinese artificial intelligence (AI) developer MiniMax is restricting access to its M4 model's advanced cryptanalysis capabilities and delaying the release of its model weights as governments and technology companies rea…",
+   "publishedAt": "2026-12-08T11:41:20+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "版本发布"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.97,
+   "eventId": "event-4bc54b0a3284"
+  },
+  {
+   "id": "9d490d32e846",
+   "title": "亿万富翁投资人马克 · 库班吐槽 AI 智能体：能帮忙处理工作，也带来不少麻烦",
+   "url": "https://www.ithome.com/1/038/456.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，亿万富翁投资人马克 · 库班于 7 日在 X 平台发文感叹，让 AI 智能体接管自己的待办事项，也会带来意想不到的麻烦。 还有其他人也有‘智能体焦虑’吗？以前，我积压了一大堆行政杂务和待办任务，智能体简直是救星。 但现在，智能体会找出一大堆东西，其中很多其实毫无价值，它们却无法判断；有时又因为无法访问数据而找不到所需信息，搞得我的未读列表压力巨大。…",
+   "publishedAt": "2026-12-08T11:38:33+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-9d490d32e846"
+  },
+  {
+   "id": "64617d80a43b",
+   "title": "给超市店长戴上头环，一个哈佛「企二代」的AI实验",
+   "url": "https://36kr.com/p/4102969636898567?f=rss",
+   "source": "36氪",
+   "sourceId": "36kr",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "作者 | 谢芸子 编辑 | 张帆 北京西城区的一家“物美X超值”门店，店长石晓凯多了一顶特殊的“头环”。他每天理货、补货的常规工作，都会以第一人称视角被拍成视频，实时录入系统。 这种“头环”的全称是“EGO第一人称多目数采头环”，本质上是具身智能行业的数据采集工具——镜头固定在头部、手腕或眼位，能完整记录执行者视野内的遮挡、距离与操作关系。 采集到的数据流向同一家公司：灵美智能。…",
+   "publishedAt": "2026-12-08T11:31:01+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "多模态",
+    "机器人"
+   ],
+   "focus": [],
+   "score": 0.72,
+   "eventId": "event-64617d80a43b"
+  },
+  {
+   "id": "238ea445642f",
+   "title": "英国向三家本土人工智能芯片初创企业授予 1.468 亿英镑合同",
+   "url": "https://www.ithome.com/1/038/419.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，英国政府当地时间昨日宣布向三家本土人工智能芯片初创企业提供合计 1.468 亿英镑 （IT之家注：现汇率约合 12.73 亿元人民币） 的合同。 英国政府将作为早期客户支持这些企业的商业化发展 。 IT之家了解到，三家获得政府合同的英国企业 分别是 Fractile、OLIX 、Lumai 。…",
+   "publishedAt": "2026-12-08T11:27:01+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.76,
+   "eventId": "event-238ea445642f"
+  },
+  {
+   "id": "52b0212fe224",
+   "title": "Japan targets physical AI leadership as Nvidia, Qualcomm expand robotics push",
+   "url": "https://www.digitimes.com/news/a20261208PD208/nvidia-qualcomm-market-manufacturing-growth.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Japan has made physical AI one of 17 national growth strategies, targeting the deployment of 10 million AI robots and more than 30% of the global market by 2040.…",
+   "publishedAt": "2026-12-08T11:26:36+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "GPU",
+    "芯片算力",
+    "机器人"
+   ],
+   "focus": [],
+   "score": 0.89,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:29+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "japan.go.jp",
+      "title": "About Japan | The Government of Japan - JapanGov -",
+      "url": "https://www.japan.go.jp/japan/",
+      "time": ""
+     },
+     {
+      "source": "japan.go.jp",
+      "title": "The Government of Japan - JapanGov",
+      "url": "https://www.japan.go.jp/",
+      "time": ""
+     },
+     {
+      "source": "japan-guide.com",
+      "title": "japan-guide.com - Japan Travel and Living Guide",
+      "url": "https://www.japan-guide.com/",
+      "time": ""
+     },
+     {
+      "source": "japan.travel",
+      "title": "Travel Japan - Japan National Tourism Organization (Official Site)",
+      "url": "https://www.japan.travel/en/",
+      "time": ""
+     },
+     {
+      "source": "allabout-japan.com",
+      "title": "All About Japan",
+      "url": "https://allabout-japan.com/zh-cn/",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-52b0212fe224"
+  },
+  {
+   "id": "290ff4c3c224",
+   "title": "独立游戏不相信AI，也没有拒绝AI | 游戏风向标",
+   "url": "https://36kr.com/p/4102969761367816?f=rss",
+   "source": "36氪",
+   "sourceId": "36kr",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "文丨二几 比起ChinaJoy这样的综合行业大展，我在WePlay这样的独立游戏展上总是更自在一点。 这里的展位普遍不大，可能只有一两台电脑用于试玩，任何人都能直接走到开发者面前聊几句想法。从业者之间的交流也可以在遛弯过程中完成，或许上一秒还在和朋友聊天，下一秒就会发现，某个全球知名的开发者正站在旁边。 女王盐偶遇吉田修平 虽然这次展会换了新的场馆，从展商到观众，都难免被场馆里弯弯绕绕的动线折磨。但我还是很喜欢这种松弛感。…",
+   "publishedAt": "2026-12-08T11:24:33+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.65,
+   "eventId": "event-290ff4c3c224"
+  },
+  {
+   "id": "b7a006c8e54e",
+   "title": "Samsung rethinks SiC, GaN chip plans as key executives depart",
+   "url": "https://www.digitimes.com/news/a20261208VL210/samsung-gan-sic-power-semiconductors-business.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Samsung Electronics is reassessing its plans to commercialize silicon carbide (SiC) and gallium nitride (GaN) power chips after the head of its Compound Semiconductor Solutions (CSS) team and most of the executives overs…",
+   "publishedAt": "2026-12-08T11:22:47+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-b7a006c8e54e"
+  },
+  {
+   "id": "b49af50fa0ba",
+   "title": "Taiwan weighs tighter AI chip controls after Nvidia transshipment concerns",
+   "url": "https://www.digitimes.com/news/a20261208PD204/taiwan-nvidia-high-end-chips-technology.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Taiwan is considering broader export controls on high-end chips and other advanced technology in light of suspected transshipment of Nvidia chips and high-end AI servers to China through third countries.…",
+   "publishedAt": "2026-12-08T11:17:22+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.85,
+   "eventId": "event-b49af50fa0ba"
+  },
+  {
+   "id": "a9d159a69d25",
+   "title": "Meta 智能体 Muse 接入苹果 CarPlay，但还没法用语音唤醒",
+   "url": "https://www.ithome.com/1/038/412.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，Meta 首席 AI 官、Scale AI 联合创始人亚历山大・王（Alexandr Wang）今日在 X（推特）账号上官宣： Meta 旗下的 AI 智能体应用 Muse 加入了苹果 CarPlay 支持 ，用户可以在车机屏幕上与它对话。 iPhone 上的会话记录也会同步到 CarPlay，可以接续对话。 但它不能控制车辆，也不能从车机操作 iPhone 。…",
+   "publishedAt": "2026-12-08T11:16:26+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent",
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.71,
+   "eventId": "event-a9d159a69d25"
+  },
+  {
+   "id": "5762c9dc1126",
+   "title": "ByteDance, Alibaba Cloud expand AI workloads on domestic chips",
+   "url": "https://www.digitimes.com/news/a20261208PD201/bytedance-alibaba-chips-cloud-training.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "ByteDance's Seed AI research team completed pretraining for its Seed-OSS model series on China-made chips, while Alibaba Cloud expanded access to its Lingjun Zhenwu M890 supernode service on December 7.…",
+   "publishedAt": "2026-12-08T11:15:12+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.8,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:27+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "安全与对齐"
+    ],
+    "summary": "5 家媒体跟进同一事件。关注点集中在安全与对齐。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "bytedance.com",
+      "title": "字节跳动 - 激发创造，丰富生活 - ByteDance",
+      "url": "https://www.bytedance.com/zh/",
+      "time": ""
+     },
+     {
+      "source": "bytedance.com",
+      "title": "ByteDance - Inspire Creativity, Enrich Life",
+      "url": "https://www.bytedance.com/en/",
+      "time": ""
+     },
+     {
+      "source": "union.bytedance.com",
+      "title": "ByteDance - 直播服务平台·机构版",
+      "url": "https://union.bytedance.com/",
+      "time": ""
+     },
+     {
+      "source": "jobs.bytedance.com",
+      "title": "字节跳动校园招聘 - ByteDance",
+      "url": "https://jobs.bytedance.com/campus",
+      "time": ""
+     },
+     {
+      "source": "src.bytedance.com",
+      "title": "字节跳动安全响应中心 - ByteDance",
+      "url": "https://src.bytedance.com/home",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-5762c9dc1126"
+  },
+  {
+   "id": "7bc9a826621f",
+   "title": "STEPX Neo 升级支持微信 A2A 能力：一句话让个人智能体给微信联系人发消息、打电话",
+   "url": "https://www.leiphone.com/category/industrynews/KbgPqacP88IniAfN.html",
+   "source": "雷峰网",
+   "sourceId": "leiphone",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "12 月 8 日消息，阶跃终端旗下大模型原生智能体手机 STEPX Neo 正式支持微信 A2A 能力。经用户授权并确认后，个人智能体阶跃 Amoo 可以一句话向微信联系人发送消息、发起语音或视频通话。发布以来，STEPX Neo 保持高频升级，产品能力与生态边界持续拓展，作为 AI 时代智能体终端的进化样本，持续为用户带来更好的使用体验。…",
+   "publishedAt": "2026-12-08T11:11:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "Agent",
+    "多模态",
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.84,
+   "eventId": "event-7bc9a826621f"
+  },
+  {
+   "id": "65a636d2d473",
+   "title": "Intel EMIB-T to ramp production in 2027 as EMIB targets 14 reticles",
+   "url": "https://www.digitimes.com/news/a20261207PD236/intel-intel-foundry-production-packaging-2027.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Intel Foundry has begun producing EMIB packages measuring approximately 120x120mm, equivalent to nine reticle sizes, with customer products through tape-out and entering initial production.…",
+   "publishedAt": "2026-12-08T11:06:39+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.78,
+   "eventId": "event-65a636d2d473"
+  },
+  {
+   "id": "288313976e00",
+   "title": "Nvidia's general counsel reveals how many GPUs it's tracking, and who's really behind its Singapore revenue",
+   "url": "https://www.digitimes.com/news/a20261208VL209/nvidia-revenue-gpu-chips-dell.html",
+   "source": "DigiTimes",
+   "sourceId": "digitimes",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Nvidia cannot say where every export-controlled GPU it has shipped abroad is today, general counsel Tim Teter told US lawmakers under oath.…",
+   "publishedAt": "2026-12-08T11:02:42+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.85,
+   "eventId": "event-288313976e00"
+  },
+  {
+   "id": "c8dcda206ad9",
+   "title": "当算力狂奔，谁来调度数据中心的”算电热冷”？",
+   "url": "https://www.qbitai.com/2026/12/515936.html",
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "光合智能物理 AI 引擎，重构算力基础设施“确定性”",
+   "publishedAt": "2026-12-08T10:58:28+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.8,
+   "eventId": "event-c8dcda206ad9"
+  },
+  {
+   "id": "ee9b0e23a23f",
+   "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+   "url": "https://www.qbitai.com/2026/12/515914.html",
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "OmAI联汇正式发布全新端侧原生多模态模型——VLX-Decide",
+   "publishedAt": "2026-12-08T10:50:12+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "版本发布",
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.91,
+   "eventId": "event-ee9b0e23a23f"
+  },
+  {
+   "id": "5ea45c5272eb",
+   "title": "单兵便携式自动跟瞄激光枪亮相 2026 中国航展：背起来就能走，内置 AI 识别跟踪系统",
+   "url": "https://www.ithome.com/1/038/400.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，第十六届中国国际航空航天博览会于 12 月 7 日在广东珠海开幕，莲洲无人装备展示区正式对外开放，同时，还进行了首场“无人机反制动态演示表演”。 据央视新闻报道，在莲洲展区的无人机反制动态演示现场，工作人员调试的装备都是涉及无人机的跟踪、探测、干扰、打击等。 工作人员使用这套 单兵便携式自动跟瞄激光枪 ，对大约 280 米外的靶标一个烟罐进行打击，模拟打击低空小型无人机。…",
+   "publishedAt": "2026-12-08T10:47:58+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-5ea45c5272eb"
+  },
+  {
+   "id": "9c5ae105d390",
+   "title": "马斯克：比特币暂时安全，距离被 AI 破解还很远",
+   "url": "https://www.ithome.com/1/038/391.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，在接受蒂姆 · 普尔（Tim Poll）采访时，全球首富埃隆 · 马斯克（Elon Musk）表示比特币的安全性目前并未受到人工智能（AI）的直接威胁， 距离 AI 真正破解其加密体系还很远，比特币仍有“充足的时间”发展。 IT之家附上相关截图如下： 马斯克指出，依赖素数分解或椭圆曲线的加密体系，确实比过去更容易受到攻击。…",
+   "publishedAt": "2026-12-08T10:17:06+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "对齐"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-9c5ae105d390"
+  },
+  {
+   "id": "fd8e657bebce",
+   "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
+   "url": "https://www.ithome.com/1/038/388.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，投资人段永平 12 月 7 日在社交平台回复一位自称“半年没写代码了”的网友时表示： “现在还写什么代码啊？ Claude 已经写了 99% 的代码了，码农的工作大概是没了啊 。” 段永平还表示， Ai 才开始，未必啥都比人强的 。“我想写点想法，问了几个 Ai，在给了我十几二十几个答案后，最后我还是觉得我自己这么写比较有点意思。” 他还称“ 几个 Ai 都夸我的想法更像我，真是蛮会拍牛屁的 。…",
+   "publishedAt": "2026-12-08T10:08:28+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "代码"
+   ],
+   "focus": [],
+   "score": 0.78,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:40+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "news.china.com",
+      "title": "段永平：码农的工作大概是没了，AI编程时代来临",
+      "url": "https://news.china.com/socialgd/10000169/20261208/50015379.html",
+      "time": ""
+     },
+     {
+      "source": "腾讯新闻",
+      "title": "段永平：Claude可写99%代码，码农工作大概没了_腾讯新闻",
+      "url": "https://news.qq.com/rain/a/20261208A06POS00",
+      "time": ""
+     },
+     {
+      "source": "凤凰网",
+      "title": "段永平称Claude已写99%代码、码农工作大概没了，但AI ...",
+      "url": "https://tech.ifeng.com/c/8ygSepsDoUD",
+      "time": ""
+     },
+     {
+      "source": "新浪",
+      "title": "段永平：Claude可写99%代码，码农工作大概没了",
+      "url": "https://finance.sina.com.cn/tech/roll/2026-12-08/doc-inkcktpw2968988.shtml",
+      "time": ""
+     },
+     {
+      "source": "知乎",
+      "title": "段永平称「Claude已经写了99%的代码，码农基本都会失业 ...",
+      "url": "https://www.zhihu.com/question/2113565941862884685",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-fd8e657bebce"
+  },
+  {
+   "id": "dd6cc35727a3",
+   "title": "AMD 收购机器人仿真技术企业 Robotec.ai",
+   "url": "https://www.ithome.com/1/038/386.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，AMD 当地时间 7 日宣布收购总部位于波兰华沙的 Robotec.ai 。 这家企业在机器人和自动驾驶车辆仿真领域拥有深厚的专业知识 ，拥有端到端的仿真工具堆栈。 随着人工智能逐渐应用于物理世界，开发可靠的机器人和自主系统需要在复杂多变的环境中进行广泛的测试。 仿真技术使开发人员能够在部署前评估运行条件、识别潜在故障、改进系统 。…",
+   "publishedAt": "2026-12-08T10:08:22+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "business",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "机器人"
+   ],
+   "focus": [],
+   "score": 0.76,
+   "eventId": "event-dd6cc35727a3"
+  },
+  {
+   "id": "a8a268740d6b",
+   "title": "微软发布 Sico-GUI 本地 AI 模型：基于阿里千问 3.5，可自主操作安卓应用",
+   "url": "https://www.ithome.com/1/038/385.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，微软当地时间 12 月 5 日发布了一套本地 AI 模型，能够替用户操作安卓应用。这套模型统一命名为 Sico-GUI，一共有四种参数规格，参数量分别为 8 亿、20 亿、40 亿和 90 亿。 比较特别的是，Sico-GUI 没有基于自家 Phi Silica 或 MAI 系列，而是以阿里 Qwen3.5 模型为基础开发。…",
+   "publishedAt": "2026-12-08T10:05:20+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.84,
+   "eventId": "event-a8a268740d6b"
+  },
+  {
+   "id": "3cabe7cfc989",
+   "title": "OrangePi 海思 Hi3403 开发板 AIFLY 发布：面向 AI 视觉应用，提供 10.4TOPS 算力",
+   "url": "https://www.ithome.com/1/038/358.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，香橙派近日推出了面向 AI 视觉应用的 OrangePi AIFLY 开发板。其 基于海思 Hi3403 芯片 ，内置的双核异构 NPU 可提供 10.4TOPS INT8 算力。 OrangePi AIFLY 长宽 89×56 (mm)，集成 4 核 Arm Cortex-A55 CPU，支持 4K 60fps H.265 / H.264 编码，同时内嵌 500Hz 32bit MCU，…",
+   "publishedAt": "2026-12-08T09:42:46+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "版本发布",
+    "多模态",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.89,
+   "eventId": "event-3cabe7cfc989"
+  },
+  {
+   "id": "73bd905d95e3",
+   "title": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
+   "url": "https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source",
+   "source": "Phoronix",
+   "sourceId": "phoronix",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "FastFlowLM \"FLM\" is the local AI inference runtime built for NPUs built out of university research and released as open-source while focusing on Ryzen AI NPU support and ultimately the developers joining AMD this past su…",
+   "publishedAt": "2026-12-08T09:30:05+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "NPU",
+    "开源",
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.91,
+   "eventId": "event-73bd905d95e3"
+  },
+  {
+   "id": "c76cf09b9a03",
+   "title": "1万例未公开病例盲测第一！讯飞医疗影像大模型登顶哈佛ReXrank",
+   "url": "https://www.qbitai.com/2026/12/515891.html",
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "做出“影像云平台+大模型”长期运营新模式",
+   "publishedAt": "2026-12-08T09:01:02+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.73,
+   "eventId": "event-c76cf09b9a03"
+  },
+  {
+   "id": "57ccf6c1727b",
+   "title": "KV Cache成本狂降99.4%！MiniMax源神启动",
+   "url": "https://www.qbitai.com/2026/12/515883.html",
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "",
+   "publishedAt": "2026-12-08T08:50:07+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "推理加速"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.89,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:38+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "价格与成本",
+     "开源与许可"
+    ],
+    "summary": "2 家媒体跟进同一事件。关注点集中在价格与成本、开源与许可。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "MiniMax 稀宇科技",
+      "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=1&sn=dd73cab95e7fea6e8cae6d23a27f41aa",
+      "time": ""
+     },
+     {
+      "source": "MiniMax 稀宇科技",
+      "title": "关于 MiniMax M4 模型服务的说明",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=2&sn=ff338bf6cedbc749e4d4f8d8ce35bbe2",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-4bc54b0a3284"
+  },
+  {
+   "id": "0e0405af2b0d",
+   "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+   "url": "https://simonwillison.net/2026/Dec/7/llm/",
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "I've expanded the scope of my advent calendar series to include other projects in the wider Datasette ecosystem, so today's video is about LLM .…",
+   "publishedAt": "2026-12-08T07:57:32+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "工具链",
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.84,
+   "eventId": "event-0e0405af2b0d"
+  },
+  {
+   "id": "75945e661589",
+   "title": "🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs",
+   "url": "https://latent.space/p/multiply/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "“Ferraris should be rare. Cell therapy should not be rare.” — Fred Parietti One batch can yield five million identical tablets. With a personalized cell therapy, the whole batch is for one patient.…",
+   "publishedAt": "2026-12-08T06:44:03+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "机器人"
+   ],
+   "focus": [],
+   "score": 0.8,
+   "eventId": "event-75945e661589"
+  },
+  {
+   "id": "30c12a356a5d",
+   "title": "GIGABYTE Showcases AI Solutions for Military Simulation and Training at IITSEC 2026",
+   "url": "https://www.techpowerup.com/355375/gigabyte-showcases-ai-solutions-for-military-simulation-and-training-at-iitsec-2026",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "GIGABYTE is showcasing its AI Solutions portfolio at I/ITSEC 2026, built around three core pillars: edge AI solutions, AI workstations and enterprise applications.…",
+   "publishedAt": "2026-12-08T06:31:04+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [],
+   "focus": [],
+   "score": 0.75,
+   "also": [],
+   "eventId": "event-30c12a356a5d"
+  },
+  {
+   "id": "4099012b7693",
+   "title": "RSI's human factors",
+   "url": "https://www.interconnects.ai/p/rsis-human-factors",
+   "source": "Interconnects",
+   "sourceId": "interconnects",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "This holiday season, give the gift of an Interconnects subscription (it can be delivered on Christmas day!), my post-training book (which is 40% off for paid subs via our perks page ), or our new merch ,…",
+   "publishedAt": "2026-12-08T06:01:39+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "训练"
+   ],
+   "focus": [],
+   "score": 0.8,
+   "eventId": "event-4099012b7693"
+  },
+  {
+   "id": "b08b4ba320e3",
+   "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+   "url": "https://www.phoronix.com/news/LLVM-Begins-Landing-Intel-PISA",
+   "source": "Phoronix",
+   "sourceId": "phoronix",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "This year Intel's GPU software developers have been working a lot on PISA as their new GPU portable ISA. PISA is a programming model and ISA for general purpose parallel programming that is designed to offe \"close to the…",
+   "publishedAt": "2026-12-08T05:35:04+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.81,
+   "eventId": "event-b08b4ba320e3"
+  },
+  {
+   "id": "e8f6c1d90529",
+   "title": "瞄准智能体算力底座：Arm AGI CPU 与 OpenCloudOS 9 完成兼容认证",
+   "url": "https://www.infoq.cn/article/4zlJkqCU4hYoyeEkPNZE?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "从“生成答案”到“完成任务”，AI 基础设施需要共同的软件基础。",
+   "publishedAt": "2026-12-08T03:00:32+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.81,
+   "eventId": "event-e8f6c1d90529"
+  },
+  {
+   "id": "5f9f2687af36",
+   "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+   "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "zkDTVM 是一款基于 RISC-V 的零知识虚拟机，从底层设计就旨在最大限度地发挥现代 GPU 的吞吐量。",
+   "publishedAt": "2026-12-08T02:50:17+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "release",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "开源",
+    "对齐"
+   ],
+   "focus": [],
+   "score": 0.78,
+   "eventId": "event-5f9f2687af36"
+  },
+  {
+   "id": "fc91a4dfc9c4",
+   "title": "CXMT Starts HBM3E Mass Production with 40% Yields",
+   "url": "https://www.techpowerup.com/355556/cxmt-starts-hbm3e-mass-production-with-40-yields",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "CXMT's HBM3E memory reportedly began mass production in November, but current yields are only at 40%. According to research and supply chain checks by Morgan Stanley investment bank,…",
+   "publishedAt": "2026-12-08T02:36:37+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [],
+   "focus": [],
+   "score": 0.75,
+   "eventId": "event-fc91a4dfc9c4"
+  },
+  {
+   "id": "c96584215293",
+   "title": "从代码生成到工程交付：一场企业级 AI Coding 挑战赛的实践观察",
+   "url": "https://www.infoq.cn/article/jKU9MO29OZJRYs9HGfLs?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "2026 年 12 月 2 日至 3 日，由阿里云、Qoder、InfoQ 联合主办的码上有「解」开发者挑战赛，在“码上 2027”AI Coding 嘉年华期间成功举办。赛事围绕 REBUILD、DELIVER、RECOVER 三大赛道，聚焦企业真实工程问题，参赛团队以 Qoder 为核心开发工具，在 20 小时内完成开发与成果展示，共同探索 AI Coding 从代码生成走向工程交付的更多可能",
+   "publishedAt": "2026-12-08T02:32:58+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "代码"
+   ],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-c96584215293"
+  },
+  {
+   "id": "e498c09e3007",
+   "title": "Transformers 5.27.0 发布",
+   "url": "https://github.com/huggingface/transformers",
+   "source": "框架版本",
+   "sourceId": "pypi",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "版本 5.26.0 → 5.27.0。Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…",
+   "publishedAt": "2026-12-08T01:05:09+08:00",
+   "lang": "en",
+   "extra": {
+    "package": "transformers",
+    "version": "5.27.0",
+    "bump": "minor"
+   },
+   "bump": "minor",
+   "category": "framework",
+   "kind": "release",
+   "rumor": false,
+   "pack": "framework",
+   "tags": [
+    "版本发布",
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.91,
+   "also": [],
+   "eventId": "event-e498c09e3007"
+  },
+  {
+   "id": "56a8ee7a0c20",
+   "title": "从真实 Agent 负载到超节点推理：M890 优化与 ASpeed 集群协同｜AICon北京",
+   "url": "https://www.infoq.cn/article/DMgUaQlAwmMqi3F2mBsp?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "以 Abench、M890P加速卡 与 ASpeed 为主线，介绍贯穿评测、执行和调度的优化方法。",
+   "publishedAt": "2026-12-08T00:39:27+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent",
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.72,
+   "eventId": "event-56a8ee7a0c20"
+  },
+  {
+   "id": "0f6f9f7afa4d",
+   "title": "2 万张国产 GPU 交进同一个集群，摩尔线程刷新单体交付纪录",
+   "url": "https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "2026年竞争的重心从“流片成功”转向了“集群点亮”，从“单卡性能”转向了“万卡工程的确定性”。",
+   "publishedAt": "2026-12-08T00:25:58+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.87,
+   "eventId": "event-0f6f9f7afa4d"
+  },
+  {
+   "id": "e058752c1be4",
+   "title": "Self-Evolving Agents 的底座：蚂蚁集团 Ontology 的设计与实践｜AICon北京",
+   "url": "https://www.infoq.cn/article/XKYhZhNd38LmuH0kepuk?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "阐述如何通过统一的业务对象、属性与关系，连接分散的企业事实，为 Agent 提供可发现、可查询、可追溯的业务上下文。",
+   "publishedAt": "2026-12-08T00:25:18+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-e058752c1be4"
+  },
+  {
+   "id": "a341dfba0165",
+   "title": "AI 写代码越来越快，真正的交付到底卡在哪里？| 直播回顾",
+   "url": "https://www.infoq.cn/article/tuGDftFkQW34dzqhZhYF?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "从企业级存量系统、前端 UI 生成到云端自进化研发平台，三位嘉宾结合一线案例，拆解了 AI 进入研发交付流程后的真实卡点与工程化做法。",
+   "publishedAt": "2026-12-07T23:51:27+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "代码"
+   ],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-a341dfba0165"
+  },
+  {
+   "id": "7e5d4358787e",
+   "title": "把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode 实践",
+   "url": "https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "当 AI 开始承担更多研发任务之后，我们不仅需要更强大的 Agent，也需要一个管理 Agent 的工作台。",
+   "publishedAt": "2026-12-07T23:47:10+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "release",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "代码",
+    "Agent",
+    "开源"
+   ],
+   "focus": [],
+   "score": 0.82,
+   "eventId": "event-7e5d4358787e"
+  },
+  {
+   "id": "1fbd493fb87a",
+   "title": "Personal Agent 的下一站是人身上：认知共生体需要怎样的系统架构",
+   "url": "https://www.infoq.cn/article/FCT0EP1AoKt8ELKeU8Dz?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "一个全天在场、跨设备、主动开口又懂得沉默的 AI，对系统架构提出了与任务型 Agent 很不一样的要求。",
+   "publishedAt": "2026-12-07T23:29:27+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-1fbd493fb87a"
+  },
+  {
+   "id": "467fc8c7dc39",
+   "title": "印度码农神话破灭？AI逼停20年“免学费包分配”软件学院：他们找不到工作了",
+   "url": "https://www.infoq.cn/article/LmMG95V1p5ucrUUhJ5xi?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "印度 IT 行业依靠相对低廉的人力成本参与全球竞争，如今则被迫转向出售解决业务问题的能力。",
+   "publishedAt": "2026-12-07T23:21:31+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.65,
+   "eventId": "event-467fc8c7dc39"
+  },
+  {
+   "id": "4bc54b0a3284",
+   "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=1&sn=dd73cab95e7fea6e8cae6d23a27f41aa",
+   "source": "MiniMax 稀宇科技",
+   "sourceId": "minimax-wechat",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "今天，我们正式开源 MiniMax M4 依赖的高性能加速基础组件 MFlashKV，可以实现加速器直接发起的远端 NVMe SSD 中 KVBlock 异步读写能力。 稀疏注意力机制是目前大模型常见的加速方式，它让 KVCache 有了冷热之分，而 MFlashKV 作为完整的生产级解决方案，在 PD 分离架构的基础上实现了 Decoding 侧基于 SSD 的动态 KV 加载， 既增大了总 KV 缓存容量 ，…",
+   "publishedAt": "2026-12-07T23:11:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "开源",
+    "推理加速",
+    "代码"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.99,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:30+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "价格与成本",
+     "开源与许可"
+    ],
+    "summary": "3 家媒体跟进同一事件。关注点集中在价格与成本、开源与许可。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "cloud.tencent.com",
+      "title": "MiniMax 开源 MFlashKV：便宜 176 倍的固态硬盘，跑出 ...",
+      "url": "https://cloud.tencent.com/developer/article/2803842",
+      "time": ""
+     },
+     {
+      "source": "量子位",
+      "title": "KV Cache成本狂降99.4%！MiniMax源神启动",
+      "url": "https://www.qbitai.com/2026/12/515883.html",
+      "time": ""
+     },
+     {
+      "source": "芯东西",
+      "title": "刚刚，MiniMax闫俊杰披露：M4成本还要降，Harness很快开源，将发最大安全模型",
+      "url": "https://zhidx.com/p/617727.html",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-4bc54b0a3284"
+  },
+  {
+   "id": "190a7b755feb",
+   "title": "关于 MiniMax M4 模型服务的说明",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=2&sn=ff338bf6cedbc749e4d4f8d8ce35bbe2",
+   "source": "MiniMax 稀宇科技",
+   "sourceId": "minimax-wechat",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "MiniMax M4 正式上线后，全球已有超 60 家合作伙伴完成接入，覆盖从推理基础设施、云服务、生产力工具到各行各业的应用。我们收到了全球开发者和用户大量的反馈和精彩作品，感谢大家的支持和建议。我们期待与用户一同继续拓宽 M4 在各行各业的生产力边界。 同时，我们注意到部分第三方平台以 “MiniMax M4” 的名义提供服务，但实际调用的模型并非 M4 模型， 损害了用户的使用体验。…",
+   "publishedAt": "2026-12-07T23:11:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "推理"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.99,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:43+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "安全与对齐",
+     "价格与成本"
+    ],
+    "summary": "2 家媒体跟进同一事件。关注点集中在安全与对齐、价格与成本。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "芯东西",
+      "title": "刚刚，MiniMax闫俊杰披露：M4成本还要降，Harness很快开源，将发最大安全模型",
+      "url": "https://zhidx.com/p/617727.html",
+      "time": ""
+     },
+     {
+      "source": "DigiTimes",
+      "title": "MiniMax delays release of AI model weights over encryption risks",
+      "url": "https://www.digitimes.com/news/a20261208VL212/minimax-anthropic-foundation-models-security.html",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-4bc54b0a3284"
+  },
+  {
+   "id": "a71e334c6664",
+   "title": "AI 订阅服务的留存率较低",
+   "url": "https://www.solidot.org/story?sid=86103",
+   "source": "Solidot",
+   "sourceId": "solidot",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "哈佛商学院教授 Mark Egan 领导的团队发表论文《Competition in Generative AI: Evidence from Consumer Demand（尚未经过同行评审）》，分析了 1.74 亿消费者和 1140 亿笔交易的信用卡及借记卡数据。数据显示，截至 2026 年 4 月，约 2.9% 的美国消费者曾为至少一项主流生成式 AI 服务付费。…",
+   "publishedAt": "2026-12-07T23:08:02+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-a71e334c6664"
+  },
+  {
+   "id": "319beaffe10b",
+   "title": "给智能体换模型，不如让更强的 AI 来找错？微软让 AI 提修改建议，人来决定能否上线",
+   "url": "https://www.infoq.cn/article/6yQc86C4VHFyKslcfzOg?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Microsoft Foundry 为生产环境中的智能体加入优化闭环。",
+   "publishedAt": "2026-12-07T23:00:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "release",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.75,
+   "eventId": "event-319beaffe10b"
+  },
+  {
+   "id": "7efc0e04107d",
+   "title": "App Store变“Agent Store”？曝苹果高管拒绝为AI重做iOS",
+   "url": "https://zhidx.com/p/617874.html",
+   "source": "芯东西",
+   "sourceId": "zhidx",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "智东西 编译 | 孙小雯 编辑 | 云鹏 智东西12月7日消息，据知名苹果爆料记者马克·古尔曼（Mark Gurman）最新的Power On通讯报道，苹果内部曾讨论为AI Agent重新打造App Store。 其中一种构想是，用户下载App时，系统自动安装与之配套的Agent，类似现在下载App时一同安装的iMessage扩展。一些App会附带贴纸、小游戏等功能，用户安装App后，就能直接在苹果“信息”的聊天窗口里使用。…",
+   "publishedAt": "2026-12-07T19:31:27+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "leak",
+   "rumor": true,
+   "pack": "china-chips",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-7efc0e04107d"
+  },
+  {
+   "id": "3f1d58325de8",
+   "title": "高考志愿填报进入AI助理时代：一个AI如何串起升学规划全流程？",
+   "url": "https://www.qbitai.com/2026/12/515849.html",
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "",
+   "publishedAt": "2026-12-07T18:21:18+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [],
+   "focus": [],
+   "score": 0.61,
+   "eventId": "event-3f1d58325de8"
+  },
+  {
+   "id": "a430523532c9",
+   "title": "AI芯片越做越大，先进封装怎么跟？",
+   "url": "https://www.leiphone.com/category/chips/noC9EZe4zc6a67mq.html",
+   "source": "雷峰网",
+   "sourceId": "leiphone",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "AI的快速发展，正在重新定义性能。过去，性能在很大程度上取决于算力，而算力的提升有赖于更快的晶体管、更多的晶体管和更先进的制程。但算力增加之后，如果内存不能及时把数据送给计算单元，再多的算力也很难用足。内存墙的问题再次凸显。 为了缓解内存墙，一个越来越常见的做法，是把采用不同工艺制造的计算芯粒、I/O芯粒和高带宽内存（HBM）放进同一个封装。计算与内存之间的距离缩短了，两者之间也能布置更多并行连接。…",
+   "publishedAt": "2026-12-07T18:18:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "芯片算力",
+    "HBM"
+   ],
+   "focus": [],
+   "score": 0.78,
+   "eventId": "event-a430523532c9"
+  },
+  {
+   "id": "24cb3fc0e1c0",
+   "title": "词元所首周新增申请入驻供应商超700家",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&mid=2247670885&idx=1&sn=e373f1f8b462033c678ee4974508311f",
+   "source": "百度文心",
+   "sourceId": "wenxin-wechat",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "百度AI 2026-12-07 18:16 北京 近日，模型交易平台词元所上线首周 新增申请入驻供应商已超700家，日均新增超100家。 作为开放可信的模型资源交易服务平台，词元所持续汇聚主流模型与多元供应商资源， 提供模型选型、统一API接入、供应商比较及可信评价等服务。 MiniMax M4、GLM-5.4等新一代旗舰模型已与词元所展开深度合作，接入原厂供应资源，享受可信、可靠的模型服务。…",
+   "publishedAt": "2026-12-07T18:16:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [],
+   "focus": [],
+   "score": 0.96,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:39+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-24cb3fc0e1c0"
+  },
+  {
+   "id": "4249c759ac62",
+   "title": "百度王海峰荣获“何梁何利基金科学与技术创新奖”",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&mid=2247670885&idx=2&sn=daffa1123efbe9be106c953808c5788c",
+   "source": "百度文心",
+   "sourceId": "wenxin-wechat",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "百度AI 2026-12-07 18:16 北京 近日，何梁何利基金2026年度科学与技术奖评选结果揭晓。 国家卓越工程师、百度首席技术官王海峰， 凭借在人工智能领域三十余年的持续攻关与重大产业化成果， 荣获 “何梁何利基金科学与技术创新奖——产业创新奖” 。 该荣誉不仅是对王海峰个人深耕AI三十余载、坚持科技报国与务实创新的高度认可，也是百度在核心技术自研与产业化落地方面持续突破的重要见证。…",
+   "publishedAt": "2026-12-07T18:16:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [],
+   "focus": [],
+   "score": 0.96,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:40+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-4249c759ac62"
+  },
+  {
+   "id": "a3ffd06a3000",
+   "title": "评测，正在成为端侧AI的“最后一公里”",
+   "url": "https://www.qbitai.com/2026/12/515814.html",
+   "source": "量子位",
+   "sourceId": "qbitai",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "评测已经从研发流程末端的一道工序，变成与算力、模型并列的第三种产能",
+   "publishedAt": "2026-12-07T16:03:39+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "benchmark",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "评测",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.68,
+   "eventId": "event-a3ffd06a3000"
+  },
+  {
+   "id": "8c62833c6762",
+   "title": "datasette-llm 0.3a0",
+   "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Release: datasette-llm 0.3a0 Users with the new manage-llm-models permission can choose the default model for each purpose, and which models are allowed or blocked, at /-/llm . Settings in datasette.yaml take priority.…",
+   "publishedAt": "2026-12-07T15:03:41+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.8,
+   "eventId": "event-3522001058ba"
+  },
+  {
+   "id": "a5c665484279",
+   "title": "阶跃首席科学家张祥雨：Coding 是物理世界的一种表征",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488457&idx=1&sn=9797a0e59514b19d50633a583e4e1676",
+   "source": "阶跃星辰",
+   "sourceId": "stepfun-wechat",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "精彩实录分享 12 月 2 日，阶跃星辰首席科学家 张祥雨 来到清华大学交叉信息研究院，与清华大学 交叉信息研究院助理教授 吕凯风 展开对话，围绕大模型前沿发展趋势、阶跃模型的技术路线与研发思考等话题进行深入交流，并与现场清华学子互动问答。我们对当晚交流内容进行部分精选，在此和大家分享。 核心观点提炼： Coding 是物理世界的一种表征方式。 做数据本质是在做一个 SOTA 的优化器。…",
+   "publishedAt": "2026-12-07T14:00:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "代码"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.99,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:45+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-a5c665484279"
+  },
+  {
+   "id": "ee1094677de5",
+   "title": "奥格斯堡大学伊丽莎白·安德烈：欧洲模型到了日本，为何会「水土不服」？| ACM MM 2026",
+   "url": "https://www.leiphone.com/category/industrynews/FNVInDnFnn0I9Kqs.html",
+   "source": "雷峰网",
+   "sourceId": "leiphone",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "多模态大模型要“懂文化”、“懂情境”。 作者丨 徐晓飞 编辑丨张 驰 在德国，大家碰杯时习惯盯着对方的眼睛，在另一些国家却可能让人觉得冒犯；同样是“投入倾听”，法国人的肢体语言外放，而日本人的点头频率更快、微动作更密集；而在心理咨询室里，一位患者嘴上说着“恶心”、“讨厌”，脸上却挂着防御性的笑容。…",
+   "publishedAt": "2026-12-07T13:57:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.74,
+   "eventId": "event-ee1094677de5"
+  },
+  {
+   "id": "15d87518f758",
+   "title": "LLM UI Smells & How to Avoid Them",
+   "url": "https://simonwillison.net/2026/Dec/7/llm-ui-smells/",
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Everyone is familiar with the tells of LLM-generated text - \"worth naming\", \"No X, no Y\", \"that's why X mattered\", etc . The more you lean into tools like Claude to help with UI design the more you start to notice the te…",
+   "publishedAt": "2026-12-07T13:33:18+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "tutorial",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [],
+   "focus": [],
+   "score": 0.71,
+   "eventId": "event-15d87518f758"
+  },
+  {
+   "id": "e0bc6b22c9fb",
+   "title": "具身数采的风向变了：模型公司正在成为主角",
+   "url": "https://www.leiphone.com/category/robot/vJOlLDfAcNzIM8i2.html",
+   "source": "雷峰网",
+   "sourceId": "leiphone",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "用数据的人，才最懂数据。 作者丨高景辉 编辑丨岑 峰 又是一年高交会到来。 距离上次国内的大型机器人展会（WRC）已过去三个月有余，以具身智能的迭代速度之快，三个月足以发生让人眼前一亮的新变化。 那么当下具身行业出现了哪些有意思的新趋势？雷峰网·AI科技评论来到了高交会现场，试图一看究竟。 其中最令我们印象深刻的是，数据采集这件事越来越普及了。无论是模型公司，还是灵巧手公司，都开始推出自研的数采设备。…",
+   "publishedAt": "2026-12-07T11:16:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "机器人"
+   ],
+   "focus": [],
+   "score": 0.8,
+   "eventId": "event-e0bc6b22c9fb"
+  },
+  {
+   "id": "1479c5e859f9",
+   "title": "中国模型的大规模 RL 终于跑通了",
+   "url": "https://www.leiphone.com/category/ai/v8xO6mPq2kFyRJ0N.html",
+   "source": "雷峰网",
+   "sourceId": "leiphone",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "算力可以被限制，智能的上限不会被锁死。这条路，国模只能自己走通。 作者丨 郑佳美 编辑丨岑 峰 这几年，国产大模型的能力一直在往前走，但与全球前沿模型的差距一直有不同的声音。在高端算力获取受到限制，模型蒸馏面临更多约束，行业最大的问题是如何寻找新的突破口？ 如何用有限的算力把模型训练得更好，成了新的竞争方向。…",
+   "publishedAt": "2026-12-07T09:59:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "芯片算力",
+    "训练"
+   ],
+   "focus": [],
+   "score": 0.84,
+   "eventId": "event-1479c5e859f9"
+  },
+  {
+   "id": "07a384c2b139",
+   "title": "德国汽车工人也要无薪加班了！奔驰员工同意延长工时，换本土工厂不关闭；腾讯取消对外部模型额度比例限制；法拉第未来被纳斯达克通知退市",
+   "url": "https://www.leiphone.com/category/zaobao/Igl6NDJ8WP7JOKqq.html",
+   "source": "雷峰网",
+   "sourceId": "leiphone",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "要闻提示 1.德国汽车工人也要无薪加班了！奔驰员工同意延长工时，换取本土工厂不关闭 2.字节回应不蒸馏原因：最容易，但会带来长期问题 3.腾讯向员工致歉！取消对外部模型额度比例限制 4.贾跃亭的法拉第未来，被纳斯达克通知退市 5.金山软件：雷军、求伯君签订终止协议，解除一致行动投票权 6.桶装水告急，宗馥莉家族成员称娃哈哈集团“没人管” 7.470元时薪保不住了！…",
+   "publishedAt": "2026-12-07T08:40:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.62,
+   "eventId": "event-07a384c2b139"
+  },
+  {
+   "id": "a751be43303e",
+   "title": "PowerColor Radeon RX 9050 8 GB Low Profile Specs Confirmed, Needs 8-Pin Power",
+   "url": "https://www.techpowerup.com/355538/powercolor-radeon-rx-9050-8-gb-low-profile-specs-confirmed-needs-8-pin-power",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "PowerColor has now confirmed the Radeon RX 9050 8 GB Low Profile card that we reported on back in October. The card first surfaced as just a leaked picture ,…",
+   "publishedAt": "2026-12-07T06:27:10+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "GPU"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "eventId": "event-a751be43303e"
+  },
+  {
+   "id": "b8c71e96a63b",
+   "title": "The Case for AI Systems Engineering",
+   "url": "https://latent.space/p/aisys/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Essay form of my keynote for AI Engineer Sydney at NeurIPS 2026 . It’s been 3.5 years since the Rise of the AI Engineer , and, one million AI Engineers later ,…",
+   "publishedAt": "2026-12-07T05:52:58+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-b8c71e96a63b"
+  },
+  {
+   "id": "8324784543e5",
+   "title": "闫俊杰：Dare to Dream, Build in the Open",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489400&idx=1&sn=108c06c39e0d5f7a32c6211849aa1b79",
+   "source": "MiniMax 稀宇科技",
+   "sourceId": "minimax-wechat",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "IO 2026-12-06 20:46 上海 2026 MiniMax 伙伴日创始人分享实录 今天，我们举办了 2026 MiniMax 伙伴日，创始人 IO 展开了一场题为「Dare to Dream, Build in the Open」的主旨分享。 过去一年在 IO 看来跌宕起伏，现在整个公司在一起优化“把智能推向更前沿”这个唯一目标。H3 和 M4 的推出是我们的一大步，但只能算是行业里的一小步。…",
+   "publishedAt": "2026-12-06T20:46:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [],
+   "focus": [],
+   "score": 0.95,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:41+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
+   "eventId": "event-8324784543e5"
+  },
+  {
+   "id": "80ae7616bbcc",
+   "title": "刚刚，MiniMax闫俊杰披露：M4成本还要降，Harness很快开源，将发最大安全模型",
+   "url": "https://zhidx.com/p/617727.html",
+   "source": "芯东西",
+   "sourceId": "zhidx",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "智东西 作者 | 王涵 编辑 | 李水青 智东西12月6日报道，今天，在MiniMax备受关注的新旗舰模型M4发布后三天，MiniMax创始人兼CEO闫俊杰首次对外，围绕市场对M4模型的反馈进行了第一时间回应，并披露了诸多背后研发细节。 就在本周四，12月3日，MiniMax发布新一代大模型MiniMax M4，该模型有 2.74万亿参数 ，在编程、专业知识、RSI、芯片设计、金融和商业、设计等能力上取得 国产模型SOTA成绩 。…",
+   "publishedAt": "2026-12-06T20:10:56+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "开源",
+    "对齐",
+    "版本发布"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.99,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:42+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "价格与成本",
+     "开源与许可"
+    ],
+    "summary": "2 家媒体跟进同一事件。关注点集中在价格与成本、开源与许可。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "MiniMax 稀宇科技",
+      "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=1&sn=dd73cab95e7fea6e8cae6d23a27f41aa",
+      "time": ""
+     },
+     {
+      "source": "MiniMax 稀宇科技",
+      "title": "关于 MiniMax M4 模型服务的说明",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=2&sn=ff338bf6cedbc749e4d4f8d8ce35bbe2",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-4bc54b0a3284"
+  },
+  {
+   "id": "960c4b541633",
+   "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+   "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "What we’re reading from a year of recursive agents, self-distillation, and faster inference. At NeurIPS last year , we talked with the alphaXiv team about finding good papers and making it easier to try the work behind t…",
+   "publishedAt": "2026-12-06T13:37:01+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.73,
+   "eventId": "event-3226f8637c71"
+  },
+  {
+   "id": "66b4e34acff9",
+   "title": "突发！OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
+   "url": "https://zhidx.com/p/617698.html",
+   "source": "芯东西",
+   "sourceId": "zhidx",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "智东西 编译 | 江宇 编辑 | 李水青 智东西12月6日消息，今日凌晨，美国两大AI巨头Anthropic和OpenAI再次在各自官网发布联合声明，进一步披露了近期引发美国政府及科技行业广泛关注的密码安全事件的起因。 ▲Anthropic发布联合声明（图源：Anthropic） ▲OpenAI发布联合声明（图源：OpenAI） 两家公司首次明确透露， 过去几个月，…",
+   "publishedAt": "2026-12-06T09:44:46+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "版本发布",
+    "对齐"
+   ],
+   "focus": [],
+   "score": 0.87,
+   "eventId": "event-66b4e34acff9"
+  },
+  {
+   "id": "2c2b845a386f",
+   "title": "NVIDIA Reportedly Halts All Server Shipments for Export Compliance Re-Checks",
+   "url": "https://www.techpowerup.com/355523/nvidia-reportedly-halts-all-server-shipments-for-export-compliance-re-checks",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "NVIDIA has reportedly told its server suppliers and manufacturing partners to halt all server shipments immediately. The report comes from Nikkei Asia , citing documents and emails,…",
+   "publishedAt": "2026-12-06T08:55:59+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.76,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:44+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "算力与硬件"
+    ],
+    "summary": "1 家媒体跟进同一事件。关注点集中在算力与硬件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "DigiTimes",
+      "title": "Huawei servers and Huawei Cloud expand ASEAN footprint, driving overseas Kunpeng chip server growth",
+      "url": "https://www.digitimes.com/news/a20261120RS400/huawei-cloud-data-center-asean-market.html?chid=2",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-2c2b845a386f"
+  },
+  {
+   "id": "ae9a98b96189",
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+   "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "A video introduction to Datasette Agent , the AI assistant for Datasette that can help analyze and explore data held in a SQLite database.…",
+   "publishedAt": "2026-12-06T07:57:34+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.8,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:42+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "算力与硬件"
+    ],
+    "summary": "2 家媒体跟进同一事件。关注点集中在算力与硬件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "InfoQ",
+      "title": "早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术",
+      "url": "https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG?utm_source=rss&utm_medium=article",
+      "time": ""
+     },
+     {
+      "source": "TechPowerUp",
+      "title": "Intel Reportedly Launching All Single-Tile Nova Lake-S Chips on the Same Day",
+      "url": "https://www.techpowerup.com/355494/intel-reportedly-launching-all-single-tile-nova-lake-s-chips-on-the-same-day",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-ae9a98b96189"
+  },
+  {
+   "id": "3522001058ba",
+   "title": "datasette-llm 0.2a0",
+   "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+   "source": "Simon Willison",
+   "sourceId": "simonwillison",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Release: datasette-llm 0.2a0 Installing Datasette Agent always pulls in the datasette-llm dependency, which itself pulls in LLM .…",
+   "publishedAt": "2026-12-06T07:12:52+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "版本发布",
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.84,
+   "eventId": "event-3522001058ba"
+  },
+  {
+   "id": "a1a5a2553ca9",
+   "title": "NVIDIA RTX 30-Series Cards Get Faster DLSS Ray Reconstruction Through a Free INT8 Mod",
+   "url": "https://www.techpowerup.com/355519/nvidia-rtx-30-series-cards-get-faster-dlss-ray-reconstruction-through-a-free-int8-mod",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "The DLSSG for SM86 mod we covered back in September has now reached version 0.4.3 , and the new update brings a significant performance bump for DLSS Ray Reconstruction and Super Resolution.…",
+   "publishedAt": "2026-12-06T06:15:27+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "GPU",
+    "芯片算力",
+    "量化"
+   ],
+   "focus": [],
+   "score": 0.8,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:44+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "性能与速度"
+    ],
+    "summary": "2 家媒体跟进同一事件。关注点集中在性能与速度。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "Latent Space",
+      "title": "🔬 Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant",
+      "url": "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/",
+      "time": ""
+     },
+     {
+      "source": "DigiTimes",
+      "title": "US agencies say AI discoveries now threaten some encryption, as tech giants urge faster post-quantum shift",
+      "url": "https://www.digitimes.com/news/a20261204VL201/security-quantum-computer-government-anthropic.html",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-a1a5a2553ca9"
+  },
+  {
+   "id": "841684a3e2d4",
+   "title": "AI时代大前端研发向何处去？快手、蚂蚁、京东七位一线专家这么想",
+   "url": "https://zhidx.com/p/617637.html",
+   "source": "芯东西",
+   "sourceId": "zhidx",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "智东西 作者 | 陈骏达 编辑 | 李水青 智东西12月5日报道，今天，来自快手、蚂蚁集团、京东的7位技术专家在快手技术沙龙上，分享了 AI在大前端研发中的应用实践 ，并讨论了AI给研发流程、团队协作和工程师角色带来的变化，以及企业如何利用AI提升一线开发和交付效率。 大前端是一个比传统网页前端更广的技术领域，涵盖Web前端、移动端开发、跨端开发等多个方向。…",
+   "publishedAt": "2026-12-05T17:51:01+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [],
+   "score": 0.74,
+   "eventId": "event-841684a3e2d4"
+  },
+  {
+   "id": "09304cfd847c",
+   "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
+   "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Jared Kaplan has published Anthropic’s pretraining-loss curve , from Claude 1 through three unreleased internal models. Two weeks ago we ended our coverage of OpenAI’s curve noting that the success of this pacing metric…",
+   "publishedAt": "2026-12-05T10:53:58+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.76,
+   "eventId": "event-09304cfd847c"
+  },
+  {
+   "id": "7ff405b64237",
+   "title": "ASUS Introduces UGen Intel Arc Pro B65 Super 32 GB Graphics Card",
+   "url": "https://www.techpowerup.com/355498/asus-introduces-ugen-intel-arc-pro-b65-super-32-gb-graphics-card",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "ASUS has introduced the UGen Arc Pro B65 Super 32 GB, a custom workstation graphics card based on the newly announced Intel Arc Pro B65 Super GPU.…",
+   "publishedAt": "2026-12-05T04:45:51+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "release",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.78,
+   "eventId": "event-1e33214e0200"
+  },
+  {
+   "id": "143ca7d6d5f5",
+   "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+   "url": "https://latent.space/p/inside-ode-with-anthropic-s-1-5b-ai-services-bet-eddie-siegel-hugh-wimberly/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Open video on YouTube ↗ Ode with Anthropic thinks you can build a trillion-dollar services business right now. Anthropic, Blackstone and Hellman & Friedman are among the investors who put $1.5 billion behind that bet.…",
+   "publishedAt": "2026-12-05T03:48:56+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-143ca7d6d5f5"
+  },
+  {
+   "id": "d02e5216c2a3",
+   "title": "Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster",
+   "url": "https://www.servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster/",
+   "source": "ServeTheHome",
+   "sourceId": "servethehome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "We take the new Amazon Ergo, a 1.1T parameter MoE open-weight model for a spin on the 8x NVIDIA GB10 cluster in a real-world example The post Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster appeared firs…",
+   "publishedAt": "2026-12-05T03:00:12+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "hardware",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "MoE",
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.77,
+   "eventId": "event-d02e5216c2a3"
+  },
+  {
+   "id": "a8069c5f3025",
+   "title": "Intel Reportedly Launching All Single-Tile Nova Lake-S Chips on the Same Day",
+   "url": "https://www.techpowerup.com/355494/intel-reportedly-launching-all-single-tile-nova-lake-s-chips-on-the-same-day",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "We have some more information about Intel's upcoming Nova Lake-S desktop CPUs, which are expected to be just around the corner.…",
+   "publishedAt": "2026-12-05T02:35:24+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "release",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [],
+   "focus": [],
+   "score": 0.71,
+   "eventId": "event-a8069c5f3025"
+  },
+  {
+   "id": "f8d33c3afe71",
+   "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+   "url": "https://latent.space/p/inside_artificial_analysis_v5_how_the_ai_leaderboard_got_rebuilt/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "When we first had Artificial Analysis on , we talked about how a side project in Sydney became a leaderboard that engineers check every time a new model drops.…",
+   "publishedAt": "2026-12-05T02:24:42+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "benchmark",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.7,
+   "eventId": "event-f8d33c3afe71"
+  },
+  {
+   "id": "227eab89e3a4",
+   "title": "AMD Releases Ryzen Chipset Driver 8.11.26.148",
+   "url": "https://www.techpowerup.com/355491/amd-releases-ryzen-chipset-driver-8-11-26-148",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "AMD has released its Ryzen Chipset Driver 8.11.26.148 as a maintenance update to the previous 8.09.28.1124 package version from October.…",
+   "publishedAt": "2026-12-05T01:52:01+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "release",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "版本发布"
+   ],
+   "focus": [],
+   "score": 0.75,
+   "eventId": "event-227eab89e3a4"
+  },
+  {
+   "id": "c97c4195e674",
+   "title": "Expanding AI access for California’s public servants",
+   "url": "https://openai.com/index/expanding-ai-access-california-government",
+   "source": "OpenAI",
+   "sourceId": "openai",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "Eligible California state and local agencies can get ChatGPT Enterprise with no monthly platform fee per user and 50% off usage. Learn how to request a quote.",
+   "publishedAt": "2026-12-05T00:00:00+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [],
+   "focus": [],
+   "score": 0.75,
+   "eventId": "event-c97c4195e674"
+  },
+  {
+   "id": "1e33214e0200",
+   "title": "Intel Launches Arc Pro B65 Super Workstation Graphics Card",
+   "url": "https://www.techpowerup.com/355482/intel-launches-arc-pro-b65-super-workstation-graphics-card",
+   "source": "TechPowerUp",
+   "sourceId": "techpowerup",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Intel has introduced the Arc Pro B65 Super graphics card, a higher-performance version of its workstation GPU lineup. The new variant keeps the standard Arc Pro B65 GPU with 20 Xe2 cores.…",
+   "publishedAt": "2026-12-04T22:34:30+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "hardware",
+   "kind": "release",
+   "rumor": false,
+   "pack": "hardware",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.78,
+   "eventId": "event-1e33214e0200"
+  },
+  {
+   "id": "005b70df2985",
+   "title": "《姜子牙》导演新作首映！19个月拍出海战大片，用可灵AI做了超10万个镜头",
+   "url": "https://zhidx.com/p/617573.html",
+   "source": "芯东西",
+   "sourceId": "zhidx",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "智东西 作者 | 程茜 编辑｜李水青 智东西12月4日报道，今日下午，可灵AI深度参与制作的 AI动画长片《疍家风云》 举办首映会，该电影将于明日10点在爱奇艺、腾讯、优酷、哔哩哔哩上线。 《疍家风云》全片共105分钟，由传统动画主创团队主导、可灵AI提供独家技术支持。影片制作耗时19个月，依托 可灵AI 3.0、4.0系列模型 完成了实景级海战、龙舟婚礼、水下银鲟等大场面镜头。…",
+   "publishedAt": "2026-12-04T20:34:08+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.85,
+   "eventId": "event-005b70df2985"
+  },
+  {
+   "id": "2ffb2e46e0f4",
+   "title": "8B模型，11项视觉能力超GPT-6 Astra，化身看猫神器",
+   "url": "https://zhidx.com/p/617536.html",
+   "source": "芯东西",
+   "sourceId": "zhidx",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "智东西 作者 | 孙小雯 编辑 | 云鹏 智东西12月5日消息，昨日，美国艾伦人工智能研究所（Ai2）发布并开源视觉语言模型系列Molmo 3，提供4B和8B两个版本。 ▲Molmo 3系列模型开源主页（图源：Hugging Face） 该系列模型在前代模型基础上新增3D感知与定位能力，可估算物体距离、判断表面朝向、在不同视角下定位同一点，还能根据文字描述定位和分割物体。…",
+   "publishedAt": "2026-12-04T19:15:11+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "china-chips",
+   "tags": [
+    "多模态",
+    "版本发布",
+    "开源"
+   ],
+   "focus": [],
+   "score": 0.89,
+   "eventId": "event-2ffb2e46e0f4"
+  },
+  {
+   "id": "519b248855f9",
+   "title": "[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot!",
+   "url": "https://latent.space/p/ainews-bots-drive-cognition-to-78b-baseten-at-30b-bots-are-hot/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Our general title story policy is to cover decacorn rounds as approximate milestones of the most important companies in our space,…",
+   "publishedAt": "2026-12-04T12:47:10+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-519b248855f9"
+  },
+  {
+   "id": "6cd629254a37",
+   "title": "Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI",
+   "url": "https://latent.space/p/deep_dive_on_grok_bot_1_0_lauren_tan_matt_palmer_spacexsi/",
+   "source": "Latent Space",
+   "sourceId": "latentspace",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "When Matt Palmer (@mattyp) joined Cursor, he set himself a small onboarding challenge. How much could he learn without Slacking his new manager,…",
+   "publishedAt": "2026-12-04T12:16:07+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "practice",
+   "kind": "opinion",
+   "rumor": false,
+   "pack": "experts",
+   "tags": [],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-6cd629254a37"
+  },
+  {
+   "id": "199e9aa5b24f",
+   "title": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499190&idx=1&sn=3cc009161d0b3bd302aa1ede6ab58885",
+   "source": "腾讯混元",
+   "sourceId": "hunyuan-wechat",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "腾讯混元 2026-12-04 11:37 广东 大模型已经开始给出颠覆性的数学成果。截至目前，前沿闭源模型已经攻克了两个千禧年大奖难题，包括 Navier–Stokes 方程与黎曼猜想。然而，这些成果都依赖前沿厂商的内部模型，外界无从得知模型的思维过程，以及借助了怎样的智能体集群。…",
+   "publishedAt": "2026-12-04T11:37:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "推理",
+    "开源",
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.99,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:46+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "hy.tencent.com",
+      "title": "Hy4 正式发布",
+      "url": "https://hy.tencent.com/research/hy4",
+      "time": ""
+     },
+     {
+      "source": "hy.tencent.com",
+      "title": "Hy4 flash： 日常工作的极致性价比模型",
+      "url": "https://hy.tencent.com/research/hy4-flash",
+      "time": ""
+     },
+     {
+      "source": "cloud.tencent.com",
+      "title": "Hy4 - 模型详情",
+      "url": "https://cloud.tencent.com/tokenhub/hy4",
+      "time": ""
+     },
+     {
+      "source": "知乎",
+      "title": "如何评价腾讯混元 11 月 4 日发布的Hy4 正式版？实际体验 ...",
+      "url": "https://www.zhihu.com/question/2101297627354456984",
+      "time": ""
+     },
+     {
+      "source": "知乎",
+      "title": "如何评价腾讯刚刚发布的Hy4 preview？ - 知乎",
+      "url": "https://www.zhihu.com/question/2076682200167216996",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-199e9aa5b24f"
+  },
+  {
+   "id": "6010c7c87b3e",
+   "title": "早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术",
+   "url": "https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "聚焦亚马逊云科技 re:Invent 2026 Technical Innovations Keynote，直击芯片量化、数据中心建设、云存储与 Agent 安全等底层技术新突破，解读 AI 时代工程创新的新趋势，感受中国品牌的国际化风采与全球开发者的创新热情。",
+   "publishedAt": "2026-12-04T11:08:27+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "hardware",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "芯片算力",
+    "量化",
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.81,
+   "eventId": "event-6010c7c87b3e"
+  },
   {
    "id": "0a3ea813e169",
    "title": "Claude Code 被曝其“不再询问”功能会泄露密钥",
@@ -21,33 +2844,13 @@ window.NEWS_DATA = {
    "rumor": true,
    "pack": "media",
    "tags": [
-    "代码"
+    "代码",
+    "Agent",
+    "对齐"
    ],
    "focus": [],
-   "score": 0.8,
+   "score": 0.77,
    "eventId": "event-0a3ea813e169"
-  },
-  {
-   "id": "6010c7c87b3e",
-   "title": "早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术",
-   "url": "https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG?utm_source=rss&utm_medium=article",
-   "source": "InfoQ",
-   "sourceId": "infoq",
-   "official": false,
-   "officialPriority": false,
-   "codeUpdate": false,
-   "summary": "聚焦亚马逊云科技 re:Invent 2026 Technical Innovations Keynote，直击芯片量化、数据中心建设、云存储与 Agent 安全等底层技术新突破，解读 AI 时代工程创新的新趋势，感受中国品牌的国际化风采与全球开发者的创新热情。",
-   "publishedAt": "2026-12-04T11:08:27+08:00",
-   "lang": "zh",
-   "extra": {},
-   "category": "tech",
-   "kind": "news",
-   "rumor": false,
-   "pack": "media",
-   "tags": [],
-   "focus": [],
-   "score": 0.65,
-   "eventId": "event-6010c7c87b3e"
   },
   {
    "id": "70ffb7b182e9",
@@ -68,7 +2871,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.78,
+   "score": 0.68,
    "eventId": "event-70ffb7b182e9"
   },
   {
@@ -93,7 +2896,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.85,
+   "score": 0.75,
    "eventId": "event-9e9f0803a64f"
   },
   {
@@ -115,7 +2918,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.65,
+   "score": 0.55,
    "eventId": "event-3a173254037c"
   },
   {
@@ -139,8 +2942,35 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.79,
+   "score": 0.69,
    "eventId": "event-5818ac21f414"
+  },
+  {
+   "id": "c4d712e66dfb",
+   "title": "Tinsel Alpha 上线 OpenRouter",
+   "url": "https://openrouter.ai/models/stealth/tinsel-alpha",
+   "source": "OpenRouter 新模型",
+   "sourceId": "openrouter",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Tinsel Alpha is a small model for high-volume coding and tool-use tasks. Use it for focused code edits, tool calls,… · 上下文 1049K",
+   "publishedAt": "2026-12-04T10:40:12+08:00",
+   "lang": "en",
+   "extra": {
+    "modelId": "stealth/tinsel-alpha",
+    "context": 1048576
+   },
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "代码"
+   ],
+   "focus": [],
+   "score": 0.81,
+   "eventId": "event-c4d712e66dfb"
   },
   {
    "id": "0340d5c66b7a",
@@ -164,7 +2994,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.77,
+   "score": 0.67,
    "eventId": "event-0340d5c66b7a"
   },
   {
@@ -188,7 +3018,7 @@ window.NEWS_DATA = {
     "对齐"
    ],
    "focus": [],
-   "score": 0.67,
+   "score": 0.57,
    "eventId": "event-1691d90261a6"
   },
   {
@@ -210,7 +3040,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-d8ee6f22ff45"
   },
   {
@@ -235,7 +3065,7 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.77,
+   "score": 0.67,
    "eventId": "event-dd028d636275"
   },
   {
@@ -262,7 +3092,7 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.96,
+   "score": 0.86,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:08+08:00",
     "heat": "none",
@@ -308,7 +3138,7 @@ window.NEWS_DATA = {
      }
     ]
    },
-   "eventId": "event-527708670458"
+   "eventId": "event-79514b5d8aa7"
   },
   {
    "id": "527708670458",
@@ -335,7 +3165,7 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.98,
+   "score": 0.88,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:07+08:00",
     "heat": "none",
@@ -356,7 +3186,155 @@ window.NEWS_DATA = {
      }
     ]
    },
-   "eventId": "event-527708670458"
+   "eventId": "event-79514b5d8aa7"
+  },
+  {
+   "id": "79514b5d8aa7",
+   "title": "Qwen: Qwen4 35B A3B 上线 OpenRouter",
+   "url": "https://openrouter.ai/models/qwen/qwen4-35b-a3b",
+   "source": "OpenRouter 新模型",
+   "sourceId": "openrouter",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max.… · 上下文 1049K · 输入 $0.06/M",
+   "publishedAt": "2026-12-04T10:21:08+08:00",
+   "lang": "en",
+   "extra": {
+    "modelId": "qwen/qwen4-35b-a3b",
+    "context": 1048576
+   },
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "多模态"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.88,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:46+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "开源与许可",
+     "能力与场景"
+    ],
+    "summary": "5 家媒体跟进同一事件。关注点集中在开源与许可、能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "qwen.ai",
+      "title": "Qwen",
+      "url": "https://qwen.ai/home",
+      "time": ""
+     },
+     {
+      "source": "qianwenai.aigc.cn",
+      "title": "千问 - 千问网页版,Qwen大模型AI对话助手",
+      "url": "https://qianwenai.aigc.cn/",
+      "time": ""
+     },
+     {
+      "source": "qianwen.aliyun.com",
+      "title": "通义实验室 | Qwen",
+      "url": "https://qianwen.aliyun.com/landing?family=qwen",
+      "time": ""
+     },
+     {
+      "source": "qwen-ai.com",
+      "title": "Qwen AI — Open-Source LLMs, Vision, Audio & Coding Models …",
+      "url": "https://qwen-ai.com/",
+      "time": ""
+     },
+     {
+      "source": "36氪",
+      "title": "千问Qwen4-35B-A3B正式开源",
+      "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-79514b5d8aa7"
+  },
+  {
+   "id": "388c50b2af56",
+   "title": "Qwen: Qwen4 35B A3B (TEE) 上线 OpenRouter",
+   "url": "https://openrouter.ai/models/qwen/qwen4-35b-a3b:tee",
+   "source": "OpenRouter 新模型",
+   "sourceId": "openrouter",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max.… · 上下文 1049K · 输入 $0.04/M",
+   "publishedAt": "2026-12-04T10:21:08+08:00",
+   "lang": "en",
+   "extra": {
+    "modelId": "qwen/qwen4-35b-a3b:tee",
+    "context": 1048576
+   },
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "多模态"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.88,
+   "impact": {
+    "enrichedAt": "2026-12-08T14:23:48+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "开源与许可",
+     "能力与场景"
+    ],
+    "summary": "5 家媒体跟进同一事件。关注点集中在开源与许可、能力与场景。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "qwen.ai",
+      "title": "Qwen",
+      "url": "https://qwen.ai/home",
+      "time": ""
+     },
+     {
+      "source": "qianwenai.aigc.cn",
+      "title": "千问 - 千问网页版,Qwen大模型AI对话助手",
+      "url": "https://qianwenai.aigc.cn/",
+      "time": ""
+     },
+     {
+      "source": "qianwen.aliyun.com",
+      "title": "通义实验室 | Qwen",
+      "url": "https://qianwen.aliyun.com/landing?family=qwen",
+      "time": ""
+     },
+     {
+      "source": "qwen-ai.com",
+      "title": "Qwen AI — Open-Source LLMs, Vision, Audio & Coding Models …",
+      "url": "https://qwen-ai.com/",
+      "time": ""
+     },
+     {
+      "source": "36氪",
+      "title": "千问Qwen4-35B-A3B正式开源",
+      "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-79514b5d8aa7"
   },
   {
    "id": "5053dffe620a",
@@ -377,7 +3355,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-5053dffe620a"
   },
   {
@@ -399,38 +3377,34 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-5243b467b7ae"
   },
   {
-   "id": "e498c09e3007",
-   "title": "Transformers 5.26.0 发布",
-   "url": "https://github.com/huggingface/transformers",
-   "source": "框架版本",
-   "sourceId": "pypi",
-   "official": false,
-   "officialPriority": false,
+   "id": "474437856055",
+   "title": "阶跃发布 StepThesis 科研助力计划",
+   "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488287&idx=1&sn=836f7b461dd2f4d404821fe215cb388a",
+   "source": "阶跃星辰",
+   "sourceId": "stepfun-wechat",
+   "official": true,
+   "officialPriority": true,
    "codeUpdate": false,
-   "summary": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…",
-   "publishedAt": "2026-12-04T10:08:47+08:00",
-   "lang": "en",
-   "extra": {
-    "package": "transformers",
-    "version": "5.26.0",
-    "bump": ""
-   },
-   "bump": "",
-   "category": "framework",
+   "summary": "让前沿智能助力每一个新发现。 科学探索，是人类不断认识世界、追问未知的漫长旅程。从微观世界到浩瀚宇宙，从自然规律到生命奥秘，每一次认知边界的拓展，都离不开探索者的求知热忱，也离不开科学方法与工具的演进。 今天，人工智能正在为这场探索带来新的可能。前沿模型正在拓展人类观察、分析和理解世界的能力。…",
+   "publishedAt": "2026-12-04T10:03:00+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "model",
    "kind": "release",
    "rumor": false,
-   "pack": "framework",
+   "pack": "models",
    "tags": [
-    "版本发布",
-    "多模态"
+    "版本发布"
    ],
-   "focus": [],
-   "score": 0.91,
-   "eventId": "event-e498c09e3007"
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.99,
+   "eventId": "event-474437856055"
   },
   {
    "id": "a618dc2f66e3",
@@ -455,7 +3429,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.89,
+   "score": 0.79,
    "eventId": "event-a618dc2f66e3"
   },
   {
@@ -480,7 +3454,7 @@ window.NEWS_DATA = {
     "GPU"
    ],
    "focus": [],
-   "score": 0.85,
+   "score": 0.75,
    "eventId": "event-cc7d9a864d42"
   },
   {
@@ -502,7 +3476,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-b2f0cac7dbf9"
   },
   {
@@ -524,7 +3498,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-a123ccfeb832"
   },
   {
@@ -548,7 +3522,7 @@ window.NEWS_DATA = {
     "机器人"
    ],
    "focus": [],
-   "score": 0.67,
+   "score": 0.57,
    "eventId": "event-b6f6eb67cc04"
   },
   {
@@ -570,7 +3544,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.8,
+   "score": 0.7,
    "eventId": "event-79504fd73659"
   },
   {
@@ -594,7 +3568,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.73,
+   "score": 0.63,
    "eventId": "event-f17069644038"
   },
   {
@@ -616,7 +3590,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-b19631699c78"
   },
   {
@@ -638,7 +3612,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.64,
+   "score": 0.54,
    "eventId": "event-acec7db2ded3"
   },
   {
@@ -663,7 +3637,7 @@ window.NEWS_DATA = {
     "开源"
    ],
    "focus": [],
-   "score": 0.88,
+   "score": 0.78,
    "eventId": "event-3b879ef6cf5d"
   },
   {
@@ -685,30 +3659,8 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-c8c2d66d41ed"
-  },
-  {
-   "id": "30c12a356a5d",
-   "title": "GIGABYTE Showcases AI Solutions for Military Simulation and Training at IITSEC 2026",
-   "url": "https://www.techpowerup.com/355375/gigabyte-showcases-ai-solutions-for-military-simulation-and-training-at-iitsec-2026",
-   "source": "TechPowerUp",
-   "sourceId": "techpowerup",
-   "official": false,
-   "officialPriority": false,
-   "codeUpdate": false,
-   "summary": "GIGABYTE is showcasing its AI Solutions portfolio at I/ITSEC 2026, built around three core pillars: edge AI solutions, AI workstations and enterprise applications.…",
-   "publishedAt": "2026-12-04T07:36:58+08:00",
-   "lang": "en",
-   "extra": {},
-   "category": "hardware",
-   "kind": "news",
-   "rumor": false,
-   "pack": "hardware",
-   "tags": [],
-   "focus": [],
-   "score": 0.75,
-   "eventId": "event-30c12a356a5d"
   },
   {
    "id": "6949a603c3d0",
@@ -732,7 +3684,7 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.71,
+   "score": 0.61,
    "eventId": "event-6949a603c3d0"
   },
   {
@@ -758,7 +3710,8 @@ window.NEWS_DATA = {
     "对齐"
    ],
    "focus": [],
-   "score": 0.91,
+   "score": 0.81,
+   "also": [],
    "eventId": "event-f5c84f04a6b3"
   },
   {
@@ -780,7 +3733,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.64,
+   "score": 0.54,
    "eventId": "event-2364225ce90e"
   },
   {
@@ -805,7 +3758,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.88,
+   "score": 0.78,
    "eventId": "event-45068e43b1e3"
   },
   {
@@ -829,7 +3782,7 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.69,
+   "score": 0.59,
    "eventId": "event-76189b4f6902"
   },
   {
@@ -851,7 +3804,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.65,
+   "score": 0.55,
    "eventId": "event-3226227fc755"
   },
   {
@@ -876,7 +3829,8 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.82,
+   "score": 0.72,
+   "also": [],
    "eventId": "event-d56bff22c1a8"
   },
   {
@@ -900,7 +3854,7 @@ window.NEWS_DATA = {
     "开源"
    ],
    "focus": [],
-   "score": 0.89,
+   "score": 0.79,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:09+08:00",
     "heat": "none",
@@ -940,10 +3894,11 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [
     "Agent",
-    "机器人"
+    "机器人",
+    "代码"
    ],
    "focus": [],
-   "score": 0.72,
+   "score": 0.66,
    "eventId": "event-d01c031f3d5c"
   },
   {
@@ -968,7 +3923,7 @@ window.NEWS_DATA = {
     "推理加速"
    ],
    "focus": [],
-   "score": 0.99,
+   "score": 0.95,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:05+08:00",
     "heat": "none",
@@ -980,6 +3935,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-98fa0c52fa90"
   },
   {
@@ -1001,7 +3957,7 @@ window.NEWS_DATA = {
    "pack": "framework",
    "tags": [],
    "focus": [],
-   "score": 0.88,
+   "score": 0.78,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:10+08:00",
     "heat": "none",
@@ -1065,7 +4021,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.74,
+   "score": 0.64,
    "eventId": "event-551876fef81b"
   },
   {
@@ -1087,7 +4043,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.65,
+   "score": 0.55,
    "eventId": "event-28ce36b0e616"
   },
   {
@@ -1115,7 +4071,8 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.99,
+   "score": 0.96,
+   "also": [],
    "eventId": "event-24dcb9e9ca6d"
   },
   {
@@ -1137,7 +4094,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.65,
+   "score": 0.55,
    "eventId": "event-4038bae49f56"
   },
   {
@@ -1210,6 +4167,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-b37e22244068"
   },
   {
@@ -1239,7 +4197,7 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.99,
+   "score": 0.91,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:14+08:00",
     "heat": "none",
@@ -1284,6 +4242,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-b37e22244068"
   },
   {
@@ -1305,7 +4264,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "tags": [],
    "focus": [],
-   "score": 0.96,
+   "score": 0.86,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:13+08:00",
     "heat": "none",
@@ -1317,6 +4276,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-442e82c9c633"
   },
   {
@@ -1338,7 +4298,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "tags": [],
    "focus": [],
-   "score": 0.92,
+   "score": 0.82,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:13+08:00",
     "heat": "none",
@@ -1350,6 +4310,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-0d124806a558"
   },
   {
@@ -1371,10 +4332,11 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [
     "GPU",
-    "芯片算力"
+    "芯片算力",
+    "代码"
    ],
    "focus": [],
-   "score": 0.81,
+   "score": 0.75,
    "eventId": "event-1e378aa52841"
   },
   {
@@ -1396,7 +4358,8 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [
     "Agent",
-    "对齐"
+    "对齐",
+    "开源"
    ],
    "focus": [],
    "score": 0.72,
@@ -1424,7 +4387,7 @@ window.NEWS_DATA = {
     "机器人"
    ],
    "focus": [],
-   "score": 0.87,
+   "score": 0.77,
    "eventId": "event-e0463d8706ca"
   },
   {
@@ -1449,7 +4412,7 @@ window.NEWS_DATA = {
     "评测"
    ],
    "focus": [],
-   "score": 0.92,
+   "score": 0.82,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:18+08:00",
     "heat": "none",
@@ -1461,6 +4424,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-420b5500879a"
   },
   {
@@ -1482,7 +4446,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.74,
+   "score": 0.64,
    "eventId": "event-8c0244f60ab3"
   },
   {
@@ -1506,7 +4470,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.8,
+   "score": 0.7,
    "eventId": "event-6cda28505806"
   },
   {
@@ -1531,7 +4495,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.89,
+   "score": 0.79,
    "eventId": "event-547d2564ae37"
   },
   {
@@ -1553,7 +4517,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.71,
+   "score": 0.61,
    "eventId": "event-32cbba0d55a4"
   },
   {
@@ -1577,7 +4541,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.73,
+   "score": 0.63,
    "eventId": "event-42df491f9bd8"
   },
   {
@@ -1604,6 +4568,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.99,
+   "also": [],
    "eventId": "event-771a7e9f302b"
   },
   {
@@ -1625,7 +4590,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "tags": [],
    "focus": [],
-   "score": 0.71,
+   "score": 0.67,
    "eventId": "event-cce0e2935028"
   },
   {
@@ -1650,7 +4615,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.74,
    "eventId": "event-616453f5c4c9"
   },
   {
@@ -1674,7 +4639,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.83,
+   "score": 0.8,
    "eventId": "event-3993fd6f64ef"
   },
   {
@@ -1696,7 +4661,8 @@ window.NEWS_DATA = {
    "pack": "experts",
    "tags": [],
    "focus": [],
-   "score": 0.7,
+   "score": 0.66,
+   "also": [],
    "eventId": "event-cc172e19d79c"
   },
   {
@@ -1720,7 +4686,7 @@ window.NEWS_DATA = {
     "机器人"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.74,
    "eventId": "event-261253e97018"
   },
   {
@@ -1746,7 +4712,7 @@ window.NEWS_DATA = {
     "多模态"
    ],
    "focus": [],
-   "score": 0.71,
+   "score": 0.67,
    "eventId": "event-5d7b980cdbca"
   },
   {
@@ -1770,7 +4736,7 @@ window.NEWS_DATA = {
     "评测"
    ],
    "focus": [],
-   "score": 0.7,
+   "score": 0.66,
    "eventId": "event-87613cc26320"
   },
   {
@@ -1796,7 +4762,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.7,
+   "score": 0.66,
    "eventId": "event-a7ba931a57fd"
   },
   {
@@ -1821,7 +4787,7 @@ window.NEWS_DATA = {
     "工具链"
    ],
    "focus": [],
-   "score": 0.67,
+   "score": 0.63,
    "eventId": "event-32ab45e8d6f6"
   },
   {
@@ -1846,7 +4812,7 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.67,
+   "score": 0.63,
    "eventId": "event-58b401fde9cc"
   },
   {
@@ -1868,7 +4834,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.66,
+   "score": 0.62,
    "eventId": "event-44957d0de065"
   },
   {
@@ -1890,7 +4856,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.66,
+   "score": 0.62,
    "eventId": "event-04d2ca5b4562"
   },
   {
@@ -1915,7 +4881,7 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.66,
+   "score": 0.62,
    "eventId": "event-2a79aa8dee35"
   },
   {
@@ -1939,7 +4905,7 @@ window.NEWS_DATA = {
     "对齐"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-c785a57a6178"
   },
   {
@@ -1963,7 +4929,7 @@ window.NEWS_DATA = {
     "评测"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-d7e3e60d8568"
   },
   {
@@ -1987,7 +4953,7 @@ window.NEWS_DATA = {
     "多模态"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-c109c45ac5c9"
   },
   {
@@ -2011,7 +4977,7 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-183a2445d9ff"
   },
   {
@@ -2035,7 +5001,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-f31d6c62dd57"
   },
   {
@@ -2059,7 +5025,7 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-b9fb939cb1e1"
   },
   {
@@ -2083,7 +5049,7 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-177586253beb"
   },
   {
@@ -2107,7 +5073,7 @@ window.NEWS_DATA = {
     "评测"
    ],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
    "eventId": "event-6fc7566c1936"
   },
   {
@@ -2131,7 +5097,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.63,
+   "score": 0.59,
    "eventId": "event-75efdb45b975"
   },
   {
@@ -2155,7 +5121,7 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.63,
+   "score": 0.59,
    "eventId": "event-6b2754b9f62e"
   },
   {
@@ -2179,7 +5145,7 @@ window.NEWS_DATA = {
     "推理加速"
    ],
    "focus": [],
-   "score": 0.63,
+   "score": 0.59,
    "eventId": "event-d94a018aca83"
   },
   {
@@ -2203,7 +5169,7 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.63,
+   "score": 0.59,
    "eventId": "event-99b3dfb7ebab"
   },
   {
@@ -2225,7 +5191,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-d95adac5c264"
   },
   {
@@ -2247,7 +5213,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-6e729a438207"
   },
   {
@@ -2269,7 +5235,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-b68d4cd8aa4d"
   },
   {
@@ -2291,7 +5257,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-577be6602557"
   },
   {
@@ -2313,7 +5279,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-ec42378bced8"
   },
   {
@@ -2335,7 +5301,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-dca18380e2d4"
   },
   {
@@ -2357,7 +5323,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-cfff1db92bad"
   },
   {
@@ -2379,7 +5345,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-e3acd62caf67"
   },
   {
@@ -2401,7 +5367,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-f8b4dad1207e"
   },
   {
@@ -2423,7 +5389,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.6,
+   "score": 0.56,
    "eventId": "event-75b9f6151839"
   },
   {
@@ -2445,7 +5411,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-bea57dea9a38"
   },
   {
@@ -2467,7 +5433,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-db2b7d06befd"
   },
   {
@@ -2489,7 +5455,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-a986072ee4ca"
   },
   {
@@ -2511,7 +5477,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-c6f2da93a497"
   },
   {
@@ -2533,7 +5499,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-f5f83fe7c467"
   },
   {
@@ -2555,7 +5521,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-4dfe91e919d0"
   },
   {
@@ -2577,7 +5543,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-198cd8d3a18a"
   },
   {
@@ -2599,7 +5565,7 @@ window.NEWS_DATA = {
    "pack": "papers",
    "tags": [],
    "focus": [],
-   "score": 0.59,
+   "score": 0.55,
    "eventId": "event-86d5bc6d71cd"
   },
   {
@@ -2624,7 +5590,8 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.77,
+   "score": 0.73,
+   "also": [],
    "eventId": "event-b80f3e7b8c62"
   },
   {
@@ -2646,7 +5613,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "tags": [],
    "focus": [],
-   "score": 0.7,
+   "score": 0.66,
    "eventId": "event-c33f97d03d8b"
   },
   {
@@ -2670,7 +5637,8 @@ window.NEWS_DATA = {
     "GPU"
    ],
    "focus": [],
-   "score": 0.73,
+   "score": 0.69,
+   "also": [],
    "eventId": "event-eac5d76f1059"
   },
   {
@@ -2699,7 +5667,7 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.92,
+   "score": 0.88,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:40+08:00",
     "heat": "none",
@@ -2736,6 +5704,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-7cfbe5bb5c7a"
   },
   {
@@ -2757,7 +5726,8 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.65,
+   "also": [],
    "eventId": "event-aca59856c401"
   },
   {
@@ -2781,7 +5751,8 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.91,
+   "score": 0.87,
+   "also": [],
    "eventId": "event-f6b8d686f89b"
   },
   {
@@ -2803,7 +5774,8 @@ window.NEWS_DATA = {
    "pack": "experts",
    "tags": [],
    "focus": [],
-   "score": 0.71,
+   "score": 0.67,
+   "also": [],
    "eventId": "event-3973ac2ca2ec"
   },
   {
@@ -2827,7 +5799,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.85,
+   "score": 0.82,
    "eventId": "event-b49d8550033a"
   },
   {
@@ -2849,7 +5821,8 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.69,
+   "score": 0.65,
+   "also": [],
    "eventId": "event-945f8a7f0471"
   },
   {
@@ -2875,7 +5848,7 @@ window.NEWS_DATA = {
     "量化"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.74,
    "eventId": "event-ac0d50fe3ef7"
   },
   {
@@ -2897,7 +5870,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.58,
+   "score": 0.54,
    "eventId": "event-6cbe392e8616"
   },
   {
@@ -2919,7 +5892,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.61,
+   "score": 0.57,
    "eventId": "event-cc939a85ef68"
   },
   {
@@ -2943,7 +5916,7 @@ window.NEWS_DATA = {
     "GPU"
    ],
    "focus": [],
-   "score": 0.72,
+   "score": 0.68,
    "eventId": "event-17238c99e73a"
   },
   {
@@ -2965,7 +5938,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "tags": [],
    "focus": [],
-   "score": 0.96,
+   "score": 0.92,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:21+08:00",
     "heat": "none",
@@ -3008,6 +5981,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-a60fa51ed216"
   },
   {
@@ -3031,7 +6005,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.74,
    "eventId": "event-2343f52bbac9"
   },
   {
@@ -3103,6 +6077,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-f744af750060"
   },
   {
@@ -3128,7 +6103,7 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.99,
+   "score": 0.96,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:20+08:00",
     "heat": "none",
@@ -3140,6 +6115,7 @@ window.NEWS_DATA = {
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-dfbe5c3478b1"
   },
   {
@@ -3163,7 +6139,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.65,
+   "score": 0.61,
    "eventId": "event-1ab52b04782d"
   },
   {
@@ -3187,7 +6163,7 @@ window.NEWS_DATA = {
     "对齐"
    ],
    "focus": [],
-   "score": 0.65,
+   "score": 0.61,
    "eventId": "event-ede7f6e508b5"
   },
   {
@@ -3209,7 +6185,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "tags": [],
    "focus": [],
-   "score": 0.61,
+   "score": 0.57,
    "eventId": "event-a75e246907f3"
   },
   {
@@ -3234,7 +6210,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.89,
+   "score": 0.85,
    "eventId": "event-0a6542abdf3c"
   },
   {
@@ -3258,7 +6234,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.71,
+   "score": 0.67,
    "eventId": "event-0c33ba3e3e1b"
   },
   {
@@ -3285,7 +6261,7 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.92,
+   "score": 0.88,
    "eventId": "event-8e0dae1487d9"
   },
   {
@@ -3315,7 +6291,7 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.95,
+   "score": 0.91,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:35+08:00",
     "heat": "none",
@@ -3342,6 +6318,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-442e82c9c633"
   },
   {
@@ -3367,7 +6344,7 @@ window.NEWS_DATA = {
     "机器人"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.74,
    "eventId": "event-2a6020c250bc"
   },
   {
@@ -3396,7 +6373,8 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.87,
+   "score": 0.83,
+   "also": [],
    "eventId": "event-9e1d1c3b857d"
   },
   {
@@ -3421,7 +6399,7 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.72,
+   "score": 0.68,
    "eventId": "event-20c5d7bd6769"
   },
   {
@@ -3447,7 +6425,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.85,
+   "score": 0.81,
    "eventId": "event-62bebbbb45d7"
   },
   {
@@ -3469,7 +6447,8 @@ window.NEWS_DATA = {
    "pack": "models",
    "tags": [],
    "focus": [],
-   "score": 0.79,
+   "score": 0.75,
+   "also": [],
    "eventId": "event-c6b1ffebfede"
   },
   {
@@ -3494,7 +6473,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.76,
+   "score": 0.72,
    "eventId": "event-0c4495d1988a"
   },
   {
@@ -3518,7 +6497,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.73,
+   "score": 0.7,
    "eventId": "event-19244a7e878f"
   },
   {
@@ -3543,7 +6522,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.76,
+   "score": 0.72,
    "eventId": "event-ce141d8c4728"
   },
   {
@@ -3571,7 +6550,8 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.88,
+   "score": 0.84,
+   "also": [],
    "eventId": "event-f997be419f8b"
   },
   {
@@ -3597,7 +6577,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.86,
+   "score": 0.82,
    "eventId": "event-fa0f1cef3c15"
   },
   {
@@ -3622,7 +6602,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.89,
+   "score": 0.85,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:37+08:00",
     "heat": "none",
@@ -3688,7 +6668,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.68,
+   "score": 0.64,
    "eventId": "event-4e73253a522c"
   },
   {
@@ -3715,7 +6695,8 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.85,
+   "score": 0.81,
+   "also": [],
    "eventId": "event-443230eb70d1"
   },
   {
@@ -3741,7 +6722,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.85,
+   "score": 0.81,
    "eventId": "event-2dc5c055007f"
   },
   {
@@ -3766,7 +6747,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.89,
+   "score": 0.85,
    "eventId": "event-3bf7bc229ba6"
   },
   {
@@ -3792,7 +6773,7 @@ window.NEWS_DATA = {
     "开源"
    ],
    "focus": [],
-   "score": 0.85,
+   "score": 0.81,
    "eventId": "event-b619169f74ba"
   },
   {
@@ -3866,6 +6847,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-8310591a018f"
   },
   {
@@ -3896,7 +6878,8 @@ window.NEWS_DATA = {
     "ascend",
     "domestic"
    ],
-   "score": 0.99,
+   "score": 0.96,
+   "also": [],
    "eventId": "event-01b277fd579c"
   },
   {
@@ -3922,7 +6905,7 @@ window.NEWS_DATA = {
     "推理加速"
    ],
    "focus": [],
-   "score": 0.86,
+   "score": 0.82,
    "eventId": "event-2fa5523d8c96"
   },
   {
@@ -3953,7 +6936,7 @@ window.NEWS_DATA = {
     "多模态"
    ],
    "focus": [],
-   "score": 0.88,
+   "score": 0.84,
    "eventId": "event-984bb721dde8"
   },
   {
@@ -3980,6 +6963,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.99,
+   "also": [],
    "eventId": "event-48b313be56cd"
   },
   {
@@ -4008,6 +6992,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-a81426a0bb17"
   },
   {
@@ -4036,6 +7021,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-066a6354f08f"
   },
   {
@@ -4060,7 +7046,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.72,
+   "score": 0.68,
    "eventId": "event-6088302f377b"
   },
   {
@@ -4086,7 +7072,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.82,
+   "score": 0.78,
    "eventId": "event-e896f41d0123"
   },
   {
@@ -4108,7 +7094,8 @@ window.NEWS_DATA = {
    "pack": "experts",
    "tags": [],
    "focus": [],
-   "score": 0.64,
+   "score": 0.6,
+   "also": [],
    "eventId": "event-05fb72aaff60"
   },
   {
@@ -4130,7 +7117,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "tags": [],
    "focus": [],
-   "score": 0.72,
+   "score": 0.68,
    "eventId": "event-06096a138d4e"
   },
   {
@@ -4155,7 +7142,7 @@ window.NEWS_DATA = {
     "芯片算力"
    ],
    "focus": [],
-   "score": 0.72,
+   "score": 0.68,
    "eventId": "event-39e6223083dd"
   },
   {
@@ -4177,7 +7164,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.71,
+   "score": 0.67,
    "eventId": "event-30cbf701d676"
   },
   {
@@ -4199,7 +7186,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "tags": [],
    "focus": [],
-   "score": 0.66,
+   "score": 0.62,
    "eventId": "event-3d9cd98a1aae"
   },
   {
@@ -4224,7 +7211,7 @@ window.NEWS_DATA = {
     "评测"
    ],
    "focus": [],
-   "score": 0.72,
+   "score": 0.68,
    "eventId": "event-994c32ef322d"
   },
   {
@@ -4248,7 +7235,8 @@ window.NEWS_DATA = {
     "Agent"
    ],
    "focus": [],
-   "score": 0.75,
+   "score": 0.71,
+   "also": [],
    "eventId": "event-e0d72dfea277"
   },
   {
@@ -4272,7 +7260,7 @@ window.NEWS_DATA = {
     "评测"
    ],
    "focus": [],
-   "score": 0.7,
+   "score": 0.66,
    "eventId": "event-29bea6f96320"
   },
   {
@@ -4296,7 +7284,8 @@ window.NEWS_DATA = {
     "训练"
    ],
    "focus": [],
-   "score": 0.7,
+   "score": 0.66,
+   "also": [],
    "eventId": "event-cb26fc0df213"
   },
   {
@@ -4326,7 +7315,8 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.91,
+   "score": 0.87,
+   "also": [],
    "eventId": "event-8528366db831"
   },
   {
@@ -4348,7 +7338,8 @@ window.NEWS_DATA = {
    "pack": "models",
    "tags": [],
    "focus": [],
-   "score": 0.75,
+   "score": 0.71,
+   "also": [],
    "eventId": "event-ba30f97efa2e"
   },
   {
@@ -4373,7 +7364,7 @@ window.NEWS_DATA = {
     "版本发布"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.74,
    "eventId": "event-6c0f5ee23f1f"
   },
   {
@@ -4395,7 +7386,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.65,
+   "score": 0.61,
    "eventId": "event-390f1a4deba4"
   },
   {
@@ -4417,7 +7408,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.65,
+   "score": 0.61,
    "eventId": "event-a66f460cfe1e"
   },
   {
@@ -4439,7 +7430,7 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "tags": [],
    "focus": [],
-   "score": 0.65,
+   "score": 0.61,
    "eventId": "event-de7a2640dace"
   },
   {
@@ -4465,7 +7456,8 @@ window.NEWS_DATA = {
     "推理"
    ],
    "focus": [],
-   "score": 0.83,
+   "score": 0.79,
+   "also": [],
    "eventId": "event-972ff4cfb686"
   },
   {
@@ -4493,7 +7485,7 @@ window.NEWS_DATA = {
    "focus": [
     "domestic"
    ],
-   "score": 0.99,
+   "score": 0.98,
    "impact": {
     "enrichedAt": "2026-12-04T11:09:39+08:00",
     "heat": "none",
@@ -4538,6 +7530,7 @@ window.NEWS_DATA = {
      }
     ]
    },
+   "also": [],
    "eventId": "event-31687d6a2d3e"
   },
   {
@@ -4561,7 +7554,7 @@ window.NEWS_DATA = {
     "代码"
    ],
    "focus": [],
-   "score": 0.7,
+   "score": 0.66,
    "eventId": "event-a27a8ac6997e"
   },
   {
@@ -4589,6 +7582,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-03e62edc0ea0"
   },
   {
@@ -4615,6 +7609,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.94,
+   "also": [],
    "eventId": "event-9440af5c177c"
   },
   {
@@ -4675,7 +7670,7 @@ window.NEWS_DATA = {
    "official": false,
    "officialPriority": false,
    "codeUpdate": false,
-   "summary": "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE.… · 上下文 131K · 输入 $0.06/M",
+   "summary": "LingSante 3.1 Air VL is inclusionAI's medical vision-language model, a 124B total / 5.5B active MoE.… · 上下文 131K · 输入 $0.12/M",
    "publishedAt": "2026-11-26T23:01:24+08:00",
    "lang": "en",
    "extra": {
@@ -4694,6 +7689,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.87,
+   "also": [],
    "eventId": "event-e0df7c9c5417"
   },
   {
@@ -4718,6 +7714,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.91,
+   "also": [],
    "eventId": "event-c6564f8eaa28"
   },
   {
@@ -4746,6 +7743,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-60d3a7fb8cfe"
   },
   {
@@ -4790,6 +7788,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.68,
+   "also": [],
    "eventId": "event-71a365e84c5a"
   },
   {
@@ -4866,6 +7865,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.87,
+   "also": [],
    "eventId": "event-e0df7c9c5417"
   },
   {
@@ -4894,6 +7894,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-4dc0c2f657e2"
   },
   {
@@ -4921,6 +7922,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.77,
+   "also": [],
    "eventId": "event-f53bdb18ff3b"
   },
   {
@@ -4946,6 +7948,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.73,
+   "also": [],
    "eventId": "event-f53bdb18ff3b"
   },
   {
@@ -5044,6 +8047,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.89,
+   "also": [],
    "eventId": "event-ad0d96247c28"
   },
   {
@@ -5068,6 +8072,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.74,
+   "also": [],
    "eventId": "event-9320b710a8eb"
   },
   {
@@ -5095,6 +8100,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-61679c9f999d"
   },
   {
@@ -5122,6 +8128,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-0462055bacbd"
   },
   {
@@ -5171,6 +8178,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.9,
+   "also": [],
    "eventId": "event-ab8d5117cb3b"
   },
   {
@@ -5195,6 +8203,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.8,
+   "also": [],
    "eventId": "event-5df0c35fafe3"
   },
   {
@@ -5206,7 +8215,7 @@ window.NEWS_DATA = {
    "official": false,
    "officialPriority": false,
    "codeUpdate": false,
-   "summary": "MiMo-V2.6-Flash-MOPD is an updated checkpoint of Xiaomi's MiMo-V2.6-Flash, a Mixture-of-Experts model with 309B total and 15B active parameters,… · 上下文 1049K · 输入 $0.25/M",
+   "summary": "MiMo-V2.6-Flash-MOPD is an updated checkpoint of Xiaomi's MiMo-V2.6-Flash, a Mixture-of-Experts model with 309B total and 15B active parameters,… · 上下文 1049K · 输入 $0.50/M",
    "publishedAt": "2026-11-24T01:57:14+08:00",
    "lang": "en",
    "extra": {
@@ -5224,6 +8233,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.84,
+   "also": [],
    "eventId": "event-97fd4ef4551a"
   },
   {
@@ -5282,6 +8292,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.94,
+   "also": [],
    "eventId": "event-44716b94f5f0"
   },
   {
@@ -5306,6 +8317,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.83,
+   "also": [],
    "eventId": "event-b2bfcd997044"
   },
   {
@@ -5330,6 +8342,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.62,
+   "also": [],
    "eventId": "event-faf7362ba0ed"
   },
   {
@@ -5357,6 +8370,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-5eb7fa1793f7"
   },
   {
@@ -5368,12 +8382,44 @@ window.NEWS_DATA = {
    "official": false,
    "officialPriority": false,
    "codeUpdate": false,
-   "summary": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE).… · 上下文 1049K · 输入 $0.06/M",
+   "summary": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE).… · 上下文 1049K · 输入 $0.02/M",
    "publishedAt": "2026-11-21T10:19:45+08:00",
    "lang": "en",
    "extra": {
     "modelId": "thinkingmachines/inkling-2-mini",
     "context": 1048576
+   },
+   "category": "model",
+   "kind": "release",
+   "rumor": false,
+   "pack": "models",
+   "tags": [
+    "推理",
+    "多模态",
+    "MoE"
+   ],
+   "focus": [
+    "domestic"
+   ],
+   "score": 0.91,
+   "also": [],
+   "eventId": "event-61e1dc743db4"
+  },
+  {
+   "id": "8bd4543273e5",
+   "title": "Thinking Machines: Inkling 2 Mini (TEE) 上线 OpenRouter",
+   "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini:tee",
+   "source": "OpenRouter 新模型",
+   "sourceId": "openrouter",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Inkling 2 Mini is an open-weight multimodal looped transformer from Thinking Machines Lab, with 3.4B active parameters out of 26.4B total (MoE).… · 上下文 262K · 输入 $0.02/M",
+   "publishedAt": "2026-11-21T10:19:45+08:00",
+   "lang": "en",
+   "extra": {
+    "modelId": "thinkingmachines/inkling-2-mini:tee",
+    "context": 262144
    },
    "category": "model",
    "kind": "release",
@@ -5416,6 +8462,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.8,
+   "also": [],
    "eventId": "event-bb6eb53965d0"
   },
   {
@@ -5438,6 +8485,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-6c26bbeb35f3"
   },
   {
@@ -5464,6 +8512,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.98,
+   "also": [],
    "eventId": "event-24a5bb8f9c2b"
   },
   {
@@ -5491,6 +8540,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.77,
+   "also": [],
    "eventId": "event-fd48492fdb79"
   },
   {
@@ -5515,6 +8565,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.74,
+   "also": [],
    "eventId": "event-71bdbb73b20a"
   },
   {
@@ -5540,6 +8591,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.91,
+   "also": [],
    "eventId": "event-c3de1299fc31"
   },
   {
@@ -5562,6 +8614,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-0c74dd179de9"
   },
   {
@@ -5584,6 +8637,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.82,
+   "also": [],
    "eventId": "event-3fe73c9ec4a9"
   },
   {
@@ -5606,6 +8660,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.82,
+   "also": [],
    "eventId": "event-78e2d2381db7"
   },
   {
@@ -5630,6 +8685,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.74,
+   "also": [],
    "eventId": "event-e4be427053c3"
   },
   {
@@ -5652,6 +8708,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-4f2d1f17047f"
   },
   {
@@ -5702,6 +8759,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-ac3b3cc199fd"
   },
   {
@@ -5727,6 +8785,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-2e06ac943635"
   },
   {
@@ -5751,6 +8810,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.74,
+   "also": [],
    "eventId": "event-e01c754beb6c"
   },
   {
@@ -5775,6 +8835,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.74,
+   "also": [],
    "eventId": "event-8b5775bdcfef"
   },
   {
@@ -5801,29 +8862,8 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.98,
+   "also": [],
    "eventId": "event-7e27e3bd4827"
-  },
-  {
-   "id": "20a4e87f8a66",
-   "title": "Advancing chip design with OpenAI models",
-   "url": "https://openai.com/index/advancing-chip-design-with-our-models",
-   "source": "OpenAI",
-   "sourceId": "openai",
-   "official": true,
-   "officialPriority": true,
-   "codeUpdate": false,
-   "summary": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra.",
-   "publishedAt": "2026-11-18T08:00:00+08:00",
-   "lang": "en",
-   "extra": {},
-   "category": "tech",
-   "kind": "news",
-   "rumor": false,
-   "pack": "models",
-   "tags": [],
-   "focus": [],
-   "score": 0.71,
-   "eventId": "event-20a4e87f8a66"
   },
   {
    "id": "9c4053d39918",
@@ -5845,7 +8885,31 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-9c4053d39918"
+  },
+  {
+   "id": "20a4e87f8a66",
+   "title": "Advancing chip design with OpenAI models",
+   "url": "https://openai.com/index/advancing-chip-design-with-our-models",
+   "source": "OpenAI",
+   "sourceId": "openai",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "OpenAI models optimized circuits used in Jalapeño silicon and improved RISC‑V core designs, showing progress in AI-assisted chip design with GPT‑6 Astra.",
+   "publishedAt": "2026-11-18T08:00:00+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [],
+   "focus": [],
+   "score": 0.71,
+   "also": [],
+   "eventId": "event-20a4e87f8a66"
   },
   {
    "id": "991274304797",
@@ -5945,6 +9009,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.95,
+   "also": [],
    "eventId": "event-6e88da2a994e"
   },
   {
@@ -5967,6 +9032,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-7dc9648591c0"
   },
   {
@@ -5991,6 +9057,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.89,
+   "also": [],
    "eventId": "event-4d2fc9740220"
   },
   {
@@ -6013,6 +9080,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.77,
+   "also": [],
    "eventId": "event-15a0336b068d"
   },
   {
@@ -6035,6 +9103,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-154bcb19c934"
   },
   {
@@ -6087,6 +9156,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.68,
+   "also": [],
    "eventId": "event-0465459bf650"
   },
   {
@@ -6109,6 +9179,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-28ff9c33c01f"
   },
   {
@@ -6131,6 +9202,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-8084dbccdd84"
   },
   {
@@ -6153,6 +9225,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-db2f06e9b529"
   },
   {
@@ -6228,6 +9301,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.66,
+   "also": [],
    "eventId": "event-d7df8110e6cc"
   },
   {
@@ -6254,6 +9328,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.79,
+   "also": [],
    "eventId": "event-1780ba13c9c8"
   },
   {
@@ -6282,6 +9357,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-ccf764c73c8f"
   },
   {
@@ -6351,6 +9427,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-5c1649979d19"
   },
   {
@@ -6377,6 +9454,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-00c38ebff7e8"
   },
   {
@@ -6399,6 +9477,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.68,
+   "also": [],
    "eventId": "event-161f762a8a04"
   },
   {
@@ -6424,6 +9503,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.91,
+   "also": [],
    "eventId": "event-36bd51ba85b9"
   },
   {
@@ -6446,6 +9526,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-8f53a7380182"
   },
   {
@@ -6468,6 +9549,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.68,
+   "also": [],
    "eventId": "event-6372c0a6b1a9"
   },
   {
@@ -6496,6 +9578,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-3bcf910f9321"
   },
   {
@@ -6518,6 +9601,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.84,
+   "also": [],
    "eventId": "event-4ff065a56d56"
   },
   {
@@ -6540,6 +9624,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.6,
+   "also": [],
    "eventId": "event-e3f80f11e20b"
   },
   {
@@ -6590,6 +9675,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-82339bd29cfc"
   },
   {
@@ -6614,6 +9700,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.66,
+   "also": [],
    "eventId": "event-57f911fa8e49"
   },
   {
@@ -6641,6 +9728,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-c392dbc54bed"
   },
   {
@@ -6669,6 +9757,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.75,
+   "also": [],
    "eventId": "event-6ad37f89f148"
   },
   {
@@ -6697,6 +9786,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-a05c8301cc2d"
   },
   {
@@ -6725,6 +9815,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-60b4e232db83"
   },
   {
@@ -6747,6 +9838,7 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.63,
+   "also": [],
    "eventId": "event-ad52a9318128"
   },
   {
@@ -6773,6 +9865,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
    "eventId": "event-ffb557fa1a5b"
   },
   {
@@ -6797,6 +9890,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.66,
+   "also": [],
    "eventId": "event-6ee60ff2147e"
   },
   {
@@ -6826,6 +9920,7 @@ window.NEWS_DATA = {
    ],
    "focus": [],
    "score": 0.73,
+   "also": [],
    "eventId": "event-ae1283ab0ce0"
   },
   {
@@ -6854,6 +9949,7 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.75,
+   "also": [],
    "eventId": "event-9efbcd095c5e"
   },
   {
@@ -6880,7 +9976,8 @@ window.NEWS_DATA = {
     "domestic"
    ],
    "score": 0.73,
-   "eventId": "event-7a9f8ad52f2a"
+   "also": [],
+   "eventId": "event-b27dc7080030"
   },
   {
    "id": "034f16ab23b2",
@@ -6902,250 +9999,294 @@ window.NEWS_DATA = {
    "tags": [],
    "focus": [],
    "score": 0.68,
+   "also": [],
    "eventId": "event-034f16ab23b2"
-  },
-  {
-   "id": "7a9f8ad52f2a",
-   "title": "Kimi K3.1 Pro：智能前沿，更进一步",
-   "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247487748&idx=1&sn=ceec50327d6be7c1e07203c9306c9ebc",
-   "source": "月之暗面 Kimi",
-   "sourceId": "kimi-wechat",
-   "official": true,
-   "officialPriority": true,
-   "codeUpdate": false,
-   "summary": "原创 Kimi K3.1 Pro 2026-10-24 01:16 天津 高速版同步上线 The only way of discovering the limits of the possible is to venture a little way past them into the impossible. 发现「可能」之极限的唯一方法，是向「不可能」的方向多走一小步。…",
-   "publishedAt": "2026-10-24T01:16:00+08:00",
-   "lang": "zh",
-   "extra": {},
-   "category": "model",
-   "kind": "news",
-   "rumor": false,
-   "pack": "models",
-   "tags": [],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.96,
-   "eventId": "event-7a9f8ad52f2a"
-  },
-  {
-   "id": "e868855f6863",
-   "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
-   "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489204&idx=1&sn=bc21e172929a366edfe02c720bef9208",
-   "source": "MiniMax 稀宇科技",
-   "sourceId": "minimax-wechat",
-   "official": true,
-   "officialPriority": true,
-   "codeUpdate": false,
-   "summary": "今天，我们开源 MiniMax M3.1 Flash 的模型权重，总参数 428B，激活参数 23B。 相较于上一代 M3 模型，M3.1 Flash 的模型能力实现了全面提升。此外，通过全模型稀疏注意力、量化感知训练和 Power-aware scheduling 等优化工作，M3.1 Flash 进一步提升了推理效率： 全模型稀疏注意力： 前三个全注意力层替换为稀疏注意力；…",
-   "publishedAt": "2026-10-23T08:56:00+08:00",
-   "lang": "zh",
-   "extra": {},
-   "category": "model",
-   "kind": "release",
-   "rumor": false,
-   "pack": "models",
-   "tags": [
-    "开源",
-    "量化",
-    "训练"
-   ],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.99,
-   "eventId": "event-e868855f6863"
-  },
-  {
-   "id": "53327e58c68e",
-   "title": "DeepSeek 代码更新：Bump DeepEP to f6aa38fe and drop the SSH->HTTPS rewrite (#157)",
-   "url": "https://github.com/deepseek-ai/DeepInfer/commit/9bd9cf243fc53ef9afbf8f04d391d989117d6ab9",
-   "source": "DeepSeek GitHub",
-   "sourceId": "deepseek-github",
-   "official": true,
-   "officialPriority": false,
-   "codeUpdate": true,
-   "summary": "Bump DeepEP to f6aa38fe and drop the SSH->HTTPS rewrite (#157) DeepEP now records an HTTPS DeepJIT URL, so build_vendor no longer needs the git@github.com rewrite. Co-authored-by: Shaoyuan Chen",
-   "publishedAt": "2026-10-21T12:55:43+08:00",
-   "lang": "en",
-   "extra": {
-    "sha": "9bd9cf243f"
-   },
-   "category": "model",
-   "kind": "news",
-   "rumor": false,
-   "pack": "models",
-   "tags": [
-    "代码"
-   ],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.75,
-   "eventId": "event-53327e58c68e"
-  },
-  {
-   "id": "d03073299eda",
-   "title": "Latest open artifacts (#25): DeepSeek V4.1 Flash 1017, American-made models, and new regulatory controls in the US & China",
-   "url": "https://www.interconnects.ai/p/latest-open-artifacts-25-deepseek",
-   "source": "Interconnects",
-   "sourceId": "interconnects",
-   "official": false,
-   "officialPriority": false,
-   "codeUpdate": false,
-   "summary": "The geopolitics of open-weight AI are accelerating again this fall, as we would expect with the risks of all AI systems (open and closed) rising rapidly. We’ve seen many news items in the last week showing both the U.S.…",
-   "publishedAt": "2026-10-21T01:04:21+08:00",
-   "lang": "en",
-   "extra": {},
-   "category": "practice",
-   "kind": "opinion",
-   "rumor": false,
-   "pack": "experts",
-   "tags": [],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.7,
-   "eventId": "event-d03073299eda"
-  },
-  {
-   "id": "ed2b4b67f340",
-   "title": "30 Months on the Exponential (in Charts)",
-   "url": "https://www.oneusefulthing.org/p/30-months-on-the-exponential-in-charts",
-   "source": "One Useful Thing",
-   "sourceId": "oneusefulthing",
-   "official": false,
-   "officialPriority": false,
-   "codeUpdate": false,
-   "summary": "My second book on AI, Co-Existence, is out today (and you can get it here ), 30 months after the release of Co-Intelligence in early 2024.…",
-   "publishedAt": "2026-10-20T23:57:59+08:00",
-   "lang": "en",
-   "extra": {},
-   "category": "practice",
-   "kind": "opinion",
-   "rumor": false,
-   "pack": "experts",
-   "tags": [
-    "版本发布"
-   ],
-   "focus": [],
-   "score": 0.69,
-   "eventId": "event-ed2b4b67f340"
-  },
-  {
-   "id": "4546b20f3ab5",
-   "title": "DeepSeek 代码更新：update Q&A EN doc",
-   "url": "https://github.com/deepseek-ai/DeepInfer/commit/774ce244b87cc0eb8d4b94ab9f5de2ab22049f01",
-   "source": "DeepSeek GitHub",
-   "sourceId": "deepseek-github",
-   "official": true,
-   "officialPriority": false,
-   "codeUpdate": true,
-   "summary": "update Q&A EN doc",
-   "publishedAt": "2026-10-20T19:03:13+08:00",
-   "lang": "en",
-   "extra": {
-    "sha": "774ce244b8"
-   },
-   "category": "model",
-   "kind": "news",
-   "rumor": false,
-   "pack": "models",
-   "tags": [
-    "代码"
-   ],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.75,
-   "eventId": "event-e74c293d851e"
-  },
-  {
-   "id": "3a3532985a93",
-   "title": "DeepSeek 代码更新：update Q&A documentation",
-   "url": "https://github.com/deepseek-ai/DeepInfer/commit/8b16149741a4935e1dec8cea27853f273b374c5b",
-   "source": "DeepSeek GitHub",
-   "sourceId": "deepseek-github",
-   "official": true,
-   "officialPriority": false,
-   "codeUpdate": true,
-   "summary": "update Q&A documentation",
-   "publishedAt": "2026-10-20T17:06:57+08:00",
-   "lang": "en",
-   "extra": {
-    "sha": "8b16149741"
-   },
-   "category": "model",
-   "kind": "news",
-   "rumor": false,
-   "pack": "models",
-   "tags": [
-    "代码"
-   ],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.75,
-   "eventId": "event-e74c293d851e"
-  },
-  {
-   "id": "f352fcff9dbd",
-   "title": "DeepSeek 开源推理框架：走向真正普惠的未来",
-   "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485884&idx=1&sn=d457981abe7db1f1b5d600fc109dc836",
-   "source": "DeepSeek 公众号",
-   "sourceId": "deepseek-wechat",
-   "official": true,
-   "officialPriority": true,
-   "codeUpdate": false,
-   "summary": "全面支持开源社区优化部署，扩大服务、提效节能 大模型的能力边界由模型本身划定，但如何以合理成本提供超大规模的模型服务，还取决于一个长期未被公众了解的中间层： 推理框架 。 训练使模型学有所成，推理则让模型为人所用。面对如今海量的用户调用，推理框架负责统筹调度庞大的算力集群，其效率直接决定了 AI 服务的算力成本与电力消耗。 DeepSeek 长期致力于将推理性能推向极致。…",
-   "publishedAt": "2026-10-20T16:54:00+08:00",
-   "lang": "zh",
-   "extra": {},
-   "category": "model",
-   "kind": "release",
-   "rumor": false,
-   "pack": "models",
-   "tags": [
-    "开源",
-    "推理",
-    "训练"
-   ],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.99,
-   "eventId": "event-f352fcff9dbd"
-  },
-  {
-   "id": "e74c293d851e",
-   "title": "DeepSeek 代码更新：initial commit",
-   "url": "https://github.com/deepseek-ai/DeepInfer/commit/d585e6542c0571176272d703f03c4807ae901284",
-   "source": "DeepSeek GitHub",
-   "sourceId": "deepseek-github",
-   "official": true,
-   "officialPriority": false,
-   "codeUpdate": true,
-   "summary": "initial commit",
-   "publishedAt": "2026-10-20T12:09:42+08:00",
-   "lang": "en",
-   "extra": {
-    "sha": "d585e6542c"
-   },
-   "category": "model",
-   "kind": "news",
-   "rumor": false,
-   "pack": "models",
-   "tags": [
-    "代码"
-   ],
-   "focus": [
-    "domestic"
-   ],
-   "score": 0.75,
-   "eventId": "event-e74c293d851e"
   }
  ],
  "weeks": [
+  {
+   "key": "2026-W50",
+   "label": "2026 年第 50 周",
+   "year": 2026,
+   "week": 50,
+   "start": "2026-12-07",
+   "end": "2026-12-13",
+   "startText": "12.07",
+   "endText": "12.13",
+   "count": 76,
+   "byCategory": {
+    "model": 12,
+    "hardware": 23,
+    "tech": 33,
+    "practice": 7,
+    "framework": 1
+   },
+   "daily": [
+    23,
+    53,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "topTags": [
+    {
+     "tag": "芯片算力",
+     "count": 15,
+     "delta": -16
+    },
+    {
+     "tag": "Agent",
+     "count": 12,
+     "delta": -15
+    },
+    {
+     "tag": "GPU",
+     "count": 8,
+     "delta": -20
+    },
+    {
+     "tag": "多模态",
+     "count": 8,
+     "delta": -7
+    },
+    {
+     "tag": "代码",
+     "count": 6,
+     "delta": -12
+    },
+    {
+     "tag": "开源",
+     "count": 6,
+     "delta": -9
+    }
+   ],
+   "highlights": [
+    {
+     "id": "a5c665484279",
+     "title": "阶跃首席科学家张祥雨：Coding 是物理世界的一种表征",
+     "source": "阶跃星辰",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488457&idx=1&sn=9797a0e59514b19d50633a583e4e1676",
+     "score": 0.99
+    },
+    {
+     "id": "73bd905d95e3",
+     "title": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
+     "source": "Phoronix",
+     "category": "hardware",
+     "kind": "hardware",
+     "rumor": false,
+     "url": "https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source",
+     "score": 0.91
+    },
+    {
+     "id": "e498c09e3007",
+     "title": "Transformers 5.27.0 发布",
+     "source": "框架版本",
+     "category": "framework",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://github.com/huggingface/transformers",
+     "score": 0.91
+    },
+    {
+     "id": "7bc9a826621f",
+     "title": "STEPX Neo 升级支持微信 A2A 能力：一句话让个人智能体给微信联系人发消息、打电话",
+     "source": "雷峰网",
+     "category": "tech",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.leiphone.com/category/industrynews/KbgPqacP88IniAfN.html",
+     "score": 0.84
+    },
+    {
+     "id": "7e5d4358787e",
+     "title": "把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode 实践",
+     "source": "InfoQ",
+     "category": "tech",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&utm_medium=article",
+     "score": 0.82
+    }
+   ],
+   "model": [
+    {
+     "id": "a5c665484279",
+     "title": "阶跃首席科学家张祥雨：Coding 是物理世界的一种表征",
+     "source": "阶跃星辰",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488457&idx=1&sn=9797a0e59514b19d50633a583e4e1676",
+     "score": 0.99
+    },
+    {
+     "id": "4bc54b0a3284",
+     "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
+     "source": "MiniMax 稀宇科技",
+     "category": "model",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=1&sn=dd73cab95e7fea6e8cae6d23a27f41aa",
+     "score": 0.99
+    },
+    {
+     "id": "190a7b755feb",
+     "title": "关于 MiniMax M4 模型服务的说明",
+     "source": "MiniMax 稀宇科技",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=2&sn=ff338bf6cedbc749e4d4f8d8ce35bbe2",
+     "score": 0.99
+    },
+    {
+     "id": "2d20d32e7313",
+     "title": "MiniMax delays release of AI model weights over encryption risks",
+     "source": "DigiTimes",
+     "category": "model",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://www.digitimes.com/news/a20261208VL212/minimax-anthropic-foundation-models-security.html",
+     "score": 0.97
+    }
+   ],
+   "hardware": [
+    {
+     "id": "73bd905d95e3",
+     "title": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
+     "source": "Phoronix",
+     "category": "hardware",
+     "kind": "hardware",
+     "rumor": false,
+     "url": "https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source",
+     "score": 0.91
+    },
+    {
+     "id": "3cabe7cfc989",
+     "title": "OrangePi 海思 Hi3403 开发板 AIFLY 发布：面向 AI 视觉应用，提供 10.4TOPS 算力",
+     "source": "IT之家",
+     "category": "hardware",
+     "kind": "hardware",
+     "rumor": false,
+     "url": "https://www.ithome.com/1/038/358.htm",
+     "score": 0.89
+    },
+    {
+     "id": "52b0212fe224",
+     "title": "Japan targets physical AI leadership as Nvidia, Qualcomm expand robotics push",
+     "source": "DigiTimes",
+     "category": "hardware",
+     "kind": "hardware",
+     "rumor": false,
+     "url": "https://www.digitimes.com/news/a20261208PD208/nvidia-qualcomm-market-manufacturing-growth.html",
+     "score": 0.89
+    },
+    {
+     "id": "2aa785b1b336",
+     "title": "曝海光信息本月发布国产高端 GPU 深算四号，新一代超节点有望对标国际主流旗舰级产品",
+     "source": "IT之家",
+     "category": "hardware",
+     "kind": "leak",
+     "rumor": true,
+     "url": "https://www.ithome.com/1/038/490.htm",
+     "score": 0.89
+    }
+   ],
+   "tech": [
+    {
+     "id": "7bc9a826621f",
+     "title": "STEPX Neo 升级支持微信 A2A 能力：一句话让个人智能体给微信联系人发消息、打电话",
+     "source": "雷峰网",
+     "category": "tech",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.leiphone.com/category/industrynews/KbgPqacP88IniAfN.html",
+     "score": 0.84
+    },
+    {
+     "id": "7e5d4358787e",
+     "title": "把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode 实践",
+     "source": "InfoQ",
+     "category": "tech",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&utm_medium=article",
+     "score": 0.82
+    },
+    {
+     "id": "5f9f2687af36",
+     "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+     "source": "InfoQ",
+     "category": "tech",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article",
+     "score": 0.78
+    }
+   ],
+   "practice": [
+    {
+     "id": "0e0405af2b0d",
+     "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+     "source": "Simon Willison",
+     "category": "practice",
+     "kind": "opinion",
+     "rumor": false,
+     "url": "https://simonwillison.net/2026/Dec/7/llm/",
+     "score": 0.84
+    },
+    {
+     "id": "8c62833c6762",
+     "title": "datasette-llm 0.3a0",
+     "source": "Simon Willison",
+     "category": "practice",
+     "kind": "opinion",
+     "rumor": false,
+     "url": "https://simonwillison.net/2026/Dec/7/datasette-llm-2/",
+     "score": 0.8
+    },
+    {
+     "id": "4099012b7693",
+     "title": "RSI's human factors",
+     "source": "Interconnects",
+     "category": "practice",
+     "kind": "opinion",
+     "rumor": false,
+     "url": "https://www.interconnects.ai/p/rsis-human-factors",
+     "score": 0.8
+    }
+   ],
+   "framework": [
+    {
+     "id": "e498c09e3007",
+     "title": "Transformers 5.27.0 发布",
+     "source": "框架版本",
+     "category": "framework",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://github.com/huggingface/transformers",
+     "score": 0.91
+    }
+   ],
+   "papers": [],
+   "overview": "本周共收录 76 条 AI 资讯：模型 12 条、硬件 23 条、技术 33 条、实践 7 条、框架 1 条，较上周 -109 条，高频主题 芯片算力(15)、Agent(12)、GPU(8)，最受关注「阶跃首席科学家张祥雨：Coding 是物理世界的一种表征」。",
+   "insights": [
+    "模型 12 条、硬件 23 条、技术 33 条、实践 7 条、框架 1 条，发布与工程并重。",
+    "本周高频标签：芯片算力、Agent、GPU。",
+    "框架侧 1 个版本迭代：Transformers 5.27.0。"
+   ],
+   "prevCount": 185,
+   "delta": -109,
+   "partial": true,
+   "sparse": false,
+   "generatedBy": "rule"
+  },
   {
    "key": "2026-W49",
    "label": "2026 年第 49 周",
@@ -7155,53 +10296,53 @@ window.NEWS_DATA = {
    "end": "2026-12-06",
    "startText": "11.30",
    "endText": "12.06",
-   "count": 160,
+   "count": 185,
    "byCategory": {
-    "model": 30,
-    "hardware": 37,
+    "model": 39,
+    "hardware": 46,
     "tech": 79,
-    "practice": 9,
-    "framework": 5
+    "practice": 17,
+    "framework": 4
    },
    "daily": [
     5,
     20,
     26,
     69,
-    40,
-    0,
-    0
+    48,
+    9,
+    8
    ],
    "topTags": [
     {
      "tag": "芯片算力",
-     "count": 25,
-     "delta": 25
+     "count": 31,
+     "delta": 31
     },
     {
      "tag": "GPU",
-     "count": 23,
-     "delta": 23
+     "count": 28,
+     "delta": 28
     },
     {
      "tag": "Agent",
-     "count": 21,
-     "delta": 16
+     "count": 27,
+     "delta": 22
     },
     {
      "tag": "代码",
-     "count": 15,
-     "delta": 6
+     "count": 18,
+     "delta": 9
     },
     {
      "tag": "多模态",
-     "count": 13,
-     "delta": 11
+     "count": 15,
+     "delta": 13
     },
     {
-     "tag": "推理",
-     "count": 13,
-     "delta": 7
+     "tag": "开源",
+     "count": 15,
+     "delta": 8
     }
    ],
    "highlights": [
@@ -7223,17 +10364,17 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-     "score": 0.91
+     "score": 0.87
     },
     {
-     "id": "e498c09e3007",
-     "title": "Transformers 5.26.0 发布",
+     "id": "984bb721dde8",
+     "title": "SGLang 1.0.0 发布",
      "source": "框架版本",
      "category": "framework",
      "kind": "release",
      "rumor": false,
-     "url": "https://github.com/huggingface/transformers",
-     "score": 0.91
+     "url": "https://docs.sglang.io",
+     "score": 0.84
     },
     {
      "id": "420b5500879a",
@@ -7243,7 +10384,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://openai.com/index/how-we-measure-alignment",
-     "score": 0.92
+     "score": 0.82
     },
     {
      "id": "ea53d56aba6c",
@@ -7253,7 +10394,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://pytorch.org/blog/from-models-to-moments-what-developers-built-during-executorch-hackathon/",
-     "score": 0.89
+     "score": 0.79
     }
    ],
    "model": [
@@ -7288,13 +10429,13 @@ window.NEWS_DATA = {
      "score": 0.99
     },
     {
-     "id": "01b277fd579c",
-     "title": "DeepSeek 代码更新：update: inference runtime, dependencies and docs",
-     "source": "DeepSeek GitHub",
+     "id": "8310591a018f",
+     "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
+     "source": "DeepSeek 公众号",
      "category": "model",
-     "kind": "news",
+     "kind": "hardware",
      "rumor": false,
-     "url": "https://github.com/deepseek-ai/DeepInfer/commit/700814822b63fd04b73146b7deb346380cd90351",
+     "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485923&idx=1&sn=f40cec241cef77420101c605af8e202b",
      "score": 0.99
     }
    ],
@@ -7307,17 +10448,17 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
-     "score": 0.91
+     "score": 0.87
     },
     {
-     "id": "f5c84f04a6b3",
-     "title": "AWS年终技术演讲炸场！自研AI芯片性能飙10倍，智能体重构云计算底座",
+     "id": "66b4e34acff9",
+     "title": "突发！OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
      "source": "芯东西",
      "category": "hardware",
-     "kind": "hardware",
+     "kind": "news",
      "rumor": false,
-     "url": "https://zhidx.com/p/617216.html",
-     "score": 0.91
+     "url": "https://zhidx.com/p/617698.html",
+     "score": 0.87
     },
     {
      "id": "3bf7bc229ba6",
@@ -7327,7 +10468,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/",
-     "score": 0.89
+     "score": 0.85
     },
     {
      "id": "b19323873176",
@@ -7337,7 +10478,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://pytorch.org/blog/torchtlx/",
-     "score": 0.89
+     "score": 0.85
     }
    ],
    "tech": [
@@ -7349,7 +10490,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://openai.com/index/how-we-measure-alignment",
-     "score": 0.92
+     "score": 0.82
     },
     {
      "id": "ea53d56aba6c",
@@ -7359,7 +10500,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://pytorch.org/blog/from-models-to-moments-what-developers-built-during-executorch-hackathon/",
-     "score": 0.89
+     "score": 0.79
     },
     {
      "id": "c6b1ffebfede",
@@ -7369,52 +10510,42 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://openai.com/index/bringing-dots-to-more-people-in-chatgpt",
-     "score": 0.79
+     "score": 0.75
     }
    ],
    "practice": [
     {
-     "id": "19244a7e878f",
-     "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+     "id": "3522001058ba",
+     "title": "datasette-llm 0.2a0",
+     "source": "Simon Willison",
+     "category": "practice",
+     "kind": "opinion",
+     "rumor": false,
+     "url": "https://simonwillison.net/2026/Dec/5/datasette-llm/",
+     "score": 0.84
+    },
+    {
+     "id": "ae9a98b96189",
+     "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+     "source": "Simon Willison",
+     "category": "practice",
+     "kind": "opinion",
+     "rumor": false,
+     "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+     "score": 0.8
+    },
+    {
+     "id": "09304cfd847c",
+     "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
      "source": "Latent Space",
      "category": "practice",
      "kind": "opinion",
      "rumor": false,
-     "url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
-     "score": 0.73
-    },
-    {
-     "id": "06096a138d4e",
-     "title": "[AINews] Situational Awareness: 2 years in to \"The Decade Ahead\"",
-     "source": "Latent Space",
-     "category": "practice",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
-     "score": 0.72
-    },
-    {
-     "id": "3973ac2ca2ec",
-     "title": "Podcast #21: Amazon's Ergo Open Model, US-China Gap Check-In, Escalating Geopolitics, and 2027 RSI Predictions",
-     "source": "Interconnects",
-     "category": "practice",
-     "kind": "interview",
-     "rumor": false,
-     "url": "https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model",
-     "score": 0.71
+     "url": "https://latent.space/p/ainews-anthropic-joins-openai-and-mai-to-shows-its-pretraining-curve/",
+     "score": 0.76
     }
    ],
    "framework": [
-    {
-     "id": "e498c09e3007",
-     "title": "Transformers 5.26.0 发布",
-     "source": "框架版本",
-     "category": "framework",
-     "kind": "release",
-     "rumor": false,
-     "url": "https://github.com/huggingface/transformers",
-     "score": 0.91
-    },
     {
      "id": "984bb721dde8",
      "title": "SGLang 1.0.0 发布",
@@ -7423,17 +10554,7 @@ window.NEWS_DATA = {
      "kind": "release",
      "rumor": false,
      "url": "https://docs.sglang.io",
-     "score": 0.88
-    },
-    {
-     "id": "ab8ba6f9a8d8",
-     "title": "PyTorch Foundation Projects Featured in the Cloud Native AI Stack at KubeCon + CloudNativeCon North America 2026",
-     "source": "PyTorch",
-     "category": "framework",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://pytorch.org/blog/pytorch-foundation-projects-featured-in-the-cloud-native-ai-stack-at-kubecon-cloudnativecon-north-america-2026/",
-     "score": 0.88
+     "score": 0.84
     },
     {
      "id": "b49d8550033a",
@@ -7443,7 +10564,27 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch/",
-     "score": 0.85
+     "score": 0.82
+    },
+    {
+     "id": "ab8ba6f9a8d8",
+     "title": "PyTorch Foundation Projects Featured in the Cloud Native AI Stack at KubeCon + CloudNativeCon North America 2026",
+     "source": "PyTorch",
+     "category": "framework",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://pytorch.org/blog/pytorch-foundation-projects-featured-in-the-cloud-native-ai-stack-at-kubecon-cloudnativecon-north-america-2026/",
+     "score": 0.78
+    },
+    {
+     "id": "551876fef81b",
+     "title": "框架的灵活性：利用受控工具编排构建 MCP 服务器",
+     "source": "InfoQ",
+     "category": "framework",
+     "kind": "hardware",
+     "rumor": false,
+     "url": "https://www.infoq.cn/article/YBiVbbKDeakkZug3Fyts?utm_source=rss&utm_medium=article",
+     "score": 0.64
     }
    ],
    "papers": [
@@ -7455,7 +10596,7 @@ window.NEWS_DATA = {
      "kind": "benchmark",
      "rumor": false,
      "url": "https://arxiv.org/abs/2612.03171",
-     "score": 0.71
+     "score": 0.67
     },
     {
      "id": "87613cc26320",
@@ -7465,7 +10606,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://arxiv.org/abs/2612.03227",
-     "score": 0.7
+     "score": 0.66
     },
     {
      "id": "a7ba931a57fd",
@@ -7475,18 +10616,18 @@ window.NEWS_DATA = {
      "kind": "benchmark",
      "rumor": false,
      "url": "https://arxiv.org/abs/2612.03355",
-     "score": 0.7
+     "score": 0.66
     }
    ],
-   "overview": "本周共收录 160 条 AI 资讯：模型 30 条、硬件 37 条、技术 79 条、实践 9 条、框架 5 条，较上周 +127 条，高频主题 芯片算力(25)、GPU(23)、Agent(21)，最受关注「阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力」。",
+   "overview": "本周共收录 185 条 AI 资讯：模型 39 条、硬件 46 条、技术 79 条、实践 17 条、框架 4 条，较上周 +152 条，高频主题 芯片算力(31)、GPU(28)、Agent(27)，最受关注「阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力」。",
    "insights": [
-    "模型 30 条、硬件 37 条、技术 79 条、实践 9 条、框架 5 条，以研究与实践为主。",
-    "热度上升：芯片算力 +25、GPU +23、Agent +16。",
-    "框架侧 2 个版本迭代：Transformers 5.26.0、SGLang 1.0.0。"
+    "模型 39 条、硬件 46 条、技术 79 条、实践 17 条、框架 4 条，发布与工程并重。",
+    "热度上升：芯片算力 +31、GPU +28、Agent +22。",
+    "框架侧 1 个版本迭代：SGLang 1.0.0。"
    ],
    "prevCount": 33,
-   "delta": 127,
-   "partial": true,
+   "delta": 152,
+   "partial": false,
    "sparse": false,
    "generatedBy": "rule"
   },
@@ -7530,7 +10671,7 @@ window.NEWS_DATA = {
     {
      "tag": "推理",
      "count": 6,
-     "delta": 6
+     "delta": 3
     },
     {
      "tag": "Agent",
@@ -7545,7 +10686,7 @@ window.NEWS_DATA = {
     {
      "tag": "多模态",
      "count": 2,
-     "delta": -2
+     "delta": -3
     }
    ],
    "highlights": [
@@ -7639,7 +10780,7 @@ window.NEWS_DATA = {
      "kind": "opinion",
      "rumor": false,
      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489332&idx=1&sn=e12ee76871439190e92ae2a7232ba809",
-     "score": 0.99
+     "score": 0.98
     }
    ],
    "hardware": [
@@ -7661,7 +10802,7 @@ window.NEWS_DATA = {
      "kind": "hardware",
      "rumor": false,
      "url": "https://www.techpowerup.com/355290/intels-12-p-core-razor-lake-chip-reportedly-gets-120-mb-of-bllc",
-     "score": 0.65
+     "score": 0.61
     },
     {
      "id": "a66f460cfe1e",
@@ -7671,7 +10812,7 @@ window.NEWS_DATA = {
      "kind": "leak",
      "rumor": true,
      "url": "https://www.techpowerup.com/355292/intels-arc-b580-listed-for-usd-599-99-on-newegg-amid-end-of-life-rumors",
-     "score": 0.65
+     "score": 0.61
     }
    ],
    "tech": [
@@ -7705,7 +10846,7 @@ window.NEWS_DATA = {
      "kind": "opinion",
      "rumor": false,
      "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-     "score": 0.83
+     "score": 0.79
     },
     {
      "id": "a0528364e32c",
@@ -7718,14 +10859,14 @@ window.NEWS_DATA = {
      "score": 0.76
     },
     {
-     "id": "a27a8ac6997e",
-     "title": "[AINews] Inside the exploding Coding Data Market",
+     "id": "677c4250c518",
+     "title": "How Clay Builds GTM Agents — Jeff Barg, Head of AI",
      "source": "Latent Space",
      "category": "practice",
      "kind": "opinion",
      "rumor": false,
-     "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
-     "score": 0.7
+     "url": "https://latent.space/p/how-clay-builds-gtm-agents-jeff-barg-head-of-ai/",
+     "score": 0.69
     }
    ],
    "framework": [
@@ -7741,13 +10882,13 @@ window.NEWS_DATA = {
     }
    ],
    "papers": [],
-   "overview": "本周共收录 33 条 AI 资讯：模型 16 条、硬件 4 条、技术 2 条、实践 10 条、框架 1 条，较上周 -6 条，高频主题 代码(9)、开源(7)、推理(6)，最受关注「文心 5.5 Flash Preview 正式开源」。",
+   "overview": "本周共收录 33 条 AI 资讯：模型 16 条、硬件 4 条、技术 2 条、实践 10 条、框架 1 条，较上周 -7 条，高频主题 代码(9)、开源(7)、推理(6)，最受关注「文心 5.5 Flash Preview 正式开源」。",
    "insights": [
     "模型 16 条、硬件 4 条、技术 2 条、实践 10 条、框架 1 条，发布与工程并重。",
-    "热度上升：代码 +2、开源 +4、推理 +6。"
+    "热度上升：代码 +2、开源 +4、推理 +3。"
    ],
-   "prevCount": 39,
-   "delta": -6,
+   "prevCount": 40,
+   "delta": -7,
    "partial": false,
    "sparse": false,
    "generatedBy": "rule"
@@ -7761,9 +10902,9 @@ window.NEWS_DATA = {
    "end": "2026-11-22",
    "startText": "11.16",
    "endText": "11.22",
-   "count": 39,
+   "count": 40,
    "byCategory": {
-    "model": 17,
+    "model": 18,
     "hardware": 3,
     "tech": 17,
     "practice": 1,
@@ -7775,7 +10916,7 @@ window.NEWS_DATA = {
     13,
     4,
     6,
-    3,
+    4,
     3
    ],
    "topTags": [
@@ -7785,14 +10926,14 @@ window.NEWS_DATA = {
      "delta": 6
     },
     {
+     "tag": "多模态",
+     "count": 5,
+     "delta": 2
+    },
+    {
      "tag": "评测",
      "count": 5,
      "delta": 5
-    },
-    {
-     "tag": "多模态",
-     "count": 4,
-     "delta": 1
     },
     {
      "tag": "Agent",
@@ -7805,9 +10946,9 @@ window.NEWS_DATA = {
      "delta": 1
     },
     {
-     "tag": "对齐",
-     "count": 2,
-     "delta": 2
+     "tag": "推理",
+     "count": 3,
+     "delta": 3
     }
    ],
    "highlights": [
@@ -7993,14 +11134,14 @@ window.NEWS_DATA = {
     }
    ],
    "papers": [],
-   "overview": "本周共收录 39 条 AI 资讯：模型 17 条、硬件 3 条、技术 17 条、实践 1 条、框架 1 条，较上周 +25 条，高频主题 代码(7)、评测(5)、多模态(4)，最受关注「混元团队 AMA 进行时，这次我们「有问必答」」。",
+   "overview": "本周共收录 40 条 AI 资讯：模型 18 条、硬件 3 条、技术 17 条、实践 1 条、框架 1 条，较上周 +26 条，高频主题 代码(7)、多模态(5)、评测(5)，最受关注「混元团队 AMA 进行时，这次我们「有问必答」」。",
    "insights": [
-    "模型 17 条、硬件 3 条、技术 17 条、实践 1 条、框架 1 条，发布与工程并重。",
-    "热度上升：代码 +6、评测 +5、多模态 +1。",
+    "模型 18 条、硬件 3 条、技术 17 条、实践 1 条、框架 1 条，发布与工程并重。",
+    "热度上升：代码 +6、多模态 +2、评测 +5。",
     "框架侧 1 个版本迭代：vLLM 0.34.0。"
    ],
    "prevCount": 14,
-   "delta": 25,
+   "delta": 26,
    "partial": false,
    "sparse": false,
    "generatedBy": "rule"
@@ -8508,14 +11649,14 @@ window.NEWS_DATA = {
     }
    ],
    "papers": [],
-   "overview": "本周共收录 4 条 AI 资讯：模型 1 条、硬件 0 条、技术 0 条、实践 2 条、框架 1 条，较上周 -8 条，高频主题 评测(1)，最受关注「如何用 Kimi 做出更好的 3D 作品？官方教程来啦」。",
+   "overview": "本周共收录 4 条 AI 资讯：模型 1 条、硬件 0 条、技术 0 条、实践 2 条、框架 1 条，较上周 +1 条，高频主题 评测(1)，最受关注「如何用 Kimi 做出更好的 3D 作品？官方教程来啦」。",
    "insights": [
     "该周仅回溯到 4 条资讯，样本较少，趋势判断仅供参考。",
     "本周高频标签：评测。",
     "框架侧 1 个版本迭代：Triton 3.9.0。"
    ],
-   "prevCount": 12,
-   "delta": -8,
+   "prevCount": 3,
+   "delta": 1,
    "partial": false,
    "sparse": true,
    "generatedBy": "rule"
@@ -8529,41 +11670,26 @@ window.NEWS_DATA = {
    "end": "2026-10-25",
    "startText": "10.19",
    "endText": "10.25",
-   "count": 12,
+   "count": 3,
    "byCategory": {
-    "model": 8,
+    "model": 1,
     "hardware": 1,
     "tech": 0,
-    "practice": 3,
+    "practice": 1,
     "framework": 0
    },
    "daily": [
     0,
-    5,
-    2,
     0,
-    1,
-    1,
+    0,
+    0,
+    0,
+    0,
     3
    ],
    "topTags": [
     {
      "tag": "代码",
-     "count": 5,
-     "delta": 5
-    },
-    {
-     "tag": "开源",
-     "count": 2,
-     "delta": 2
-    },
-    {
-     "tag": "训练",
-     "count": 2,
-     "delta": 2
-    },
-    {
-     "tag": "推理",
      "count": 1,
      "delta": 1
     },
@@ -8571,23 +11697,18 @@ window.NEWS_DATA = {
      "tag": "评测",
      "count": 1,
      "delta": 1
-    },
-    {
-     "tag": "量化",
-     "count": 1,
-     "delta": 1
     }
    ],
    "highlights": [
     {
-     "id": "f352fcff9dbd",
-     "title": "DeepSeek 开源推理框架：走向真正普惠的未来",
-     "source": "DeepSeek 公众号",
+     "id": "9efbcd095c5e",
+     "title": "DeepSeek 代码更新：fix: validate boolean environment variables with strict parsing (#218)",
+     "source": "DeepSeek GitHub",
      "category": "model",
-     "kind": "release",
+     "kind": "news",
      "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485884&idx=1&sn=d457981abe7db1f1b5d600fc109dc836",
-     "score": 0.99
+     "url": "https://github.com/deepseek-ai/DeepInfer/commit/553741557a57df44a46fb3ab72b6aafeaf945337",
+     "score": 0.75
     },
     {
      "id": "034f16ab23b2",
@@ -8600,75 +11721,25 @@ window.NEWS_DATA = {
      "score": 0.68
     },
     {
-     "id": "e868855f6863",
-     "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
-     "source": "MiniMax 稀宇科技",
-     "category": "model",
-     "kind": "release",
+     "id": "b27dc7080030",
+     "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
+     "source": "Interconnects",
+     "category": "practice",
+     "kind": "interview",
      "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489204&idx=1&sn=bc21e172929a366edfe02c720bef9208",
-     "score": 0.99
-    },
-    {
-     "id": "7a9f8ad52f2a",
-     "title": "Kimi K3.1 Pro：智能前沿，更进一步",
-     "source": "月之暗面 Kimi",
-     "category": "model",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247487748&idx=1&sn=ceec50327d6be7c1e07203c9306c9ebc",
-     "score": 0.96
-    },
-    {
-     "id": "e74c293d851e",
-     "title": "DeepSeek 代码更新：initial commit",
-     "source": "DeepSeek GitHub",
-     "category": "model",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://github.com/deepseek-ai/DeepInfer/commit/d585e6542c0571176272d703f03c4807ae901284",
-     "score": 0.75
+     "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber",
+     "score": 0.73
     }
    ],
    "model": [
     {
-     "id": "f352fcff9dbd",
-     "title": "DeepSeek 开源推理框架：走向真正普惠的未来",
-     "source": "DeepSeek 公众号",
-     "category": "model",
-     "kind": "release",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485884&idx=1&sn=d457981abe7db1f1b5d600fc109dc836",
-     "score": 0.99
-    },
-    {
-     "id": "e868855f6863",
-     "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
-     "source": "MiniMax 稀宇科技",
-     "category": "model",
-     "kind": "release",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489204&idx=1&sn=bc21e172929a366edfe02c720bef9208",
-     "score": 0.99
-    },
-    {
-     "id": "7a9f8ad52f2a",
-     "title": "Kimi K3.1 Pro：智能前沿，更进一步",
-     "source": "月之暗面 Kimi",
-     "category": "model",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247487748&idx=1&sn=ceec50327d6be7c1e07203c9306c9ebc",
-     "score": 0.96
-    },
-    {
-     "id": "e74c293d851e",
-     "title": "DeepSeek 代码更新：initial commit",
+     "id": "9efbcd095c5e",
+     "title": "DeepSeek 代码更新：fix: validate boolean environment variables with strict parsing (#218)",
      "source": "DeepSeek GitHub",
      "category": "model",
      "kind": "news",
      "rumor": false,
-     "url": "https://github.com/deepseek-ai/DeepInfer/commit/d585e6542c0571176272d703f03c4807ae901284",
+     "url": "https://github.com/deepseek-ai/DeepInfer/commit/553741557a57df44a46fb3ab72b6aafeaf945337",
      "score": 0.75
     }
    ],
@@ -8695,66 +11766,297 @@ window.NEWS_DATA = {
      "rumor": false,
      "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber",
      "score": 0.73
-    },
-    {
-     "id": "d03073299eda",
-     "title": "Latest open artifacts (#25): DeepSeek V4.1 Flash 1017, American-made models, and new regulatory controls in the US & China",
-     "source": "Interconnects",
-     "category": "practice",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://www.interconnects.ai/p/latest-open-artifacts-25-deepseek",
-     "score": 0.7
-    },
-    {
-     "id": "ed2b4b67f340",
-     "title": "30 Months on the Exponential (in Charts)",
-     "source": "One Useful Thing",
-     "category": "practice",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://www.oneusefulthing.org/p/30-months-on-the-exponential-in-charts",
-     "score": 0.69
     }
    ],
    "framework": [],
    "papers": [],
-   "overview": "本周共收录 12 条 AI 资讯：模型 8 条、硬件 1 条、技术 0 条、实践 3 条、框架 0 条，高频主题 代码(5)、开源(2)、训练(2)，最受关注「DeepSeek 开源推理框架：走向真正普惠的未来」。",
+   "overview": "本周共收录 3 条 AI 资讯：模型 1 条、硬件 1 条、技术 0 条、实践 1 条、框架 0 条，高频主题 代码(1)、评测(1)，最受关注「DeepSeek 代码更新：fix: validate boolea…」。",
    "insights": [
-    "模型 8 条、硬件 1 条、技术 0 条、实践 3 条、框架 0 条，发布与工程并重。",
-    "热度上升：代码 +5、开源 +2、训练 +2。"
+    "该周仅回溯到 3 条资讯，样本较少，趋势判断仅供参考。",
+    "热度上升：代码 +1、评测 +1。"
    ],
    "prevCount": null,
    "delta": null,
    "partial": false,
-   "sparse": false,
+   "sparse": true,
    "generatedBy": "rule"
   }
  ],
  "days": [
   {
-   "date": "2026-12-04",
-   "label": "12 月 4 日",
-   "weekday": "周五",
-   "count": 40,
+   "date": "2026-12-08",
+   "label": "12 月 8 日",
+   "weekday": "周二",
+   "count": 53,
    "byCategory": {
     "model": 7,
-    "hardware": 7,
+    "hardware": 18,
     "tech": 23,
-    "practice": 0,
-    "framework": 3
+    "practice": 4,
+    "framework": 1
    },
-   "overview": "共 40 条：模型 7、硬件 7、技术 23、实践 0、框架 3。推荐先看「千问Qwen4-35B-A3B正式开源」，5 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 53 条：模型 7、硬件 18、技术 23、实践 4、框架 1。推荐先看「ByteDance, Alibaba Cloud expand AI workl…」，5 家媒体跟进。另有 3 条值得回看。",
    "picks": [
     {
-     "id": "2d6c2429488c",
-     "title": "千问Qwen4-35B-A3B正式开源",
+     "id": "5762c9dc1126",
+     "title": "ByteDance, Alibaba Cloud expand AI workloads on domestic chips",
+     "source": "DigiTimes",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.digitimes.com/news/a20261208PD201/bytedance-alibaba-chips-cloud-training.html",
+     "score": 0.8,
+     "reason": "5 家媒体跟进"
+    },
+    {
+     "id": "57ccf6c1727b",
+     "title": "KV Cache成本狂降99.4%！MiniMax源神启动",
+     "source": "量子位",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.qbitai.com/2026/12/515883.html",
+     "score": 0.89,
+     "reason": "2 家媒体跟进"
+    },
+    {
+     "id": "fd8e657bebce",
+     "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
+     "source": "IT之家",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.ithome.com/1/038/388.htm",
+     "score": 0.78,
+     "reason": "5 家媒体跟进"
+    },
+    {
+     "id": "391330cec66f",
+     "title": "《纽约时报》起诉马斯克旗下公司，指控其盗用文章训练Grok",
      "source": "36氪",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://36kr.com/newsflashes/4103159631644420?f=rss",
+     "score": 0.83,
+     "reason": "训练 · 机器人"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "label": "12 月 7 日",
+   "weekday": "周一",
+   "count": 23,
+   "byCategory": {
+    "model": 5,
+    "hardware": 5,
+    "tech": 10,
+    "practice": 3,
+    "framework": 0
+   },
+   "overview": "共 23 条：模型 5、硬件 5、技术 10、实践 3、框架 0。推荐先看「MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成…」，3 家媒体跟进。另有 3 条值得回看。",
+   "picks": [
+    {
+     "id": "4bc54b0a3284",
+     "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
+     "source": "MiniMax 稀宇科技",
      "category": "model",
      "kind": "release",
      "rumor": false,
-     "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
+     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=1&sn=dd73cab95e7fea6e8cae6d23a27f41aa",
+     "score": 0.99,
+     "reason": "3 家媒体跟进"
+    },
+    {
+     "id": "a5c665484279",
+     "title": "阶跃首席科学家张祥雨：Coding 是物理世界的一种表征",
+     "source": "阶跃星辰",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzkyNTYxNzg5Mg==&mid=2247488457&idx=1&sn=9797a0e59514b19d50633a583e4e1676",
+     "score": 0.99,
+     "reason": "代码"
+    },
+    {
+     "id": "24cb3fc0e1c0",
+     "title": "词元所首周新增申请入驻供应商超700家",
+     "source": "百度文心",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&mid=2247670885&idx=1&sn=e373f1f8b462033c678ee4974508311f",
      "score": 0.96,
+     "reason": "重要度 0.96"
+    },
+    {
+     "id": "1479c5e859f9",
+     "title": "中国模型的大规模 RL 终于跑通了",
+     "source": "雷峰网",
+     "category": "hardware",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.leiphone.com/category/ai/v8xO6mPq2kFyRJ0N.html",
+     "score": 0.84,
+     "reason": "芯片算力 · 训练"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-06",
+   "label": "12 月 6 日",
+   "weekday": "周日",
+   "count": 8,
+   "byCategory": {
+    "model": 2,
+    "hardware": 3,
+    "tech": 0,
+    "practice": 3,
+    "framework": 0
+   },
+   "overview": "共 8 条：模型 2、硬件 3、技术 0、实践 3、框架 0。推荐先看「闫俊杰：Dare to Dream, Build in the Open」，重要度 0.95。另有 3 条值得回看。",
+   "picks": [
+    {
+     "id": "8324784543e5",
+     "title": "闫俊杰：Dare to Dream, Build in the Open",
+     "source": "MiniMax 稀宇科技",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489400&idx=1&sn=108c06c39e0d5f7a32c6211849aa1b79",
+     "score": 0.95,
+     "reason": "重要度 0.95"
+    },
+    {
+     "id": "80ae7616bbcc",
+     "title": "刚刚，MiniMax闫俊杰披露：M4成本还要降，Harness很快开源，将发最大安全模型",
+     "source": "芯东西",
+     "category": "model",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://zhidx.com/p/617727.html",
+     "score": 0.99,
+     "reason": "2 家媒体跟进"
+    },
+    {
+     "id": "ae9a98b96189",
+     "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+     "source": "Simon Willison",
+     "category": "practice",
+     "kind": "opinion",
+     "rumor": false,
+     "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+     "score": 0.8,
+     "reason": "2 家媒体跟进"
+    },
+    {
+     "id": "a1a5a2553ca9",
+     "title": "NVIDIA RTX 30-Series Cards Get Faster DLSS Ray Reconstruction Through a Free INT8 Mod",
+     "source": "TechPowerUp",
+     "category": "hardware",
+     "kind": "hardware",
+     "rumor": false,
+     "url": "https://www.techpowerup.com/355519/nvidia-rtx-30-series-cards-get-faster-dlss-ray-reconstruction-through-a-free-int8-mod",
+     "score": 0.8,
+     "reason": "2 家媒体跟进"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-05",
+   "label": "12 月 5 日",
+   "weekday": "周六",
+   "count": 9,
+   "byCategory": {
+    "model": 0,
+    "hardware": 5,
+    "tech": 1,
+    "practice": 3,
+    "framework": 0
+   },
+   "overview": "共 9 条：模型 0、硬件 5、技术 1、实践 3、框架 0。推荐先看「Expanding AI access for California’s pub…」，重要度 0.75。另有 3 条值得回看。",
+   "picks": [
+    {
+     "id": "c97c4195e674",
+     "title": "Expanding AI access for California’s public servants",
+     "source": "OpenAI",
+     "category": "tech",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://openai.com/index/expanding-ai-access-california-government",
+     "score": 0.75,
+     "reason": "重要度 0.75"
+    },
+    {
+     "id": "7ff405b64237",
+     "title": "ASUS Introduces UGen Intel Arc Pro B65 Super 32 GB Graphics Card",
+     "source": "TechPowerUp",
+     "category": "hardware",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://www.techpowerup.com/355498/asus-introduces-ugen-intel-arc-pro-b65-super-32-gb-graphics-card",
+     "score": 0.78,
+     "reason": "GPU · 芯片算力"
+    },
+    {
+     "id": "d02e5216c2a3",
+     "title": "Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster",
+     "source": "ServeTheHome",
+     "category": "hardware",
+     "kind": "hardware",
+     "rumor": false,
+     "url": "https://www.servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster/",
+     "score": 0.77,
+     "reason": "MoE · GPU · 芯片算力"
+    },
+    {
+     "id": "841684a3e2d4",
+     "title": "AI时代大前端研发向何处去？快手、蚂蚁、京东七位一线专家这么想",
+     "source": "芯东西",
+     "category": "hardware",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://zhidx.com/p/617637.html",
+     "score": 0.74,
+     "reason": "重要度 0.74"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-04",
+   "label": "12 月 4 日",
+   "weekday": "周五",
+   "count": 48,
+   "byCategory": {
+    "model": 14,
+    "hardware": 8,
+    "tech": 22,
+    "practice": 2,
+    "framework": 2
+   },
+   "overview": "共 48 条：模型 14、硬件 8、技术 22、实践 2、框架 2。推荐先看「Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手」，5 家媒体跟进。另有 3 条值得回看。",
+   "picks": [
+    {
+     "id": "199e9aa5b24f",
+     "title": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
+     "source": "腾讯混元",
+     "category": "model",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499190&idx=1&sn=3cc009161d0b3bd302aa1ede6ab58885",
+     "score": 0.99,
+     "reason": "5 家媒体跟进"
+    },
+    {
+     "id": "79514b5d8aa7",
+     "title": "Qwen: Qwen4 35B A3B 上线 OpenRouter",
+     "source": "OpenRouter 新模型",
+     "category": "model",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://openrouter.ai/models/qwen/qwen4-35b-a3b",
+     "score": 0.88,
      "reason": "5 家媒体跟进"
     },
     {
@@ -8765,30 +12067,19 @@ window.NEWS_DATA = {
      "kind": "release",
      "rumor": false,
      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/gemini-api-mid-conversation-updates/",
-     "score": 0.99,
+     "score": 0.95,
      "reason": "工具链 · 推理加速"
     },
     {
-     "id": "ab8ba6f9a8d8",
-     "title": "PyTorch Foundation Projects Featured in the Cloud Native AI Stack at KubeCon + CloudNativeCon North America 2026",
-     "source": "PyTorch",
-     "category": "framework",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://pytorch.org/blog/pytorch-foundation-projects-featured-in-the-cloud-native-ai-stack-at-kubecon-cloudnativecon-north-america-2026/",
-     "score": 0.88,
-     "reason": "5 家媒体跟进"
-    },
-    {
-     "id": "527708670458",
-     "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
-     "source": "IT之家",
+     "id": "2d6c2429488c",
+     "title": "千问Qwen4-35B-A3B正式开源",
+     "source": "36氪",
      "category": "model",
      "kind": "release",
      "rumor": false,
-     "url": "https://www.ithome.com/1/036/777.htm",
-     "score": 0.98,
-     "reason": "开源 · 推理 · 多模态"
+     "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
+     "score": 0.86,
+     "reason": "5 家媒体跟进"
     }
    ]
   },
@@ -8825,7 +12116,7 @@ window.NEWS_DATA = {
      "kind": "release",
      "rumor": false,
      "url": "https://openrouter.ai/models/minimax/minimax-m4",
-     "score": 0.99,
+     "score": 0.91,
      "reason": "5 家媒体跟进"
     },
     {
@@ -8836,8 +12127,8 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://mp.weixin.qq.com/s?__biz=MzkyMzI3NzQ0Mg==&mid=2247494363&idx=1&sn=5302ba90a3490cc6c3fc7fc76b248ce1",
-     "score": 0.96,
-     "reason": "重要度 0.96"
+     "score": 0.86,
+     "reason": "重要度 0.86"
     },
     {
      "id": "0d124806a558",
@@ -8847,8 +12138,8 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://blog.google/innovation-and-ai/products/gemini-app/holiday-trends-tips-prompts-2026/",
-     "score": 0.92,
-     "reason": "重要度 0.92"
+     "score": 0.82,
+     "reason": "重要度 0.82"
     }
    ]
   },
@@ -8885,7 +12176,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499180&idx=1&sn=390e70801327b308effddbab3183b6d0",
-     "score": 0.96,
+     "score": 0.92,
      "reason": "5 家媒体跟进"
     },
     {
@@ -8896,7 +12187,7 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&mid=2247670846&idx=1&sn=1d819acafa1b65ef0363be8de2b2f31b",
-     "score": 0.99,
+     "score": 0.96,
      "reason": "多模态 · 训练 · 推理"
     },
     {
@@ -8907,210 +12198,14 @@ window.NEWS_DATA = {
      "kind": "news",
      "rumor": false,
      "url": "https://pytorch.org/blog/torchtlx/",
-     "score": 0.89,
+     "score": 0.85,
      "reason": "5 家媒体跟进"
-    }
-   ]
-  },
-  {
-   "date": "2026-12-01",
-   "label": "12 月 1 日",
-   "weekday": "周二",
-   "count": 20,
-   "byCategory": {
-    "model": 6,
-    "hardware": 9,
-    "tech": 1,
-    "practice": 3,
-    "framework": 1
-   },
-   "overview": "共 20 条：模型 6、硬件 9、技术 1、实践 3、框架 1。推荐先看「DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速」，5 家媒体跟进。另有 3 条值得回看。",
-   "picks": [
-    {
-     "id": "8310591a018f",
-     "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
-     "source": "DeepSeek 公众号",
-     "category": "model",
-     "kind": "hardware",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485923&idx=1&sn=f40cec241cef77420101c605af8e202b",
-     "score": 0.99,
-     "reason": "5 家媒体跟进"
-    },
-    {
-     "id": "3bf7bc229ba6",
-     "title": "TLX.ops: Bridging Kernel Research and Real-World Performance",
-     "source": "PyTorch",
-     "category": "hardware",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://pytorch.org/blog/tlx-ops-bridging-kernel-research-and-real-world-performance/",
-     "score": 0.89,
-     "reason": "GPU · 芯片算力"
-    },
-    {
-     "id": "48b313be56cd",
-     "title": "HyBioBench 发布：面向真实生命科学研究的智能体评测基准",
-     "source": "腾讯混元",
-     "category": "model",
-     "kind": "benchmark",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499173&idx=1&sn=e5da207dace717f1419b34eb7eea7e0d",
-     "score": 0.99,
-     "reason": "版本发布 · Agent · 评测"
-    },
-    {
-     "id": "a81426a0bb17",
-     "title": "百度开源文心 Unlimited SVG，0.5B 本地一键跑！",
-     "source": "百度文心",
-     "category": "model",
-     "kind": "release",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&mid=2247670838&idx=1&sn=2ea1acb1e82df8039f95c356d84b19d8",
-     "score": 0.99,
-     "reason": "开源 · 版本发布 · 多模态"
-    }
-   ]
-  },
-  {
-   "date": "2026-11-30",
-   "label": "11 月 30 日",
-   "weekday": "周一",
-   "count": 5,
-   "byCategory": {
-    "model": 1,
-    "hardware": 1,
-    "tech": 1,
-    "practice": 2,
-    "framework": 0
-   },
-   "overview": "共 5 条：模型 1、硬件 1、技术 1、实践 2、框架 0。推荐先看「StepFun: Step 5 上线 OpenRouter」，Agent · MoE。另有 3 条值得回看。",
-   "picks": [
-    {
-     "id": "8528366db831",
-     "title": "StepFun: Step 5 上线 OpenRouter",
-     "source": "OpenRouter 新模型",
-     "category": "model",
-     "kind": "release",
-     "rumor": false,
-     "url": "https://openrouter.ai/models/stepfun/step-5",
-     "score": 0.91,
-     "reason": "Agent · MoE"
-    },
-    {
-     "id": "ba30f97efa2e",
-     "title": "People must remain in control of the future",
-     "source": "OpenAI",
-     "category": "tech",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://openai.com/index/people-must-remain-in-control-of-the-future",
-     "score": 0.75,
-     "reason": "重要度 0.75"
-    },
-    {
-     "id": "29bea6f96320",
-     "title": "How Canva Competes in the AI Era: Models, Evals & MCP",
-     "source": "Latent Space",
-     "category": "practice",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://latent.space/p/canva/",
-     "score": 0.7,
-     "reason": "评测"
-    },
-    {
-     "id": "cb26fc0df213",
-     "title": "My recent talks on the state of post-training & open models",
-     "source": "Interconnects",
-     "category": "practice",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
-     "score": 0.7,
-     "reason": "训练"
-    }
-   ]
-  },
-  {
-   "date": "2026-11-29",
-   "label": "11 月 29 日",
-   "weekday": "周日",
-   "count": 4,
-   "byCategory": {
-    "model": 0,
-    "hardware": 3,
-    "tech": 0,
-    "practice": 1,
-    "framework": 0
-   },
-   "overview": "共 4 条：模型 0、硬件 3、技术 0、实践 1、框架 0。推荐先看「TSMC Sees Most Chipmakers Bypassing A16…」，重要度 0.65。另有 1 条值得回看。",
-   "picks": [
-    {
-     "id": "390f1a4deba4",
-     "title": "TSMC Sees Most Chipmakers Bypassing A16 on the Way to A14",
-     "source": "TechPowerUp",
-     "category": "hardware",
-     "kind": "hardware",
-     "rumor": false,
-     "url": "https://www.techpowerup.com/355294/tsmc-sees-most-chipmakers-bypassing-a16-on-the-way-to-a14",
-     "score": 0.65,
-     "reason": "重要度 0.65"
-    },
-    {
-     "id": "972ff4cfb686",
-     "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-     "source": "Simon Willison",
-     "category": "practice",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-     "score": 0.83,
-     "reason": "代码 · 版本发布 · 推理"
-    }
-   ]
-  },
-  {
-   "date": "2026-11-28",
-   "label": "11 月 28 日",
-   "weekday": "周六",
-   "count": 2,
-   "byCategory": {
-    "model": 1,
-    "hardware": 0,
-    "tech": 0,
-    "practice": 1,
-    "framework": 0
-   },
-   "overview": "共 2 条：模型 1、硬件 0、技术 0、实践 1、框架 0。推荐先看「MiniMax Research：重新思考软件保护的新范式」，5 家媒体跟进。另有 1 条值得回看。",
-   "picks": [
-    {
-     "id": "31687d6a2d3e",
-     "title": "MiniMax Research：重新思考软件保护的新范式",
-     "source": "MiniMax 稀宇科技",
-     "category": "model",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489332&idx=1&sn=e12ee76871439190e92ae2a7232ba809",
-     "score": 0.99,
-     "reason": "5 家媒体跟进"
-    },
-    {
-     "id": "a27a8ac6997e",
-     "title": "[AINews] Inside the exploding Coding Data Market",
-     "source": "Latent Space",
-     "category": "practice",
-     "kind": "opinion",
-     "rumor": false,
-     "url": "https://latent.space/p/ainews-inside-the-exploding-coding-data-market/",
-     "score": 0.7,
-     "reason": "代码"
     }
    ]
   }
  ],
  "catalog": {
-  "generatedAt": "2026-12-04T11:09:49+08:00",
+  "generatedAt": "2026-12-08T14:24:02+08:00",
   "models": [
    {
     "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -9134,31 +12229,31 @@ window.NEWS_DATA = {
     ],
     "news": [
      {
-      "id": "24dcb9e9ca6d",
-      "title": "刚刚，DeepSeek改写规则！不是所有模型都能开源",
-      "source": "芯东西",
-      "url": "https://zhidx.com/p/617144.html"
-     },
-     {
       "id": "8310591a018f",
       "title": "DeepSeek 开源生产级昇腾推理代码：国产算力换挡提速",
       "source": "DeepSeek 公众号",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485923&idx=1&sn=f40cec241cef77420101c605af8e202b"
      },
      {
-      "id": "01b277fd579c",
-      "title": "DeepSeek 代码更新：update: inference runtime, dependencies and docs",
-      "source": "DeepSeek GitHub",
-      "url": "https://github.com/deepseek-ai/DeepInfer/commit/700814822b63fd04b73146b7deb346380cd90351"
-     },
-     {
       "id": "ccf764c73c8f",
       "title": "DeepSeek 发布全家桶应用 API",
       "source": "DeepSeek 公众号",
       "url": "https://mp.weixin.qq.com/s?__biz=Mzk0OTYwNzc3NQ==&mid=2247485910&idx=1&sn=529f50ba3b37e39319dad1faf7a122cf"
+     },
+     {
+      "id": "24dcb9e9ca6d",
+      "title": "刚刚，DeepSeek改写规则！不是所有模型都能开源",
+      "source": "芯东西",
+      "url": "https://zhidx.com/p/617144.html"
+     },
+     {
+      "id": "01b277fd579c",
+      "title": "DeepSeek 代码更新：update: inference runtime, dependencies and docs",
+      "source": "DeepSeek GitHub",
+      "url": "https://github.com/deepseek-ai/DeepInfer/commit/700814822b63fd04b73146b7deb346380cd90351"
      }
     ],
-    "newsCount": 14,
+    "newsCount": 8,
     "review": {
      "id": "deepseek/deepseek-v4.1-flash",
      "name": "DeepSeek V4.1 Flash",
@@ -9263,11 +12358,17 @@ window.NEWS_DATA = {
     "name": "Hy4",
     "org": "腾讯",
     "context": 1048576,
-    "inputPrice": 0.417,
-    "outputPrice": 1.25,
-    "cachedPrice": 0.021,
+    "inputPrice": 0.834,
+    "outputPrice": 2.501,
+    "cachedPrice": 0.042,
     "created": "2026-11-04",
     "news": [
+     {
+      "id": "199e9aa5b24f",
+      "title": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
+      "source": "腾讯混元",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499190&idx=1&sn=3cc009161d0b3bd302aa1ede6ab58885"
+     },
      {
       "id": "60d3a7fb8cfe",
       "title": "让 Hy4 flash 吐字提速 4.2 倍，混元 DFly2 开源",
@@ -9285,15 +12386,9 @@ window.NEWS_DATA = {
       "title": "Hy4 正式开源，发布 System Card",
       "source": "腾讯混元",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499031&idx=1&sn=10a95d625d11a9a2a3f7dcf5541e298a"
-     },
-     {
-      "id": "01241ccc8b1b",
-      "title": "Hy4 flash 开源",
-      "source": "腾讯混元",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499017&idx=1&sn=422e46cb1848e0e129b30a9c71aec355"
      }
     ],
-    "newsCount": 6
+    "newsCount": 7
    },
    {
     "id": "tencent/hy4-flash",
@@ -9368,6 +12463,37 @@ window.NEWS_DATA = {
      }
     ],
     "newsCount": 4
+   },
+   {
+    "id": "minimax/minimax-m4",
+    "name": "MiniMax M4",
+    "org": "MiniMax",
+    "context": 1000000,
+    "inputPrice": 0.8,
+    "outputPrice": 3.1,
+    "cachedPrice": 0.05,
+    "created": "2026-12-03",
+    "news": [
+     {
+      "id": "190a7b755feb",
+      "title": "关于 MiniMax M4 模型服务的说明",
+      "source": "MiniMax 稀宇科技",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=2&sn=ff338bf6cedbc749e4d4f8d8ce35bbe2"
+     },
+     {
+      "id": "b37e22244068",
+      "title": "MiniMax M4: 算力约束下的智能前沿",
+      "source": "MiniMax 稀宇科技",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489362&idx=1&sn=631f205d2cdcb7c638d7613beb171e83"
+     },
+     {
+      "id": "1ede3a16f680",
+      "title": "MiniMax: MiniMax M4 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/minimax/minimax-m4"
+     }
+    ],
+    "newsCount": 3
    },
    {
     "id": "stepfun/step-5",
@@ -9614,265 +12740,142 @@ window.NEWS_DATA = {
     }
    },
    {
-    "id": "minimax/minimax-m4",
-    "name": "MiniMax M4",
-    "org": "MiniMax",
-    "context": 1000000,
-    "inputPrice": 0.8,
-    "outputPrice": 3.1,
-    "cachedPrice": 0.05,
-    "created": "2026-12-03",
+    "id": "qwen/qwen4-35b-a3b",
+    "name": "Qwen4 35B A3B",
+    "org": "阿里云",
+    "context": 1048576,
+    "inputPrice": 0.06,
+    "outputPrice": 0.36,
+    "cachedPrice": 0.003,
+    "created": "2026-12-04",
     "news": [
      {
-      "id": "b37e22244068",
-      "title": "MiniMax M4: 算力约束下的智能前沿",
-      "source": "MiniMax 稀宇科技",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489362&idx=1&sn=631f205d2cdcb7c638d7613beb171e83"
+      "id": "79514b5d8aa7",
+      "title": "Qwen: Qwen4 35B A3B 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/qwen/qwen4-35b-a3b"
      },
      {
-      "id": "1ede3a16f680",
-      "title": "MiniMax: MiniMax M4 上线 OpenRouter",
+      "id": "388c50b2af56",
+      "title": "Qwen: Qwen4 35B A3B (TEE) 上线 OpenRouter",
       "source": "OpenRouter 新模型",
-      "url": "https://openrouter.ai/models/minimax/minimax-m4"
+      "url": "https://openrouter.ai/models/qwen/qwen4-35b-a3b:tee"
      }
     ],
     "newsCount": 2
    },
    {
-    "id": "moonshotai/kimi-k3.1-pro",
-    "name": "Kimi K3.1 Pro",
-    "org": "Moonshot",
+    "id": "amazon/ergo-1.0",
+    "name": "Amazon Ergo",
+    "org": "amazon",
     "context": 1048576,
-    "inputPrice": 0.253,
-    "outputPrice": 8.8,
-    "cachedPrice": 0.18,
-    "created": "2026-10-24",
+    "inputPrice": 1.0,
+    "outputPrice": 3.0,
+    "cachedPrice": 0.03,
+    "created": "2026-12-02",
     "news": [
      {
-      "id": "7a9f8ad52f2a",
-      "title": "Kimi K3.1 Pro：智能前沿，更进一步",
-      "source": "月之暗面 Kimi",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247487748&idx=1&sn=ceec50327d6be7c1e07203c9306c9ebc"
+      "id": "f997be419f8b",
+      "title": "Amazon Ergo 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/amazon/ergo-1.0"
      },
      {
-      "id": "b27dc7080030",
-      "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
-      "source": "Interconnects",
-      "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
+      "id": "d02e5216c2a3",
+      "title": "Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster",
+      "source": "ServeTheHome",
+      "url": "https://www.servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster/"
      }
     ],
-    "newsCount": 2,
-    "review": {
-     "id": "moonshotai/kimi-k3.1-pro",
-     "name": "Kimi K3.1 Pro",
-     "aliases": [],
-     "overall": 61.1,
-     "rank": 87,
-     "of": 333,
-     "asOf": "2026-11-30",
-     "verdict": "Terminal-Bench 65.7%，距前沿 3 分；私测迁移后的分数争议是主要槽点。",
-     "summary": "终端编码强、价格约为 Opus 5.5 的一半；但独立复测和私测迁移后的表现仍有争议。",
-     "pros": [
-      "Terminal-Bench 4.0 65.7%，高于 GPT-6 Astra 58.2%",
-      "$2 / $10，约为 Opus 5.5 的一半",
-      "开源权重"
-     ],
-     "cons": [
-      "BenchGecko 综合 61.1，排名 87",
-      "有人称私测迁移后分数下降、差距扩大",
-      "独立复测仍少"
-     ],
-     "benchmarks": [
-      {
-       "name": "OTIS Mock AIME 2024-2025",
-       "value": "100.00%",
-       "category": "math",
-       "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "GPQA diamond",
-       "value": "96.10%",
-       "category": "knowledge",
-       "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "Proofbench",
-       "value": "91.00%",
-       "category": "general",
-       "source": "https://benchgecko.ai/benchmark/proofbench",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "Dtbench",
-       "value": "88.88%",
-       "category": "general",
-       "source": "https://benchgecko.ai/benchmark/dtbench",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "FrontierMath-Tiers-1-3-v2-Private",
-       "value": "82.36%",
-       "category": "math",
-       "source": "https://benchgecko.ai/benchmark/frontiermath-tiers-1-3-v2-private",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "Lmca",
-       "value": "67.78%",
-       "category": "general",
-       "source": "https://benchgecko.ai/benchmark/lmca",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "Terminal-Bench 4.0",
-       "value": "65.7%",
-       "category": "外部",
-       "source": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
-       "date": "2026-10-24"
-      }
-     ],
-     "feedback": [
-      {
-       "source": "CGTN",
-       "text": "Terminal-Bench 4.0 65.7%，超过 GPT-6 Astra 的 58.2%，接近 Opus 5.5 的 66.4%。",
-       "url": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html"
-      },
-      {
-       "source": "llms.blog",
-       "text": "有人转述：测试集私有化后 K3.1 Pro 只拿 46 分，开源与前沿差距从 3 分扩大到 12 分（二手说法）。",
-       "url": "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
-      }
-     ],
-     "sources": [
-      "https://benchgecko.ai/model/kimi-k3-1-pro",
-      "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
-      "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
-     ]
-    }
+    "newsCount": 2
    },
    {
-    "id": "moonshotai/kimi-k3",
-    "name": "Kimi K3",
-    "org": "Moonshot",
+    "id": "thinkingmachines/inkling-2-mini",
+    "name": "Inkling 2 Mini",
+    "org": "Thinking Machines",
     "context": 1048576,
-    "inputPrice": 0.192,
-    "outputPrice": 16.0,
-    "cachedPrice": 0.182,
-    "created": "2026-07-16",
+    "inputPrice": 0.025,
+    "outputPrice": 0.099,
+    "cachedPrice": 0.012,
+    "created": "2026-11-21",
     "news": [
      {
-      "id": "7a9f8ad52f2a",
-      "title": "Kimi K3.1 Pro：智能前沿，更进一步",
-      "source": "月之暗面 Kimi",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzcwMjM3ODEzOA==&mid=2247487748&idx=1&sn=ceec50327d6be7c1e07203c9306c9ebc"
+      "id": "61e1dc743db4",
+      "title": "Thinking Machines: Inkling 2 Mini 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini"
      },
      {
-      "id": "b27dc7080030",
-      "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
-      "source": "Interconnects",
-      "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
+      "id": "8bd4543273e5",
+      "title": "Thinking Machines: Inkling 2 Mini (TEE) 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini:tee"
      }
     ],
-    "newsCount": 2,
-    "review": {
-     "id": "moonshotai/kimi-k3",
-     "name": "Kimi K3",
-     "aliases": [],
-     "overall": 63.1,
-     "rank": 71,
-     "of": 333,
-     "asOf": "2026-11-30",
-     "verdict": "开源权重里的强手：AA 57、LMArena 1488，但贵且慢。",
-     "summary": "2.8T 参数、开源权重；agentic 任务成本高，社区反馈“思考多、速度慢”。",
-     "pros": [
-      "AA 智能指数 57",
-      "LMArena 1488 Elo",
-      "2.8T 参数，开源权重"
-     ],
-     "cons": [
-      "AA-Briefcase 单任务约 $10.57，偏贵",
-      "社区反馈速度慢、思考多",
-      "agentic 任务成本高"
-     ],
-     "benchmarks": [
-      {
-       "name": "OTIS Mock AIME 2024-2025",
-       "value": "97.22%",
-       "category": "math",
-       "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "Surface Evolver Bench",
-       "value": "95.00%",
-       "category": "general",
-       "source": "https://benchgecko.ai/benchmark/surface-evolver-bench",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "GPQA diamond",
-       "value": "94.61%",
-       "category": "knowledge",
-       "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "ARC-AGI",
-       "value": "94.50%",
-       "category": "reasoning",
-       "source": "https://benchgecko.ai/benchmark/arc-agi",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "Artificial Analysis · GPQA Diamond",
-       "value": "93.50%",
-       "category": "speed",
-       "source": "https://benchgecko.ai/benchmark/aa-gpqa-diamond",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "Artificial Analysis · Long Context Reasoning",
-       "value": "88.70%",
-       "category": "speed",
-       "source": "https://benchgecko.ai/benchmark/aa-long-context-reasoning",
-       "date": "2026-11-30"
-      },
-      {
-       "name": "LMArena",
-       "value": "1488 Elo",
-       "category": "外部",
-       "source": "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
-       "date": "2026-11"
-      },
-      {
-       "name": "AA-Briefcase 单任务成本",
-       "value": "$10.57",
-       "category": "外部",
-       "source": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
-       "date": "2026-07-21"
-      }
-     ],
-     "feedback": [
-      {
-       "source": "Artificial Analysis",
-       "text": "AA 智能指数 57，接近 Opus 4.8 / GPT-5.5；AA-Briefcase 单任务成本约 $10.57。",
-       "url": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark"
-      },
-      {
-       "source": "Reddit 讨论汇总",
-       "text": "从业者认为它比 Claude / GPT 更贵、更慢，而且“想得很多”。",
-       "url": "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
-      }
-     ],
-     "sources": [
-      "https://benchgecko.ai/model/kimi-k3",
-      "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
-      "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
-      "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
-     ]
-    }
+    "newsCount": 2
+   },
+   {
+    "id": "thinkingmachines/inkling",
+    "name": "Inkling",
+    "org": "Thinking Machines",
+    "context": 1048576,
+    "inputPrice": 1.0,
+    "outputPrice": 4.05,
+    "cachedPrice": 0.17,
+    "created": "2026-07-18",
+    "news": [
+     {
+      "id": "61e1dc743db4",
+      "title": "Thinking Machines: Inkling 2 Mini 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini"
+     },
+     {
+      "id": "8bd4543273e5",
+      "title": "Thinking Machines: Inkling 2 Mini (TEE) 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini:tee"
+     }
+    ],
+    "newsCount": 2
+   },
+   {
+    "id": "stealth/tinsel-alpha",
+    "name": "Tinsel Alpha",
+    "org": "stealth",
+    "context": 1048576,
+    "inputPrice": 0.0,
+    "outputPrice": 0.0,
+    "cachedPrice": 0.0,
+    "created": "2026-12-04",
+    "news": [
+     {
+      "id": "c4d712e66dfb",
+      "title": "Tinsel Alpha 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/stealth/tinsel-alpha"
+     }
+    ],
+    "newsCount": 1
+   },
+   {
+    "id": "qwen/qwen4-35b-a3b:tee",
+    "name": "Qwen4 35B A3B (TEE)",
+    "org": "阿里云",
+    "context": 1048576,
+    "inputPrice": 0.039,
+    "outputPrice": 0.29,
+    "cachedPrice": 0.003,
+    "created": "2026-12-04",
+    "news": [
+     {
+      "id": "388c50b2af56",
+      "title": "Qwen: Qwen4 35B A3B (TEE) 上线 OpenRouter",
+      "source": "OpenRouter 新模型",
+      "url": "https://openrouter.ai/models/qwen/qwen4-35b-a3b:tee"
+     }
+    ],
+    "newsCount": 1
    },
    {
     "id": "recursive/flint-v1.1:free",
@@ -9913,25 +12916,6 @@ window.NEWS_DATA = {
     "newsCount": 1
    },
    {
-    "id": "amazon/ergo-1.0",
-    "name": "Amazon Ergo",
-    "org": "amazon",
-    "context": 1048576,
-    "inputPrice": 1.0,
-    "outputPrice": 3.0,
-    "cachedPrice": 0.03,
-    "created": "2026-12-02",
-    "news": [
-     {
-      "id": "f997be419f8b",
-      "title": "Amazon Ergo 上线 OpenRouter",
-      "source": "OpenRouter 新模型",
-      "url": "https://openrouter.ai/models/amazon/ergo-1.0"
-     }
-    ],
-    "newsCount": 1
-   },
-   {
     "id": "scaledown/toolcall:free",
     "name": "Toolcall (free)",
     "org": "scaledown",
@@ -9955,9 +12939,9 @@ window.NEWS_DATA = {
     "name": "LingSante 3.1 Air VL",
     "org": "inclusionAI",
     "context": 131072,
-    "inputPrice": 0.06,
-    "outputPrice": 0.18,
-    "cachedPrice": 0.012,
+    "inputPrice": 0.12,
+    "outputPrice": 0.36,
+    "cachedPrice": 0.024,
     "created": "2026-11-26",
     "news": [
      {
@@ -10031,9 +13015,9 @@ window.NEWS_DATA = {
     "name": "MiMo-V2.6-Flash-MOPD",
     "org": "xiaomi",
     "context": 1048576,
-    "inputPrice": 0.25,
-    "outputPrice": 0.5,
-    "cachedPrice": 0.025,
+    "inputPrice": 0.5,
+    "outputPrice": 1.0,
+    "cachedPrice": 0.05,
     "created": "2026-11-24",
     "news": [
      {
@@ -10046,20 +13030,20 @@ window.NEWS_DATA = {
     "newsCount": 1
    },
    {
-    "id": "thinkingmachines/inkling-2-mini",
-    "name": "Inkling 2 Mini",
+    "id": "thinkingmachines/inkling-2-mini:tee",
+    "name": "Inkling 2 Mini (TEE)",
     "org": "Thinking Machines",
-    "context": 1048576,
-    "inputPrice": 0.06,
-    "outputPrice": 0.24,
-    "cachedPrice": 0.012,
+    "context": 262144,
+    "inputPrice": 0.025,
+    "outputPrice": 0.1,
+    "cachedPrice": 0.003,
     "created": "2026-11-21",
     "news": [
      {
-      "id": "61e1dc743db4",
-      "title": "Thinking Machines: Inkling 2 Mini 上线 OpenRouter",
+      "id": "8bd4543273e5",
+      "title": "Thinking Machines: Inkling 2 Mini (TEE) 上线 OpenRouter",
       "source": "OpenRouter 新模型",
-      "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini"
+      "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini:tee"
      }
     ],
     "newsCount": 1
@@ -10693,23 +13677,112 @@ window.NEWS_DATA = {
     "newsCount": 1
    },
    {
-    "id": "minimax/minimax-m3.1-flash",
-    "name": "MiniMax M3.1 Flash",
-    "org": "MiniMax",
+    "id": "moonshotai/kimi-k3.1-pro",
+    "name": "Kimi K3.1 Pro",
+    "org": "Moonshot",
     "context": 1048576,
-    "inputPrice": 0.15,
-    "outputPrice": 0.6,
-    "cachedPrice": 0.015,
-    "created": "2026-10-19",
+    "inputPrice": 0.253,
+    "outputPrice": 8.1,
+    "cachedPrice": 0.18,
+    "created": "2026-10-24",
     "news": [
      {
-      "id": "e868855f6863",
-      "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
-      "source": "MiniMax 稀宇科技",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489204&idx=1&sn=bc21e172929a366edfe02c720bef9208"
+      "id": "b27dc7080030",
+      "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
+      "source": "Interconnects",
+      "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
      }
     ],
-    "newsCount": 1
+    "newsCount": 1,
+    "review": {
+     "id": "moonshotai/kimi-k3.1-pro",
+     "name": "Kimi K3.1 Pro",
+     "aliases": [],
+     "overall": 61.1,
+     "rank": 87,
+     "of": 333,
+     "asOf": "2026-11-30",
+     "verdict": "Terminal-Bench 65.7%，距前沿 3 分；私测迁移后的分数争议是主要槽点。",
+     "summary": "终端编码强、价格约为 Opus 5.5 的一半；但独立复测和私测迁移后的表现仍有争议。",
+     "pros": [
+      "Terminal-Bench 4.0 65.7%，高于 GPT-6 Astra 58.2%",
+      "$2 / $10，约为 Opus 5.5 的一半",
+      "开源权重"
+     ],
+     "cons": [
+      "BenchGecko 综合 61.1，排名 87",
+      "有人称私测迁移后分数下降、差距扩大",
+      "独立复测仍少"
+     ],
+     "benchmarks": [
+      {
+       "name": "OTIS Mock AIME 2024-2025",
+       "value": "100.00%",
+       "category": "math",
+       "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "GPQA diamond",
+       "value": "96.10%",
+       "category": "knowledge",
+       "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "Proofbench",
+       "value": "91.00%",
+       "category": "general",
+       "source": "https://benchgecko.ai/benchmark/proofbench",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "Dtbench",
+       "value": "88.88%",
+       "category": "general",
+       "source": "https://benchgecko.ai/benchmark/dtbench",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "FrontierMath-Tiers-1-3-v2-Private",
+       "value": "82.36%",
+       "category": "math",
+       "source": "https://benchgecko.ai/benchmark/frontiermath-tiers-1-3-v2-private",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "Lmca",
+       "value": "67.78%",
+       "category": "general",
+       "source": "https://benchgecko.ai/benchmark/lmca",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "Terminal-Bench 4.0",
+       "value": "65.7%",
+       "category": "外部",
+       "source": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
+       "date": "2026-10-24"
+      }
+     ],
+     "feedback": [
+      {
+       "source": "CGTN",
+       "text": "Terminal-Bench 4.0 65.7%，超过 GPT-6 Astra 的 58.2%，接近 Opus 5.5 的 66.4%。",
+       "url": "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html"
+      },
+      {
+       "source": "llms.blog",
+       "text": "有人转述：测试集私有化后 K3.1 Pro 只拿 46 分，开源与前沿差距从 3 分扩大到 12 分（二手说法）。",
+       "url": "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
+      }
+     ],
+     "sources": [
+      "https://benchgecko.ai/model/kimi-k3-1-pro",
+      "https://news.cgtn.com/news/2026-10-24/Kimi-K3-1-Pro-an-open-weight-model-within-3-points-of-the-frontier-1Rvpycrxw2s/share_amp.html",
+      "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
+     ]
+    }
    },
    {
     "id": "xiaomi/mimo-v2.6-flash",
@@ -10813,6 +13886,25 @@ window.NEWS_DATA = {
     }
    },
    {
+    "id": "openai/gpt-6-astra",
+    "name": "GPT-6 Astra",
+    "org": "OpenAI",
+    "context": 1050000,
+    "inputPrice": 10.0,
+    "outputPrice": 50.0,
+    "cachedPrice": 1.0,
+    "created": "2026-09-05",
+    "news": [
+     {
+      "id": "2ffb2e46e0f4",
+      "title": "8B模型，11项视觉能力超GPT-6 Astra，化身看猫神器",
+      "source": "芯东西",
+      "url": "https://zhidx.com/p/617536.html"
+     }
+    ],
+    "newsCount": 1
+   },
+   {
     "id": "upstage/solar-pro4",
     "name": "Solar Pro 4",
     "org": "upstage",
@@ -10832,23 +13924,120 @@ window.NEWS_DATA = {
     "newsCount": 1
    },
    {
-    "id": "thinkingmachines/inkling",
-    "name": "Inkling",
-    "org": "Thinking Machines",
+    "id": "moonshotai/kimi-k3",
+    "name": "Kimi K3",
+    "org": "Moonshot",
     "context": 1048576,
-    "inputPrice": 1.0,
-    "outputPrice": 4.05,
-    "cachedPrice": 0.17,
-    "created": "2026-07-18",
+    "inputPrice": 0.192,
+    "outputPrice": 15.9,
+    "cachedPrice": 0.182,
+    "created": "2026-07-16",
     "news": [
      {
-      "id": "61e1dc743db4",
-      "title": "Thinking Machines: Inkling 2 Mini 上线 OpenRouter",
-      "source": "OpenRouter 新模型",
-      "url": "https://openrouter.ai/models/thinkingmachines/inkling-2-mini"
+      "id": "b27dc7080030",
+      "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
+      "source": "Interconnects",
+      "url": "https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber"
      }
     ],
-    "newsCount": 1
+    "newsCount": 1,
+    "review": {
+     "id": "moonshotai/kimi-k3",
+     "name": "Kimi K3",
+     "aliases": [],
+     "overall": 63.1,
+     "rank": 71,
+     "of": 333,
+     "asOf": "2026-11-30",
+     "verdict": "开源权重里的强手：AA 57、LMArena 1488，但贵且慢。",
+     "summary": "2.8T 参数、开源权重；agentic 任务成本高，社区反馈“思考多、速度慢”。",
+     "pros": [
+      "AA 智能指数 57",
+      "LMArena 1488 Elo",
+      "2.8T 参数，开源权重"
+     ],
+     "cons": [
+      "AA-Briefcase 单任务约 $10.57，偏贵",
+      "社区反馈速度慢、思考多",
+      "agentic 任务成本高"
+     ],
+     "benchmarks": [
+      {
+       "name": "OTIS Mock AIME 2024-2025",
+       "value": "97.22%",
+       "category": "math",
+       "source": "https://benchgecko.ai/benchmark/otis-mock-aime-2024-2025",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "Surface Evolver Bench",
+       "value": "95.00%",
+       "category": "general",
+       "source": "https://benchgecko.ai/benchmark/surface-evolver-bench",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "GPQA diamond",
+       "value": "94.61%",
+       "category": "knowledge",
+       "source": "https://benchgecko.ai/benchmark/gpqa-diamond",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "ARC-AGI",
+       "value": "94.50%",
+       "category": "reasoning",
+       "source": "https://benchgecko.ai/benchmark/arc-agi",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "Artificial Analysis · GPQA Diamond",
+       "value": "93.50%",
+       "category": "speed",
+       "source": "https://benchgecko.ai/benchmark/aa-gpqa-diamond",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "Artificial Analysis · Long Context Reasoning",
+       "value": "88.70%",
+       "category": "speed",
+       "source": "https://benchgecko.ai/benchmark/aa-long-context-reasoning",
+       "date": "2026-11-30"
+      },
+      {
+       "name": "LMArena",
+       "value": "1488 Elo",
+       "category": "外部",
+       "source": "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
+       "date": "2026-11"
+      },
+      {
+       "name": "AA-Briefcase 单任务成本",
+       "value": "$10.57",
+       "category": "外部",
+       "source": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
+       "date": "2026-07-21"
+      }
+     ],
+     "feedback": [
+      {
+       "source": "Artificial Analysis",
+       "text": "AA 智能指数 57，接近 Opus 4.8 / GPT-5.5；AA-Briefcase 单任务成本约 $10.57。",
+       "url": "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark"
+      },
+      {
+       "source": "Reddit 讨论汇总",
+       "text": "从业者认为它比 Claude / GPT 更贵、更慢，而且“想得很多”。",
+       "url": "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
+      }
+     ],
+     "sources": [
+      "https://benchgecko.ai/model/kimi-k3",
+      "https://www.respan.ai/models/compare/kimi-k2-5-vs-kimi-k3",
+      "https://artificialanalysis.ai/articles/kimi-k3-agentic-knowledge-benchmark",
+      "https://engineeringsignals.com/item/2026-W43/reddit-openai-006.md"
+     ]
+    }
    },
    {
     "id": "tencent/hy3",
@@ -10865,25 +14054,6 @@ window.NEWS_DATA = {
       "title": "混元 Hy3D 3.6 发布：专业级 3D 资产生成再进一步",
       "source": "腾讯混元",
       "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499159&idx=1&sn=95de07805aca28681c983f8a73bdb8e9"
-     }
-    ],
-    "newsCount": 1
-   },
-   {
-    "id": "minimax/minimax-m3",
-    "name": "MiniMax M3",
-    "org": "MiniMax",
-    "context": 1048576,
-    "inputPrice": 0.3,
-    "outputPrice": 1.2,
-    "cachedPrice": 0.06,
-    "created": "2026-06-01",
-    "news": [
-     {
-      "id": "e868855f6863",
-      "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
-      "source": "MiniMax 稀宇科技",
-      "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489204&idx=1&sn=bc21e172929a366edfe02c720bef9208"
      }
     ],
     "newsCount": 1
@@ -11326,6 +14496,50 @@ window.NEWS_DATA = {
  },
  "events": [
   {
+   "id": "event-4bc54b0a3284",
+   "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
+   "category": "model",
+   "kind": "release",
+   "count": 5,
+   "sourceCount": 4,
+   "sources": [
+    "MiniMax 稀宇科技",
+    "芯东西",
+    "DigiTimes",
+    "量子位"
+   ],
+   "first": "2026-12-06T20:10:56+08:00",
+   "last": "2026-12-08T11:41:20+08:00",
+   "itemIds": [
+    "80ae7616bbcc",
+    "4bc54b0a3284",
+    "190a7b755feb",
+    "57ccf6c1727b",
+    "2d20d32e7313"
+   ]
+  },
+  {
+   "id": "event-79514b5d8aa7",
+   "title": "Qwen: Qwen4 35B A3B 上线 OpenRouter",
+   "category": "model",
+   "kind": "release",
+   "count": 4,
+   "sourceCount": 3,
+   "sources": [
+    "OpenRouter 新模型",
+    "IT之家",
+    "36氪"
+   ],
+   "first": "2026-12-04T10:21:08+08:00",
+   "last": "2026-12-04T10:25:49+08:00",
+   "itemIds": [
+    "79514b5d8aa7",
+    "388c50b2af56",
+    "527708670458",
+    "2d6c2429488c"
+   ]
+  },
+  {
    "id": "event-6e88da2a994e",
    "title": "Introducing GPT-6.2 Astra and Sol",
    "category": "model",
@@ -11343,24 +14557,6 @@ window.NEWS_DATA = {
     "16b798633a05",
     "9b78621ac16c",
     "991274304797"
-   ]
-  },
-  {
-   "id": "event-527708670458",
-   "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
-   "category": "model",
-   "kind": "release",
-   "count": 2,
-   "sourceCount": 2,
-   "sources": [
-    "IT之家",
-    "36氪"
-   ],
-   "first": "2026-12-04T10:22:49+08:00",
-   "last": "2026-12-04T10:25:49+08:00",
-   "itemIds": [
-    "527708670458",
-    "2d6c2429488c"
    ]
   },
   {
@@ -11400,39 +14596,54 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-7a9f8ad52f2a",
-   "title": "Kimi K3.1 Pro：智能前沿，更进一步",
-   "category": "model",
-   "kind": "news",
+   "id": "event-3226f8637c71",
+   "title": "[AINews] Top 100 Papers of 2026 and NeurIPS 2026 field report",
+   "category": "practice",
+   "kind": "opinion",
    "count": 2,
-   "sourceCount": 2,
+   "sourceCount": 1,
    "sources": [
-    "月之暗面 Kimi",
-    "Interconnects"
+    "Latent Space"
    ],
-   "first": "2026-10-24T01:16:00+08:00",
-   "last": "2026-10-25T19:49:00+08:00",
+   "first": "2026-12-06T13:37:01+08:00",
+   "last": "2026-12-08T12:26:52+08:00",
    "itemIds": [
-    "7a9f8ad52f2a",
-    "b27dc7080030"
+    "960c4b541633",
+    "3226f8637c71"
    ]
   },
   {
-   "id": "event-e74c293d851e",
-   "title": "DeepSeek 代码更新：initial commit",
-   "category": "model",
-   "kind": "news",
-   "count": 3,
+   "id": "event-3522001058ba",
+   "title": "datasette-llm 0.2a0",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 2,
    "sourceCount": 1,
    "sources": [
-    "DeepSeek GitHub"
+    "Simon Willison"
    ],
-   "first": "2026-10-20T12:09:42+08:00",
-   "last": "2026-10-20T19:03:13+08:00",
+   "first": "2026-12-06T07:12:52+08:00",
+   "last": "2026-12-07T15:03:41+08:00",
    "itemIds": [
-    "e74c293d851e",
-    "3a3532985a93",
-    "4546b20f3ab5"
+    "3522001058ba",
+    "8c62833c6762"
+   ]
+  },
+  {
+   "id": "event-1e33214e0200",
+   "title": "Intel Launches Arc Pro B65 Super Workstation Graphics Card",
+   "category": "hardware",
+   "kind": "release",
+   "count": 2,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-04T22:34:30+08:00",
+   "last": "2026-12-05T04:45:51+08:00",
+   "itemIds": [
+    "1e33214e0200",
+    "7ff405b64237"
    ]
   },
   {
@@ -11470,6 +14681,23 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-61e1dc743db4",
+   "title": "Thinking Machines: Inkling 2 Mini 上线 OpenRouter",
+   "category": "model",
+   "kind": "release",
+   "count": 2,
+   "sourceCount": 1,
+   "sources": [
+    "OpenRouter 新模型"
+   ],
+   "first": "2026-11-21T10:19:45+08:00",
+   "last": "2026-11-21T10:19:45+08:00",
+   "itemIds": [
+    "61e1dc743db4",
+    "8bd4543273e5"
+   ]
+  },
+  {
    "id": "event-7e27e3bd4827",
    "title": "Hy4 flash 发布：日常工作的极致性价比模型",
    "category": "model",
@@ -11487,6 +14715,1430 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-7f0dada2e7d4",
+   "title": "GPU 没凑齐，训练就先等？KubeRay 如何借助 Kubernetes 调度器让一组 Pod 一起启动",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T14:22:11+08:00",
+   "last": "2026-12-08T14:22:11+08:00",
+   "itemIds": [
+    "7f0dada2e7d4"
+   ]
+  },
+  {
+   "id": "event-d258cc1eda7b",
+   "title": "亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业",
+   "category": "tech",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T14:22:11+08:00",
+   "last": "2026-12-08T14:22:11+08:00",
+   "itemIds": [
+    "d258cc1eda7b"
+   ]
+  },
+  {
+   "id": "event-c39db5f99465",
+   "title": "Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型",
+   "category": "tech",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T14:22:11+08:00",
+   "last": "2026-12-08T14:22:11+08:00",
+   "itemIds": [
+    "c39db5f99465"
+   ]
+  },
+  {
+   "id": "event-95cc99a9af7e",
+   "title": "机构：GPU与ASIC加速竞逐，AI芯片液冷渗透率将逾60%",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "36氪"
+   ],
+   "first": "2026-12-08T14:07:28+08:00",
+   "last": "2026-12-08T14:07:28+08:00",
+   "itemIds": [
+    "95cc99a9af7e"
+   ]
+  },
+  {
+   "id": "event-391330cec66f",
+   "title": "《纽约时报》起诉马斯克旗下公司，指控其盗用文章训练Grok",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "36氪"
+   ],
+   "first": "2026-12-08T13:49:49+08:00",
+   "last": "2026-12-08T13:49:49+08:00",
+   "itemIds": [
+    "391330cec66f"
+   ]
+  },
+  {
+   "id": "event-afbe97df7b0c",
+   "title": "Huawei servers and Huawei Cloud expand ASEAN footprint, driving overseas Kunpeng chip server growth",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T13:49:35+08:00",
+   "last": "2026-12-08T13:49:35+08:00",
+   "itemIds": [
+    "afbe97df7b0c"
+   ]
+  },
+  {
+   "id": "event-73fd43253b7d",
+   "title": "山东：开展“人工智能+制造”先锋应用城市“揭榜挂帅”，对成效突出的给予1000万元支持",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "36氪"
+   ],
+   "first": "2026-12-08T13:35:18+08:00",
+   "last": "2026-12-08T13:35:18+08:00",
+   "itemIds": [
+    "73fd43253b7d"
+   ]
+  },
+  {
+   "id": "event-2aa785b1b336",
+   "title": "曝海光信息本月发布国产高端 GPU 深算四号，新一代超节点有望对标国际主流旗舰级产品",
+   "category": "hardware",
+   "kind": "leak",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T12:53:45+08:00",
+   "last": "2026-12-08T12:53:45+08:00",
+   "itemIds": [
+    "2aa785b1b336"
+   ]
+  },
+  {
+   "id": "event-cafa41e760ea",
+   "title": "Commentary: AI data center demand squeezes automotive chips, but TSMC remains industry's hidden anchor",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T12:51:25+08:00",
+   "last": "2026-12-08T12:51:25+08:00",
+   "itemIds": [
+    "cafa41e760ea"
+   ]
+  },
+  {
+   "id": "event-763a95e51133",
+   "title": "海光信息本月将发布国产高端GPU深算四号，性能有望对标海外大厂旗舰产品",
+   "category": "tech",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "36氪"
+   ],
+   "first": "2026-12-08T12:44:17+08:00",
+   "last": "2026-12-08T12:44:17+08:00",
+   "itemIds": [
+    "763a95e51133"
+   ]
+  },
+  {
+   "id": "event-e77ceb06fe98",
+   "title": "US$7.5B in US funding said to fuel Southeast Asia data centers serving Chinese AI firms",
+   "category": "tech",
+   "kind": "business",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T12:41:07+08:00",
+   "last": "2026-12-08T12:41:07+08:00",
+   "itemIds": [
+    "e77ceb06fe98"
+   ]
+  },
+  {
+   "id": "event-0d1102e3d228",
+   "title": "联想来酷挂耳式 AI 耳机 FlowOpen 开售：支持 SBC / AAC 高清音频解码，599 元",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T12:09:21+08:00",
+   "last": "2026-12-08T12:09:21+08:00",
+   "itemIds": [
+    "0d1102e3d228"
+   ]
+  },
+  {
+   "id": "event-69053f8b6865",
+   "title": "索尼新专利曝光：PS6 有望靠 AI 实现 4K 120FPS 游戏体验",
+   "category": "tech",
+   "kind": "leak",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T11:53:28+08:00",
+   "last": "2026-12-08T11:53:28+08:00",
+   "itemIds": [
+    "69053f8b6865"
+   ]
+  },
+  {
+   "id": "event-fe8727079387",
+   "title": "Japan broadens semiconductor revival strategy, rebuilding materials, equipment, power chips, and regional clusters in tandem",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:51:33+08:00",
+   "last": "2026-12-08T11:51:33+08:00",
+   "itemIds": [
+    "fe8727079387"
+   ]
+  },
+  {
+   "id": "event-7f3b8314e407",
+   "title": "Malaysia says US AI chip controls have not slowed foreign investment",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:45:00+08:00",
+   "last": "2026-12-08T11:45:00+08:00",
+   "itemIds": [
+    "7f3b8314e407"
+   ]
+  },
+  {
+   "id": "event-9d490d32e846",
+   "title": "亿万富翁投资人马克 · 库班吐槽 AI 智能体：能帮忙处理工作，也带来不少麻烦",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T11:38:33+08:00",
+   "last": "2026-12-08T11:38:33+08:00",
+   "itemIds": [
+    "9d490d32e846"
+   ]
+  },
+  {
+   "id": "event-64617d80a43b",
+   "title": "给超市店长戴上头环，一个哈佛「企二代」的AI实验",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "36氪"
+   ],
+   "first": "2026-12-08T11:31:01+08:00",
+   "last": "2026-12-08T11:31:01+08:00",
+   "itemIds": [
+    "64617d80a43b"
+   ]
+  },
+  {
+   "id": "event-238ea445642f",
+   "title": "英国向三家本土人工智能芯片初创企业授予 1.468 亿英镑合同",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T11:27:01+08:00",
+   "last": "2026-12-08T11:27:01+08:00",
+   "itemIds": [
+    "238ea445642f"
+   ]
+  },
+  {
+   "id": "event-52b0212fe224",
+   "title": "Japan targets physical AI leadership as Nvidia, Qualcomm expand robotics push",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:26:36+08:00",
+   "last": "2026-12-08T11:26:36+08:00",
+   "itemIds": [
+    "52b0212fe224"
+   ]
+  },
+  {
+   "id": "event-290ff4c3c224",
+   "title": "独立游戏不相信AI，也没有拒绝AI | 游戏风向标",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "36氪"
+   ],
+   "first": "2026-12-08T11:24:33+08:00",
+   "last": "2026-12-08T11:24:33+08:00",
+   "itemIds": [
+    "290ff4c3c224"
+   ]
+  },
+  {
+   "id": "event-b7a006c8e54e",
+   "title": "Samsung rethinks SiC, GaN chip plans as key executives depart",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:22:47+08:00",
+   "last": "2026-12-08T11:22:47+08:00",
+   "itemIds": [
+    "b7a006c8e54e"
+   ]
+  },
+  {
+   "id": "event-b49af50fa0ba",
+   "title": "Taiwan weighs tighter AI chip controls after Nvidia transshipment concerns",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:17:22+08:00",
+   "last": "2026-12-08T11:17:22+08:00",
+   "itemIds": [
+    "b49af50fa0ba"
+   ]
+  },
+  {
+   "id": "event-a9d159a69d25",
+   "title": "Meta 智能体 Muse 接入苹果 CarPlay，但还没法用语音唤醒",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T11:16:26+08:00",
+   "last": "2026-12-08T11:16:26+08:00",
+   "itemIds": [
+    "a9d159a69d25"
+   ]
+  },
+  {
+   "id": "event-5762c9dc1126",
+   "title": "ByteDance, Alibaba Cloud expand AI workloads on domestic chips",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:15:12+08:00",
+   "last": "2026-12-08T11:15:12+08:00",
+   "itemIds": [
+    "5762c9dc1126"
+   ]
+  },
+  {
+   "id": "event-7bc9a826621f",
+   "title": "STEPX Neo 升级支持微信 A2A 能力：一句话让个人智能体给微信联系人发消息、打电话",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "雷峰网"
+   ],
+   "first": "2026-12-08T11:11:00+08:00",
+   "last": "2026-12-08T11:11:00+08:00",
+   "itemIds": [
+    "7bc9a826621f"
+   ]
+  },
+  {
+   "id": "event-65a636d2d473",
+   "title": "Intel EMIB-T to ramp production in 2027 as EMIB targets 14 reticles",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:06:39+08:00",
+   "last": "2026-12-08T11:06:39+08:00",
+   "itemIds": [
+    "65a636d2d473"
+   ]
+  },
+  {
+   "id": "event-288313976e00",
+   "title": "Nvidia's general counsel reveals how many GPUs it's tracking, and who's really behind its Singapore revenue",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "DigiTimes"
+   ],
+   "first": "2026-12-08T11:02:42+08:00",
+   "last": "2026-12-08T11:02:42+08:00",
+   "itemIds": [
+    "288313976e00"
+   ]
+  },
+  {
+   "id": "event-c8dcda206ad9",
+   "title": "当算力狂奔，谁来调度数据中心的”算电热冷”？",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "量子位"
+   ],
+   "first": "2026-12-08T10:58:28+08:00",
+   "last": "2026-12-08T10:58:28+08:00",
+   "itemIds": [
+    "c8dcda206ad9"
+   ]
+  },
+  {
+   "id": "event-ee9b0e23a23f",
+   "title": "OmAI正式发布面向物理AI的VLX-Decide决策模型，构建完整端侧通用大脑底座",
+   "category": "model",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "量子位"
+   ],
+   "first": "2026-12-08T10:50:12+08:00",
+   "last": "2026-12-08T10:50:12+08:00",
+   "itemIds": [
+    "ee9b0e23a23f"
+   ]
+  },
+  {
+   "id": "event-5ea45c5272eb",
+   "title": "单兵便携式自动跟瞄激光枪亮相 2026 中国航展：背起来就能走，内置 AI 识别跟踪系统",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T10:47:58+08:00",
+   "last": "2026-12-08T10:47:58+08:00",
+   "itemIds": [
+    "5ea45c5272eb"
+   ]
+  },
+  {
+   "id": "event-9c5ae105d390",
+   "title": "马斯克：比特币暂时安全，距离被 AI 破解还很远",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T10:17:06+08:00",
+   "last": "2026-12-08T10:17:06+08:00",
+   "itemIds": [
+    "9c5ae105d390"
+   ]
+  },
+  {
+   "id": "event-fd8e657bebce",
+   "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T10:08:28+08:00",
+   "last": "2026-12-08T10:08:28+08:00",
+   "itemIds": [
+    "fd8e657bebce"
+   ]
+  },
+  {
+   "id": "event-dd6cc35727a3",
+   "title": "AMD 收购机器人仿真技术企业 Robotec.ai",
+   "category": "hardware",
+   "kind": "business",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T10:08:22+08:00",
+   "last": "2026-12-08T10:08:22+08:00",
+   "itemIds": [
+    "dd6cc35727a3"
+   ]
+  },
+  {
+   "id": "event-a8a268740d6b",
+   "title": "微软发布 Sico-GUI 本地 AI 模型：基于阿里千问 3.5，可自主操作安卓应用",
+   "category": "model",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T10:05:20+08:00",
+   "last": "2026-12-08T10:05:20+08:00",
+   "itemIds": [
+    "a8a268740d6b"
+   ]
+  },
+  {
+   "id": "event-3cabe7cfc989",
+   "title": "OrangePi 海思 Hi3403 开发板 AIFLY 发布：面向 AI 视觉应用，提供 10.4TOPS 算力",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T09:42:46+08:00",
+   "last": "2026-12-08T09:42:46+08:00",
+   "itemIds": [
+    "3cabe7cfc989"
+   ]
+  },
+  {
+   "id": "event-73bd905d95e3",
+   "title": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Phoronix"
+   ],
+   "first": "2026-12-08T09:30:05+08:00",
+   "last": "2026-12-08T09:30:05+08:00",
+   "itemIds": [
+    "73bd905d95e3"
+   ]
+  },
+  {
+   "id": "event-c76cf09b9a03",
+   "title": "1万例未公开病例盲测第一！讯飞医疗影像大模型登顶哈佛ReXrank",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "量子位"
+   ],
+   "first": "2026-12-08T09:01:02+08:00",
+   "last": "2026-12-08T09:01:02+08:00",
+   "itemIds": [
+    "c76cf09b9a03"
+   ]
+  },
+  {
+   "id": "event-0e0405af2b0d",
+   "title": "The LLM CLI tool with reasoning, OpenAI endpoints, and integration with Datasette (Datasette Advent Day 7)",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Simon Willison"
+   ],
+   "first": "2026-12-08T07:57:32+08:00",
+   "last": "2026-12-08T07:57:32+08:00",
+   "itemIds": [
+    "0e0405af2b0d"
+   ]
+  },
+  {
+   "id": "event-75945e661589",
+   "title": "🔬 Robotics for Personal Cell Therapy with batch size = 1 — Fred Parietti, Multiply Labs",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Latent Space"
+   ],
+   "first": "2026-12-08T06:44:03+08:00",
+   "last": "2026-12-08T06:44:03+08:00",
+   "itemIds": [
+    "75945e661589"
+   ]
+  },
+  {
+   "id": "event-30c12a356a5d",
+   "title": "GIGABYTE Showcases AI Solutions for Military Simulation and Training at IITSEC 2026",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-08T06:31:04+08:00",
+   "last": "2026-12-08T06:31:04+08:00",
+   "itemIds": [
+    "30c12a356a5d"
+   ]
+  },
+  {
+   "id": "event-4099012b7693",
+   "title": "RSI's human factors",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Interconnects"
+   ],
+   "first": "2026-12-08T06:01:39+08:00",
+   "last": "2026-12-08T06:01:39+08:00",
+   "itemIds": [
+    "4099012b7693"
+   ]
+  },
+  {
+   "id": "event-b08b4ba320e3",
+   "title": "LLVM Begins Merging Intel's GPU Portable ISA - PISA Is Their Answer To NVIDIA's PTX",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Phoronix"
+   ],
+   "first": "2026-12-08T05:35:04+08:00",
+   "last": "2026-12-08T05:35:04+08:00",
+   "itemIds": [
+    "b08b4ba320e3"
+   ]
+  },
+  {
+   "id": "event-e8f6c1d90529",
+   "title": "瞄准智能体算力底座：Arm AGI CPU 与 OpenCloudOS 9 完成兼容认证",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T03:00:32+08:00",
+   "last": "2026-12-08T03:00:32+08:00",
+   "itemIds": [
+    "e8f6c1d90529"
+   ]
+  },
+  {
+   "id": "event-5f9f2687af36",
+   "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+   "category": "tech",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T02:50:17+08:00",
+   "last": "2026-12-08T02:50:17+08:00",
+   "itemIds": [
+    "5f9f2687af36"
+   ]
+  },
+  {
+   "id": "event-fc91a4dfc9c4",
+   "title": "CXMT Starts HBM3E Mass Production with 40% Yields",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-08T02:36:37+08:00",
+   "last": "2026-12-08T02:36:37+08:00",
+   "itemIds": [
+    "fc91a4dfc9c4"
+   ]
+  },
+  {
+   "id": "event-c96584215293",
+   "title": "从代码生成到工程交付：一场企业级 AI Coding 挑战赛的实践观察",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T02:32:58+08:00",
+   "last": "2026-12-08T02:32:58+08:00",
+   "itemIds": [
+    "c96584215293"
+   ]
+  },
+  {
+   "id": "event-e498c09e3007",
+   "title": "Transformers 5.27.0 发布",
+   "category": "framework",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "框架版本"
+   ],
+   "first": "2026-12-08T01:05:09+08:00",
+   "last": "2026-12-08T01:05:09+08:00",
+   "itemIds": [
+    "e498c09e3007"
+   ]
+  },
+  {
+   "id": "event-56a8ee7a0c20",
+   "title": "从真实 Agent 负载到超节点推理：M890 优化与 ASpeed 集群协同｜AICon北京",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T00:39:27+08:00",
+   "last": "2026-12-08T00:39:27+08:00",
+   "itemIds": [
+    "56a8ee7a0c20"
+   ]
+  },
+  {
+   "id": "event-0f6f9f7afa4d",
+   "title": "2 万张国产 GPU 交进同一个集群，摩尔线程刷新单体交付纪录",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T00:25:58+08:00",
+   "last": "2026-12-08T00:25:58+08:00",
+   "itemIds": [
+    "0f6f9f7afa4d"
+   ]
+  },
+  {
+   "id": "event-e058752c1be4",
+   "title": "Self-Evolving Agents 的底座：蚂蚁集团 Ontology 的设计与实践｜AICon北京",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T00:25:18+08:00",
+   "last": "2026-12-08T00:25:18+08:00",
+   "itemIds": [
+    "e058752c1be4"
+   ]
+  },
+  {
+   "id": "event-a341dfba0165",
+   "title": "AI 写代码越来越快，真正的交付到底卡在哪里？| 直播回顾",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-07T23:51:27+08:00",
+   "last": "2026-12-07T23:51:27+08:00",
+   "itemIds": [
+    "a341dfba0165"
+   ]
+  },
+  {
+   "id": "event-7e5d4358787e",
+   "title": "把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode 实践",
+   "category": "tech",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-07T23:47:10+08:00",
+   "last": "2026-12-07T23:47:10+08:00",
+   "itemIds": [
+    "7e5d4358787e"
+   ]
+  },
+  {
+   "id": "event-1fbd493fb87a",
+   "title": "Personal Agent 的下一站是人身上：认知共生体需要怎样的系统架构",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-07T23:29:27+08:00",
+   "last": "2026-12-07T23:29:27+08:00",
+   "itemIds": [
+    "1fbd493fb87a"
+   ]
+  },
+  {
+   "id": "event-467fc8c7dc39",
+   "title": "印度码农神话破灭？AI逼停20年“免学费包分配”软件学院：他们找不到工作了",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-07T23:21:31+08:00",
+   "last": "2026-12-07T23:21:31+08:00",
+   "itemIds": [
+    "467fc8c7dc39"
+   ]
+  },
+  {
+   "id": "event-a71e334c6664",
+   "title": "AI 订阅服务的留存率较低",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Solidot"
+   ],
+   "first": "2026-12-07T23:08:02+08:00",
+   "last": "2026-12-07T23:08:02+08:00",
+   "itemIds": [
+    "a71e334c6664"
+   ]
+  },
+  {
+   "id": "event-319beaffe10b",
+   "title": "给智能体换模型，不如让更强的 AI 来找错？微软让 AI 提修改建议，人来决定能否上线",
+   "category": "tech",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-07T23:00:00+08:00",
+   "last": "2026-12-07T23:00:00+08:00",
+   "itemIds": [
+    "319beaffe10b"
+   ]
+  },
+  {
+   "id": "event-7efc0e04107d",
+   "title": "App Store变“Agent Store”？曝苹果高管拒绝为AI重做iOS",
+   "category": "tech",
+   "kind": "leak",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "芯东西"
+   ],
+   "first": "2026-12-07T19:31:27+08:00",
+   "last": "2026-12-07T19:31:27+08:00",
+   "itemIds": [
+    "7efc0e04107d"
+   ]
+  },
+  {
+   "id": "event-3f1d58325de8",
+   "title": "高考志愿填报进入AI助理时代：一个AI如何串起升学规划全流程？",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "量子位"
+   ],
+   "first": "2026-12-07T18:21:18+08:00",
+   "last": "2026-12-07T18:21:18+08:00",
+   "itemIds": [
+    "3f1d58325de8"
+   ]
+  },
+  {
+   "id": "event-a430523532c9",
+   "title": "AI芯片越做越大，先进封装怎么跟？",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "雷峰网"
+   ],
+   "first": "2026-12-07T18:18:00+08:00",
+   "last": "2026-12-07T18:18:00+08:00",
+   "itemIds": [
+    "a430523532c9"
+   ]
+  },
+  {
+   "id": "event-24cb3fc0e1c0",
+   "title": "词元所首周新增申请入驻供应商超700家",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "百度文心"
+   ],
+   "first": "2026-12-07T18:16:00+08:00",
+   "last": "2026-12-07T18:16:00+08:00",
+   "itemIds": [
+    "24cb3fc0e1c0"
+   ]
+  },
+  {
+   "id": "event-4249c759ac62",
+   "title": "百度王海峰荣获“何梁何利基金科学与技术创新奖”",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "百度文心"
+   ],
+   "first": "2026-12-07T18:16:00+08:00",
+   "last": "2026-12-07T18:16:00+08:00",
+   "itemIds": [
+    "4249c759ac62"
+   ]
+  },
+  {
+   "id": "event-a3ffd06a3000",
+   "title": "评测，正在成为端侧AI的“最后一公里”",
+   "category": "tech",
+   "kind": "benchmark",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "量子位"
+   ],
+   "first": "2026-12-07T16:03:39+08:00",
+   "last": "2026-12-07T16:03:39+08:00",
+   "itemIds": [
+    "a3ffd06a3000"
+   ]
+  },
+  {
+   "id": "event-a5c665484279",
+   "title": "阶跃首席科学家张祥雨：Coding 是物理世界的一种表征",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "阶跃星辰"
+   ],
+   "first": "2026-12-07T14:00:00+08:00",
+   "last": "2026-12-07T14:00:00+08:00",
+   "itemIds": [
+    "a5c665484279"
+   ]
+  },
+  {
+   "id": "event-ee1094677de5",
+   "title": "奥格斯堡大学伊丽莎白·安德烈：欧洲模型到了日本，为何会「水土不服」？| ACM MM 2026",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "雷峰网"
+   ],
+   "first": "2026-12-07T13:57:00+08:00",
+   "last": "2026-12-07T13:57:00+08:00",
+   "itemIds": [
+    "ee1094677de5"
+   ]
+  },
+  {
+   "id": "event-15d87518f758",
+   "title": "LLM UI Smells & How to Avoid Them",
+   "category": "practice",
+   "kind": "tutorial",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Simon Willison"
+   ],
+   "first": "2026-12-07T13:33:18+08:00",
+   "last": "2026-12-07T13:33:18+08:00",
+   "itemIds": [
+    "15d87518f758"
+   ]
+  },
+  {
+   "id": "event-e0bc6b22c9fb",
+   "title": "具身数采的风向变了：模型公司正在成为主角",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "雷峰网"
+   ],
+   "first": "2026-12-07T11:16:00+08:00",
+   "last": "2026-12-07T11:16:00+08:00",
+   "itemIds": [
+    "e0bc6b22c9fb"
+   ]
+  },
+  {
+   "id": "event-1479c5e859f9",
+   "title": "中国模型的大规模 RL 终于跑通了",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "雷峰网"
+   ],
+   "first": "2026-12-07T09:59:00+08:00",
+   "last": "2026-12-07T09:59:00+08:00",
+   "itemIds": [
+    "1479c5e859f9"
+   ]
+  },
+  {
+   "id": "event-07a384c2b139",
+   "title": "德国汽车工人也要无薪加班了！奔驰员工同意延长工时，换本土工厂不关闭；腾讯取消对外部模型额度比例限制；法拉第未来被纳斯达克通知退市",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "雷峰网"
+   ],
+   "first": "2026-12-07T08:40:00+08:00",
+   "last": "2026-12-07T08:40:00+08:00",
+   "itemIds": [
+    "07a384c2b139"
+   ]
+  },
+  {
+   "id": "event-a751be43303e",
+   "title": "PowerColor Radeon RX 9050 8 GB Low Profile Specs Confirmed, Needs 8-Pin Power",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-07T06:27:10+08:00",
+   "last": "2026-12-07T06:27:10+08:00",
+   "itemIds": [
+    "a751be43303e"
+   ]
+  },
+  {
+   "id": "event-b8c71e96a63b",
+   "title": "The Case for AI Systems Engineering",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Latent Space"
+   ],
+   "first": "2026-12-07T05:52:58+08:00",
+   "last": "2026-12-07T05:52:58+08:00",
+   "itemIds": [
+    "b8c71e96a63b"
+   ]
+  },
+  {
+   "id": "event-8324784543e5",
+   "title": "闫俊杰：Dare to Dream, Build in the Open",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "MiniMax 稀宇科技"
+   ],
+   "first": "2026-12-06T20:46:00+08:00",
+   "last": "2026-12-06T20:46:00+08:00",
+   "itemIds": [
+    "8324784543e5"
+   ]
+  },
+  {
+   "id": "event-66b4e34acff9",
+   "title": "突发！OpenAI、Anthropic再联发声明：新模型发现重大密码学缺陷",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "芯东西"
+   ],
+   "first": "2026-12-06T09:44:46+08:00",
+   "last": "2026-12-06T09:44:46+08:00",
+   "itemIds": [
+    "66b4e34acff9"
+   ]
+  },
+  {
+   "id": "event-2c2b845a386f",
+   "title": "NVIDIA Reportedly Halts All Server Shipments for Export Compliance Re-Checks",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-06T08:55:59+08:00",
+   "last": "2026-12-06T08:55:59+08:00",
+   "itemIds": [
+    "2c2b845a386f"
+   ]
+  },
+  {
+   "id": "event-ae9a98b96189",
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Simon Willison"
+   ],
+   "first": "2026-12-06T07:57:34+08:00",
+   "last": "2026-12-06T07:57:34+08:00",
+   "itemIds": [
+    "ae9a98b96189"
+   ]
+  },
+  {
+   "id": "event-a1a5a2553ca9",
+   "title": "NVIDIA RTX 30-Series Cards Get Faster DLSS Ray Reconstruction Through a Free INT8 Mod",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-06T06:15:27+08:00",
+   "last": "2026-12-06T06:15:27+08:00",
+   "itemIds": [
+    "a1a5a2553ca9"
+   ]
+  },
+  {
+   "id": "event-841684a3e2d4",
+   "title": "AI时代大前端研发向何处去？快手、蚂蚁、京东七位一线专家这么想",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "芯东西"
+   ],
+   "first": "2026-12-05T17:51:01+08:00",
+   "last": "2026-12-05T17:51:01+08:00",
+   "itemIds": [
+    "841684a3e2d4"
+   ]
+  },
+  {
+   "id": "event-09304cfd847c",
+   "title": "[AINews] Anthropic joins OpenAI and MAI to shows its Pretraining Curve.",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Latent Space"
+   ],
+   "first": "2026-12-05T10:53:58+08:00",
+   "last": "2026-12-05T10:53:58+08:00",
+   "itemIds": [
+    "09304cfd847c"
+   ]
+  },
+  {
+   "id": "event-143ca7d6d5f5",
+   "title": "Inside Ode with Anthropic's $1.5B AI Services Bet | Eddie Siegel & Hugh Wimberly",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Latent Space"
+   ],
+   "first": "2026-12-05T03:48:56+08:00",
+   "last": "2026-12-05T03:48:56+08:00",
+   "itemIds": [
+    "143ca7d6d5f5"
+   ]
+  },
+  {
+   "id": "event-d02e5216c2a3",
+   "title": "Amazon Ergo 1.1T MoE Model Running on the 8x NVIDIA GB10 Cluster",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "ServeTheHome"
+   ],
+   "first": "2026-12-05T03:00:12+08:00",
+   "last": "2026-12-05T03:00:12+08:00",
+   "itemIds": [
+    "d02e5216c2a3"
+   ]
+  },
+  {
+   "id": "event-a8069c5f3025",
+   "title": "Intel Reportedly Launching All Single-Tile Nova Lake-S Chips on the Same Day",
+   "category": "hardware",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-05T02:35:24+08:00",
+   "last": "2026-12-05T02:35:24+08:00",
+   "itemIds": [
+    "a8069c5f3025"
+   ]
+  },
+  {
+   "id": "event-f8d33c3afe71",
+   "title": "Inside Artificial Analysis v5: How the AI Leaderboard Got Rebuilt",
+   "category": "practice",
+   "kind": "benchmark",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Latent Space"
+   ],
+   "first": "2026-12-05T02:24:42+08:00",
+   "last": "2026-12-05T02:24:42+08:00",
+   "itemIds": [
+    "f8d33c3afe71"
+   ]
+  },
+  {
+   "id": "event-227eab89e3a4",
+   "title": "AMD Releases Ryzen Chipset Driver 8.11.26.148",
+   "category": "hardware",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "TechPowerUp"
+   ],
+   "first": "2026-12-05T01:52:01+08:00",
+   "last": "2026-12-05T01:52:01+08:00",
+   "itemIds": [
+    "227eab89e3a4"
+   ]
+  },
+  {
+   "id": "event-c97c4195e674",
+   "title": "Expanding AI access for California’s public servants",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "OpenAI"
+   ],
+   "first": "2026-12-05T00:00:00+08:00",
+   "last": "2026-12-05T00:00:00+08:00",
+   "itemIds": [
+    "c97c4195e674"
+   ]
+  },
+  {
+   "id": "event-005b70df2985",
+   "title": "《姜子牙》导演新作首映！19个月拍出海战大片，用可灵AI做了超10万个镜头",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "芯东西"
+   ],
+   "first": "2026-12-04T20:34:08+08:00",
+   "last": "2026-12-04T20:34:08+08:00",
+   "itemIds": [
+    "005b70df2985"
+   ]
+  },
+  {
+   "id": "event-2ffb2e46e0f4",
+   "title": "8B模型，11项视觉能力超GPT-6 Astra，化身看猫神器",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "芯东西"
+   ],
+   "first": "2026-12-04T19:15:11+08:00",
+   "last": "2026-12-04T19:15:11+08:00",
+   "itemIds": [
+    "2ffb2e46e0f4"
+   ]
+  },
+  {
+   "id": "event-519b248855f9",
+   "title": "[AINews] Bots drive Cognition to $78B, Baseten at $30B — Bots are Hot!",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Latent Space"
+   ],
+   "first": "2026-12-04T12:47:10+08:00",
+   "last": "2026-12-04T12:47:10+08:00",
+   "itemIds": [
+    "519b248855f9"
+   ]
+  },
+  {
+   "id": "event-6cd629254a37",
+   "title": "Deep Dive on Grok Bot 1.0 — Lauren Tan & Matt Palmer, SpaceXSI",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Latent Space"
+   ],
+   "first": "2026-12-04T12:16:07+08:00",
+   "last": "2026-12-04T12:16:07+08:00",
+   "itemIds": [
+    "6cd629254a37"
+   ]
+  },
+  {
+   "id": "event-199e9aa5b24f",
+   "title": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
+   "category": "model",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "腾讯混元"
+   ],
+   "first": "2026-12-04T11:37:00+08:00",
+   "last": "2026-12-04T11:37:00+08:00",
+   "itemIds": [
+    "199e9aa5b24f"
+   ]
+  },
+  {
+   "id": "event-6010c7c87b3e",
+   "title": "早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术",
+   "category": "hardware",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-04T11:08:27+08:00",
+   "last": "2026-12-04T11:08:27+08:00",
+   "itemIds": [
+    "6010c7c87b3e"
+   ]
+  },
+  {
    "id": "event-0a3ea813e169",
    "title": "Claude Code 被曝其“不再询问”功能会泄露密钥",
    "category": "model",
@@ -11500,22 +16152,6 @@ window.NEWS_DATA = {
    "last": "2026-12-04T11:08:27+08:00",
    "itemIds": [
     "0a3ea813e169"
-   ]
-  },
-  {
-   "id": "event-6010c7c87b3e",
-   "title": "早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术",
-   "category": "tech",
-   "kind": "news",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "InfoQ"
-   ],
-   "first": "2026-12-04T11:08:27+08:00",
-   "last": "2026-12-04T11:08:27+08:00",
-   "itemIds": [
-    "6010c7c87b3e"
    ]
   },
   {
@@ -11580,6 +16216,22 @@ window.NEWS_DATA = {
    "last": "2026-12-04T10:45:00+08:00",
    "itemIds": [
     "5818ac21f414"
+   ]
+  },
+  {
+   "id": "event-c4d712e66dfb",
+   "title": "Tinsel Alpha 上线 OpenRouter",
+   "category": "model",
+   "kind": "release",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "OpenRouter 新模型"
+   ],
+   "first": "2026-12-04T10:40:12+08:00",
+   "last": "2026-12-04T10:40:12+08:00",
+   "itemIds": [
+    "c4d712e66dfb"
    ]
   },
   {
@@ -11679,19 +16331,19 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-e498c09e3007",
-   "title": "Transformers 5.26.0 发布",
-   "category": "framework",
+   "id": "event-474437856055",
+   "title": "阶跃发布 StepThesis 科研助力计划",
+   "category": "model",
    "kind": "release",
    "count": 1,
    "sourceCount": 1,
    "sources": [
-    "框架版本"
+    "阶跃星辰"
    ],
-   "first": "2026-12-04T10:08:47+08:00",
-   "last": "2026-12-04T10:08:47+08:00",
+   "first": "2026-12-04T10:03:00+08:00",
+   "last": "2026-12-04T10:03:00+08:00",
    "itemIds": [
-    "e498c09e3007"
+    "474437856055"
    ]
   },
   {
@@ -11868,22 +16520,6 @@ window.NEWS_DATA = {
    "last": "2026-12-04T07:43:31+08:00",
    "itemIds": [
     "c8c2d66d41ed"
-   ]
-  },
-  {
-   "id": "event-30c12a356a5d",
-   "title": "GIGABYTE Showcases AI Solutions for Military Simulation and Training at IITSEC 2026",
-   "category": "hardware",
-   "kind": "news",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "TechPowerUp"
-   ],
-   "first": "2026-12-04T07:36:58+08:00",
-   "last": "2026-12-04T07:36:58+08:00",
-   "itemIds": [
-    "30c12a356a5d"
    ]
   },
   {
@@ -14479,22 +19115,6 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-61e1dc743db4",
-   "title": "Thinking Machines: Inkling 2 Mini 上线 OpenRouter",
-   "category": "model",
-   "kind": "release",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "OpenRouter 新模型"
-   ],
-   "first": "2026-11-21T10:19:45+08:00",
-   "last": "2026-11-21T10:19:45+08:00",
-   "itemIds": [
-    "61e1dc743db4"
-   ]
-  },
-  {
    "id": "event-bb6eb53965d0",
    "title": "RadixArk: DaisyRose 27B 上线 OpenRouter",
    "category": "model",
@@ -14751,22 +19371,6 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "event-20a4e87f8a66",
-   "title": "Advancing chip design with OpenAI models",
-   "category": "tech",
-   "kind": "news",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "OpenAI"
-   ],
-   "first": "2026-11-18T08:00:00+08:00",
-   "last": "2026-11-18T08:00:00+08:00",
-   "itemIds": [
-    "20a4e87f8a66"
-   ]
-  },
-  {
    "id": "event-9c4053d39918",
    "title": "Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT",
    "category": "tech",
@@ -14780,6 +19384,22 @@ window.NEWS_DATA = {
    "last": "2026-11-18T08:00:00+08:00",
    "itemIds": [
     "9c4053d39918"
+   ]
+  },
+  {
+   "id": "event-20a4e87f8a66",
+   "title": "Advancing chip design with OpenAI models",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "OpenAI"
+   ],
+   "first": "2026-11-18T08:00:00+08:00",
+   "last": "2026-11-18T08:00:00+08:00",
+   "itemIds": [
+    "20a4e87f8a66"
    ]
   },
   {
@@ -15359,6 +19979,22 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "event-b27dc7080030",
+   "title": "Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings",
+   "category": "practice",
+   "kind": "interview",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Interconnects"
+   ],
+   "first": "2026-10-25T19:49:00+08:00",
+   "last": "2026-10-25T19:49:00+08:00",
+   "itemIds": [
+    "b27dc7080030"
+   ]
+  },
+  {
    "id": "event-034f16ab23b2",
    "title": "“Performance” Oryon: Qualcomm’s Little Core",
    "category": "hardware",
@@ -15372,86 +20008,6 @@ window.NEWS_DATA = {
    "last": "2026-10-25T07:13:33+08:00",
    "itemIds": [
     "034f16ab23b2"
-   ]
-  },
-  {
-   "id": "event-e868855f6863",
-   "title": "MiniMax M3.1 Flash开源，上线72小时处理Token超过100万亿",
-   "category": "model",
-   "kind": "release",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "MiniMax 稀宇科技"
-   ],
-   "first": "2026-10-23T08:56:00+08:00",
-   "last": "2026-10-23T08:56:00+08:00",
-   "itemIds": [
-    "e868855f6863"
-   ]
-  },
-  {
-   "id": "event-53327e58c68e",
-   "title": "DeepSeek 代码更新：Bump DeepEP to f6aa38fe and drop the SSH->HTTPS rewrite (#157)",
-   "category": "model",
-   "kind": "news",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "DeepSeek GitHub"
-   ],
-   "first": "2026-10-21T12:55:43+08:00",
-   "last": "2026-10-21T12:55:43+08:00",
-   "itemIds": [
-    "53327e58c68e"
-   ]
-  },
-  {
-   "id": "event-d03073299eda",
-   "title": "Latest open artifacts (#25): DeepSeek V4.1 Flash 1017, American-made models, and new regulatory controls in the US & China",
-   "category": "practice",
-   "kind": "opinion",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "Interconnects"
-   ],
-   "first": "2026-10-21T01:04:21+08:00",
-   "last": "2026-10-21T01:04:21+08:00",
-   "itemIds": [
-    "d03073299eda"
-   ]
-  },
-  {
-   "id": "event-ed2b4b67f340",
-   "title": "30 Months on the Exponential (in Charts)",
-   "category": "practice",
-   "kind": "opinion",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "One Useful Thing"
-   ],
-   "first": "2026-10-20T23:57:59+08:00",
-   "last": "2026-10-20T23:57:59+08:00",
-   "itemIds": [
-    "ed2b4b67f340"
-   ]
-  },
-  {
-   "id": "event-f352fcff9dbd",
-   "title": "DeepSeek 开源推理框架：走向真正普惠的未来",
-   "category": "model",
-   "kind": "release",
-   "count": 1,
-   "sourceCount": 1,
-   "sources": [
-    "DeepSeek 公众号"
-   ],
-   "first": "2026-10-20T16:54:00+08:00",
-   "last": "2026-10-20T16:54:00+08:00",
-   "itemIds": [
-    "f352fcff9dbd"
    ]
   }
  ],
@@ -15721,65 +20277,278 @@ window.NEWS_DATA = {
    ]
   },
   {
-   "id": "story-2d6c2429488c",
-   "title": "千问Qwen4-35B-A3B正式开源",
+   "id": "story-4bc54b0a3284",
+   "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
    "category": "model",
    "kind": "release",
    "count": 5,
    "sources": [
-    "36氪",
-    "凤凰网",
-    "forum.trae.cn",
-    "今日头条",
-    "IT之家"
+    "MiniMax 稀宇科技",
+    "芯东西",
+    "DigiTimes",
+    "量子位",
+    "cloud.tencent.com"
    ],
    "experts": 0,
    "hn": 0,
-   "first": "2026-12-04T10:25:49+08:00",
-   "last": "2026-12-04T10:25:49+08:00",
+   "first": "2026-12-06T20:10:56+08:00",
+   "last": "2026-12-08T11:41:20+08:00",
    "items": [
     {
-     "id": "2d6c2429488c",
-     "title": "千问Qwen4-35B-A3B正式开源",
-     "source": "36氪",
-     "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
-     "publishedAt": "2026-12-04T10:25:49+08:00",
+     "id": "4bc54b0a3284",
+     "title": "MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成本降低约 99%",
+     "source": "MiniMax 稀宇科技",
+     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=1&sn=dd73cab95e7fea6e8cae6d23a27f41aa",
+     "publishedAt": "2026-12-07T23:11:00+08:00",
      "kind": "release",
+     "pack": "models"
+    },
+    {
+     "id": "190a7b755feb",
+     "title": "关于 MiniMax M4 模型服务的说明",
+     "source": "MiniMax 稀宇科技",
+     "url": "https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&mid=2247489435&idx=2&sn=ff338bf6cedbc749e4d4f8d8ce35bbe2",
+     "publishedAt": "2026-12-07T23:11:00+08:00",
+     "kind": "news",
+     "pack": "models"
+    },
+    {
+     "id": "80ae7616bbcc",
+     "title": "刚刚，MiniMax闫俊杰披露：M4成本还要降，Harness很快开源，将发最大安全模型",
+     "source": "芯东西",
+     "url": "https://zhidx.com/p/617727.html",
+     "publishedAt": "2026-12-06T20:10:56+08:00",
+     "kind": "release",
+     "pack": "china-chips"
+    },
+    {
+     "id": "2d20d32e7313",
+     "title": "MiniMax delays release of AI model weights over encryption risks",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261208VL212/minimax-anthropic-foundation-models-security.html",
+     "publishedAt": "2026-12-08T11:41:20+08:00",
+     "kind": "release",
+     "pack": "china-chips"
+    },
+    {
+     "id": "57ccf6c1727b",
+     "title": "KV Cache成本狂降99.4%！MiniMax源神启动",
+     "source": "量子位",
+     "url": "https://www.qbitai.com/2026/12/515883.html",
+     "publishedAt": "2026-12-08T08:50:07+08:00",
+     "kind": "news",
      "pack": "media"
     },
     {
-     "id": "related-https-feng-ifeng-com-c-8yZo9Tx1Rb9",
-     "title": "千问正式开源Qwen4-35B-A3B_大风号_凤凰网",
-     "source": "凤凰网",
-     "url": "https://feng.ifeng.com/c/8yZo9Tx1Rb9",
-     "publishedAt": "2026-12-04T10:25:49+08:00",
+     "id": "related-ud-tencent-com-developer-article-2803842",
+     "title": "MiniMax 开源 MFlashKV：便宜 176 倍的固态硬盘，跑出 ...",
+     "source": "cloud.tencent.com",
+     "url": "https://cloud.tencent.com/developer/article/2803842",
+     "publishedAt": "2026-12-07T23:11:00+08:00",
      "kind": "related",
      "pack": "external"
     },
     {
-     "id": "related-https-forum-trae-cn-t-topic-608838",
-     "title": "Qwen4-35B-A3B正式开源！ - AI充电站 - TRAE 官方中文社区",
-     "source": "forum.trae.cn",
-     "url": "https://forum.trae.cn/t/topic/608838",
-     "publishedAt": "2026-12-04T10:25:49+08:00",
+     "id": "related-https-www-qbitai-com-2026-12-515883-html",
+     "title": "KV Cache成本狂降99.4%！MiniMax源神启动",
+     "source": "量子位",
+     "url": "https://www.qbitai.com/2026/12/515883.html",
+     "publishedAt": "2026-12-07T23:11:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-52b0212fe224",
+   "title": "Japan targets physical AI leadership as Nvidia, Qualcomm expand robotics push",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 5,
+   "sources": [
+    "DigiTimes",
+    "japan.go.jp",
+    "japan-guide.com",
+    "japan.travel",
+    "allabout-japan.com"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T11:26:36+08:00",
+   "last": "2026-12-08T11:26:36+08:00",
+   "items": [
+    {
+     "id": "52b0212fe224",
+     "title": "Japan targets physical AI leadership as Nvidia, Qualcomm expand robotics push",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261208PD208/nvidia-qualcomm-market-manufacturing-growth.html",
+     "publishedAt": "2026-12-08T11:26:36+08:00",
+     "kind": "hardware",
+     "pack": "china-chips"
+    },
+    {
+     "id": "related-https-www-japan-go-jp-japan-",
+     "title": "About Japan | The Government of Japan - JapanGov -",
+     "source": "japan.go.jp",
+     "url": "https://www.japan.go.jp/japan/",
+     "publishedAt": "2026-12-08T11:26:36+08:00",
      "kind": "related",
      "pack": "external"
     },
     {
-     "id": "related-toutiao-com-article-7629692269867631145-",
-     "title": "Qwen3.6-35B-A3B 正式发布！MoE架构实现\"以小博大\"",
-     "source": "今日头条",
-     "url": "https://www.toutiao.com/article/7629692269867631145/",
-     "publishedAt": "2026-12-04T10:25:49+08:00",
+     "id": "related-https-www-japan-go-jp-",
+     "title": "The Government of Japan - JapanGov",
+     "source": "japan.go.jp",
+     "url": "https://www.japan.go.jp/",
+     "publishedAt": "2026-12-08T11:26:36+08:00",
      "kind": "related",
      "pack": "external"
     },
     {
-     "id": "related-https-www-ithome-com-1-036-777-htm",
-     "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
+     "id": "related-https-www-japan-guide-com-",
+     "title": "japan-guide.com - Japan Travel and Living Guide",
+     "source": "japan-guide.com",
+     "url": "https://www.japan-guide.com/",
+     "publishedAt": "2026-12-08T11:26:36+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-www-japan-travel-en-",
+     "title": "Travel Japan - Japan National Tourism Organization (Official Site)",
+     "source": "japan.travel",
+     "url": "https://www.japan.travel/en/",
+     "publishedAt": "2026-12-08T11:26:36+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-5762c9dc1126",
+   "title": "ByteDance, Alibaba Cloud expand AI workloads on domestic chips",
+   "category": "model",
+   "kind": "news",
+   "count": 5,
+   "sources": [
+    "DigiTimes",
+    "bytedance.com",
+    "union.bytedance.com",
+    "jobs.bytedance.com",
+    "src.bytedance.com"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T11:15:12+08:00",
+   "last": "2026-12-08T11:15:12+08:00",
+   "items": [
+    {
+     "id": "5762c9dc1126",
+     "title": "ByteDance, Alibaba Cloud expand AI workloads on domestic chips",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261208PD201/bytedance-alibaba-chips-cloud-training.html",
+     "publishedAt": "2026-12-08T11:15:12+08:00",
+     "kind": "news",
+     "pack": "china-chips"
+    },
+    {
+     "id": "related-https-www-bytedance-com-zh-",
+     "title": "字节跳动 - 激发创造，丰富生活 - ByteDance",
+     "source": "bytedance.com",
+     "url": "https://www.bytedance.com/zh/",
+     "publishedAt": "2026-12-08T11:15:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-www-bytedance-com-en-",
+     "title": "ByteDance - Inspire Creativity, Enrich Life",
+     "source": "bytedance.com",
+     "url": "https://www.bytedance.com/en/",
+     "publishedAt": "2026-12-08T11:15:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-union-bytedance-com-",
+     "title": "ByteDance - 直播服务平台·机构版",
+     "source": "union.bytedance.com",
+     "url": "https://union.bytedance.com/",
+     "publishedAt": "2026-12-08T11:15:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-jobs-bytedance-com-campus",
+     "title": "字节跳动校园招聘 - ByteDance",
+     "source": "jobs.bytedance.com",
+     "url": "https://jobs.bytedance.com/campus",
+     "publishedAt": "2026-12-08T11:15:12+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-fd8e657bebce",
+   "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
+   "category": "model",
+   "kind": "news",
+   "count": 5,
+   "sources": [
+    "IT之家",
+    "news.china.com",
+    "腾讯新闻",
+    "凤凰网",
+    "新浪"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T10:08:28+08:00",
+   "last": "2026-12-08T10:08:28+08:00",
+   "items": [
+    {
+     "id": "fd8e657bebce",
+     "title": "段永平：Claude 已经写了 99% 的代码，码农的工作大概是没了",
      "source": "IT之家",
-     "url": "https://www.ithome.com/1/036/777.htm",
-     "publishedAt": "2026-12-04T10:25:49+08:00",
+     "url": "https://www.ithome.com/1/038/388.htm",
+     "publishedAt": "2026-12-08T10:08:28+08:00",
+     "kind": "news",
+     "pack": "media"
+    },
+    {
+     "id": "related-socialgd-10000169-20261208-50015379-html",
+     "title": "段永平：码农的工作大概是没了，AI编程时代来临",
+     "source": "news.china.com",
+     "url": "https://news.china.com/socialgd/10000169/20261208/50015379.html",
+     "publishedAt": "2026-12-08T10:08:28+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-ttps-news-qq-com-rain-a-20261208A06POS00",
+     "title": "段永平：Claude可写99%代码，码农工作大概没了_腾讯新闻",
+     "source": "腾讯新闻",
+     "url": "https://news.qq.com/rain/a/20261208A06POS00",
+     "publishedAt": "2026-12-08T10:08:28+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-tech-ifeng-com-c-8ygSepsDoUD",
+     "title": "段永平称Claude已写99%代码、码农工作大概没了，但AI ...",
+     "source": "凤凰网",
+     "url": "https://tech.ifeng.com/c/8ygSepsDoUD",
+     "publishedAt": "2026-12-08T10:08:28+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-oll-2026-12-08-doc-inkcktpw2968988-shtml",
+     "title": "段永平：Claude可写99%代码，码农工作大概没了",
+     "source": "新浪",
+     "url": "https://finance.sina.com.cn/tech/roll/2026-12-08/doc-inkcktpw2968988.shtml",
+     "publishedAt": "2026-12-08T10:08:28+08:00",
      "kind": "related",
      "pack": "external"
     }
@@ -15981,6 +20750,185 @@ window.NEWS_DATA = {
    ]
   },
   {
+   "id": "story-ae9a98b96189",
+   "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+   "category": "practice",
+   "kind": "opinion",
+   "count": 3,
+   "sources": [
+    "Simon Willison",
+    "InfoQ",
+    "TechPowerUp"
+   ],
+   "experts": 1,
+   "hn": 0,
+   "first": "2026-12-06T07:57:34+08:00",
+   "last": "2026-12-06T07:57:34+08:00",
+   "items": [
+    {
+     "id": "ae9a98b96189",
+     "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
+     "source": "Simon Willison",
+     "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
+     "publishedAt": "2026-12-06T07:57:34+08:00",
+     "kind": "opinion",
+     "pack": "experts"
+    },
+    {
+     "id": "related-rLXsbG-utm_source-rss-utm_medium-article",
+     "title": "早咖啡 Day 4｜直击 re:Invent 2026，AI 正在重塑底层技术",
+     "source": "InfoQ",
+     "url": "https://www.infoq.cn/article/JDTj4iFwxifPf4rLXsbG?utm_source=rss&utm_medium=article",
+     "publishedAt": "2026-12-06T07:57:34+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-e-tile-nova-lake-s-chips-on-the-same-day",
+     "title": "Intel Reportedly Launching All Single-Tile Nova Lake-S Chips on the Same Day",
+     "source": "TechPowerUp",
+     "url": "https://www.techpowerup.com/355494/intel-reportedly-launching-all-single-tile-nova-lake-s-chips-on-the-same-day",
+     "publishedAt": "2026-12-06T07:57:34+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-a1a5a2553ca9",
+   "title": "NVIDIA RTX 30-Series Cards Get Faster DLSS Ray Reconstruction Through a Free INT8 Mod",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 3,
+   "sources": [
+    "TechPowerUp",
+    "Latent Space",
+    "DigiTimes"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-06T06:15:27+08:00",
+   "last": "2026-12-06T06:15:27+08:00",
+   "items": [
+    {
+     "id": "a1a5a2553ca9",
+     "title": "NVIDIA RTX 30-Series Cards Get Faster DLSS Ray Reconstruction Through a Free INT8 Mod",
+     "source": "TechPowerUp",
+     "url": "https://www.techpowerup.com/355519/nvidia-rtx-30-series-cards-get-faster-dlss-ray-reconstruction-through-a-free-int8-mod",
+     "publishedAt": "2026-12-06T06:15:27+08:00",
+     "kind": "hardware",
+     "pack": "hardware"
+    },
+    {
+     "id": "related-fore_they_get_biology_sri_kosuri_octant-",
+     "title": "🔬 Why LLMs May Get the Scientific Method Before They Get Biology — Sri Kosuri, Octant",
+     "source": "Latent Space",
+     "url": "https://latent.space/p/why_llms_may_get_the_scientific_method_before_they_get_biology_sri_kosuri_octant/",
+     "publishedAt": "2026-12-06T06:15:27+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-antum-computer-government-anthropic-html",
+     "title": "US agencies say AI discoveries now threaten some encryption, as tech giants urge faster post-quantum shift",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261204VL201/security-quantum-computer-government-anthropic.html",
+     "publishedAt": "2026-12-06T06:15:27+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-199e9aa5b24f",
+   "title": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
+   "category": "model",
+   "kind": "release",
+   "count": 3,
+   "sources": [
+    "腾讯混元",
+    "hy.tencent.com",
+    "cloud.tencent.com"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-04T11:37:00+08:00",
+   "last": "2026-12-04T11:37:00+08:00",
+   "items": [
+    {
+     "id": "199e9aa5b24f",
+     "title": "Hy4 开放数学研究原始思维链轨迹，让开源模型成为数学家的好助手",
+     "source": "腾讯混元",
+     "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499190&idx=1&sn=3cc009161d0b3bd302aa1ede6ab58885",
+     "publishedAt": "2026-12-04T11:37:00+08:00",
+     "kind": "release",
+     "pack": "models"
+    },
+    {
+     "id": "related-https-hy-tencent-com-research-hy4",
+     "title": "Hy4 正式发布",
+     "source": "hy.tencent.com",
+     "url": "https://hy.tencent.com/research/hy4",
+     "publishedAt": "2026-12-04T11:37:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-hy-tencent-com-research-hy4-flash",
+     "title": "Hy4 flash： 日常工作的极致性价比模型",
+     "source": "hy.tencent.com",
+     "url": "https://hy.tencent.com/research/hy4-flash",
+     "publishedAt": "2026-12-04T11:37:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-cloud-tencent-com-tokenhub-hy4",
+     "title": "Hy4 - 模型详情",
+     "source": "cloud.tencent.com",
+     "url": "https://cloud.tencent.com/tokenhub/hy4",
+     "publishedAt": "2026-12-04T11:37:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-2c2b845a386f",
+   "title": "NVIDIA Reportedly Halts All Server Shipments for Export Compliance Re-Checks",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 2,
+   "sources": [
+    "TechPowerUp",
+    "DigiTimes"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-06T08:55:59+08:00",
+   "last": "2026-12-06T08:55:59+08:00",
+   "items": [
+    {
+     "id": "2c2b845a386f",
+     "title": "NVIDIA Reportedly Halts All Server Shipments for Export Compliance Re-Checks",
+     "source": "TechPowerUp",
+     "url": "https://www.techpowerup.com/355523/nvidia-reportedly-halts-all-server-shipments-for-export-compliance-re-checks",
+     "publishedAt": "2026-12-06T08:55:59+08:00",
+     "kind": "hardware",
+     "pack": "hardware"
+    },
+    {
+     "id": "related-oud-data-center-asean-market-html-chid-2",
+     "title": "Huawei servers and Huawei Cloud expand ASEAN footprint, driving overseas Kunpeng chip server growth",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261120RS400/huawei-cloud-data-center-asean-market.html?chid=2",
+     "publishedAt": "2026-12-06T08:55:59+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-527708670458",
    "title": "阿里开源 Qwen4-35B-A3B 模型：每次推理仅激活 3B，部分能力可媲美千亿参数 Qwen3.8-Flash",
    "category": "model",
@@ -15993,7 +20941,7 @@ window.NEWS_DATA = {
    "experts": 0,
    "hn": 0,
    "first": "2026-12-04T10:22:49+08:00",
-   "last": "2026-12-04T10:22:49+08:00",
+   "last": "2026-12-04T10:25:49+08:00",
    "items": [
     {
      "id": "527708670458",
@@ -16001,6 +20949,15 @@ window.NEWS_DATA = {
      "source": "IT之家",
      "url": "https://www.ithome.com/1/036/777.htm",
      "publishedAt": "2026-12-04T10:22:49+08:00",
+     "kind": "release",
+     "pack": "media"
+    },
+    {
+     "id": "2d6c2429488c",
+     "title": "千问Qwen4-35B-A3B正式开源",
+     "source": "36氪",
+     "url": "https://36kr.com/newsflashes/4097296783197189?f=rss",
+     "publishedAt": "2026-12-04T10:25:49+08:00",
      "kind": "release",
      "pack": "media"
     },
@@ -16049,109 +21006,75 @@ window.NEWS_DATA = {
      "pack": "external"
     }
    ]
-  },
-  {
-   "id": "story-3b7ad0ac710b",
-   "title": "GLM-5.4：瞄向泛Coding，首个Loop Transformer带来的惊喜",
-   "category": "model",
-   "kind": "news",
-   "count": 2,
-   "sources": [
-    "智谱",
-    "Simon Willison"
-   ],
-   "experts": 0,
-   "hn": 0,
-   "first": "2026-11-23T17:42:00+08:00",
-   "last": "2026-11-23T17:42:00+08:00",
-   "items": [
-    {
-     "id": "3b7ad0ac710b",
-     "title": "GLM-5.4：瞄向泛Coding，首个Loop Transformer带来的惊喜",
-     "source": "智谱",
-     "url": "https://mp.weixin.qq.com/s?__biz=MzkyMzI3NzQ0Mg==&mid=2247494345&idx=1&sn=0ea26a769f134fefec42e33d59558c73",
-     "publishedAt": "2026-11-23T17:42:00+08:00",
-     "kind": "news",
-     "pack": "models"
-    },
-    {
-     "id": "also-ps-simonwillison-net-2026-Nov-23-glm-54-",
-     "title": "GLM-5.4: Toward Generalized Coding with Our First Loop Transformer",
-     "source": "Simon Willison",
-     "url": "https://simonwillison.net/2026/Nov/23/glm-54/",
-     "publishedAt": "2026-11-23T17:42:00+08:00",
-     "kind": "related",
-     "pack": "external"
-    }
-   ]
   }
  ],
+ "editorial": {},
  "benchmarks": {
-  "week": "2026-11-23",
+  "week": "2026-11-30",
   "source": "OpenRouter",
   "url": "https://openrouter.ai/rankings",
   "items": [
    {
     "id": "deepseek/deepseek-v4.1-flash-20261017",
     "name": "Deepseek V4.1 Flash",
-    "tokens": 99994345371909,
-    "share": 39.65,
-    "wow": 53.7
-   },
-   {
-    "id": "tencent/hy4-flash-20261116",
-    "name": "Hy4 Flash",
-    "tokens": 26588993341467,
-    "share": 10.54,
-    "wow": 47.1
+    "tokens": 85893787488115,
+    "share": 36.59,
+    "wow": -14.1
    },
    {
     "id": "deepseek/deepseek-v4.1-flash-20260910",
     "name": "Deepseek V4.1 Flash",
-    "tokens": 13494135965566,
-    "share": 5.35,
-    "wow": -12.1
+    "tokens": 13333829304242,
+    "share": 5.68,
+    "wow": -1.2
    },
    {
     "id": "z-ai/glm-5.3-flash-20260826",
     "name": "Glm 5.3 Flash",
-    "tokens": 11978154079775,
-    "share": 4.75,
-    "wow": -2.1
+    "tokens": 11993791170403,
+    "share": 5.11,
+    "wow": 0.1
    },
    {
-    "id": "openai/gpt-6-luna-20260922",
-    "name": "Gpt 6 Luna",
-    "tokens": 7385993206792,
-    "share": 2.93,
-    "wow": -11.1
+    "id": "tencent/hy4-flash-20261116",
+    "name": "Hy4 Flash",
+    "tokens": 10745700185009,
+    "share": 4.58,
+    "wow": -59.6
    },
    {
     "id": "anthropic/claude-opus-5.5-20260921",
     "name": "Claude Opus 5.5",
-    "tokens": 6554319243263,
-    "share": 2.6,
-    "wow": -5.9
+    "tokens": 9207325312302,
+    "share": 3.92,
+    "wow": 40.5
    },
    {
-    "id": "minimax/minimax-m3.1-flash-20261019",
-    "name": "Minimax M3.1 Flash",
-    "tokens": 4758799548685,
-    "share": 1.89,
-    "wow": 10.8
+    "id": "openai/gpt-6-luna-20260922",
+    "name": "Gpt 6 Luna",
+    "tokens": 7415849402034,
+    "share": 3.16,
+    "wow": 0.4
    },
    {
     "id": "moonshotai/kimi-k3.1-pro-20261023",
     "name": "Kimi K3.1 Pro",
-    "tokens": 4711866177005,
-    "share": 1.87,
-    "wow": 15.9
+    "tokens": 4783564067586,
+    "share": 2.04,
+    "wow": 1.5
    },
    {
-    "id": "z-ai/glm-5.3-20260816",
-    "name": "Glm 5.3",
-    "tokens": 4369650476139,
-    "share": 1.73,
+    "id": "minimax/minimax-m3.1-flash-20261019",
+    "name": "Minimax M3.1 Flash",
+    "tokens": 4764118103212,
+    "share": 2.03,
+    "wow": 0.1
+   },
+   {
+    "id": "nvidia/nemotron-3-ultra-550b-a55b-20260604:free",
+    "name": "Nemotron 3 Ultra 550B A55B 20260604:Free",
+    "tokens": 4629476913897,
+    "share": 1.97,
     "wow": null
    }
   ],
@@ -16208,16 +21131,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 25,
-   "ms": 1075,
-   "error": ""
-  },
-  {
-   "id": "arxiv-cl",
-   "name": "arXiv cs.CL",
-   "pack": "papers",
-   "ok": true,
-   "count": 24,
-   "ms": 4287,
+   "ms": 1067,
    "error": ""
   },
   {
@@ -16226,7 +21140,16 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 18,
-   "ms": 8290,
+   "ms": 17260,
+   "error": ""
+  },
+  {
+   "id": "infoq",
+   "name": "InfoQ",
+   "pack": "media",
+   "ok": true,
+   "count": 14,
+   "ms": 503,
    "error": ""
   },
   {
@@ -16234,17 +21157,8 @@ window.NEWS_DATA = {
    "name": "TechPowerUp",
    "pack": "hardware",
    "ok": true,
-   "count": 17,
-   "ms": 2206,
-   "error": ""
-  },
-  {
-   "id": "arxiv-lg",
-   "name": "arXiv cs.LG",
-   "pack": "papers",
-   "ok": true,
-   "count": 14,
-   "ms": 18866,
+   "count": 13,
+   "ms": 4570,
    "error": ""
   },
   {
@@ -16253,7 +21167,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "ok": true,
    "count": 12,
-   "ms": 693,
+   "ms": 2747,
    "error": ""
   },
   {
@@ -16262,7 +21176,7 @@ window.NEWS_DATA = {
    "pack": "media",
    "ok": true,
    "count": 12,
-   "ms": 612,
+   "ms": 628,
    "error": ""
   },
   {
@@ -16270,26 +21184,8 @@ window.NEWS_DATA = {
    "name": "Google AI",
    "pack": "models",
    "ok": true,
-   "count": 12,
-   "ms": 2516,
-   "error": ""
-  },
-  {
-   "id": "zhidx",
-   "name": "芯东西",
-   "pack": "china-chips",
-   "ok": true,
-   "count": 10,
-   "ms": 1107,
-   "error": ""
-  },
-  {
-   "id": "infoq",
-   "name": "InfoQ",
-   "pack": "media",
-   "ok": true,
-   "count": 10,
-   "ms": 553,
+   "count": 11,
+   "ms": 2119,
    "error": ""
   },
   {
@@ -16298,7 +21194,7 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 10,
-   "ms": 8023,
+   "ms": 9286,
    "error": ""
   },
   {
@@ -16307,7 +21203,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 10,
-   "ms": 2893,
+   "ms": 8141,
    "error": ""
   },
   {
@@ -16316,7 +21212,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 9,
-   "ms": 2330,
+   "ms": 3237,
    "error": ""
   },
   {
@@ -16325,16 +21221,25 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 8,
-   "ms": 852,
+   "ms": 980,
    "error": ""
   },
   {
-   "id": "deepseek-github",
-   "name": "DeepSeek GitHub",
+   "id": "zhidx",
+   "name": "芯东西",
+   "pack": "china-chips",
+   "ok": true,
+   "count": 8,
+   "ms": 1107,
+   "error": ""
+  },
+  {
+   "id": "minimax-wechat",
+   "name": "MiniMax 稀宇科技",
    "pack": "models",
    "ok": true,
    "count": 8,
-   "ms": 981,
+   "ms": 3290,
    "error": ""
   },
   {
@@ -16342,8 +21247,8 @@ window.NEWS_DATA = {
    "name": "月之暗面 Kimi",
    "pack": "models",
    "ok": true,
-   "count": 8,
-   "ms": 2325,
+   "count": 7,
+   "ms": 3096,
    "error": ""
   },
   {
@@ -16351,17 +21256,26 @@ window.NEWS_DATA = {
    "name": "Simon Willison",
    "pack": "experts",
    "ok": true,
-   "count": 7,
-   "ms": 2890,
+   "count": 6,
+   "ms": 2684,
    "error": ""
   },
   {
-   "id": "phoronix",
-   "name": "Phoronix",
-   "pack": "hardware",
+   "id": "qbitai",
+   "name": "量子位",
+   "pack": "media",
    "ok": true,
    "count": 6,
-   "ms": 993,
+   "ms": 401,
+   "error": ""
+  },
+  {
+   "id": "36kr",
+   "name": "36氪",
+   "pack": "media",
+   "ok": true,
+   "count": 6,
+   "ms": 786,
    "error": ""
   },
   {
@@ -16370,25 +21284,7 @@ window.NEWS_DATA = {
    "pack": "china-chips",
    "ok": true,
    "count": 6,
-   "ms": 6224,
-   "error": ""
-  },
-  {
-   "id": "minimax-wechat",
-   "name": "MiniMax 稀宇科技",
-   "pack": "models",
-   "ok": true,
-   "count": 6,
-   "ms": 2477,
-   "error": ""
-  },
-  {
-   "id": "pytorch",
-   "name": "PyTorch",
-   "pack": "framework",
-   "ok": true,
-   "count": 6,
-   "ms": 28875,
+   "ms": 17286,
    "error": ""
   },
   {
@@ -16397,52 +21293,34 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 5,
-   "ms": 904,
+   "ms": 1227,
    "error": ""
   },
   {
-   "id": "qbitai",
-   "name": "量子位",
-   "pack": "media",
+   "id": "deepseek-github",
+   "name": "DeepSeek GitHub",
+   "pack": "models",
    "ok": true,
    "count": 4,
-   "ms": 392,
+   "ms": 949,
    "error": ""
   },
   {
-   "id": "pypi",
-   "name": "框架版本",
-   "pack": "framework",
+   "id": "stepfun-wechat",
+   "name": "阶跃星辰",
+   "pack": "models",
    "ok": true,
    "count": 4,
-   "ms": 20077,
-   "error": "部分包失败:pypi:timeout"
+   "ms": 2769,
+   "error": ""
   },
   {
    "id": "oneusefulthing",
    "name": "One Useful Thing",
    "pack": "experts",
    "ok": true,
-   "count": 3,
-   "ms": 1308,
-   "error": ""
-  },
-  {
-   "id": "36kr",
-   "name": "36氪",
-   "pack": "media",
-   "ok": true,
-   "count": 3,
-   "ms": 759,
-   "error": ""
-  },
-  {
-   "id": "deepseek-wechat",
-   "name": "DeepSeek 公众号",
-   "pack": "models",
-   "ok": true,
-   "count": 3,
-   "ms": 1890,
+   "count": 2,
+   "ms": 869,
    "error": ""
   },
   {
@@ -16451,26 +21329,35 @@ window.NEWS_DATA = {
    "pack": "hardware",
    "ok": true,
    "count": 2,
-   "ms": 975,
+   "ms": 1078,
    "error": ""
   },
   {
-   "id": "solidot",
-   "name": "Solidot",
-   "pack": "media",
+   "id": "phoronix",
+   "name": "Phoronix",
+   "pack": "hardware",
    "ok": true,
    "count": 2,
-   "ms": 618,
+   "ms": 8622,
    "error": ""
   },
   {
-   "id": "stepfun-wechat",
-   "name": "阶跃星辰",
+   "id": "deepseek-wechat",
+   "name": "DeepSeek 公众号",
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 1708,
+   "ms": 2942,
    "error": ""
+  },
+  {
+   "id": "pypi",
+   "name": "框架版本",
+   "pack": "framework",
+   "ok": true,
+   "count": 2,
+   "ms": 20059,
+   "error": "部分包失败:pypi:timeout"
   },
   {
    "id": "zhipu-wechat",
@@ -16478,16 +21365,7 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 2741,
-   "error": ""
-  },
-  {
-   "id": "aheadofai",
-   "name": "Ahead of AI",
-   "pack": "experts",
-   "ok": true,
-   "count": 1,
-   "ms": 1819,
+   "ms": 4881,
    "error": ""
   },
   {
@@ -16496,7 +21374,25 @@ window.NEWS_DATA = {
    "pack": "experts",
    "ok": true,
    "count": 1,
-   "ms": 1274,
+   "ms": 2581,
+   "error": ""
+  },
+  {
+   "id": "solidot",
+   "name": "Solidot",
+   "pack": "media",
+   "ok": true,
+   "count": 1,
+   "ms": 681,
+   "error": ""
+  },
+  {
+   "id": "aheadofai",
+   "name": "Ahead of AI",
+   "pack": "experts",
+   "ok": true,
+   "count": 1,
+   "ms": 13440,
    "error": ""
   },
   {
@@ -16505,24 +21401,50 @@ window.NEWS_DATA = {
    "pack": "models",
    "ok": true,
    "count": 0,
-   "ms": 15545,
+   "ms": 50627,
    "error": ""
+  },
+  {
+   "id": "pytorch",
+   "name": "PyTorch",
+   "pack": "framework",
+   "ok": false,
+   "count": 0,
+   "ms": 17525,
+   "error": "URLError: <urlopen error timed out>"
+  },
+  {
+   "id": "arxiv-lg",
+   "name": "arXiv cs.LG",
+   "pack": "papers",
+   "ok": false,
+   "count": 0,
+   "ms": 1303,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
+  },
+  {
+   "id": "arxiv-cl",
+   "name": "arXiv cs.CL",
+   "pack": "papers",
+   "ok": false,
+   "count": 0,
+   "ms": 6464,
+   "error": "HTTPError: HTTP Error 403: Forbidden"
   }
  ],
  "stats": {
-  "total": 269,
+  "total": 362,
   "byCategory": {
-   "model": 87,
-   "hardware": 47,
-   "tech": 98,
-   "practice": 29,
+   "model": 102,
+   "hardware": 79,
+   "tech": 131,
+   "practice": 42,
    "framework": 8
   },
-  "last7days": 166,
-  "weeks": 7,
+  "last7days": 245,
+  "weeks": 8,
   "sources": 34,
-  "sourcesOk": 34,
-  "elapsedMs": 89035
- },
- "editorial": {}
+  "sourcesOk": 31,
+  "elapsedMs": 126404
+ }
 };

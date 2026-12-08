@@ -8,24 +8,28 @@
       "name": "arXiv cs.CL",
       "pack": "papers",
       "type": "rss",
-      "url": "https://export.arxiv.org/rss/cs.CL",
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cs.CL&sortBy=submittedDate&sortOrder=descending&max_results=24",
       "weight": 0.95,
       "category": "tech",
       "requireAi": false,
       "maxItems": 24,
-      "enabled": true
+      "enabled": true,
+      "retries": 1,
+      "timeout": 20
     },
     {
       "id": "arxiv-lg",
       "name": "arXiv cs.LG",
       "pack": "papers",
       "type": "rss",
-      "url": "https://export.arxiv.org/rss/cs.LG",
+      "url": "https://export.arxiv.org/api/query?search_query=cat:cs.LG&sortBy=submittedDate&sortOrder=descending&max_results=14",
       "weight": 0.9,
       "category": "tech",
       "requireAi": true,
       "maxItems": 14,
-      "enabled": true
+      "enabled": true,
+      "retries": 1,
+      "timeout": 20
     }
   ],
   "optionalSources": []

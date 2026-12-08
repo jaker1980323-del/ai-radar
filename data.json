@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "generatedAt": "2026-12-08T14:24:04+08:00",
+ "generatedAt": "2026-12-08T15:02:08+08:00",
  "items": [
   {
    "id": "7f0dada2e7d4",
@@ -12,7 +12,7 @@
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "CNCF 接纳 KubeRay 为沙箱项目。",
-   "publishedAt": "2026-12-08T14:22:11+08:00",
+   "publishedAt": "2026-12-08T15:00:08+08:00",
    "lang": "zh",
    "extra": {},
    "category": "hardware",
@@ -26,6 +26,7 @@
    ],
    "focus": [],
    "score": 0.85,
+   "also": [],
    "eventId": "event-7f0dada2e7d4"
   },
   {
@@ -38,7 +39,7 @@
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。",
-   "publishedAt": "2026-12-08T14:22:11+08:00",
+   "publishedAt": "2026-12-08T15:00:08+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -47,10 +48,12 @@
    "pack": "media",
    "tags": [
     "开源",
-    "Agent"
+    "Agent",
+    "工具链"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.82,
+   "also": [],
    "eventId": "event-d258cc1eda7b"
   },
   {
@@ -63,7 +66,7 @@
    "officialPriority": false,
    "codeUpdate": false,
    "summary": "Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。",
-   "publishedAt": "2026-12-08T14:22:11+08:00",
+   "publishedAt": "2026-12-08T15:00:08+08:00",
    "lang": "zh",
    "extra": {},
    "category": "tech",
@@ -71,11 +74,62 @@
    "rumor": false,
    "pack": "media",
    "tags": [
-    "开源"
+    "开源",
+    "版本发布",
+    "Agent"
    ],
    "focus": [],
-   "score": 0.75,
+   "score": 0.82,
+   "also": [],
    "eventId": "event-c39db5f99465"
+  },
+  {
+   "id": "a67cffe63037",
+   "title": "从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？",
+   "url": "https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&utm_medium=article",
+   "source": "InfoQ",
+   "sourceId": "infoq",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "OS 永远不会过时，可能过时的是旧的 OS。",
+   "publishedAt": "2026-12-08T15:00:08+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "media",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.69,
+   "eventId": "event-a67cffe63037"
+  },
+  {
+   "id": "ee8936797939",
+   "title": "消息称蚂蚁整合灵光阿宝，加码个人智能体",
+   "url": "https://www.ithome.com/1/038/545.htm",
+   "source": "IT之家",
+   "sourceId": "ithome",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "IT之家 12 月 8 日消息，据《科创板日报》今天报道，蚂蚁集团进一步聚焦 Personal Agent（个人智能体）领域的产品探索，近日已整合灵光、阿宝产研团队，成立新的灵光团队，以更集中地投入个人智能体产品创新。 新团队由灵光负责人蔡伟负责 。 据报道，作为蚂蚁面向个人智能体赛道的核心产品，灵光已展现出较强的市场认可。…",
+   "publishedAt": "2026-12-08T14:42:31+08:00",
+   "lang": "zh",
+   "extra": {},
+   "category": "tech",
+   "kind": "leak",
+   "rumor": true,
+   "pack": "media",
+   "tags": [
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-ee8936797939"
   },
   {
    "id": "95cc99a9af7e",
@@ -101,6 +155,18 @@
    ],
    "focus": [],
    "score": 0.84,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:55+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-95cc99a9af7e"
   },
   {
@@ -137,6 +203,7 @@
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-391330cec66f"
   },
   {
@@ -159,6 +226,7 @@
    "tags": [],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-afbe97df7b0c"
   },
   {
@@ -181,6 +249,7 @@
    "tags": [],
    "focus": [],
    "score": 0.65,
+   "also": [],
    "eventId": "event-73fd43253b7d"
   },
   {
@@ -207,6 +276,7 @@
    ],
    "focus": [],
    "score": 0.89,
+   "also": [],
    "eventId": "event-2aa785b1b336"
   },
   {
@@ -229,6 +299,7 @@
    "tags": [],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-cafa41e760ea"
   },
   {
@@ -277,6 +348,7 @@
    ],
    "focus": [],
    "score": 0.73,
+   "also": [],
    "eventId": "event-e77ceb06fe98"
   },
   {
@@ -299,6 +371,7 @@
    "tags": [],
    "focus": [],
    "score": 0.76,
+   "also": [],
    "eventId": "event-3226f8637c71"
   },
   {
@@ -321,6 +394,7 @@
    "tags": [],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-0d1102e3d228"
   },
   {
@@ -346,6 +420,7 @@
    ],
    "focus": [],
    "score": 0.77,
+   "also": [],
    "eventId": "event-69053f8b6865"
   },
   {
@@ -368,6 +443,7 @@
    "tags": [],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-fe8727079387"
   },
   {
@@ -390,6 +466,7 @@
    "tags": [],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-7f3b8314e407"
   },
   {
@@ -416,6 +493,7 @@
     "domestic"
    ],
    "score": 0.97,
+   "also": [],
    "eventId": "event-4bc54b0a3284"
   },
   {
@@ -440,6 +518,7 @@
    ],
    "focus": [],
    "score": 0.67,
+   "also": [],
    "eventId": "event-9d490d32e846"
   },
   {
@@ -465,6 +544,7 @@
    ],
    "focus": [],
    "score": 0.72,
+   "also": [],
    "eventId": "event-64617d80a43b"
   },
   {
@@ -489,6 +569,7 @@
    ],
    "focus": [],
    "score": 0.76,
+   "also": [],
    "eventId": "event-238ea445642f"
   },
   {
@@ -557,6 +638,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-52b0212fe224"
   },
   {
@@ -579,6 +661,7 @@
    "tags": [],
    "focus": [],
    "score": 0.65,
+   "also": [],
    "eventId": "event-290ff4c3c224"
   },
   {
@@ -601,6 +684,7 @@
    "tags": [],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-b7a006c8e54e"
   },
   {
@@ -626,6 +710,31 @@
    ],
    "focus": [],
    "score": 0.85,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:54+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "2 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "english.gov.cn",
+      "title": "Basic facts about Taiwan",
+      "url": "https://english.www.gov.cn/archive/202007/28/content_WS5f1f8c45c6d029c1c2636d06.html",
+      "time": ""
+     },
+     {
+      "source": "letstaiwan.com",
+      "title": "首页 - Let's Taiwan",
+      "url": "https://letstaiwan.com/zh/",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-b49af50fa0ba"
   },
   {
@@ -651,6 +760,7 @@
    ],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-a9d159a69d25"
   },
   {
@@ -717,6 +827,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-5762c9dc1126"
   },
   {
@@ -765,6 +876,7 @@
    "tags": [],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-65a636d2d473"
   },
   {
@@ -790,6 +902,18 @@
    ],
    "focus": [],
    "score": 0.85,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:54+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-288313976e00"
   },
   {
@@ -814,6 +938,7 @@
    ],
    "focus": [],
    "score": 0.8,
+   "also": [],
    "eventId": "event-c8dcda206ad9"
   },
   {
@@ -839,6 +964,7 @@
    ],
    "focus": [],
    "score": 0.91,
+   "also": [],
    "eventId": "event-ee9b0e23a23f"
   },
   {
@@ -861,6 +987,7 @@
    "tags": [],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-5ea45c5272eb"
   },
   {
@@ -1051,6 +1178,7 @@
    ],
    "focus": [],
    "score": 0.91,
+   "also": [],
    "eventId": "event-73bd905d95e3"
   },
   {
@@ -1073,6 +1201,7 @@
    "tags": [],
    "focus": [],
    "score": 0.73,
+   "also": [],
    "eventId": "event-c76cf09b9a03"
   },
   {
@@ -1126,6 +1255,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-4bc54b0a3284"
   },
   {
@@ -1151,6 +1281,7 @@
    ],
    "focus": [],
    "score": 0.84,
+   "also": [],
    "eventId": "event-0e0405af2b0d"
   },
   {
@@ -1175,6 +1306,7 @@
    ],
    "focus": [],
    "score": 0.8,
+   "also": [],
    "eventId": "event-75945e661589"
   },
   {
@@ -1247,6 +1379,7 @@
    ],
    "focus": [],
    "score": 0.81,
+   "also": [],
    "eventId": "event-b08b4ba320e3"
   },
   {
@@ -1272,6 +1405,7 @@
    ],
    "focus": [],
    "score": 0.81,
+   "also": [],
    "eventId": "event-e8f6c1d90529"
   },
   {
@@ -1287,16 +1421,29 @@
    "publishedAt": "2026-12-08T02:50:17+08:00",
    "lang": "zh",
    "extra": {},
-   "category": "tech",
+   "category": "hardware",
    "kind": "release",
    "rumor": false,
    "pack": "media",
    "tags": [
     "开源",
-    "对齐"
+    "对齐",
+    "GPU"
    ],
    "focus": [],
-   "score": 0.78,
+   "score": 0.91,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:52+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-5f9f2687af36"
   },
   {
@@ -1319,6 +1466,7 @@
    "tags": [],
    "focus": [],
    "score": 0.75,
+   "also": [],
    "eventId": "event-fc91a4dfc9c4"
   },
   {
@@ -1343,6 +1491,7 @@
    ],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-c96584215293"
   },
   {
@@ -1354,15 +1503,15 @@
    "official": false,
    "officialPriority": false,
    "codeUpdate": false,
-   "summary": "版本 5.26.0 → 5.27.0。Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…",
+   "summary": "Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…",
    "publishedAt": "2026-12-08T01:05:09+08:00",
    "lang": "en",
    "extra": {
     "package": "transformers",
     "version": "5.27.0",
-    "bump": "minor"
+    "bump": ""
    },
-   "bump": "minor",
+   "bump": "",
    "category": "framework",
    "kind": "release",
    "rumor": false,
@@ -1395,10 +1544,12 @@
    "pack": "media",
    "tags": [
     "Agent",
-    "推理"
+    "推理",
+    "评测"
    ],
    "focus": [],
-   "score": 0.72,
+   "score": 0.76,
+   "also": [],
    "eventId": "event-56a8ee7a0c20"
   },
   {
@@ -1424,6 +1575,18 @@
    ],
    "focus": [],
    "score": 0.87,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:53+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-0f6f9f7afa4d"
   },
   {
@@ -1448,6 +1611,7 @@
    ],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-e058752c1be4"
   },
   {
@@ -1472,6 +1636,7 @@
    ],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-a341dfba0165"
   },
   {
@@ -1498,6 +1663,18 @@
    ],
    "focus": [],
    "score": 0.82,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:56+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-7e5d4358787e"
   },
   {
@@ -1605,6 +1782,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-4bc54b0a3284"
   },
   {
@@ -1658,6 +1836,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-4bc54b0a3284"
   },
   {
@@ -1680,6 +1859,7 @@
    "tags": [],
    "focus": [],
    "score": 0.64,
+   "also": [],
    "eventId": "event-a71e334c6664"
   },
   {
@@ -1704,7 +1884,237 @@
    ],
    "focus": [],
    "score": 0.75,
-   "eventId": "event-319beaffe10b"
+   "eventId": "event-319beaffe10b",
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:58+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   }
+  },
+  {
+   "id": "093607b092f5",
+   "title": "Relaxing the Equal-Weight Assumption: A Citation Intent-Framework for Novelty Measurement of Academic Papers",
+   "url": "https://arxiv.org/abs/2612.10968v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Quantifying academic papers' novelty through the lens of recombinant innovation is a foundational paradigm in scientometrics.…",
+   "publishedAt": "2026-12-07T20:37:37+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.6,
+   "eventId": "event-093607b092f5"
+  },
+  {
+   "id": "b157ef352979",
+   "title": "Unlocking Native Fine-Grained Controllability for Token-Efficient Reasoning in LLMs and MLLMs",
+   "url": "https://arxiv.org/abs/2612.10965v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Reasoning difficulty varies across tasks and evolves during problem solving, yet LLMs and MLLMs typically offer only coarse, preset modes,…",
+   "publishedAt": "2026-12-07T20:35:31+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-b157ef352979"
+  },
+  {
+   "id": "d7d2383e45ee",
+   "title": "Full-parameter Extraction of GPT-2",
+   "url": "https://arxiv.org/abs/2612.10948v1",
+   "source": "arXiv cs.LG",
+   "sourceId": "arxiv-lg",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "We extract GPT-2 small, with 124 million parameters, twelve blocks, 144 attention heads and \\(36{,}864\\) GELU neurons, using \\(7.5\\times10^{8}\\) queries and about 15 hours on one NVIDIA A100 GPU.…",
+   "publishedAt": "2026-12-07T20:25:12+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "GPU",
+    "芯片算力"
+   ],
+   "focus": [],
+   "score": 0.66,
+   "eventId": "event-d7d2383e45ee"
+  },
+  {
+   "id": "b7b3b700e882",
+   "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+   "url": "https://arxiv.org/abs/2612.10937v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "LLM judges that label items in place of human annotators are usually weighted equally, or by their accuracy on a few hand-labeled items. We cast judge weighting as a portfolio problem.…",
+   "publishedAt": "2026-12-07T20:22:23+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.6,
+   "also": [
+    {
+     "source": "arXiv cs.LG",
+     "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+     "url": "https://arxiv.org/abs/2612.10937v1"
+    }
+   ],
+   "eventId": "event-b7b3b700e882"
+  },
+  {
+   "id": "d90d147139ae",
+   "title": "MemMESC: An Emotional Schema Memory Framework for Multimodal Emotional Support Conversation",
+   "url": "https://arxiv.org/abs/2612.10920v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Multimodal Emotional Support Conversation (MESC) aims to alleviate emotional issues by generating supportive and context-aware responses tailored to the client.…",
+   "publishedAt": "2026-12-07T20:12:18+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-d90d147139ae"
+  },
+  {
+   "id": "2a6b48e3faca",
+   "title": "Adapting Sinhala Moderation to New Writers: A Matched-Writing Benchmark at a Fixed Human-Review Budget",
+   "url": "https://arxiv.org/abs/2612.10911v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Sinhala moderation systems must handle native script, Romanized Sinhala (Singlish), and Sinhala-English mixed writing. We study targeted personal harassment using three authored collections with 230 scenarios and 690 mes…",
+   "publishedAt": "2026-12-07T20:03:40+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "benchmark",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-2a6b48e3faca"
+  },
+  {
+   "id": "7b5bc9f61980",
+   "title": "Executable Ontology: Assessing Applicability Limits on a Complex Temporal Task",
+   "url": "https://arxiv.org/abs/2612.10909v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "The aim of this work is to demonstrate that executable ontologies (using the boldsea system as an example) are applicable to a complex temporal task typically addressed with specialized software.…",
+   "publishedAt": "2026-12-07T20:03:25+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.6,
+   "eventId": "event-7b5bc9f61980"
+  },
+  {
+   "id": "69ac6138e667",
+   "title": "Beyond Voice Activity: Robust Turn-Taking Prediction for Full-Duplex Speech Interaction with Real User Conversations",
+   "url": "https://arxiv.org/abs/2612.10891v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Seamless speech interaction requires determining whether a model should listen or take over based on the user's dialogue content and speech clues.…",
+   "publishedAt": "2026-12-07T19:48:22+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-69ac6138e667"
+  },
+  {
+   "id": "7ab47daf5170",
+   "title": "PATHOS: Evaluating Emotional Narration in LLM-Generated Long-Form News",
+   "url": "https://arxiv.org/abs/2612.10880v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "As large language models (LLMs) become embedded across news production and distribution, including writing, editing, agentic journalism, and recommendation systems,…",
+   "publishedAt": "2026-12-07T19:42:33+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "评测",
+    "Agent"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-7ab47daf5170"
   },
   {
    "id": "7efc0e04107d",
@@ -1728,7 +2138,150 @@
    ],
    "focus": [],
    "score": 0.69,
+   "also": [],
    "eventId": "event-7efc0e04107d"
+  },
+  {
+   "id": "e9569da9bf41",
+   "title": "Proximal Actor-Critic",
+   "url": "https://arxiv.org/abs/2612.10857v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Credit assignment drives sample efficiency in reinforcement learning (RL), especially as large language model (LLM) RL shifts toward long-horizon, multi-turn tool use.…",
+   "publishedAt": "2026-12-07T19:20:58+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.6,
+   "eventId": "event-e9569da9bf41"
+  },
+  {
+   "id": "23566f1e3b78",
+   "title": "Folio: Retractable Nogoods and Shared Lemmas for Multi-Branch LLM Reasoning",
+   "url": "https://arxiv.org/abs/2612.10848v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Multi-branch test-time search can turn a verified contradiction into a nogood, a set of claims that cannot hold together, and prune every branch that repeats it.…",
+   "publishedAt": "2026-12-07T19:10:56+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-23566f1e3b78"
+  },
+  {
+   "id": "e66db51e6d61",
+   "title": "IPD: Iterative-Prompt Distillation for Online Domain Adaptation",
+   "url": "https://arxiv.org/abs/2612.10844v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Prompt optimization refines instructions on the input side while keeping model weights frozen, adding prompt overhead at inference;…",
+   "publishedAt": "2026-12-07T19:06:42+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.6,
+   "eventId": "event-e66db51e6d61"
+  },
+  {
+   "id": "b05040937106",
+   "title": "Verifying and Repairing LLM Reasoning When Step Dependencies Are Uncertain",
+   "url": "https://arxiv.org/abs/2612.10817v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Graph-based verification of language-model reasoning compiles a draft into claims and dependency edges, checks claims whose errors would reach the answer, and repairs a refuted claim by regenerating its descendants.…",
+   "publishedAt": "2026-12-07T18:48:16+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-b05040937106"
+  },
+  {
+   "id": "315ad03b7248",
+   "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+   "url": "https://arxiv.org/abs/2612.10794v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Large Language Model (LLM) based agentic systems are increasingly deployed for complex, long-horizon tasks involving reasoning, planning, and tool use.…",
+   "publishedAt": "2026-12-07T18:32:32+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "Agent",
+    "评测",
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.71,
+   "eventId": "event-315ad03b7248"
+  },
+  {
+   "id": "28f51c31a5e4",
+   "title": "How Much Should a Verifier Read at Once? Reliability-Aware Interval Search for Errors in Long Reasoning Traces",
+   "url": "https://arxiv.org/abs/2612.10782v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Asking a verifier whether a block of reasoning steps contains an error, and splitting only those that do, finds a long trace's few faulty steps with fewer checks than step-by-step verification.…",
+   "publishedAt": "2026-12-07T18:27:15+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-28f51c31a5e4"
   },
   {
    "id": "3f1d58325de8",
@@ -1750,6 +2303,7 @@
    "tags": [],
    "focus": [],
    "score": 0.61,
+   "also": [],
    "eventId": "event-3f1d58325de8"
   },
   {
@@ -1808,6 +2362,7 @@
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-24cb3fc0e1c0"
   },
   {
@@ -1841,7 +2396,226 @@
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-4249c759ac62"
+  },
+  {
+   "id": "b758a27301fa",
+   "title": "When There Is No Single Right Answer: Do Sycophantic Judgment Changes Persist?",
+   "url": "https://arxiv.org/abs/2612.10749v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Evaluating large language models (LLMs) for decision support requires assessing sycophancy in tasks without reference answers.…",
+   "publishedAt": "2026-12-07T18:06:27+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-b758a27301fa"
+  },
+  {
+   "id": "b9b8ec96dc4a",
+   "title": "Beyond Surface Fairness: A Bidirectional, Attribute-Level Diagnostic Framework for Measuring Implicit Bias in Generative LLMs",
+   "url": "https://arxiv.org/abs/2612.10697v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "This paper proposes an attribute-level diagnostic framework to measure bidirectional implicit bias in generative LLMs. We use identity prior-free prompts to elicit implicit stereotyped associations in open-ended generati…",
+   "publishedAt": "2026-12-07T17:38:14+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [],
+   "focus": [],
+   "score": 0.6,
+   "eventId": "event-b9b8ec96dc4a"
+  },
+  {
+   "id": "c5e8e503bb6c",
+   "title": "Errors Have Dependents, Not Successors: Dependency-Preserving Repair for Verifier-Guided LLM Reasoning",
+   "url": "https://arxiv.org/abs/2612.10690v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "When a verifier rejects a step of a language model's reasoning, search methods retreat to the latest step or to the latest decision implicated in the failure, and discard every step generated after it.…",
+   "publishedAt": "2026-12-07T17:33:31+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "推理加速",
+    "推理"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-c5e8e503bb6c"
+  },
+  {
+   "id": "1431fa7c2625",
+   "title": "B-TreeWM: A Watermark for LLM-Based Structured Decision Models",
+   "url": "https://arxiv.org/abs/2612.10683v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Structured Decision Models (SDMs) evaluate multiple schema-constrained sub-problems in a single forward pass to emit compact discrete decision tuples.…",
+   "publishedAt": "2026-12-07T17:29:09+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-1431fa7c2625"
+  },
+  {
+   "id": "7f900087adb5",
+   "title": "ActionCap: Robot Action Logs as Free Supervision for Motion Captioning",
+   "url": "https://arxiv.org/abs/2612.10647v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "We propose ActionCap, a framework for motion captioning that leverages action logs from teleoperated robot video as free supervision.…",
+   "publishedAt": "2026-12-07T17:04:11+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "机器人",
+    "多模态"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-7f900087adb5"
+  },
+  {
+   "id": "140b6efe13b0",
+   "title": "Pikaia Chord: Strictly Causal Cross-Architecture Stereo Transformers for Full-Duplex Turn-Taking",
+   "url": "https://arxiv.org/abs/2612.10640v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "We present Pikaia Chord, a strictly causal, audio-only 48 kHz dual-channel turn-taking system evaluated on both tasks of Sesame TurnBench v1: End-of-Turn (EOT) and Interruption (INT) detection.…",
+   "publishedAt": "2026-12-07T16:58:59+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "多模态",
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-140b6efe13b0"
+  },
+  {
+   "id": "5c27f75396bb",
+   "title": "Student-Aware Distillation for Retrieval-Augmented Generation via Joint Fine-Tuning",
+   "url": "https://arxiv.org/abs/2612.10638v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Retrieval-Augmented Generation (RAG) improves language model generation by incorporating external documents, but most RAG systems rely on large language models (LLM) that are costly to deploy and difficult to fine-tune.…",
+   "publishedAt": "2026-12-07T16:56:31+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "RAG",
+    "微调"
+   ],
+   "focus": [],
+   "score": 0.67,
+   "eventId": "event-5c27f75396bb"
+  },
+  {
+   "id": "aa93cd497080",
+   "title": "A Comprehensive Dataset and Benchmark for Empathetic Responses in Online Communities",
+   "url": "https://arxiv.org/abs/2612.10629v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "While digital platforms facilitate a continuous influx of personal self-disclosure, the ephemeral nature of social media streams often precipitates a \"void of invisibility\",…",
+   "publishedAt": "2026-12-07T16:53:36+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "benchmark",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "评测"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-aa93cd497080"
+  },
+  {
+   "id": "fb5d510775e2",
+   "title": "HARLEY: Measuring single-turn misalignment under user pressure with matched controls",
+   "url": "https://arxiv.org/abs/2612.10623v1",
+   "source": "arXiv cs.CL",
+   "sourceId": "arxiv-cl",
+   "official": false,
+   "officialPriority": false,
+   "codeUpdate": false,
+   "summary": "Frontier language models refuse most of clearly harmful requests in a single turn, but users can still pressure them toward biased, deceptive, or harmful responses.…",
+   "publishedAt": "2026-12-07T16:52:09+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "tech",
+   "kind": "news",
+   "rumor": false,
+   "pack": "papers",
+   "tags": [
+    "对齐"
+   ],
+   "focus": [],
+   "score": 0.64,
+   "eventId": "event-fb5d510775e2"
   },
   {
    "id": "a3ffd06a3000",
@@ -1866,6 +2640,7 @@
    ],
    "focus": [],
    "score": 0.68,
+   "also": [],
    "eventId": "event-a3ffd06a3000"
   },
   {
@@ -1890,6 +2665,7 @@
    ],
    "focus": [],
    "score": 0.8,
+   "also": [],
    "eventId": "event-3522001058ba"
   },
   {
@@ -1927,6 +2703,7 @@
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-a5c665484279"
   },
   {
@@ -1973,6 +2750,7 @@
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-15d87518f758"
   },
   {
@@ -1997,7 +2775,18 @@
    ],
    "focus": [],
    "score": 0.8,
-   "eventId": "event-e0bc6b22c9fb"
+   "eventId": "event-e0bc6b22c9fb",
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:57+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   }
   },
   {
    "id": "1479c5e859f9",
@@ -2022,7 +2811,18 @@
    ],
    "focus": [],
    "score": 0.84,
-   "eventId": "event-1479c5e859f9"
+   "eventId": "event-1479c5e859f9",
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:56+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   }
   },
   {
    "id": "07a384c2b139",
@@ -2068,6 +2868,49 @@
    ],
    "focus": [],
    "score": 0.73,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:59+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "powercolor.com",
+      "title": "PowerColor",
+      "url": "https://www.powercolor.com/cn/",
+      "time": ""
+     },
+     {
+      "source": "powercolor.com.cn",
+      "title": "关于我们∣PowerColor",
+      "url": "https://powercolor.com.cn/about.htm?lang=1",
+      "time": ""
+     },
+     {
+      "source": "shop.powercolor.com",
+      "title": "PowerColor Store",
+      "url": "https://shop.powercolor.com/",
+      "time": ""
+     },
+     {
+      "source": "shop.powercolor.com",
+      "title": "ABOUT US – PowerColor",
+      "url": "https://shop.powercolor.com/pages/about-us",
+      "time": ""
+     },
+     {
+      "source": "tieba.baidu.com",
+      "title": "想知道迪兰和powercolor是啥关系【amd吧】_百度贴吧",
+      "url": "https://tieba.baidu.com/p/6360041473",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-a751be43303e"
   },
   {
@@ -2090,6 +2933,7 @@
    "tags": [],
    "focus": [],
    "score": 0.7,
+   "also": [],
    "eventId": "event-b8c71e96a63b"
   },
   {
@@ -2123,6 +2967,7 @@
     "bilibili": null,
     "related": []
    },
+   "also": [],
    "eventId": "event-8324784543e5"
   },
   {
@@ -2178,6 +3023,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-4bc54b0a3284"
   },
   {
@@ -2202,6 +3048,49 @@
    ],
    "focus": [],
    "score": 0.73,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:01:59+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "5 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "neurips.cc",
+      "title": "NeurIPS",
+      "url": "https://neurips.cc/",
+      "time": ""
+     },
+     {
+      "source": "neurips.cc",
+      "title": "NeurIPS 2026 Papers",
+      "url": "https://neurips.cc/virtual/current/papers.html",
+      "time": ""
+     },
+     {
+      "source": "知乎",
+      "title": "NeurIPS顶会，在业内含金量怎么样? - 知乎",
+      "url": "https://www.zhihu.com/question/395282938",
+      "time": ""
+     },
+     {
+      "source": "paperlist.ai",
+      "title": "NeurIPS 2026 录用论文完整列表（6,437 篇） | paperlist.ai",
+      "url": "https://paperlist.ai/zh/conferences/neurips/2026",
+      "time": ""
+     },
+     {
+      "source": "openreview.net",
+      "title": "NeurIPS 2026 Conference | OpenReview",
+      "url": "https://openreview.net/group?id=NeurIPS.cc/2026/Conference",
+      "time": ""
+     }
+    ]
+   },
    "eventId": "event-3226f8637c71"
   },
   {
@@ -2227,6 +3116,18 @@
    ],
    "focus": [],
    "score": 0.87,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:02:00+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-66b4e34acff9"
   },
   {
@@ -2272,6 +3173,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-2c2b845a386f"
   },
   {
@@ -2322,6 +3224,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-ae9a98b96189"
   },
   {
@@ -2347,6 +3250,18 @@
    ],
    "focus": [],
    "score": 0.84,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:02:01+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-3522001058ba"
   },
   {
@@ -2399,6 +3314,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-a1a5a2553ca9"
   },
   {
@@ -2421,6 +3337,7 @@
    "tags": [],
    "focus": [],
    "score": 0.74,
+   "also": [],
    "eventId": "event-841684a3e2d4"
   },
   {
@@ -2445,6 +3362,7 @@
    ],
    "focus": [],
    "score": 0.76,
+   "also": [],
    "eventId": "event-09304cfd847c"
   },
   {
@@ -2470,6 +3388,7 @@
    ],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-1e33214e0200"
   },
   {
@@ -2492,6 +3411,7 @@
    "tags": [],
    "focus": [],
    "score": 0.66,
+   "also": [],
    "eventId": "event-143ca7d6d5f5"
   },
   {
@@ -2518,6 +3438,7 @@
    ],
    "focus": [],
    "score": 0.77,
+   "also": [],
    "eventId": "event-d02e5216c2a3"
   },
   {
@@ -2540,6 +3461,7 @@
    "tags": [],
    "focus": [],
    "score": 0.71,
+   "also": [],
    "eventId": "event-a8069c5f3025"
   },
   {
@@ -2564,6 +3486,7 @@
    ],
    "focus": [],
    "score": 0.7,
+   "also": [],
    "eventId": "event-f8d33c3afe71"
   },
   {
@@ -2588,7 +3511,62 @@
    ],
    "focus": [],
    "score": 0.75,
+   "also": [],
    "eventId": "event-227eab89e3a4"
+  },
+  {
+   "id": "5e7b6d80acbb",
+   "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+   "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+   "source": "PyTorch",
+   "sourceId": "pytorch",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "TL;DR Open source artificial intelligence advances most reliably when developers, researchers, and systems architects collaborate openly on shared infrastructure.…",
+   "publishedAt": "2026-12-05T00:45:45+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "framework",
+   "kind": "news",
+   "rumor": false,
+   "pack": "framework",
+   "tags": [
+    "开源"
+   ],
+   "focus": [],
+   "score": 0.88,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:02:02+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "3 家媒体跟进同一事件。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "britannica.com",
+      "title": "Building | Definition & Facts | Britannica",
+      "url": "https://www.britannica.com/technology/building",
+      "time": ""
+     },
+     {
+      "source": "OpenAI",
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "time": ""
+     },
+     {
+      "source": "arXiv cs.CL",
+      "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+      "url": "https://arxiv.org/abs/2612.10937v1",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-5e7b6d80acbb"
   },
   {
    "id": "c97c4195e674",
@@ -2610,6 +3588,7 @@
    "tags": [],
    "focus": [],
    "score": 0.75,
+   "also": [],
    "eventId": "event-c97c4195e674"
   },
   {
@@ -2635,6 +3614,7 @@
    ],
    "focus": [],
    "score": 0.78,
+   "also": [],
    "eventId": "event-1e33214e0200"
   },
   {
@@ -2659,6 +3639,18 @@
     "domestic"
    ],
    "score": 0.85,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:02:04+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-005b70df2985"
   },
   {
@@ -2685,6 +3677,7 @@
    ],
    "focus": [],
    "score": 0.89,
+   "also": [],
    "eventId": "event-2ffb2e46e0f4"
   },
   {
@@ -2707,6 +3700,7 @@
    "tags": [],
    "focus": [],
    "score": 0.66,
+   "also": [],
    "eventId": "event-519b248855f9"
   },
   {
@@ -2729,6 +3723,7 @@
    "tags": [],
    "focus": [],
    "score": 0.66,
+   "also": [],
    "eventId": "event-6cd629254a37"
   },
   {
@@ -2797,6 +3792,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-199e9aa5b24f"
   },
   {
@@ -2969,6 +3965,7 @@
    ],
    "focus": [],
    "score": 0.81,
+   "also": [],
    "eventId": "event-c4d712e66dfb"
   },
   {
@@ -3259,6 +4256,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-79514b5d8aa7"
   },
   {
@@ -3333,6 +4331,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-79514b5d8aa7"
   },
   {
@@ -3403,6 +4402,18 @@
     "domestic"
    ],
    "score": 0.99,
+   "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:02:03+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-474437856055"
   },
   {
@@ -3872,6 +4883,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-ea53d56aba6c"
   },
   {
@@ -3999,6 +5011,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-ab8ba6f9a8d8"
   },
   {
@@ -4568,6 +5581,17 @@
    "focus": [],
    "score": 0.99,
    "also": [],
+   "impact": {
+    "enrichedAt": "2026-12-08T15:02:03+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [],
+    "summary": "暂未监测到其他站点跟进，可先阅读原文。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": []
+   },
    "eventId": "event-771a7e9f302b"
   },
   {
@@ -5799,6 +6823,7 @@
    ],
    "focus": [],
    "score": 0.82,
+   "also": [],
    "eventId": "event-b49d8550033a"
   },
   {
@@ -6377,6 +7402,60 @@
    "eventId": "event-9e1d1c3b857d"
   },
   {
+   "id": "134e4a41f6d2",
+   "title": "Advancing Claude For Financial Services",
+   "url": "https://www.anthropic.com/news/advancing-claude-for-financial-services",
+   "source": "Anthropic",
+   "sourceId": "anthropic",
+   "official": true,
+   "officialPriority": true,
+   "codeUpdate": false,
+   "summary": "",
+   "publishedAt": "2026-12-02T11:00:59+08:00",
+   "lang": "en",
+   "extra": {},
+   "category": "model",
+   "kind": "news",
+   "rumor": false,
+   "pack": "models",
+   "tags": [],
+   "focus": [],
+   "score": 0.86,
+   "impact": {
+    "enrichedAt": "2026-12-08T15:02:01+08:00",
+    "heat": "none",
+    "sentiment": "unknown",
+    "focus": [
+     "性能与速度"
+    ],
+    "summary": "3 家媒体跟进同一事件。关注点集中在性能与速度。",
+    "hn": null,
+    "lobsters": null,
+    "bilibili": null,
+    "related": [
+     {
+      "source": "dictionary.net",
+      "title": "advance 和 advancing 的区别是什么？用法辨析与含义例句 ...",
+      "url": "https://www.dictionary.net/zh/compare/advance-vs-advancing",
+      "time": ""
+     },
+     {
+      "source": "OpenAI",
+      "title": "The demand for frontier intelligence",
+      "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+      "time": ""
+     },
+     {
+      "source": "ServeTheHome",
+      "title": "Cerebras and NVIDIA Collaborate on Disaggregated Inference Systems for Low-Latency AI",
+      "url": "https://www.servethehome.com/cerebras-and-nvidia-collaborate-on-disaggregated-inference-systems-for-low-latency-ai/",
+      "time": ""
+     }
+    ]
+   },
+   "eventId": "event-134e4a41f6d2"
+  },
+  {
    "id": "20c5d7bd6769",
    "title": "AWS连甩AI开发新品！几分钟把代码变应用，团队共享智能体记忆，神经符号AI揪出近800个Bug",
    "url": "https://zhidx.com/p/616108.html",
@@ -6646,6 +7725,7 @@
      }
     ]
    },
+   "also": [],
    "eventId": "event-b19323873176"
   },
   {
@@ -6747,6 +7827,7 @@
    ],
    "focus": [],
    "score": 0.85,
+   "also": [],
    "eventId": "event-3bf7bc229ba6"
   },
   {
@@ -7999,6 +9080,7 @@
    ],
    "focus": [],
    "score": 0.84,
+   "also": [],
    "eventId": "event-110ec9b44dd0"
   },
   {
@@ -8433,6 +9515,7 @@
     "domestic"
    ],
    "score": 0.91,
+   "also": [],
    "eventId": "event-61e1dc743db4"
   },
   {
@@ -9133,6 +10216,7 @@
    ],
    "focus": [],
    "score": 0.77,
+   "also": [],
    "eventId": "event-1bbd2ffdded0"
   },
   {
@@ -10012,17 +11096,17 @@
    "end": "2026-12-13",
    "startText": "12.07",
    "endText": "12.13",
-   "count": 76,
+   "count": 102,
    "byCategory": {
     "model": 12,
-    "hardware": 23,
-    "tech": 33,
+    "hardware": 24,
+    "tech": 58,
     "practice": 7,
     "framework": 1
    },
    "daily": [
-    23,
-    53,
+    47,
+    55,
     0,
     0,
     0,
@@ -10031,34 +11115,34 @@
    ],
    "topTags": [
     {
-     "tag": "芯片算力",
-     "count": 15,
-     "delta": -16
+     "tag": "Agent",
+     "count": 17,
+     "delta": -10
     },
     {
-     "tag": "Agent",
-     "count": 12,
+     "tag": "芯片算力",
+     "count": 16,
      "delta": -15
     },
     {
-     "tag": "GPU",
-     "count": 8,
-     "delta": -20
-    },
-    {
      "tag": "多模态",
-     "count": 8,
-     "delta": -7
+     "count": 12,
+     "delta": -3
     },
     {
-     "tag": "代码",
-     "count": 6,
-     "delta": -12
+     "tag": "GPU",
+     "count": 10,
+     "delta": -18
     },
     {
-     "tag": "开源",
-     "count": 6,
-     "delta": -9
+     "tag": "推理",
+     "count": 9,
+     "delta": 9
+    },
+    {
+     "tag": "评测",
+     "count": 9,
+     "delta": 9
     }
    ],
    "highlights": [
@@ -10073,13 +11157,13 @@
      "score": 0.99
     },
     {
-     "id": "73bd905d95e3",
-     "title": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
-     "source": "Phoronix",
+     "id": "5f9f2687af36",
+     "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+     "source": "InfoQ",
      "category": "hardware",
-     "kind": "hardware",
+     "kind": "release",
      "rumor": false,
-     "url": "https://www.phoronix.com/news/FastFlowLM-Fully-Open-Source",
+     "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article",
      "score": 0.91
     },
     {
@@ -10157,6 +11241,16 @@
    ],
    "hardware": [
     {
+     "id": "5f9f2687af36",
+     "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+     "source": "InfoQ",
+     "category": "hardware",
+     "kind": "release",
+     "rumor": false,
+     "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article",
+     "score": 0.91
+    },
+    {
      "id": "73bd905d95e3",
      "title": "AMD's FastFlowLM NPU Backend For Ryzen AI Now \"Fully Open-Source\"",
      "source": "Phoronix",
@@ -10185,16 +11279,6 @@
      "rumor": false,
      "url": "https://www.digitimes.com/news/a20261208PD208/nvidia-qualcomm-market-manufacturing-growth.html",
      "score": 0.89
-    },
-    {
-     "id": "2aa785b1b336",
-     "title": "曝海光信息本月发布国产高端 GPU 深算四号，新一代超节点有望对标国际主流旗舰级产品",
-     "source": "IT之家",
-     "category": "hardware",
-     "kind": "leak",
-     "rumor": true,
-     "url": "https://www.ithome.com/1/038/490.htm",
-     "score": 0.89
     }
    ],
    "tech": [
@@ -10219,14 +11303,14 @@
      "score": 0.82
     },
     {
-     "id": "5f9f2687af36",
-     "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
+     "id": "d258cc1eda7b",
+     "title": "亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业",
      "source": "InfoQ",
      "category": "tech",
      "kind": "release",
      "rumor": false,
-     "url": "https://www.infoq.cn/article/SEhzbqQTrFFr9wiW5OIu?utm_source=rss&utm_medium=article",
-     "score": 0.78
+     "url": "https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&utm_medium=article",
+     "score": 0.82
     }
    ],
    "practice": [
@@ -10273,15 +11357,46 @@
      "score": 0.91
     }
    ],
-   "papers": [],
-   "overview": "本周共收录 76 条 AI 资讯：模型 12 条、硬件 23 条、技术 33 条、实践 7 条、框架 1 条，较上周 -109 条，高频主题 芯片算力(15)、Agent(12)、GPU(8)，最受关注「阶跃首席科学家张祥雨：Coding 是物理世界的一种表征」。",
+   "papers": [
+    {
+     "id": "315ad03b7248",
+     "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+     "source": "arXiv cs.CL",
+     "category": "tech",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://arxiv.org/abs/2612.10794v1",
+     "score": 0.71
+    },
+    {
+     "id": "5c27f75396bb",
+     "title": "Student-Aware Distillation for Retrieval-Augmented Generation via Joint Fine-Tuning",
+     "source": "arXiv cs.CL",
+     "category": "tech",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://arxiv.org/abs/2612.10638v1",
+     "score": 0.67
+    },
+    {
+     "id": "140b6efe13b0",
+     "title": "Pikaia Chord: Strictly Causal Cross-Architecture Stereo Transformers for Full-Duplex Turn-Taking",
+     "source": "arXiv cs.CL",
+     "category": "tech",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://arxiv.org/abs/2612.10640v1",
+     "score": 0.67
+    }
+   ],
+   "overview": "本周共收录 102 条 AI 资讯：模型 12 条、硬件 24 条、技术 58 条、实践 7 条、框架 1 条，较上周 -85 条，高频主题 Agent(17)、芯片算力(16)、多模态(12)，最受关注「阶跃首席科学家张祥雨：Coding 是物理世界的一种表征」。",
    "insights": [
-    "模型 12 条、硬件 23 条、技术 33 条、实践 7 条、框架 1 条，发布与工程并重。",
-    "本周高频标签：芯片算力、Agent、GPU。",
+    "模型 12 条、硬件 24 条、技术 58 条、实践 7 条、框架 1 条，以研究与实践为主。",
+    "热度上升：推理 +9、评测 +9。",
     "框架侧 1 个版本迭代：Transformers 5.27.0。"
    ],
-   "prevCount": 185,
-   "delta": -109,
+   "prevCount": 187,
+   "delta": -85,
    "partial": true,
    "sparse": false,
    "generatedBy": "rule"
@@ -10295,21 +11410,21 @@
    "end": "2026-12-06",
    "startText": "11.30",
    "endText": "12.06",
-   "count": 185,
+   "count": 187,
    "byCategory": {
-    "model": 39,
+    "model": 40,
     "hardware": 46,
     "tech": 79,
     "practice": 17,
-    "framework": 4
+    "framework": 5
    },
    "daily": [
     5,
     20,
-    26,
+    27,
     69,
     48,
-    9,
+    10,
     8
    ],
    "topTags": [
@@ -10334,14 +11449,14 @@
      "delta": 9
     },
     {
+     "tag": "开源",
+     "count": 16,
+     "delta": 9
+    },
+    {
      "tag": "多模态",
      "count": 15,
      "delta": 13
-    },
-    {
-     "tag": "开源",
-     "count": 15,
-     "delta": 8
     }
    ],
    "highlights": [
@@ -10366,14 +11481,14 @@
      "score": 0.87
     },
     {
-     "id": "984bb721dde8",
-     "title": "SGLang 1.0.0 发布",
-     "source": "框架版本",
+     "id": "5e7b6d80acbb",
+     "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+     "source": "PyTorch",
      "category": "framework",
-     "kind": "release",
+     "kind": "news",
      "rumor": false,
-     "url": "https://docs.sglang.io",
-     "score": 0.84
+     "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+     "score": 0.88
     },
     {
      "id": "420b5500879a",
@@ -10546,6 +11661,16 @@
    ],
    "framework": [
     {
+     "id": "5e7b6d80acbb",
+     "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+     "source": "PyTorch",
+     "category": "framework",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+     "score": 0.88
+    },
+    {
      "id": "984bb721dde8",
      "title": "SGLang 1.0.0 发布",
      "source": "框架版本",
@@ -10574,16 +11699,6 @@
      "rumor": false,
      "url": "https://pytorch.org/blog/pytorch-foundation-projects-featured-in-the-cloud-native-ai-stack-at-kubecon-cloudnativecon-north-america-2026/",
      "score": 0.78
-    },
-    {
-     "id": "551876fef81b",
-     "title": "框架的灵活性：利用受控工具编排构建 MCP 服务器",
-     "source": "InfoQ",
-     "category": "framework",
-     "kind": "hardware",
-     "rumor": false,
-     "url": "https://www.infoq.cn/article/YBiVbbKDeakkZug3Fyts?utm_source=rss&utm_medium=article",
-     "score": 0.64
     }
    ],
    "papers": [
@@ -10618,14 +11733,14 @@
      "score": 0.66
     }
    ],
-   "overview": "本周共收录 185 条 AI 资讯：模型 39 条、硬件 46 条、技术 79 条、实践 17 条、框架 4 条，较上周 +152 条，高频主题 芯片算力(31)、GPU(28)、Agent(27)，最受关注「阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力」。",
+   "overview": "本周共收录 187 条 AI 资讯：模型 40 条、硬件 46 条、技术 79 条、实践 17 条、框架 5 条，较上周 +154 条，高频主题 芯片算力(31)、GPU(28)、Agent(27)，最受关注「阶跃旗舰模型 Step 5 正式发布！让前沿智能成为日常生产力」。",
    "insights": [
-    "模型 39 条、硬件 46 条、技术 79 条、实践 17 条、框架 4 条，发布与工程并重。",
+    "模型 40 条、硬件 46 条、技术 79 条、实践 17 条、框架 5 条，发布与工程并重。",
     "热度上升：芯片算力 +31、GPU +28、Agent +22。",
     "框架侧 1 个版本迭代：SGLang 1.0.0。"
    ],
    "prevCount": 33,
-   "delta": 152,
+   "delta": 154,
    "partial": false,
    "sparse": false,
    "generatedBy": "rule"
@@ -11786,15 +12901,15 @@
    "date": "2026-12-08",
    "label": "12 月 8 日",
    "weekday": "周二",
-   "count": 53,
+   "count": 55,
    "byCategory": {
     "model": 7,
-    "hardware": 18,
-    "tech": 23,
+    "hardware": 19,
+    "tech": 24,
     "practice": 4,
     "framework": 1
    },
-   "overview": "共 53 条：模型 7、硬件 18、技术 23、实践 4、框架 1。推荐先看「ByteDance, Alibaba Cloud expand AI workl…」，5 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 55 条：模型 7、硬件 19、技术 24、实践 4、框架 1。推荐先看「ByteDance, Alibaba Cloud expand AI workl…」，5 家媒体跟进。另有 3 条值得回看。",
    "picks": [
     {
      "id": "5762c9dc1126",
@@ -11846,15 +12961,15 @@
    "date": "2026-12-07",
    "label": "12 月 7 日",
    "weekday": "周一",
-   "count": 23,
+   "count": 47,
    "byCategory": {
     "model": 5,
     "hardware": 5,
-    "tech": 10,
+    "tech": 34,
     "practice": 3,
     "framework": 0
    },
-   "overview": "共 23 条：模型 5、硬件 5、技术 10、实践 3、框架 0。推荐先看「MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成…」，3 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 47 条：模型 5、硬件 5、技术 34、实践 3、框架 0。推荐先看「MiniMax 开源 MFlashKV：用国产 SSD 将 KV Cache 成…」，3 家媒体跟进。另有 3 条值得回看。",
    "picks": [
     {
      "id": "4bc54b0a3284",
@@ -11890,15 +13005,15 @@
      "reason": "重要度 0.96"
     },
     {
-     "id": "1479c5e859f9",
-     "title": "中国模型的大规模 RL 终于跑通了",
-     "source": "雷峰网",
+     "id": "a751be43303e",
+     "title": "PowerColor Radeon RX 9050 8 GB Low Profile Specs Confirmed, Needs 8-Pin Power",
+     "source": "TechPowerUp",
      "category": "hardware",
-     "kind": "news",
+     "kind": "hardware",
      "rumor": false,
-     "url": "https://www.leiphone.com/category/ai/v8xO6mPq2kFyRJ0N.html",
-     "score": 0.84,
-     "reason": "芯片算力 · 训练"
+     "url": "https://www.techpowerup.com/355538/powercolor-radeon-rx-9050-8-gb-low-profile-specs-confirmed-needs-8-pin-power",
+     "score": 0.73,
+     "reason": "5 家媒体跟进"
     }
    ]
   },
@@ -11939,6 +13054,17 @@
      "reason": "2 家媒体跟进"
     },
     {
+     "id": "960c4b541633",
+     "title": "NeurIPS 2026 Preview: alphaXiv’s Top 100 Papers of 2026",
+     "source": "Latent Space",
+     "category": "practice",
+     "kind": "opinion",
+     "rumor": false,
+     "url": "https://latent.space/p/neurips_2026_preview_alphaxiv_s_top_100_papers_of_2026/",
+     "score": 0.73,
+     "reason": "5 家媒体跟进"
+    },
+    {
      "id": "ae9a98b96189",
      "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
      "source": "Simon Willison",
@@ -11948,17 +13074,6 @@
      "url": "https://simonwillison.net/2026/Dec/5/datasette-agent/",
      "score": 0.8,
      "reason": "2 家媒体跟进"
-    },
-    {
-     "id": "a1a5a2553ca9",
-     "title": "NVIDIA RTX 30-Series Cards Get Faster DLSS Ray Reconstruction Through a Free INT8 Mod",
-     "source": "TechPowerUp",
-     "category": "hardware",
-     "kind": "hardware",
-     "rumor": false,
-     "url": "https://www.techpowerup.com/355519/nvidia-rtx-30-series-cards-get-faster-dlss-ray-reconstruction-through-a-free-int8-mod",
-     "score": 0.8,
-     "reason": "2 家媒体跟进"
     }
    ]
   },
@@ -11966,16 +13081,27 @@
    "date": "2026-12-05",
    "label": "12 月 5 日",
    "weekday": "周六",
-   "count": 9,
+   "count": 10,
    "byCategory": {
     "model": 0,
     "hardware": 5,
     "tech": 1,
     "practice": 3,
-    "framework": 0
+    "framework": 1
    },
-   "overview": "共 9 条：模型 0、硬件 5、技术 1、实践 3、框架 0。推荐先看「Expanding AI access for California’s pub…」，重要度 0.75。另有 3 条值得回看。",
+   "overview": "共 10 条：模型 0、硬件 5、技术 1、实践 3、框架 1。推荐先看「Building the Open Intelligence Layer: Qu…」，3 家媒体跟进。另有 3 条值得回看。",
    "picks": [
+    {
+     "id": "5e7b6d80acbb",
+     "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+     "source": "PyTorch",
+     "category": "framework",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+     "score": 0.88,
+     "reason": "3 家媒体跟进"
+    },
     {
      "id": "c97c4195e674",
      "title": "Expanding AI access for California’s public servants",
@@ -12008,17 +13134,6 @@
      "url": "https://www.servethehome.com/amazon-ergo-1-1t-moe-model-running-on-the-8x-nvidia-gb10-cluster/",
      "score": 0.77,
      "reason": "MoE · GPU · 芯片算力"
-    },
-    {
-     "id": "841684a3e2d4",
-     "title": "AI时代大前端研发向何处去？快手、蚂蚁、京东七位一线专家这么想",
-     "source": "芯东西",
-     "category": "hardware",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://zhidx.com/p/617637.html",
-     "score": 0.74,
-     "reason": "重要度 0.74"
     }
    ]
   },
@@ -12146,15 +13261,15 @@
    "date": "2026-12-02",
    "label": "12 月 2 日",
    "weekday": "周三",
-   "count": 26,
+   "count": 27,
    "byCategory": {
-    "model": 8,
+    "model": 9,
     "hardware": 8,
     "tech": 9,
     "practice": 1,
     "framework": 0
    },
-   "overview": "共 26 条：模型 8、硬件 8、技术 9、实践 1、框架 0。推荐先看「Kimi 与 16 家互联网企业的 Agent 落地观察：写给 AI 转型期的企…」，5 家媒体跟进。另有 3 条值得回看。",
+   "overview": "共 27 条：模型 9、硬件 8、技术 9、实践 1、框架 0。推荐先看「Kimi 与 16 家互联网企业的 Agent 落地观察：写给 AI 转型期的企…」，5 家媒体跟进。另有 3 条值得回看。",
    "picks": [
     {
      "id": "f744af750060",
@@ -12179,6 +13294,17 @@
      "reason": "5 家媒体跟进"
     },
     {
+     "id": "134e4a41f6d2",
+     "title": "Advancing Claude For Financial Services",
+     "source": "Anthropic",
+     "category": "model",
+     "kind": "news",
+     "rumor": false,
+     "url": "https://www.anthropic.com/news/advancing-claude-for-financial-services",
+     "score": 0.86,
+     "reason": "3 家媒体跟进"
+    },
+    {
      "id": "dfbe5c3478b1",
      "title": "百度奖学金评选结果揭晓，十位青年学者获奖",
      "source": "百度文心",
@@ -12188,23 +13314,12 @@
      "url": "https://mp.weixin.qq.com/s?__biz=MzI5NzUyMzM1Mg==&mid=2247670846&idx=1&sn=1d819acafa1b65ef0363be8de2b2f31b",
      "score": 0.96,
      "reason": "多模态 · 训练 · 推理"
-    },
-    {
-     "id": "b19323873176",
-     "title": "TorchTLX",
-     "source": "PyTorch",
-     "category": "hardware",
-     "kind": "news",
-     "rumor": false,
-     "url": "https://pytorch.org/blog/torchtlx/",
-     "score": 0.85,
-     "reason": "5 家媒体跟进"
     }
    ]
   }
  ],
  "catalog": {
-  "generatedAt": "2026-12-08T14:24:02+08:00",
+  "generatedAt": "2026-12-08T15:02:07+08:00",
   "models": [
    {
     "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -13784,6 +14899,25 @@
     }
    },
    {
+    "id": "scaledown/extract",
+    "name": "Extract",
+    "org": "scaledown",
+    "context": 1000000,
+    "inputPrice": 0.04,
+    "outputPrice": 0.0,
+    "cachedPrice": 0.0,
+    "created": "2026-10-13",
+    "news": [
+     {
+      "id": "d7d2383e45ee",
+      "title": "Full-parameter Extraction of GPT-2",
+      "source": "arXiv cs.LG",
+      "url": "https://arxiv.org/abs/2612.10948v1"
+     }
+    ],
+    "newsCount": 1
+   },
+   {
     "id": "xiaomi/mimo-v2.6-flash",
     "name": "MiMo-V2.6-Flash",
     "org": "xiaomi",
@@ -14723,8 +15857,8 @@
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T14:22:11+08:00",
-   "last": "2026-12-08T14:22:11+08:00",
+   "first": "2026-12-08T15:00:08+08:00",
+   "last": "2026-12-08T15:00:08+08:00",
    "itemIds": [
     "7f0dada2e7d4"
    ]
@@ -14739,8 +15873,8 @@
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T14:22:11+08:00",
-   "last": "2026-12-08T14:22:11+08:00",
+   "first": "2026-12-08T15:00:08+08:00",
+   "last": "2026-12-08T15:00:08+08:00",
    "itemIds": [
     "d258cc1eda7b"
    ]
@@ -14755,10 +15889,42 @@
    "sources": [
     "InfoQ"
    ],
-   "first": "2026-12-08T14:22:11+08:00",
-   "last": "2026-12-08T14:22:11+08:00",
+   "first": "2026-12-08T15:00:08+08:00",
+   "last": "2026-12-08T15:00:08+08:00",
    "itemIds": [
     "c39db5f99465"
+   ]
+  },
+  {
+   "id": "event-a67cffe63037",
+   "title": "从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "InfoQ"
+   ],
+   "first": "2026-12-08T15:00:08+08:00",
+   "last": "2026-12-08T15:00:08+08:00",
+   "itemIds": [
+    "a67cffe63037"
+   ]
+  },
+  {
+   "id": "event-ee8936797939",
+   "title": "消息称蚂蚁整合灵光阿宝，加码个人智能体",
+   "category": "tech",
+   "kind": "leak",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "IT之家"
+   ],
+   "first": "2026-12-08T14:42:31+08:00",
+   "last": "2026-12-08T14:42:31+08:00",
+   "itemIds": [
+    "ee8936797939"
    ]
   },
   {
@@ -15404,7 +16570,7 @@
   {
    "id": "event-5f9f2687af36",
    "title": "传统密码算法受 AI 冲击，蚂蚁数科开源高安全零知识证明虚拟机",
-   "category": "tech",
+   "category": "hardware",
    "kind": "release",
    "count": 1,
    "sourceCount": 1,
@@ -15610,6 +16776,150 @@
    ]
   },
   {
+   "id": "event-093607b092f5",
+   "title": "Relaxing the Equal-Weight Assumption: A Citation Intent-Framework for Novelty Measurement of Academic Papers",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T20:37:37+08:00",
+   "last": "2026-12-07T20:37:37+08:00",
+   "itemIds": [
+    "093607b092f5"
+   ]
+  },
+  {
+   "id": "event-b157ef352979",
+   "title": "Unlocking Native Fine-Grained Controllability for Token-Efficient Reasoning in LLMs and MLLMs",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T20:35:31+08:00",
+   "last": "2026-12-07T20:35:31+08:00",
+   "itemIds": [
+    "b157ef352979"
+   ]
+  },
+  {
+   "id": "event-d7d2383e45ee",
+   "title": "Full-parameter Extraction of GPT-2",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.LG"
+   ],
+   "first": "2026-12-07T20:25:12+08:00",
+   "last": "2026-12-07T20:25:12+08:00",
+   "itemIds": [
+    "d7d2383e45ee"
+   ]
+  },
+  {
+   "id": "event-b7b3b700e882",
+   "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T20:22:23+08:00",
+   "last": "2026-12-07T20:22:23+08:00",
+   "itemIds": [
+    "b7b3b700e882"
+   ]
+  },
+  {
+   "id": "event-d90d147139ae",
+   "title": "MemMESC: An Emotional Schema Memory Framework for Multimodal Emotional Support Conversation",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T20:12:18+08:00",
+   "last": "2026-12-07T20:12:18+08:00",
+   "itemIds": [
+    "d90d147139ae"
+   ]
+  },
+  {
+   "id": "event-2a6b48e3faca",
+   "title": "Adapting Sinhala Moderation to New Writers: A Matched-Writing Benchmark at a Fixed Human-Review Budget",
+   "category": "tech",
+   "kind": "benchmark",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T20:03:40+08:00",
+   "last": "2026-12-07T20:03:40+08:00",
+   "itemIds": [
+    "2a6b48e3faca"
+   ]
+  },
+  {
+   "id": "event-7b5bc9f61980",
+   "title": "Executable Ontology: Assessing Applicability Limits on a Complex Temporal Task",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T20:03:25+08:00",
+   "last": "2026-12-07T20:03:25+08:00",
+   "itemIds": [
+    "7b5bc9f61980"
+   ]
+  },
+  {
+   "id": "event-69ac6138e667",
+   "title": "Beyond Voice Activity: Robust Turn-Taking Prediction for Full-Duplex Speech Interaction with Real User Conversations",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T19:48:22+08:00",
+   "last": "2026-12-07T19:48:22+08:00",
+   "itemIds": [
+    "69ac6138e667"
+   ]
+  },
+  {
+   "id": "event-7ab47daf5170",
+   "title": "PATHOS: Evaluating Emotional Narration in LLM-Generated Long-Form News",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T19:42:33+08:00",
+   "last": "2026-12-07T19:42:33+08:00",
+   "itemIds": [
+    "7ab47daf5170"
+   ]
+  },
+  {
    "id": "event-7efc0e04107d",
    "title": "App Store变“Agent Store”？曝苹果高管拒绝为AI重做iOS",
    "category": "tech",
@@ -15623,6 +16933,102 @@
    "last": "2026-12-07T19:31:27+08:00",
    "itemIds": [
     "7efc0e04107d"
+   ]
+  },
+  {
+   "id": "event-e9569da9bf41",
+   "title": "Proximal Actor-Critic",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T19:20:58+08:00",
+   "last": "2026-12-07T19:20:58+08:00",
+   "itemIds": [
+    "e9569da9bf41"
+   ]
+  },
+  {
+   "id": "event-23566f1e3b78",
+   "title": "Folio: Retractable Nogoods and Shared Lemmas for Multi-Branch LLM Reasoning",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T19:10:56+08:00",
+   "last": "2026-12-07T19:10:56+08:00",
+   "itemIds": [
+    "23566f1e3b78"
+   ]
+  },
+  {
+   "id": "event-e66db51e6d61",
+   "title": "IPD: Iterative-Prompt Distillation for Online Domain Adaptation",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T19:06:42+08:00",
+   "last": "2026-12-07T19:06:42+08:00",
+   "itemIds": [
+    "e66db51e6d61"
+   ]
+  },
+  {
+   "id": "event-b05040937106",
+   "title": "Verifying and Repairing LLM Reasoning When Step Dependencies Are Uncertain",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T18:48:16+08:00",
+   "last": "2026-12-07T18:48:16+08:00",
+   "itemIds": [
+    "b05040937106"
+   ]
+  },
+  {
+   "id": "event-315ad03b7248",
+   "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T18:32:32+08:00",
+   "last": "2026-12-07T18:32:32+08:00",
+   "itemIds": [
+    "315ad03b7248"
+   ]
+  },
+  {
+   "id": "event-28f51c31a5e4",
+   "title": "How Much Should a Verifier Read at Once? Reliability-Aware Interval Search for Errors in Long Reasoning Traces",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T18:27:15+08:00",
+   "last": "2026-12-07T18:27:15+08:00",
+   "itemIds": [
+    "28f51c31a5e4"
    ]
   },
   {
@@ -15687,6 +17093,150 @@
    "last": "2026-12-07T18:16:00+08:00",
    "itemIds": [
     "4249c759ac62"
+   ]
+  },
+  {
+   "id": "event-b758a27301fa",
+   "title": "When There Is No Single Right Answer: Do Sycophantic Judgment Changes Persist?",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T18:06:27+08:00",
+   "last": "2026-12-07T18:06:27+08:00",
+   "itemIds": [
+    "b758a27301fa"
+   ]
+  },
+  {
+   "id": "event-b9b8ec96dc4a",
+   "title": "Beyond Surface Fairness: A Bidirectional, Attribute-Level Diagnostic Framework for Measuring Implicit Bias in Generative LLMs",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T17:38:14+08:00",
+   "last": "2026-12-07T17:38:14+08:00",
+   "itemIds": [
+    "b9b8ec96dc4a"
+   ]
+  },
+  {
+   "id": "event-c5e8e503bb6c",
+   "title": "Errors Have Dependents, Not Successors: Dependency-Preserving Repair for Verifier-Guided LLM Reasoning",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T17:33:31+08:00",
+   "last": "2026-12-07T17:33:31+08:00",
+   "itemIds": [
+    "c5e8e503bb6c"
+   ]
+  },
+  {
+   "id": "event-1431fa7c2625",
+   "title": "B-TreeWM: A Watermark for LLM-Based Structured Decision Models",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T17:29:09+08:00",
+   "last": "2026-12-07T17:29:09+08:00",
+   "itemIds": [
+    "1431fa7c2625"
+   ]
+  },
+  {
+   "id": "event-7f900087adb5",
+   "title": "ActionCap: Robot Action Logs as Free Supervision for Motion Captioning",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T17:04:11+08:00",
+   "last": "2026-12-07T17:04:11+08:00",
+   "itemIds": [
+    "7f900087adb5"
+   ]
+  },
+  {
+   "id": "event-140b6efe13b0",
+   "title": "Pikaia Chord: Strictly Causal Cross-Architecture Stereo Transformers for Full-Duplex Turn-Taking",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T16:58:59+08:00",
+   "last": "2026-12-07T16:58:59+08:00",
+   "itemIds": [
+    "140b6efe13b0"
+   ]
+  },
+  {
+   "id": "event-5c27f75396bb",
+   "title": "Student-Aware Distillation for Retrieval-Augmented Generation via Joint Fine-Tuning",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T16:56:31+08:00",
+   "last": "2026-12-07T16:56:31+08:00",
+   "itemIds": [
+    "5c27f75396bb"
+   ]
+  },
+  {
+   "id": "event-aa93cd497080",
+   "title": "A Comprehensive Dataset and Benchmark for Empathetic Responses in Online Communities",
+   "category": "tech",
+   "kind": "benchmark",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T16:53:36+08:00",
+   "last": "2026-12-07T16:53:36+08:00",
+   "itemIds": [
+    "aa93cd497080"
+   ]
+  },
+  {
+   "id": "event-fb5d510775e2",
+   "title": "HARLEY: Measuring single-turn misalignment under user pressure with matched controls",
+   "category": "tech",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "arXiv cs.CL"
+   ],
+   "first": "2026-12-07T16:52:09+08:00",
+   "last": "2026-12-07T16:52:09+08:00",
+   "itemIds": [
+    "fb5d510775e2"
    ]
   },
   {
@@ -16023,6 +17573,22 @@
    "last": "2026-12-05T01:52:01+08:00",
    "itemIds": [
     "227eab89e3a4"
+   ]
+  },
+  {
+   "id": "event-5e7b6d80acbb",
+   "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+   "category": "framework",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "PyTorch"
+   ],
+   "first": "2026-12-05T00:45:45+08:00",
+   "last": "2026-12-05T00:45:45+08:00",
+   "itemIds": [
+    "5e7b6d80acbb"
    ]
   },
   {
@@ -18023,6 +19589,22 @@
    "last": "2026-12-02T11:25:51+08:00",
    "itemIds": [
     "9e1d1c3b857d"
+   ]
+  },
+  {
+   "id": "event-134e4a41f6d2",
+   "title": "Advancing Claude For Financial Services",
+   "category": "model",
+   "kind": "news",
+   "count": 1,
+   "sourceCount": 1,
+   "sources": [
+    "Anthropic"
+   ],
+   "first": "2026-12-02T11:00:59+08:00",
+   "last": "2026-12-02T11:00:59+08:00",
+   "itemIds": [
+    "134e4a41f6d2"
    ]
   },
   {
@@ -20554,6 +22136,71 @@
    ]
   },
   {
+   "id": "story-a751be43303e",
+   "title": "PowerColor Radeon RX 9050 8 GB Low Profile Specs Confirmed, Needs 8-Pin Power",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 5,
+   "sources": [
+    "TechPowerUp",
+    "powercolor.com",
+    "powercolor.com.cn",
+    "shop.powercolor.com",
+    "tieba.baidu.com"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-07T06:27:10+08:00",
+   "last": "2026-12-07T06:27:10+08:00",
+   "items": [
+    {
+     "id": "a751be43303e",
+     "title": "PowerColor Radeon RX 9050 8 GB Low Profile Specs Confirmed, Needs 8-Pin Power",
+     "source": "TechPowerUp",
+     "url": "https://www.techpowerup.com/355538/powercolor-radeon-rx-9050-8-gb-low-profile-specs-confirmed-needs-8-pin-power",
+     "publishedAt": "2026-12-07T06:27:10+08:00",
+     "kind": "hardware",
+     "pack": "hardware"
+    },
+    {
+     "id": "related-https-www-powercolor-com-cn-",
+     "title": "PowerColor",
+     "source": "powercolor.com",
+     "url": "https://www.powercolor.com/cn/",
+     "publishedAt": "2026-12-07T06:27:10+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-powercolor-com-cn-about-htm-lang-1",
+     "title": "关于我们∣PowerColor",
+     "source": "powercolor.com.cn",
+     "url": "https://powercolor.com.cn/about.htm?lang=1",
+     "publishedAt": "2026-12-07T06:27:10+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-shop-powercolor-com-",
+     "title": "PowerColor Store",
+     "source": "shop.powercolor.com",
+     "url": "https://shop.powercolor.com/",
+     "publishedAt": "2026-12-07T06:27:10+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-shop-powercolor-com-pages-about-us",
+     "title": "ABOUT US – PowerColor",
+     "source": "shop.powercolor.com",
+     "url": "https://shop.powercolor.com/pages/about-us",
+     "publishedAt": "2026-12-07T06:27:10+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-f744af750060",
    "title": "Kimi 与 16 家互联网企业的 Agent 落地观察：写给 AI 转型期的企业",
    "category": "model",
@@ -20749,6 +22396,106 @@
    ]
   },
   {
+   "id": "story-5e7b6d80acbb",
+   "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+   "category": "framework",
+   "kind": "news",
+   "count": 4,
+   "sources": [
+    "PyTorch",
+    "britannica.com",
+    "OpenAI",
+    "arXiv cs.CL"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-05T00:45:45+08:00",
+   "last": "2026-12-05T00:45:45+08:00",
+   "items": [
+    {
+     "id": "5e7b6d80acbb",
+     "title": "Building the Open Intelligence Layer: Quarterly Progress Across PyTorch Foundation Projects",
+     "source": "PyTorch",
+     "url": "https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects/",
+     "publishedAt": "2026-12-05T00:45:45+08:00",
+     "kind": "news",
+     "pack": "framework"
+    },
+    {
+     "id": "related-s-www-britannica-com-technology-building",
+     "title": "Building | Definition & Facts | Britannica",
+     "source": "britannica.com",
+     "url": "https://www.britannica.com/technology/building",
+     "publishedAt": "2026-12-05T00:45:45+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-dex-the-demand-for-frontier-intelligence",
+     "title": "The demand for frontier intelligence",
+     "source": "OpenAI",
+     "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+     "publishedAt": "2026-12-05T00:45:45+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-arxiv-org-abs-2612-10937v1",
+     "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+     "source": "arXiv cs.CL",
+     "url": "https://arxiv.org/abs/2612.10937v1",
+     "publishedAt": "2026-12-05T00:45:45+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-b49af50fa0ba",
+   "title": "Taiwan weighs tighter AI chip controls after Nvidia transshipment concerns",
+   "category": "hardware",
+   "kind": "hardware",
+   "count": 3,
+   "sources": [
+    "DigiTimes",
+    "english.gov.cn",
+    "letstaiwan.com"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-08T11:17:22+08:00",
+   "last": "2026-12-08T11:17:22+08:00",
+   "items": [
+    {
+     "id": "b49af50fa0ba",
+     "title": "Taiwan weighs tighter AI chip controls after Nvidia transshipment concerns",
+     "source": "DigiTimes",
+     "url": "https://www.digitimes.com/news/a20261208PD204/taiwan-nvidia-high-end-chips-technology.html",
+     "publishedAt": "2026-12-08T11:17:22+08:00",
+     "kind": "hardware",
+     "pack": "china-chips"
+    },
+    {
+     "id": "related--content_WS5f1f8c45c6d029c1c2636d06-html",
+     "title": "Basic facts about Taiwan",
+     "source": "english.gov.cn",
+     "url": "https://english.www.gov.cn/archive/202007/28/content_WS5f1f8c45c6d029c1c2636d06.html",
+     "publishedAt": "2026-12-08T11:17:22+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-https-letstaiwan-com-zh-",
+     "title": "首页 - Let's Taiwan",
+     "source": "letstaiwan.com",
+     "url": "https://letstaiwan.com/zh/",
+     "publishedAt": "2026-12-08T11:17:22+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
    "id": "story-ae9a98b96189",
    "title": "Datasette Agent - an AI assistant for analyzing data in SQLite (Datasette Advent Day 5)",
    "category": "practice",
@@ -20887,6 +22634,86 @@
      "source": "cloud.tencent.com",
      "url": "https://cloud.tencent.com/tokenhub/hy4",
      "publishedAt": "2026-12-04T11:37:00+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-134e4a41f6d2",
+   "title": "Advancing Claude For Financial Services",
+   "category": "model",
+   "kind": "news",
+   "count": 3,
+   "sources": [
+    "Anthropic",
+    "OpenAI",
+    "ServeTheHome"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-02T11:00:59+08:00",
+   "last": "2026-12-02T11:00:59+08:00",
+   "items": [
+    {
+     "id": "134e4a41f6d2",
+     "title": "Advancing Claude For Financial Services",
+     "source": "Anthropic",
+     "url": "https://www.anthropic.com/news/advancing-claude-for-financial-services",
+     "publishedAt": "2026-12-02T11:00:59+08:00",
+     "kind": "news",
+     "pack": "models"
+    },
+    {
+     "id": "related-dex-the-demand-for-frontier-intelligence",
+     "title": "The demand for frontier intelligence",
+     "source": "OpenAI",
+     "url": "https://openai.com/index/the-demand-for-frontier-intelligence",
+     "publishedAt": "2026-12-02T11:00:59+08:00",
+     "kind": "related",
+     "pack": "external"
+    },
+    {
+     "id": "related-ed-inference-systems-for-low-latency-ai-",
+     "title": "Cerebras and NVIDIA Collaborate on Disaggregated Inference Systems for Low-Latency AI",
+     "source": "ServeTheHome",
+     "url": "https://www.servethehome.com/cerebras-and-nvidia-collaborate-on-disaggregated-inference-systems-for-low-latency-ai/",
+     "publishedAt": "2026-12-02T11:00:59+08:00",
+     "kind": "related",
+     "pack": "external"
+    }
+   ]
+  },
+  {
+   "id": "story-b7b3b700e882",
+   "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+   "category": "tech",
+   "kind": "news",
+   "count": 2,
+   "sources": [
+    "arXiv cs.CL",
+    "arXiv cs.LG"
+   ],
+   "experts": 0,
+   "hn": 0,
+   "first": "2026-12-07T20:22:23+08:00",
+   "last": "2026-12-07T20:22:23+08:00",
+   "items": [
+    {
+     "id": "b7b3b700e882",
+     "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+     "source": "arXiv cs.CL",
+     "url": "https://arxiv.org/abs/2612.10937v1",
+     "publishedAt": "2026-12-07T20:22:23+08:00",
+     "kind": "news",
+     "pack": "papers"
+    },
+    {
+     "id": "also-https-arxiv-org-abs-2612-10937v1",
+     "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
+     "source": "arXiv cs.LG",
+     "url": "https://arxiv.org/abs/2612.10937v1",
+     "publishedAt": "2026-12-07T20:22:23+08:00",
      "kind": "related",
      "pack": "external"
     }
@@ -21130,7 +22957,16 @@
    "pack": "models",
    "ok": true,
    "count": 25,
-   "ms": 1067,
+   "ms": 1026,
+   "error": ""
+  },
+  {
+   "id": "arxiv-cl",
+   "name": "arXiv cs.CL",
+   "pack": "papers",
+   "ok": true,
+   "count": 23,
+   "ms": 17225,
    "error": ""
   },
   {
@@ -21139,16 +22975,7 @@
    "pack": "models",
    "ok": true,
    "count": 18,
-   "ms": 17260,
-   "error": ""
-  },
-  {
-   "id": "infoq",
-   "name": "InfoQ",
-   "pack": "media",
-   "ok": true,
-   "count": 14,
-   "ms": 503,
+   "ms": 1939,
    "error": ""
   },
   {
@@ -21157,7 +22984,7 @@
    "pack": "hardware",
    "ok": true,
    "count": 13,
-   "ms": 4570,
+   "ms": 4356,
    "error": ""
   },
   {
@@ -21166,16 +22993,16 @@
    "pack": "china-chips",
    "ok": true,
    "count": 12,
-   "ms": 2747,
+   "ms": 2741,
    "error": ""
   },
   {
-   "id": "ithome",
-   "name": "IT之家",
+   "id": "infoq",
+   "name": "InfoQ",
    "pack": "media",
    "ok": true,
    "count": 12,
-   "ms": 628,
+   "ms": 456,
    "error": ""
   },
   {
@@ -21184,7 +23011,7 @@
    "pack": "models",
    "ok": true,
    "count": 11,
-   "ms": 2119,
+   "ms": 2728,
    "error": ""
   },
   {
@@ -21193,7 +23020,7 @@
    "pack": "experts",
    "ok": true,
    "count": 10,
-   "ms": 9286,
+   "ms": 7870,
    "error": ""
   },
   {
@@ -21202,7 +23029,7 @@
    "pack": "models",
    "ok": true,
    "count": 10,
-   "ms": 8141,
+   "ms": 4836,
    "error": ""
   },
   {
@@ -21211,16 +23038,7 @@
    "pack": "models",
    "ok": true,
    "count": 9,
-   "ms": 3237,
-   "error": ""
-  },
-  {
-   "id": "interconnects",
-   "name": "Interconnects",
-   "pack": "experts",
-   "ok": true,
-   "count": 8,
-   "ms": 980,
+   "ms": 2648,
    "error": ""
   },
   {
@@ -21229,7 +23047,16 @@
    "pack": "china-chips",
    "ok": true,
    "count": 8,
-   "ms": 1107,
+   "ms": 1677,
+   "error": ""
+  },
+  {
+   "id": "ithome",
+   "name": "IT之家",
+   "pack": "media",
+   "ok": true,
+   "count": 8,
+   "ms": 594,
    "error": ""
   },
   {
@@ -21238,7 +23065,16 @@
    "pack": "models",
    "ok": true,
    "count": 8,
-   "ms": 3290,
+   "ms": 2652,
+   "error": ""
+  },
+  {
+   "id": "pytorch",
+   "name": "PyTorch",
+   "pack": "framework",
+   "ok": true,
+   "count": 7,
+   "ms": 4819,
    "error": ""
   },
   {
@@ -21247,7 +23083,7 @@
    "pack": "models",
    "ok": true,
    "count": 7,
-   "ms": 3096,
+   "ms": 3415,
    "error": ""
   },
   {
@@ -21256,7 +23092,7 @@
    "pack": "experts",
    "ok": true,
    "count": 6,
-   "ms": 2684,
+   "ms": 1365,
    "error": ""
   },
   {
@@ -21265,25 +23101,7 @@
    "pack": "media",
    "ok": true,
    "count": 6,
-   "ms": 401,
-   "error": ""
-  },
-  {
-   "id": "36kr",
-   "name": "36氪",
-   "pack": "media",
-   "ok": true,
-   "count": 6,
-   "ms": 786,
-   "error": ""
-  },
-  {
-   "id": "leiphone",
-   "name": "雷峰网",
-   "pack": "china-chips",
-   "ok": true,
-   "count": 6,
-   "ms": 17286,
+   "ms": 410,
    "error": ""
   },
   {
@@ -21292,7 +23110,16 @@
    "pack": "hardware",
    "ok": true,
    "count": 5,
-   "ms": 1227,
+   "ms": 1322,
+   "error": ""
+  },
+  {
+   "id": "36kr",
+   "name": "36氪",
+   "pack": "media",
+   "ok": true,
+   "count": 5,
+   "ms": 807,
    "error": ""
   },
   {
@@ -21301,7 +23128,7 @@
    "pack": "models",
    "ok": true,
    "count": 4,
-   "ms": 949,
+   "ms": 1074,
    "error": ""
   },
   {
@@ -21310,8 +23137,17 @@
    "pack": "models",
    "ok": true,
    "count": 4,
-   "ms": 2769,
+   "ms": 2880,
    "error": ""
+  },
+  {
+   "id": "pypi",
+   "name": "框架版本",
+   "pack": "framework",
+   "ok": true,
+   "count": 3,
+   "ms": 20073,
+   "error": "部分包失败:pypi:timeout"
   },
   {
    "id": "oneusefulthing",
@@ -21319,16 +23155,7 @@
    "pack": "experts",
    "ok": true,
    "count": 2,
-   "ms": 869,
-   "error": ""
-  },
-  {
-   "id": "servethehome",
-   "name": "ServeTheHome",
-   "pack": "hardware",
-   "ok": true,
-   "count": 2,
-   "ms": 1078,
+   "ms": 932,
    "error": ""
   },
   {
@@ -21337,7 +23164,16 @@
    "pack": "hardware",
    "ok": true,
    "count": 2,
-   "ms": 8622,
+   "ms": 881,
+   "error": ""
+  },
+  {
+   "id": "servethehome",
+   "name": "ServeTheHome",
+   "pack": "hardware",
+   "ok": true,
+   "count": 2,
+   "ms": 950,
    "error": ""
   },
   {
@@ -21346,17 +23182,8 @@
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 2942,
+   "ms": 2121,
    "error": ""
-  },
-  {
-   "id": "pypi",
-   "name": "框架版本",
-   "pack": "framework",
-   "ok": true,
-   "count": 2,
-   "ms": 20059,
-   "error": "部分包失败:pypi:timeout"
   },
   {
    "id": "zhipu-wechat",
@@ -21364,25 +23191,16 @@
    "pack": "models",
    "ok": true,
    "count": 2,
-   "ms": 4881,
+   "ms": 3515,
    "error": ""
   },
   {
-   "id": "eugeneyan",
-   "name": "Eugene Yan",
-   "pack": "experts",
+   "id": "arxiv-lg",
+   "name": "arXiv cs.LG",
+   "pack": "papers",
    "ok": true,
-   "count": 1,
-   "ms": 2581,
-   "error": ""
-  },
-  {
-   "id": "solidot",
-   "name": "Solidot",
-   "pack": "media",
-   "ok": true,
-   "count": 1,
-   "ms": 681,
+   "count": 2,
+   "ms": 3246,
    "error": ""
   },
   {
@@ -21391,7 +23209,25 @@
    "pack": "experts",
    "ok": true,
    "count": 1,
-   "ms": 13440,
+   "ms": 1727,
+   "error": ""
+  },
+  {
+   "id": "eugeneyan",
+   "name": "Eugene Yan",
+   "pack": "experts",
+   "ok": true,
+   "count": 1,
+   "ms": 13321,
+   "error": ""
+  },
+  {
+   "id": "solidot",
+   "name": "Solidot",
+   "pack": "media",
+   "ok": true,
+   "count": 1,
+   "ms": 6371,
    "error": ""
   },
   {
@@ -21399,51 +23235,42 @@
    "name": "Anthropic",
    "pack": "models",
    "ok": true,
-   "count": 0,
-   "ms": 50627,
+   "count": 1,
+   "ms": 76322,
    "error": ""
   },
   {
-   "id": "pytorch",
-   "name": "PyTorch",
-   "pack": "framework",
+   "id": "interconnects",
+   "name": "Interconnects",
+   "pack": "experts",
    "ok": false,
    "count": 0,
-   "ms": 17525,
-   "error": "URLError: <urlopen error timed out>"
+   "ms": 3557,
+   "error": "URLError: <urlopen error [WinError 10054] 远程主机强迫关闭了一个现有的连接。>"
   },
   {
-   "id": "arxiv-lg",
-   "name": "arXiv cs.LG",
-   "pack": "papers",
+   "id": "leiphone",
+   "name": "雷峰网",
+   "pack": "china-chips",
    "ok": false,
    "count": 0,
-   "ms": 1303,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
-  },
-  {
-   "id": "arxiv-cl",
-   "name": "arXiv cs.CL",
-   "pack": "papers",
-   "ok": false,
-   "count": 0,
-   "ms": 6464,
-   "error": "HTTPError: HTTP Error 403: Forbidden"
+   "ms": 52085,
+   "error": "TimeoutError: The read operation timed out"
   }
  ],
  "stats": {
-  "total": 362,
+  "total": 390,
   "byCategory": {
-   "model": 102,
-   "hardware": 79,
-   "tech": 131,
+   "model": 103,
+   "hardware": 80,
+   "tech": 156,
    "practice": 42,
-   "framework": 8
+   "framework": 9
   },
-  "last7days": 245,
+  "last7days": 273,
   "weeks": 8,
   "sources": 34,
-  "sourcesOk": 31,
-  "elapsedMs": 126404
+  "sourcesOk": 32,
+  "elapsedMs": 130536
  }
 }

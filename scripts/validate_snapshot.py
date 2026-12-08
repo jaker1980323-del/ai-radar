@@ -2,7 +2,7 @@ import argparse
 import json
 import os
 import sys
-from datetime import datetime
+from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_DATA = os.path.join(ROOT, "data.json")
@@ -13,6 +13,8 @@ def main():
     parser = argparse.ArgumentParser(description="检查 data.json 是否适合发布")
     parser.add_argument("--data", default=DEFAULT_DATA)
     parser.add_argument("--min-items", type=int, default=40)
+    parser.add_argument("--max-age-hours", type=float, default=0,
+                        help="超过这个小时数就判失败；0 表示不检查")
     args = parser.parse_args()
 
     if not os.path.isfile(args.data):
@@ -27,13 +29,22 @@ def main():
         errors.append("条目数 %d 少于最低要求 %d" % (len(items), args.min_items))
 
     generated = payload.get("generatedAt")
+    generated_dt = None
     if not generated:
         errors.append("缺少 generatedAt")
     else:
         try:
-            datetime.fromisoformat(generated)
+            generated_dt = datetime.fromisoformat(generated)
+            if generated_dt.tzinfo is None:
+                generated_dt = generated_dt.replace(tzinfo=timezone.utc)
         except ValueError:
             errors.append("generatedAt 不是合法 ISO 时间: %s" % generated)
+    if generated_dt and args.max_age_hours > 0:
+        age_hours = (datetime.now(timezone.utc) - generated_dt.astimezone(timezone.utc)).total_seconds() / 3600
+        if age_hours > args.max_age_hours:
+            errors.append(
+                "数据已过期 %.1f 小时（上限 %.1f）：%s" % (age_hours, args.max_age_hours, generated)
+            )
 
     seen = set()
     for index, item in enumerate(items):

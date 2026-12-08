@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T14:24:02+08:00",
+  "generatedAt": "2026-12-08T15:02:07+08:00",
   "items": [
     {
       "id": "deepseek/deepseek-v4.1-flash-1017",
@@ -1577,6 +1577,25 @@
           "https://www.llms.blog/posts/kimi-k3-1-pro-weights-reactions"
         ]
       }
+    },
+    {
+      "id": "scaledown/extract",
+      "name": "Extract",
+      "org": "scaledown",
+      "context": 1000000,
+      "inputPrice": 0.04,
+      "outputPrice": 0.0,
+      "cachedPrice": 0.0,
+      "created": "2026-10-13",
+      "news": [
+        {
+          "id": "d7d2383e45ee",
+          "title": "Full-parameter Extraction of GPT-2",
+          "source": "arXiv cs.LG",
+          "url": "https://arxiv.org/abs/2612.10948v1"
+        }
+      ],
+      "newsCount": 1
     },
     {
       "id": "xiaomi/mimo-v2.6-flash",

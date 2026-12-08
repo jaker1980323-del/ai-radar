@@ -5,27 +5,41 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Tue, 08 Dec 2026 14:22:11 +0800</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 15:00:08 +0800</lastBuildDate>
 <item>
 <title>GPU 没凑齐，训练就先等？KubeRay 如何借助 Kubernetes 调度器让一组 Pod 一起启动</title>
 <link>https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</guid>
 <description>CNCF 接纳 KubeRay 为沙箱项目。</description>
-<pubDate>Tue, 08 Dec 2026 14:22:11 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
 </item>
 <item>
 <title>亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业</title>
 <link>https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</guid>
 <description>亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。</description>
-<pubDate>Tue, 08 Dec 2026 14:22:11 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
 </item>
 <item>
 <title>Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型</title>
 <link>https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</guid>
 <description>Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。</description>
-<pubDate>Tue, 08 Dec 2026 14:22:11 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
+</item>
+<item>
+<title>从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？</title>
+<link>https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</guid>
+<description>OS 永远不会过时，可能过时的是旧的 OS。</description>
+<pubDate>Tue, 08 Dec 2026 15:00:08 +0800</pubDate>
+</item>
+<item>
+<title>消息称蚂蚁整合灵光阿宝，加码个人智能体</title>
+<link>https://www.ithome.com/1/038/545.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/038/545.htm</guid>
+<description>IT之家 12 月 8 日消息，据《科创板日报》今天报道，蚂蚁集团进一步聚焦 Personal Agent（个人智能体）领域的产品探索，近日已整合灵光、阿宝产研团队，成立新的灵光团队，以更集中地投入个人智能体产品创新。 新团队由灵光负责人蔡伟负责 。 据报道，作为蚂蚁面向个人智能体赛道的核心产品，灵光已展现出较强的市场认可。…</description>
+<pubDate>Tue, 08 Dec 2026 14:42:31 +0800</pubDate>
 </item>
 <item>
 <title>机构：GPU与ASIC加速竞逐，AI芯片液冷渗透率将逾60%</title>
@@ -352,7 +366,7 @@
 <title>Transformers 5.27.0 发布</title>
 <link>https://github.com/huggingface/transformers</link>
 <guid isPermaLink="true">https://github.com/huggingface/transformers</guid>
-<description>版本 5.26.0 → 5.27.0。Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…</description>
+<description>Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…</description>
 <pubDate>Tue, 08 Dec 2026 01:05:09 +0800</pubDate>
 </item>
 <item>
@@ -410,20 +424,6 @@
 <guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&amp;mid=2247489435&amp;idx=1&amp;sn=dd73cab95e7fea6e8cae6d23a27f41aa</guid>
 <description>今天，我们正式开源 MiniMax M4 依赖的高性能加速基础组件 MFlashKV，可以实现加速器直接发起的远端 NVMe SSD 中 KVBlock 异步读写能力。 稀疏注意力机制是目前大模型常见的加速方式，它让 KVCache 有了冷热之分，而 MFlashKV 作为完整的生产级解决方案，在 PD 分离架构的基础上实现了 Decoding 侧基于 SSD 的动态 KV 加载， 既增大了总 KV 缓存容量 ，…</description>
 <pubDate>Mon, 07 Dec 2026 23:11:00 +0800</pubDate>
-</item>
-<item>
-<title>关于 MiniMax M4 模型服务的说明</title>
-<link>https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&amp;mid=2247489435&amp;idx=2&amp;sn=ff338bf6cedbc749e4d4f8d8ce35bbe2</link>
-<guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzE5MTA3NzcxMQ==&amp;mid=2247489435&amp;idx=2&amp;sn=ff338bf6cedbc749e4d4f8d8ce35bbe2</guid>
-<description>MiniMax M4 正式上线后，全球已有超 60 家合作伙伴完成接入，覆盖从推理基础设施、云服务、生产力工具到各行各业的应用。我们收到了全球开发者和用户大量的反馈和精彩作品，感谢大家的支持和建议。我们期待与用户一同继续拓宽 M4 在各行各业的生产力边界。 同时，我们注意到部分第三方平台以 “MiniMax M4” 的名义提供服务，但实际调用的模型并非 M4 模型， 损害了用户的使用体验。…</description>
-<pubDate>Mon, 07 Dec 2026 23:11:00 +0800</pubDate>
-</item>
-<item>
-<title>AI 订阅服务的留存率较低</title>
-<link>https://www.solidot.org/story?sid=86103</link>
-<guid isPermaLink="true">https://www.solidot.org/story?sid=86103</guid>
-<description>哈佛商学院教授 Mark Egan 领导的团队发表论文《Competition in Generative AI: Evidence from Consumer Demand（尚未经过同行评审）》，分析了 1.74 亿消费者和 1140 亿笔交易的信用卡及借记卡数据。数据显示，截至 2026 年 4 月，约 2.9% 的美国消费者曾为至少一项主流生成式 AI 服务付费。…</description>
-<pubDate>Mon, 07 Dec 2026 23:08:02 +0800</pubDate>
 </item>
 </channel>
 </rss>

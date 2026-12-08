@@ -97,6 +97,25 @@ class EventTests(unittest.TestCase):
         self.assertEqual(events[0]["count"], 2)
         self.assertEqual(events[0]["sourceCount"], 2)
         self.assertEqual(len(set(events[0]["itemIds"])), 2)
+        self.assertTrue(events[0].get("summary") is not None)
+
+    def test_file_override_splits_item(self):
+        items = [
+            make_item("a", "NVIDIA H200 供货紧张，云厂商加价采购", "Source A", "a"),
+            make_item("b", "NVIDIA H200 供货紧张 云厂商加价采购", "Source B", "b", minutes=30),
+        ]
+        events = C.build_events(items, {"models": [], "hardware": []}, {"splitItems": ["b"]})
+        self.assertEqual(len(events), 2)
+        self.assertEqual(sorted(event["count"] for event in events), [1, 1])
+
+    def test_file_override_merges_items(self):
+        items = [
+            make_item("a", "NVIDIA H200 供货紧张", "Source A", "a"),
+            make_item("b", "苹果发布 macOS 27.3 开发者预览版", "Source B", "b", minutes=20),
+        ]
+        events = C.build_events(items, {"models": [], "hardware": []}, {"mergeGroups": [["a", "b"]]})
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["count"], 2)
 
 
 class TitleTokenTests(unittest.TestCase):

@@ -5,41 +5,62 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Tue, 08 Dec 2026 15:09:07 +0800</lastBuildDate>
+<lastBuildDate>Tue, 08 Dec 2026 15:30:25 +0800</lastBuildDate>
 <item>
 <title>GPU 没凑齐，训练就先等？KubeRay 如何借助 Kubernetes 调度器让一组 Pod 一起启动</title>
 <link>https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/lgTyMLzTRCiI008NNck2?utm_source=rss&amp;utm_medium=article</guid>
 <description>CNCF 接纳 KubeRay 为沙箱项目。</description>
-<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
 </item>
 <item>
 <title>亚马逊云科技 Strands 团队开源 Factory 智能体，用于自主化工程作业</title>
 <link>https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/eMNgzOP0sk3s9ko8JONB?utm_source=rss&amp;utm_medium=article</guid>
 <description>亚马逊云科技 Strands 团队开源 Strands Factory，一个基于 Strands Harness 与 Harness SDK 打造的软件工厂参考架构。</description>
-<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
 </item>
 <item>
 <title>Hugging Face 推出 Harness 适配器，用于将开源模型优化为适用于代理运行时的专用模型</title>
 <link>https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/bNUHmWs1JJWu6iAfz2wA?utm_source=rss&amp;utm_medium=article</guid>
 <description>Hugging Face 发布了一份可复现的 Harness 适配器方案：这些小型 LoRA 适配器是在特定的代理框架（agent harness）内通过强化学习训练而成，而基础模型则保持冻结状态。</description>
-<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
 </item>
 <item>
 <title>AgentLoop 实践：用观测、评估与实验驱动 Agent 持续优化｜AICon北京</title>
 <link>https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/eKxYqr30hqcMN2NLGf2g?utm_source=rss&amp;utm_medium=article</guid>
 <description>分享将重点讨论轨迹组装、超长与多模态数据处理、评分稳定性等工程难点，并介绍如何沉淀和复用经验，让评估结果持续用于下一轮改进。</description>
-<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
 </item>
 <item>
 <title>从给人用到给 Agent 用，OpenCloudOS 如何重做 AI 时代的 OS？</title>
 <link>https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/m8S12ZOpLQAYHG1LZ7wE?utm_source=rss&amp;utm_medium=article</guid>
 <description>OS 永远不会过时，可能过时的是旧的 OS。</description>
-<pubDate>Tue, 08 Dec 2026 15:09:07 +0800</pubDate>
+<pubDate>Tue, 08 Dec 2026 15:30:25 +0800</pubDate>
+</item>
+<item>
+<title>中方是否支持各国协作讨论暂停AI开发的有关机制？外交部回应</title>
+<link>https://36kr.com/newsflashes/4103251365086726?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4103251365086726?f=rss</guid>
+<description>外交部发言人毛宁主持例行记者会。彭博社记者提问，美国人工智能企业Anthropic的CEO达里奥·阿莫迪表示，他不支持美国人工智能行业单方面暂停AI开发；但如果能够建立一项真正覆盖全球、可以核查执行情况且中国参与其中的暂停机制，各方就应该采取行动。请问中方是否同意采取这种协作措施来减缓AI发展的速度？“我们注意到有关言论。”毛宁表示，人工智能技术的发展要坚持向上向善、造福人类的方向，要精准把握监管治理的尺度，及时完善防范失控的措施。…</description>
+<pubDate>Tue, 08 Dec 2026 15:23:08 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI 首款 AI 硬件曝光：甜甜圈造型，围绕 ChatGPT Dots 打造</title>
+<link>https://www.ithome.com/1/038/609.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/038/609.htm</guid>
+<description>IT之家 12 月 8 日消息，彭博社记者马克 · 古尔曼前天透露，OpenAI 明年将推出其首款 AI 硬件产品，这是一款围绕 ChatGPT Dots 打造的产品，设计理念与 Meta 的 Muse Charm 类似。 据介绍，这款产品可能类似智能音箱，带有动画效果，甚至拥有可活动部件。古尔曼表示，该设备的造型像是甜甜圈， 大小如同冰球一般 。 IT之家注意到，这款设备将围绕 ChatGPT Dots 作为交互核心。…</description>
+<pubDate>Tue, 08 Dec 2026 15:18:52 +0800</pubDate>
+</item>
+<item>
+<title>人工智能企业 Suno：音乐盈利模式应以奖励人类的艺术才华和创造力为核心</title>
+<link>https://www.ithome.com/1/038/579.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/038/579.htm</guid>
+<description>IT之家 12 月 8 日消息，人工智能音乐生成企业 Suno 在其当地时间昨日发布的一篇博客中就 YouTube 等流媒体平台近期 取消完全由 AI 生产的音乐曲目的收益化资格 进行回应，并就如何展示 AI 辅助创作中的人类价值发表了看法。 Suno 对 YouTube 做法的初衷表示赞同。其认为音乐 盈利模式应该以奖励人类的艺术才华和创造力为核心 ；音乐的 盈利能力应该取决于人类的努力和意图 ，而不是与使用的工具直接绑定。…</description>
+<pubDate>Tue, 08 Dec 2026 15:05:57 +0800</pubDate>
 </item>
 <item>
 <title>Kimi Code 桌面版官宣内置浏览器：用户能看到智能体在做什么，并随时接管</title>
@@ -61,6 +82,12 @@
 <guid isPermaLink="true">https://36kr.com/newsflashes/4103176982775561?f=rss</guid>
 <description>36氪获悉，根据TrendForce集邦咨询最新分析，尽管2026年末市场出现一些变化，但是考虑到云端服务供应商（CSP）等对于Agentic AI、大语言模型训练及AI推理等需求仍有一定支撑，估计2027年全球AI芯片出货量可望维持双位数成长，以GPU、ASIC两大AI阵营竞争将日趋白热化。…</description>
 <pubDate>Tue, 08 Dec 2026 14:07:28 +0800</pubDate>
+</item>
+<item>
+<title>GPT-6.3和Sonnet 5.6双双偷跑！基模狂卷停不下来了</title>
+<link>https://www.qbitai.com/2026/12/515954.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/515954.html</guid>
+<pubDate>Tue, 08 Dec 2026 13:59:40 +0800</pubDate>
 </item>
 <item>
 <title>《纽约时报》起诉马斯克旗下公司，指控其盗用文章训练Grok</title>
@@ -396,34 +423,6 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/OXk09PQ9asoIvv8BVrGB?utm_source=rss&amp;utm_medium=article</guid>
 <description>2026年竞争的重心从“流片成功”转向了“集群点亮”，从“单卡性能”转向了“万卡工程的确定性”。</description>
 <pubDate>Tue, 08 Dec 2026 00:25:58 +0800</pubDate>
-</item>
-<item>
-<title>Self-Evolving Agents 的底座：蚂蚁集团 Ontology 的设计与实践｜AICon北京</title>
-<link>https://www.infoq.cn/article/XKYhZhNd38LmuH0kepuk?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/XKYhZhNd38LmuH0kepuk?utm_source=rss&amp;utm_medium=article</guid>
-<description>阐述如何通过统一的业务对象、属性与关系，连接分散的企业事实，为 Agent 提供可发现、可查询、可追溯的业务上下文。</description>
-<pubDate>Tue, 08 Dec 2026 00:25:18 +0800</pubDate>
-</item>
-<item>
-<title>AI 写代码越来越快，真正的交付到底卡在哪里？| 直播回顾</title>
-<link>https://www.infoq.cn/article/tuGDftFkQW34dzqhZhYF?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/tuGDftFkQW34dzqhZhYF?utm_source=rss&amp;utm_medium=article</guid>
-<description>从企业级存量系统、前端 UI 生成到云端自进化研发平台，三位嘉宾结合一线案例，拆解了 AI 进入研发交付流程后的真实卡点与工程化做法。</description>
-<pubDate>Mon, 07 Dec 2026 23:51:27 +0800</pubDate>
-</item>
-<item>
-<title>把 AI 编程智能体装进同一个工作台：开源多 Agent 调度平台 Milletcode 实践</title>
-<link>https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/Lo0V8Aefb8ofVGeE6lrZ?utm_source=rss&amp;utm_medium=article</guid>
-<description>当 AI 开始承担更多研发任务之后，我们不仅需要更强大的 Agent，也需要一个管理 Agent 的工作台。</description>
-<pubDate>Mon, 07 Dec 2026 23:47:10 +0800</pubDate>
-</item>
-<item>
-<title>Personal Agent 的下一站是人身上：认知共生体需要怎样的系统架构</title>
-<link>https://www.infoq.cn/article/FCT0EP1AoKt8ELKeU8Dz?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/FCT0EP1AoKt8ELKeU8Dz?utm_source=rss&amp;utm_medium=article</guid>
-<description>一个全天在场、跨设备、主动开口又懂得沉默的 AI，对系统架构提出了与任务型 Agent 很不一样的要求。</description>
-<pubDate>Mon, 07 Dec 2026 23:29:27 +0800</pubDate>
 </item>
 </channel>
 </rss>

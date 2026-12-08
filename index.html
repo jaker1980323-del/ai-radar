@@ -721,6 +721,7 @@ body.view-board .rail.left{display:none}
 .story-hint{position:absolute;right:13px;top:13px;font-size:9.5px;color:var(--dim-text)}
 .story[open] .story-hint{display:none}
 .story-title{font-size:13.5px;line-height:1.5;font-weight:550}
+.story-summary{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:4px;max-width:72ch}
 .story-meta{display:flex;gap:9px;flex-wrap:wrap;font-size:10px;color:var(--dim-text);margin-top:4px}
 .story-meta b{color:var(--muted);font-weight:600}
 .story-items{padding:0 13px 11px;display:grid;gap:6px;border-top:1px solid var(--line);padding-top:9px}
@@ -2365,6 +2366,7 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   display:flex;align-items:center;text-align:left;font-size:12px;color:var(--muted);
 }
 .menu-item:hover{background:var(--panel-2);color:var(--text)}
+.menu-kbd{margin-left:auto;font:9.5px var(--font-mono);color:var(--dim-text)}
 .more-rule{height:1px;background:var(--line);margin:5px 0}
 .more-menu #exportBtn,.more-menu #themeBtn,.more-menu #settingsBtn{display:flex !important}
 
@@ -2470,6 +2472,53 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
 /* hero: keep the action bar on the baseline instead of leaving a hole below it */
 .hero-card{display:flex;flex-direction:column;height:100%}
 .hero-actions{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+/* command palette */
+body.cmdk-open{overflow:hidden}
+.cmdk{position:fixed;inset:0;z-index:260;display:flex;align-items:flex-start;justify-content:center;padding:12vh 20px 20px;background:rgba(20,18,14,.42)}
+.cmdk[hidden]{display:none}
+.cmdk-panel{width:min(640px,100%);max-height:72vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid var(--line-strong);border-radius:var(--r-md);box-shadow:0 24px 70px rgba(18,16,12,.22);overflow:hidden}
+.cmdk-input-wrap{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line-strong)}
+.cmdk-input-wrap>span{font-size:20px;color:var(--dim-text);line-height:1}
+.cmdk-input-wrap input{flex:1;min-width:0;border:0;background:transparent;color:var(--text);font-size:15px;outline:none}
+.cmdk-input-wrap kbd,.cmdk-foot kbd{border:1px solid var(--line);border-radius:2px;padding:1px 5px;font:10px var(--font-mono);color:var(--dim-text)}
+.cmdk-results{overflow:auto;padding:6px 0 8px}
+.cmdk-group{padding:8px 14px 2px}
+.cmdk-group>span{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim-text)}
+.cmdk-item{display:grid;grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start;width:100%;padding:8px 14px;text-align:left;border-left:2px solid transparent}
+.cmdk-item:hover,.cmdk-item.active{background:var(--panel-2);border-left-color:var(--accent)}
+.cmdk-item em{font-style:normal;font:9.5px var(--font-mono);color:var(--dim-text);display:block;margin-top:2px}
+.cmdk-type{font:9.5px var(--font-mono);color:var(--accent);padding-top:2px}
+.cmdk-empty{padding:24px 16px;text-align:center;color:var(--dim-text);font-size:12px}
+.cmdk-foot{display:flex;gap:18px;padding:8px 14px;border-top:1px solid var(--line);font-size:10px;color:var(--dim-text)}
+.cmdk-foot kbd{margin-right:2px}
+@media(max-width:760px){.cmdk{padding:8vh 10px 10px}.cmdk-foot span:last-child{display:none}}
+
+/* research archive lane */
+.research-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:16px;
+  padding:2px 0 14px;border-bottom:1px solid var(--line-strong);
+}
+.research-head b{font-family:var(--font-display);font-size:22px;font-weight:600}
+.research-head span{margin-left:10px;font-size:11px;color:var(--dim-text)}
+.research-head a{font-size:11px;color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:1px}
+.research-day{border-bottom:1px solid var(--line);padding:16px 0 4px}
+.research-day-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:2px}
+.research-day-head h3{margin:0;font-size:13px;font-weight:600;color:var(--text)}
+.research-day-head span{font:10.5px var(--font-mono);color:var(--dim-text)}
+.research-list{display:grid}
+.research-row{
+  display:grid;grid-template-columns:132px minmax(0,1fr);gap:2px 16px;
+  padding:10px 0;border-bottom:1px solid var(--line);text-align:left;
+}
+.research-row:last-child{border-bottom:0}
+.research-row:hover .rr-title{color:var(--accent)}
+.rr-src{font:9.5px var(--font-mono);color:var(--dim-text);grid-row:1 / span 2;padding-top:2px;white-space:nowrap}
+.rr-title{font-size:13px;line-height:1.5;font-weight:600;color:var(--text)}
+.rr-summary{font-size:11.5px;line-height:1.55;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stream-research{
+  margin-left:auto;font-size:10.5px;color:var(--accent);
+  border-bottom:1px solid currentColor;padding:0 0 1px;
+}
 .card-meta{gap:8px}
 .card .tag,.feature-card .tag{
   padding:0;border:0;border-radius:0;background:transparent;
@@ -2483,9 +2532,10 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
 .card:hover .lead-btn,.card:focus-within .lead-btn,
 .feature-card:hover .lead-btn,.feature-card:focus-within .lead-btn{opacity:1}
 @media (hover:none){.card .lead-btn,.feature-card .lead-btn{opacity:1}}
-.cat-tag,.kind-chip,.focus-chip,.official-chip{
+.cat-tag,.kind-chip,.focus-chip,.official-chip,.paper-chip{
   padding:1px 6px !important;border-radius:var(--r-xs) !important;font-size:10.5px !important;
 }
+.paper-chip{color:var(--tech);border:1px solid color-mix(in srgb,var(--tech) 34%,transparent)}
 .event-chip{border-radius:var(--r-xs) !important}
 
 .kpi-row{border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);gap:0 !important}
@@ -2531,6 +2581,9 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   .hi-main{grid-template-columns:1fr;gap:4px}
   .hi-grid{grid-template-columns:1fr;gap:12px}
   .hero-insight{margin-top:14px;padding-top:12px}
+  .research-row{grid-template-columns:1fr;gap:4px}
+  .rr-src{grid-row:auto}
+  .research-head span{display:block;margin:4px 0 0}
   .hero-title,.hero-title .title,.hero-sub,.hero-dek{
     word-break:normal !important;overflow-wrap:anywhere;white-space:normal;max-width:100%;
   }
@@ -2697,7 +2750,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     <div class="spacer"></div>
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
-      <input id="search" type="search" placeholder="搜索标题、标签或来源" aria-label="搜索资讯" autocomplete="off">
+      <input id="search" type="search" placeholder="搜索标题、标签或来源" aria-label="搜索资讯" aria-keyshortcuts="Control+K" title="全站搜索：Ctrl+K" autocomplete="off">
       <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
     </label>
     <button class="icon-btn" id="mobileFilterBtn" aria-label="打开筛选" aria-expanded="false" aria-controls="filterSheet"><span class="ui-glyph" aria-hidden="true">≡</span>筛选</button>
@@ -2707,6 +2760,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     <button class="icon-btn more-btn" id="moreBtn" aria-label="更多工具" aria-expanded="false" aria-controls="moreMenu"><span aria-hidden="true">⋯</span></button>
     <div class="more-menu" id="moreMenu" hidden>
       <div class="more-head">工具</div>
+      <button type="button" class="menu-item" id="cmdkBtn">全站搜索 <span class="menu-kbd">Ctrl K</span></button>
+      <button type="button" class="menu-item" id="digestBtn">生成今日日报</button>
       <button type="button" class="menu-item" id="settingsBtn">代理与源包设置</button>
       <button type="button" class="menu-item" id="themeBtn">夜间模式</button>
       <div class="more-rule" aria-hidden="true"></div>
@@ -2879,6 +2934,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         <button class="board-tab" data-board="briefs">简报</button>
         <button class="board-tab" data-board="stories">事件</button>
         <button class="board-tab" data-board="benchmarks">基准</button>
+        <button class="board-tab" data-board="research">研究</button>
         <button class="board-tab" data-board="practice">实践</button>
       </div>
       <div id="boardWeekly" class="board-pane">
@@ -2889,6 +2945,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       <div id="boardBriefs" class="board-pane" hidden></div>
       <div id="boardStories" class="board-pane" hidden></div>
       <div id="boardBenchmarks" class="board-pane" hidden></div>
+      <div id="boardResearch" class="board-pane" hidden></div>
       <div id="boardPractice" class="board-pane" hidden></div>
     </div>
   </main>
@@ -2977,6 +3034,17 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
 </nav>
 
 <button class="back-top" id="backTopBtn" aria-label="回到顶部">↑</button>
+<div class="cmdk" id="cmdk" hidden>
+  <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="全站搜索">
+    <div class="cmdk-input-wrap">
+      <span aria-hidden="true">⌕</span>
+      <input id="cmdkInput" type="search" placeholder="搜索资讯、模型、芯片、事件…" autocomplete="off" aria-label="全站搜索">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="cmdk-results" id="cmdkResults"></div>
+    <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span>Ctrl K</span></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="filter-backdrop" id="filterBackdrop"></div>
 <div class="cat-detail-backdrop" id="catDetailBackdrop" hidden></div>
@@ -3031,6 +3099,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     return {
       id: event.id,
       title: event.title,
+      summary: event.summary,
       category: event.category,
       kind: event.kind,
       count: event.count || (event.itemIds || []).length,
@@ -3166,6 +3235,103 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     });
     return count;
   }
+
+  var cmdkIndex = 0;
+  var cmdkButtons = [];
+  function openCmdk() {
+    var overlay = $("#cmdk");
+    if (!overlay) return;
+    overlay.hidden = false;
+    document.body.classList.add("cmdk-open");
+    var input = $("#cmdkInput");
+    input.value = "";
+    renderCmdk("");
+    setTimeout(function () { input.focus(); }, 20);
+  }
+  function closeCmdk() {
+    var overlay = $("#cmdk");
+    if (!overlay) return;
+    overlay.hidden = true;
+    document.body.classList.remove("cmdk-open");
+    cmdkIndex = 0;
+  }
+  function cmdkSearch(query) {
+    var q = String(query || "").trim().toLowerCase();
+    var groups = [];
+    var feed = items.filter(function (item) {
+      if (!q) return dayKey(item.publishedAt) === todayKey() && !isPaper(item);
+      return [item.title, item.summary, item.source, (item.tags || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0;
+    }).slice(0, q ? 6 : 5);
+    if (feed.length) groups.push({ label: "资讯", kind: "item", rows: feed });
+    var modelPool = (catalog.models || []).concat(catalog.hardware || []);
+    var entities = modelPool.filter(function (entry) {
+      if (!q) return (entry.newsCount || 0) > 0;
+      return [entry.name, entry.org, entry.vendor, (entry.aliases || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0;
+    }).slice(0, q ? 5 : 3);
+    if (entities.length) groups.push({ label: "资料库", kind: "entity", rows: entities });
+    var events = eventData.filter(function (event) {
+      if (!q) return true;
+      return [event.title, event.summary, (event.sources || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0;
+    }).slice(0, q ? 5 : 3);
+    if (events.length) groups.push({ label: "事件", kind: "event", rows: events });
+    return groups;
+  }
+  function renderCmdk(query) {
+    var root = $("#cmdkResults");
+    if (!root) return;
+    var groups = cmdkSearch(query);
+    var count = 0;
+    if (!groups.length) {
+      root.innerHTML = '<div class="cmdk-empty">没有匹配的资讯、模型或事件</div>';
+      cmdkButtons = [];
+      return;
+    }
+    root.innerHTML = groups.map(function (group) {
+      return '<div class="cmdk-group"><span>' + group.label + "</span>" + group.rows.map(function (row) {
+        var isEntity = group.kind === "entity";
+        var isEvent = group.kind === "event";
+        var id = row.id;
+        var label = row.name || row.title;
+        var meta = isEntity
+          ? (row.org || row.vendor || "") + (row.review && row.review.overall ? " · " + row.review.overall : "")
+          : (isEvent ? (row.sourceCount || row.count || 0) + " 家来源 · " + row.count + " 条" : row.source + " · " + relTime(row.publishedAt));
+        var type = isEntity ? ((row.inputPrice !== undefined || row.context) ? "模型" : "硬件") : (isEvent ? "事件" : "资讯");
+        var index = count++;
+        return '<button type="button" class="cmdk-item" data-index="' + index + '" data-cmdk-kind="' +
+          (isEntity ? "entity" : (isEvent ? "event" : "item")) + '" data-id="' + esc(id) + '">' +
+          '<span class="cmdk-type">' + type + "</span><span><b>" + esc(label) + "</b><em>" + esc(meta) + "</em></span></button>";
+      }).join("") + "</div>";
+    }).join("");
+    cmdkButtons = Array.prototype.slice.call(root.querySelectorAll(".cmdk-item"));
+    cmdkIndex = 0;
+    if (cmdkButtons[0]) cmdkButtons[0].classList.add("active");
+  }
+  function openCmdkResult(button) {
+    if (!button) return;
+    var kind = button.getAttribute("data-cmdk-kind");
+    var id = button.getAttribute("data-id");
+    closeCmdk();
+    if (kind === "item") {
+      openDrawer(id);
+    } else if (kind === "event") {
+      openEventInArchive(id);
+    } else {
+      var model = (catalog.models || []).filter(function (entry) { return entry.id === id; })[0];
+      state.view = "catalog";
+      catState.view = model ? "models" : "hardware";
+      catState.selectedId = id;
+      applyView(true);
+      selectCatalogEntry(catState.view, id);
+    }
+  }
+  function moveCmdk(delta) {
+    if (!cmdkButtons.length) return;
+    cmdkButtons[cmdkIndex].classList.remove("active");
+    cmdkIndex = (cmdkIndex + delta + cmdkButtons.length) % cmdkButtons.length;
+    cmdkButtons[cmdkIndex].classList.add("active");
+    cmdkButtons[cmdkIndex].scrollIntoView({ block: "nearest" });
+  }
+
   function openEventInArchive(eventId) {
     if (!eventId) return;
     state.view = "board";
@@ -3399,6 +3565,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         (focus === "ascend" ? "昇腾" : "国产模型") + "</span>";
     }).join("");
     var officialChip = item.official ? '<span class="official-chip">官方</span>' : "";
+    var paperChip = isPaper(item) ? '<span class="paper-chip">论文</span>' : "";
     var event = eventFor(item);
     var eventChip = event && event.count > 1
       ? '<button class="event-chip" type="button" data-act="event" data-event-id="' + esc(event.id) + '" title="同题聚合，共 ' + event.count + ' 条">事件 ' + event.count + "</button>"
@@ -3407,6 +3574,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     return '<article class="card' + (read ? " is-read" : "") + (star ? " is-star" : "") + (isNew ? " is-new" : "") + (lead ? " is-lead" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + esc(item.title + "，" + item.source) + '">' +
       '<div class="card-head">' +
         '<span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
+        paperChip +
         officialChip +
         newDot +
         focusChips +
@@ -3449,11 +3617,11 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   function digestPool(exclude) {
     exclude = exclude || {};
     var today = todayKey();
-    var pool = items.filter(function (item) { return dayKey(item.publishedAt) === today; });
+    var pool = items.filter(function (item) { return dayKey(item.publishedAt) === today && !isPaper(item); });
     if (pool.length < 3) {
       pool = items.filter(function (item) {
         var time = Date.parse(item.publishedAt);
-        return time && Date.now() - time <= 36 * 3600 * 1000;
+        return !isPaper(item) && time && Date.now() - time <= 36 * 3600 * 1000;
       });
     }
     var substantive = pool.filter(function (item) {
@@ -4683,11 +4851,13 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     $("#boardBriefs").hidden = boardState.pane !== "briefs";
     $("#boardStories").hidden = boardState.pane !== "stories";
     $("#boardBenchmarks").hidden = boardState.pane !== "benchmarks";
+    $("#boardResearch").hidden = boardState.pane !== "research";
     $("#boardPractice").hidden = boardState.pane !== "practice";
     if (boardState.pane === "weekly") renderWeekly();
     else if (boardState.pane === "calendar") renderCalendar();
     else if (boardState.pane === "briefs") renderBriefs();
     else if (boardState.pane === "stories") renderStories();
+    else if (boardState.pane === "research") renderResearch();
     else if (boardState.pane === "practice") renderPractice();
     else renderBenchmarks();
   }
@@ -4941,6 +5111,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       return '<details class="story" data-event-id="' + esc(event.id) + '"><summary>' + pick +
         '<span class="story-hint">展开 ›</span>' +
         '<div class="story-title">' + esc(event.title) + "</div>" +
+        (event.summary ? '<div class="story-summary">' + esc(shortSummary(event.summary, 150)) + "</div>" : "") +
         '<div class="story-meta">' + meta.join(" · ") + " · " + esc(String(event.first || event.last || "").slice(0, 10)) +
         "</div></summary>" +
         '<div class="story-items">' + eventItems.map(function (item) {
@@ -5017,6 +5188,38 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     renderFeed();
     applyView(true);
     toast("已撤销事件修正");
+  }
+
+  function renderResearch() {
+    var el = $("#boardResearch");
+    var papers = items.filter(isPaper).slice().sort(function (a, b) {
+      return Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || (b.score || 0) - (a.score || 0);
+    });
+    if (!papers.length) {
+      el.innerHTML = '<div class="board-empty">还没有研究类条目。等 arXiv 源返回后会自动出现。</div>';
+      return;
+    }
+    var groups = new Map();
+    papers.forEach(function (item) {
+      var key = dayKey(item.publishedAt) || "未知日期";
+      if (!groups.has(key)) groups.set(key, []);
+      groups.get(key).push(item);
+    });
+    var html = '<div class="research-head"><div><b>研究</b><span>' + papers.length +
+      " 篇论文 · 只出现在这里，不占头条和快讯</span></div>" +
+      '<a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div>';
+    groups.forEach(function (group, key) {
+      html += '<section class="research-day"><div class="research-day-head"><h3>' + esc(dayLabel(key)) +
+        '</h3><span>' + group.length + " 篇</span></div><div class=\"research-list\">" +
+        group.map(function (item) {
+          return '<button type="button" class="research-row" data-id="' + esc(item.id) + '">' +
+            '<span class="rr-src">' + esc(item.source) + " · " + esc(relTime(item.publishedAt)) + "</span>" +
+            '<b class="rr-title">' + highlight(item.title, state.q) + "</b>" +
+            (item.summary ? '<span class="rr-summary">' + esc(shortSummary(item.summary, 150)) + "</span>" : "") +
+            "</button>";
+        }).join("") + "</div></section>";
+    });
+    el.innerHTML = html;
   }
 
   function renderBenchmarks() {
@@ -5510,6 +5713,10 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     return text.length > max ? text.slice(0, max) + "…" : text;
   }
 
+  function isPaper(item) {
+    return !!item && (item.pack === "papers" || /^arxiv-/.test(String(item.sourceId || "")));
+  }
+
   function relatedCount(item) {
     var impact = item.impact || {};
     return ((impact.related || []).length) + ((item.also || []).length);
@@ -5605,7 +5812,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   }
 
   function pickFrontPage(list, frontDay) {
-    var candidates = list.filter(function (item) { return !item.codeUpdate; });
+    var candidates = list.filter(function (item) { return !item.codeUpdate && !isPaper(item); });
+    if (!candidates.length) candidates = list.filter(function (item) { return !isPaper(item); });
     if (!candidates.length) candidates = list;
     var sorted = candidates.slice().sort(function (a, b) {
       return leadWeight(b) - leadWeight(a) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
@@ -5809,7 +6017,9 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   }
 
   function frontPageHtml(todayList, frontDay) {
-    var pick = pickFrontPage(todayList, frontDay);
+    var newsList = todayList.filter(function (item) { return !isPaper(item); });
+    var paperCount = items.filter(isPaper).length;
+    var pick = pickFrontPage(newsList.length ? newsList : todayList, frontDay);
     if (!pick.hero) return "";
     var used = {};
     used[pick.hero.id] = 1;
@@ -5823,12 +6033,14 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     }).length;
     var isToday = frontDay === todayKey();
     return '<section class="front-hero">' + frontHeroHtml(pick.hero, frontDay, pick.override) +
-        '<aside class="front-brief">' + frontBriefHtml(used) + frontProgressHtml(todayList, frontDay) + "</aside></section>" +
+        '<aside class="front-brief">' + frontBriefHtml(used) + frontProgressHtml(newsList, frontDay) + "</aside></section>" +
       (pick.features.length
         ? '<section class="front-secondary">' + pick.features.map(frontFeatureHtml).join("") + "</section>"
         : "") +
       '<div class="front-body"><section class="front-stream">' +
-        '<div class="stream-head"><h2>快讯</h2><span>' + (isToday ? "今日 " : "最新 ") + todayList.length + " 条 · " + storyCount + " 个事件</span></div>" +
+        '<div class="stream-head"><h2>快讯</h2><span>' + (isToday ? "今日 " : "最新 ") + newsList.length + " 条 · " + storyCount + " 个事件</span>" +
+          (paperCount ? '<button class="stream-research" type="button" data-act="research">研究 ' + paperCount + " 篇</button>" : "") +
+        "</div>" +
         shown.map(frontStreamHtml).join("") + more +
       "</section>" + frontMarginHtml(todayList, frontDay) + "</div>";
   }
@@ -6310,6 +6522,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     if (updateHash) {
       var hash = "#" + state.view;
       if (state.view === "board" && boardState.pane === "weekly") hash = "#weekly";
+      if (state.view === "board" && boardState.pane === "research") hash = "#research";
       if (state.view === "board" && boardState.pane === "stories" && boardState.eventFocus) {
         hash = "#event/" + encodeURIComponent(boardState.eventFocus);
       }
@@ -6540,6 +6753,44 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     toast("已导出 " + name);
   }
 
+  function exportDailyDigest() {
+    var today = todayKey();
+    var todayItems = items.filter(function (item) { return dayKey(item.publishedAt) === today; });
+    var news = todayItems.filter(function (item) { return !isPaper(item); });
+    var papers = todayItems.filter(isPaper).slice().sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
+    var pick = pickFrontPage(news.length ? news : todayItems, today);
+    var lines = ["# AI 雷达 · 今日日报", "", "> " + today + " · 资讯 " + news.length + " 条 · 论文 " + papers.length + " 篇 · 数据 " + (DATA.generatedAt || ""), ""];
+    if (pick.hero) {
+      lines.push("## 今日头条", "", "### [" + pick.hero.title + "](" + pick.hero.url + ")", "", whyFor(pick.hero), "");
+      if (pick.hero.summary) lines.push(pick.hero.summary.replace(/\s+/g, " "), "");
+      pick.features.forEach(function (item) {
+        lines.push("- [" + item.title + "](" + item.url + ") — " + item.source);
+      });
+      lines.push("");
+    }
+    var used = {};
+    if (pick.hero) used[pick.hero.id] = 1;
+    pick.features.forEach(function (item) { used[item.id] = 1; });
+    var rest = news.filter(function (item) { return !used[item.id]; }).slice(0, 6);
+    if (rest.length) {
+      lines.push("## 继续看", "");
+      rest.forEach(function (item) {
+        lines.push("- [" + item.title + "](" + item.url + ") — " + item.source + " · " + (CATS[item.category] || "技术"));
+      });
+      lines.push("");
+    }
+    if (papers.length) {
+      lines.push("## 研究", "");
+      papers.slice(0, 5).forEach(function (item) {
+        lines.push("- [" + item.title + "](" + item.url + ") — " + item.source);
+      });
+      lines.push("");
+    }
+    lines.push("---", "由 AI 雷达生成，内容版权归原作者。");
+    exportMarkdown("AI雷达-日报-" + today + ".md", lines);
+    toast("已生成今日日报");
+  }
+
   function exportFeed() {
     var list = filteredItems();
     var stamp = DATA.generatedAt ? DATA.generatedAt.slice(0, 10) : new Date().toISOString().slice(0, 10);
@@ -6667,6 +6918,37 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         if (event.key === "Escape" && !moreMenu.hidden) setMoreOpen(false);
       });
     }
+
+    $("#cmdkBtn").addEventListener("click", function () { openCmdk(); });
+    $("#digestBtn").addEventListener("click", exportDailyDigest);
+    $("#cmdkInput").addEventListener("input", function (event) { renderCmdk(event.target.value); });
+    $("#cmdkResults").addEventListener("click", function (event) {
+      openCmdkResult(event.target.closest("[data-cmdk-kind]"));
+    });
+    $("#cmdk").addEventListener("click", function (event) {
+      if (event.target === this) closeCmdk();
+    });
+    document.addEventListener("keydown", function (event) {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        if ($("#cmdk").hidden) openCmdk(); else closeCmdk();
+        return;
+      }
+      if ($("#cmdk").hidden) return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeCmdk();
+      } else if (event.key === "ArrowDown") {
+        event.preventDefault();
+        moveCmdk(1);
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        moveCmdk(-1);
+      } else if (event.key === "Enter") {
+        event.preventDefault();
+        openCmdkResult(cmdkButtons[cmdkIndex]);
+      }
+    });
 
     function setDataOpen(open) {
       var pop = $("#dataPop");
@@ -6963,6 +7245,13 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       if (action) {
         var act = action.getAttribute("data-act");
         if (act === "reset") { resetFilters(); return; }
+        if (act === "research") {
+          event.preventDefault();
+          state.view = "board";
+          boardState.pane = "research";
+          applyView(true);
+          return;
+        }
         if (act === "event") {
           event.preventDefault();
           openEventInArchive(action.getAttribute("data-event-id"));
@@ -7212,6 +7501,11 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         return;
       }
       if (event.target.closest("#briefExport")) exportBrief();
+    });
+
+    $("#boardResearch").addEventListener("click", function (event) {
+      var row = event.target.closest("[data-id]");
+      if (row) openDrawer(row.getAttribute("data-id"));
     });
 
     $("#boardPractice").addEventListener("click", function (event) {
@@ -7500,6 +7794,9 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     } else if (initialHash === "#weekly" || initialHash === "#archive") {
       state.view = "board";
       boardState.pane = "weekly";
+    } else if (initialHash === "#research") {
+      state.view = "board";
+      boardState.pane = "research";
     } else if (initialHash === "#catalog") {
       state.view = "catalog";
     } else if (initialHash === "#board") {

@@ -40,6 +40,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 DATA_JS = os.path.join(ROOT, "data.js")
 DATA_JSON = os.path.join(ROOT, "data.json")
 EDITORIAL_PATH = os.path.join(ROOT, "catalog", "lead-overrides.json")
+EVENT_OVERRIDES_PATH = os.path.join(ROOT, "catalog", "event-overrides.json")
 
 UA = (
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -2317,6 +2318,7 @@ def _cluster_items(
             if alias_in_title(company, item["title"]):
                 item["_entities"].add(company)
         item["_tokens"] = title_tokens(item["title"])
+        item["_summary_tokens"] = title_tokens(clip(item.get("summary") or "", 180))
         item["_models"] = {
             entry["name"]
             for entry in entries
@@ -2350,13 +2352,15 @@ def _cluster_items(
             union = item["_tokens"] | cluster["_tokens"]
             overlap_tokens = item["_tokens"] & cluster["_tokens"]
             similarity = len(overlap_tokens) / max(1, len(union))
+            summary_overlap = item["_summary_tokens"] & cluster["_summary_tokens"]
+            summary_similarity = len(summary_overlap) / max(1, min(len(item["_summary_tokens"]), len(cluster["_summary_tokens"])))
             strong_tokens = {token for token in overlap_tokens if re.search(r"\d", token) and len(token) >= 3}
             url_overlap = bool(item["_urls"] & cluster["_urls"])
             same_topic = (
                 (bool(shared_models) and (similarity >= 0.12 or url_overlap))
                 or (bool(strong_tokens) and (bool(shared) or len(strong_tokens) >= 2) and similarity >= 0.1)
+                or (bool(shared_models) and summary_similarity >= 0.2)
                 or (url_overlap and (bool(shared) or similarity >= 0.2))
-                or (bool(shared) and similarity >= 0.32)
                 or similarity >= 0.45
             )
             if same_topic:
@@ -2371,6 +2375,7 @@ def _cluster_items(
                     "_entities": set(item["_entities"]),
                     "_models": set(item["_models"]),
                     "_tokens": set(item["_tokens"]),
+                    "_summary_tokens": set(item["_summary_tokens"]),
                     "_urls": set(item["_urls"]),
                     "items": [item],
                 }
@@ -2381,19 +2386,22 @@ def _cluster_items(
             best["_entities"] |= item["_entities"]
             best["_models"] |= item["_models"]
             best["_tokens"] |= item["_tokens"]
+            best["_summary_tokens"] |= item["_summary_tokens"]
             best["_urls"] |= item["_urls"]
 
     for item in pool:
         item.pop("_entities", None)
         item.pop("_models", None)
         item.pop("_tokens", None)
+        item.pop("_summary_tokens", None)
         item.pop("_urls", None)
     return clusters
 
 
-def build_events(items: list[dict], catalog: dict) -> list[dict]:
+def build_events(items: list[dict], catalog: dict, overrides: dict | None = None) -> list[dict]:
     """全量同题事件：覆盖所有条目，单源事件也保留。"""
     clusters = _cluster_items(items, catalog, days=None, include_openrouter=True)
+    clusters = apply_event_overrides(clusters, overrides or {})
     events: list[dict] = []
     for cluster in clusters:
         members = cluster["items"]
@@ -2415,6 +2423,7 @@ def build_events(items: list[dict], catalog: dict) -> list[dict]:
         event = {
             "id": event_id,
             "title": top["title"],
+            "summary": clip(top.get("summary") or "", 160),
             "category": top.get("category", "tech"),
             "kind": top.get("kind", "news"),
             "count": len(members),
@@ -2836,6 +2845,53 @@ def load_editorial() -> dict:
     return {str(key): value for key, value in data.items() if isinstance(value, dict)}
 
 
+def load_event_overrides() -> dict:
+    """读取团队级事件修正：splitItems / mergeGroups（按 item id，跨轮稳定）。"""
+    if not os.path.isfile(EVENT_OVERRIDES_PATH):
+        return {}
+    try:
+        with open(EVENT_OVERRIDES_PATH, "r", encoding="utf-8") as handle:
+            data = json.load(handle)
+    except (OSError, ValueError):
+        return {}
+    if not isinstance(data, dict):
+        return {}
+    return data
+
+
+def apply_event_overrides(clusters: list[dict], overrides: dict) -> list[dict]:
+    split_ids = {value for value in overrides.get("splitItems") or [] if isinstance(value, str)}
+    if split_ids:
+        split_clusters = []
+        for cluster in clusters:
+            keep = []
+            for item in cluster["items"]:
+                if item["id"] in split_ids:
+                    split_clusters.append({"items": [item], "_last": cluster["_last"]})
+                else:
+                    keep.append(item)
+            if keep:
+                cluster["items"] = keep
+        clusters.extend(split_clusters)
+        clusters = [cluster for cluster in clusters if cluster["items"]]
+
+    groups = overrides.get("mergeGroups") or []
+    for group in groups:
+        wanted = {value for value in group if isinstance(value, str)}
+        if len(wanted) < 2:
+            continue
+        matched = [cluster for cluster in clusters if any(item["id"] in wanted for item in cluster["items"])]
+        if len(matched) < 2:
+            continue
+        target = matched[0]
+        for cluster in matched[1:]:
+            target["items"].extend(cluster["items"])
+            target["_last"] = max(target["_last"], cluster["_last"])
+        remove = {id(cluster) for cluster in matched[1:]}
+        clusters = [cluster for cluster in clusters if id(cluster) not in remove]
+    return clusters
+
+
 def load_previous() -> dict | None:
     for path in (DATA_JSON, DATA_JS):
         if not os.path.exists(path):
@@ -3220,12 +3276,13 @@ def main() -> int:
     events = []
     stories = []
     editorial = load_editorial()
+    event_overrides = load_event_overrides()
     benchmarks = {}
     if not args.dry_run:
         fallback_models = ((previous_snapshot or {}).get("catalog") or {}).get("models") or []
         catalog = build_catalog(items, max(8, args.timeout - 6), fallback_models=fallback_models)
         log("资料库：模型 %d 个，硬件 %d 个" % (len(catalog["models"]), len(catalog["hardware"])))
-        events = build_events(items, catalog)
+        events = build_events(items, catalog, event_overrides)
         stories = build_stories(items, catalog)
         log(
             "事件聚类：%d 个事件（%d 个多源；%d 个单源）"

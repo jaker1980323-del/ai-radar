@@ -112,7 +112,13 @@ input{font:inherit}
 }
 .search input::placeholder{color:var(--dim-text)}
 .search input:focus{width:280px;border-color:rgba(163,58,43,.55);box-shadow:0 0 0 3px rgba(163,58,43,.13)}
-.search input[type="search"]{padding-right:30px}
+.search input[type="search"]{padding-right:66px}
+.search-kbd{
+  position:absolute;right:30px;top:50%;transform:translateY(-50%);
+  padding:1px 5px;border:1px solid var(--line);border-radius:2px;
+  font:9px var(--font-mono);color:var(--dim-text);background:transparent;
+}
+.search-kbd:hover{color:var(--accent);border-color:var(--accent)}
 .search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:6px;display:grid;place-items:center;color:var(--dim-text);font-size:14px;line-height:1}
 .search-clear:hover{color:var(--text);background:var(--panel-2)}
 .search-clear[hidden]{display:none}
@@ -728,6 +734,17 @@ body.view-board .rail.left{display:none}
 .story-items a{font-size:11.8px;color:var(--text);line-height:1.5}
 .story-items a:hover{color:var(--accent)}
 .story-items .src{font-size:9.5px;color:var(--dim-text);margin-right:5px}
+.story-filter{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.story-filter .mini-btn{width:auto;padding:5px 9px;border:1px solid var(--line);border-radius:var(--r-xs);color:var(--muted);font-size:10.5px}
+.story-filter .mini-btn.active{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.story-filter select{height:30px;border:1px solid var(--line);border-radius:var(--r-xs);background:transparent;color:var(--muted);font-size:11px;padding:0 7px;max-width:170px}
+.story-filter-count{margin-left:auto;font:10px var(--font-mono);color:var(--dim-text)}
+.story-week{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+.story-week>summary{cursor:pointer;list-style:none;padding:5px 0;font-size:10.5px;letter-spacing:.06em;color:var(--dim-text)}
+.story-week>summary::-webkit-details-marker{display:none}
+.story-week>summary::before{content:"+ ";color:var(--accent)}
+.story-week[open]>summary::before{content:"− "}
+.story-week>summary:hover{color:var(--text)}
 .event-tools{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 .event-tools .mini-btn{width:auto;padding:5px 9px;border:1px solid var(--line)}
 .event-tools .mini-btn.active{color:var(--accent);border-color:rgba(163,58,43,.4)}
@@ -2459,6 +2476,7 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   color:var(--dim-text);text-transform:uppercase;font-weight:600;
 }
 .hi-item p{margin:0;font-size:11.5px;line-height:1.55;color:var(--muted)}
+.hi-toggle{display:none;margin-top:10px;font-size:10.5px;color:var(--accent);border-bottom:1px solid currentColor;padding:0 0 1px}
 .hi-chips{display:flex;flex-wrap:wrap;gap:4px}
 .hi-chips b{
   font-weight:500;font-size:10px;line-height:1.5;color:var(--muted);
@@ -2496,6 +2514,15 @@ body.cmdk-open{overflow:hidden}
 @media(max-width:760px){.cmdk{padding:8vh 10px 10px}.cmdk-foot span:last-child{display:none}}
 
 /* research archive lane */
+.research-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:0 0 14px;border-bottom:1px solid var(--line-strong)}
+.research-tools input{height:34px;width:260px;max-width:100%;padding:0 10px;border:1px solid var(--line);border-radius:var(--r-xs);background:transparent;color:var(--text);font-size:12px}
+.research-tools select{height:34px;border:1px solid var(--line);border-radius:var(--r-xs);background:transparent;color:var(--muted);font-size:11.5px;padding:0 8px}
+.research-ranges{display:flex;align-items:center;gap:4px}
+.research-ranges .mini-btn{width:auto;padding:5px 9px;border:1px solid var(--line);border-radius:var(--r-xs);color:var(--muted);font-size:10.5px}
+.research-ranges .mini-btn.active{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+.research-count{margin-left:auto;font:10px var(--font-mono);color:var(--dim-text)}
+.research-note{padding:10px 0 2px;font-size:10.5px;color:var(--dim-text)}
+.research-note a{color:var(--accent);border-bottom:1px solid currentColor;padding-bottom:1px}
 .research-head{
   display:flex;align-items:baseline;justify-content:space-between;gap:16px;
   padding:2px 0 14px;border-bottom:1px solid var(--line-strong);
@@ -2582,10 +2609,16 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   .front-hero > *,.front-body > *,.feature-card,.digest,.digest li{min-width:0}
   .hi-main{grid-template-columns:1fr;gap:4px}
   .hi-grid{grid-template-columns:1fr;gap:12px}
+  .hero-insight .hi-item:nth-child(2),.hero-insight .hi-item:nth-child(3){display:none}
+  .hero-insight.is-open .hi-item:nth-child(2),.hero-insight.is-open .hi-item:nth-child(3){display:block}
+  .hi-toggle{display:inline-flex;align-items:center;min-height:28px}
   .hero-insight{margin-top:14px;padding-top:12px}
   .research-row{grid-template-columns:1fr;gap:4px}
   .rr-src{grid-row:auto}
   .research-head span{display:block;margin:4px 0 0}
+  .research-tools input{width:100%}
+  .research-count{margin-left:0}
+  .research-tools{gap:6px}
   .hero-title,.hero-title .title,.hero-sub,.hero-dek{
     word-break:normal !important;overflow-wrap:anywhere;white-space:normal;max-width:100%;
   }
@@ -2594,8 +2627,9 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   .brand h1{font-size:19px}
   .brand p{display:none}
   .mast-date{font-size:10.5px}
-  .search input{height:34px;width:100%}
+  .search input{height:34px;width:100%;padding-right:38px}
   .search input:focus{width:100%}
+  .search-kbd{display:none}
   .icon-btn,.data-chip{height:34px}
   .more-menu{right:12px;top:54px;width:184px}
   .board-tabs{gap:20px;overflow-x:auto;scrollbar-width:none}
@@ -2753,6 +2787,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
       <input id="search" type="search" placeholder="搜索标题、标签或来源" aria-label="搜索资讯" aria-keyshortcuts="Control+K" title="全站搜索：Ctrl+K" autocomplete="off">
+      <button class="search-kbd" id="searchCmdk" type="button" title="打开全站搜索">Ctrl K</button>
       <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
     </label>
     <button class="icon-btn" id="mobileFilterBtn" aria-label="打开筛选" aria-expanded="false" aria-controls="filterSheet"><span class="ui-glyph" aria-hidden="true">≡</span>筛选</button>
@@ -2947,7 +2982,23 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       <div id="boardBriefs" class="board-pane" hidden></div>
       <div id="boardStories" class="board-pane" hidden></div>
       <div id="boardBenchmarks" class="board-pane" hidden></div>
-      <div id="boardResearch" class="board-pane" hidden></div>
+      <div id="boardResearch" class="board-pane" hidden>
+        <div class="research-tools">
+          <input id="researchSearch" type="search" placeholder="搜索论文标题、摘要…" aria-label="搜索论文" autocomplete="off">
+          <select id="researchSource" aria-label="按来源筛选">
+            <option value="all">全部来源</option>
+            <option value="arXiv cs.CL">arXiv cs.CL</option>
+            <option value="arXiv cs.LG">arXiv cs.LG</option>
+          </select>
+          <div class="research-ranges">
+            <button type="button" class="mini-btn active" data-research-range="all">全部</button>
+            <button type="button" class="mini-btn" data-research-range="week">本周</button>
+            <button type="button" class="mini-btn" data-research-range="today">今天</button>
+          </div>
+          <span class="research-count" id="researchCount"></span>
+        </div>
+        <div id="researchList"></div>
+      </div>
       <div id="boardPractice" class="board-pane" hidden></div>
     </div>
   </main>
@@ -3343,7 +3394,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   }
   var benchmarkData = (DATA.benchmarks && typeof DATA.benchmarks === "object") ? DATA.benchmarks : {};
   var packsData = Array.isArray(DATA.packs) ? DATA.packs : [];
-  var boardState = { pane: "weekly", month: new Date(), selected: null, role: "model", practice: "all", eventFocus: "", eventPicks: [], eventMergeMode: false };
+  var boardState = { pane: "weekly", month: new Date(), selected: null, role: "model", practice: "all", eventFocus: "", eventPicks: [], eventMergeMode: false, storyFilter: "all", storySource: "all", singleLimit: 60, research: { q: "", source: "all", range: "all", limit: 24 } };
   var health = Array.isArray(DATA.health) ? DATA.health : [];
   var stats = DATA.stats || {};
   var byId = new Map(items.map(function (item) { return [item.id, item]; }));
@@ -5086,10 +5137,34 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       el.innerHTML = '<div class="board-empty">还没有形成事件。等采集到可聚合的条目后会自动出现。</div>';
       return;
     }
-    var multiList = list.filter(function (event) { return (event.sourceCount || 0) >= 2; });
-    var singleList = list.filter(function (event) { return (event.sourceCount || 0) < 2; });
+    var allSources = [];
+    list.forEach(function (event) {
+      (event.sources || []).forEach(function (source) {
+        if (source && allSources.indexOf(source) === -1) allSources.push(source);
+      });
+    });
+    allSources.sort();
+    var storyFilter = boardState.storyFilter || "all";
+    var storySource = boardState.storySource || "all";
+    var filteredList = list.filter(function (event) {
+      if (storyFilter === "multi" && (event.sourceCount || 0) < 2) return false;
+      if (storyFilter === "today" && dayKey(event.last || event.first) !== todayKey()) return false;
+      if (storySource !== "all" && (event.sources || []).indexOf(storySource) === -1) return false;
+      return true;
+    });
+    var multiList = filteredList.filter(function (event) { return (event.sourceCount || 0) >= 2; });
+    var singleList = filteredList.filter(function (event) { return (event.sourceCount || 0) < 2; });
     var totalItems = list.reduce(function (sum, event) { return sum + (event.count || 0); }, 0);
     var overrideCount = Object.keys(eventOverrides.merges).length + eventOverrides.splits.length;
+    var sourceOptions = allSources.map(function (source) {
+      return '<option value="' + esc(source) + '"' + (source === storySource ? " selected" : "") + ">" + esc(source) + "</option>";
+    }).join("");
+    var filters = '<div class="story-filter">' +
+      '<button type="button" class="mini-btn' + (storyFilter === "all" ? " active" : "") + '" data-story-filter="all">全部</button>' +
+      '<button type="button" class="mini-btn' + (storyFilter === "multi" ? " active" : "") + '" data-story-filter="multi">只看多源</button>' +
+      '<button type="button" class="mini-btn' + (storyFilter === "today" ? " active" : "") + '" data-story-filter="today">今天</button>' +
+      '<select id="storySourceFilter" aria-label="按来源筛选事件"><option value="all">全部来源</option>' + sourceOptions + "</select>" +
+      '<span class="story-filter-count">显示 ' + filteredList.length + " / " + list.length + " 个事件</span></div>";
     var tools = '<div class="event-tools">' +
       '<button type="button" class="mini-btn' + (boardState.eventMergeMode ? " active" : "") +
         '" data-event-merge-mode>' + (boardState.eventMergeMode ? "退出合并" : "合并事件") + "</button>" +
@@ -5128,20 +5203,42 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
               : "") + "</div>";
         }).join("") + "</div></details>";
     }
-    el.innerHTML = tools + '<p class="bench-note" style="margin:0 0 12px">全量同题聚合：<b>' + list.length +
-      "</b> 个事件，覆盖 <b>" + totalItems + "</b> 条；其中多源 <b>" + multiList.length + "</b> 个、单源 <b>" +
-      singleList.length + "</b> 个。按实体、标题相似度与 72 小时窗口聚合，单源事件也保留。</p>" +
+    var singleLimit = boardState.singleLimit || 60;
+    var singleShown = singleList.slice(0, singleLimit);
+    var singleLeft = singleList.length - singleShown.length;
+    var weekGroups = new Map();
+    singleShown.forEach(function (event) {
+      var day = String(event.last || event.first || "").slice(0, 10);
+      var week = weeks.filter(function (entry) { return entry.start <= day && day <= entry.end; })[0];
+      var key = week ? week.label : day.slice(0, 7);
+      if (!weekGroups.has(key)) weekGroups.set(key, []);
+      weekGroups.get(key).push(event);
+    });
+    var singleHtml = "";
+    weekGroups.forEach(function (events, label) {
+      singleHtml += '<details class="story-week"' + (multiList.length ? "" : " open") + "><summary>" +
+        esc(label) + " · " + events.length + " 个单源事件</summary>" +
+        events.map(renderEvent).join("") + "</details>";
+    });
+    if (singleLeft > 0) {
+      singleHtml += '<div class="stream-more"><button type="button" data-single-more>再显示 ' +
+        Math.min(60, singleLeft) + " 个单源事件（还剩 " + singleLeft + " 个）</button></div>";
+    }
+    var storyNote = filteredList.length
+      ? '<p class="bench-note" style="margin:0 0 12px">当前筛选：多源 <b>' + multiList.length +
+        "</b> 个、单源 <b>" + singleList.length +
+        "</b> 个。按实体、标题相似度与 72 小时窗口聚合，单源事件也保留。</p>"
+      : "";
+    el.innerHTML = filters + tools + storyNote +
       multiList.map(renderEvent).join("") +
-      (singleList.length
-        ? '<details class="story-bulk"' + (multiList.length ? "" : " open") + "><summary>单源事件 " +
-          singleList.length + " 个 · 展开</summary>" + singleList.map(renderEvent).join("") + "</details>"
-        : "");
+      singleHtml +
+      (!filteredList.length ? '<div class="board-empty">这个筛选下没有事件。</div>' : "");
     if (boardState.eventFocus) {
       setTimeout(function () {
         var target = document.querySelector('#boardStories [data-event-id="' +
           boardState.eventFocus.replace(/"/g, "") + '"]');
         if (!target) return;
-        var bulk = target.closest(".story-bulk");
+        var bulk = target.closest(".story-week");
         if (bulk) bulk.open = true;
         if (target.tagName === "DETAILS") target.open = true;
         target.scrollIntoView({ block: "center", behavior: "smooth" });
@@ -5195,35 +5292,57 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   }
 
   function renderResearch() {
-    var el = $("#boardResearch");
-    var papers = items.filter(isPaper).slice().sort(function (a, b) {
+    var stateRef = boardState.research;
+    var all = items.filter(isPaper).slice().sort(function (a, b) {
       return Date.parse(b.publishedAt) - Date.parse(a.publishedAt) || (b.score || 0) - (a.score || 0);
     });
-    if (!papers.length) {
-      el.innerHTML = '<div class="board-empty">还没有研究类条目。等 arXiv 源返回后会自动出现。</div>';
+    var q = stateRef.q.trim().toLowerCase();
+    var today = todayKey();
+    var weekStart = Date.now() - 7 * 86400000;
+    var filtered = all.filter(function (item) {
+      if (stateRef.source !== "all" && item.source !== stateRef.source) return false;
+      if (stateRef.range === "today" && dayKey(item.publishedAt) !== today) return false;
+      if (stateRef.range === "week" && Date.parse(item.publishedAt) < weekStart) return false;
+      if (!q) return true;
+      return [item.title, item.summary, item.source].join(" ").toLowerCase().indexOf(q) >= 0;
+    });
+    var countEl = $("#researchCount");
+    if (countEl) countEl.textContent = filtered.length + " / " + all.length + " 篇";
+    var sourceSelect = $("#researchSource");
+    if (sourceSelect && document.activeElement !== sourceSelect) sourceSelect.value = stateRef.source;
+    var rangeButtons = $$("[data-research-range]");
+    rangeButtons.forEach(function (button) {
+      button.classList.toggle("active", button.getAttribute("data-research-range") === stateRef.range);
+    });
+    var host = $("#researchList");
+    if (!host) return;
+    if (!filtered.length) {
+      host.innerHTML = '<div class="board-empty">没有匹配的论文，试试清空关键词或切回「全部」。</div>';
       return;
     }
     var groups = new Map();
-    papers.forEach(function (item) {
+    filtered.slice(0, stateRef.limit).forEach(function (item) {
       var key = dayKey(item.publishedAt) || "未知日期";
       if (!groups.has(key)) groups.set(key, []);
       groups.get(key).push(item);
     });
-    var html = '<div class="research-head"><div><b>研究</b><span>' + papers.length +
-      " 篇论文 · 只出现在这里，不占头条和快讯</span></div>" +
-      '<a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div>';
+    var html = '<div class="research-note">论文只出现在这里，不占头条和快讯 · <a href="https://arxiv.org/" target="_blank" rel="noopener noreferrer">arXiv ↗</a></div>';
     groups.forEach(function (group, key) {
       html += '<section class="research-day"><div class="research-day-head"><h3>' + esc(dayLabel(key)) +
         '</h3><span>' + group.length + " 篇</span></div><div class=\"research-list\">" +
         group.map(function (item) {
           return '<button type="button" class="research-row" data-id="' + esc(item.id) + '">' +
             '<span class="rr-src">' + esc(item.source) + " · " + esc(relTime(item.publishedAt)) + "</span>" +
-            '<b class="rr-title">' + highlight(item.title, state.q) + "</b>" +
+            '<b class="rr-title">' + highlight(item.title, stateRef.q) + "</b>" +
             (item.summary ? '<span class="rr-summary">' + esc(shortSummary(item.summary, 150)) + "</span>" : "") +
             "</button>";
         }).join("") + "</div></section>";
     });
-    el.innerHTML = html;
+    if (filtered.length > stateRef.limit) {
+      html += '<div class="stream-more"><button type="button" data-research-more>加载更多论文（还有 ' +
+        (filtered.length - stateRef.limit) + " 篇）</button></div>";
+    }
+    host.innerHTML = html;
   }
 
   function renderBenchmarks() {
@@ -5916,6 +6035,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
           '<div class="hi-item"><span>影响面</span><p>' + esc(heroImpact(item)) + "</p></div>" +
           '<div class="hi-item"><span>接下来</span><p>' + esc(heroNext(item)) + "</p></div>" +
         "</div>" +
+        '<button type="button" class="hi-toggle" data-act="hi-toggle">展开判断</button>' +
         (sources.length > 1
           ? '<div class="hi-sources"><span>跟进</span>' + sources.map(esc).join('<i>·</i>') + "</div>"
           : "") +
@@ -6934,6 +7054,10 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     }
 
     $("#cmdkBtn").addEventListener("click", function () { openCmdk(); });
+    $("#searchCmdk").addEventListener("click", function (event) {
+      event.preventDefault();
+      openCmdk();
+    });
     $("#digestBtn").addEventListener("click", exportDailyDigest);
     $("#cmdkInput").addEventListener("input", function (event) { renderCmdk(event.target.value); });
     $("#cmdkResults").addEventListener("click", function (event) {
@@ -7266,6 +7390,15 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
           applyView(true);
           return;
         }
+        if (act === "hi-toggle") {
+          event.preventDefault();
+          var insight = action.closest(".hero-insight");
+          if (insight) {
+            insight.classList.toggle("is-open");
+            action.textContent = insight.classList.contains("is-open") ? "收起判断" : "展开判断";
+          }
+          return;
+        }
         if (act === "event") {
           event.preventDefault();
           openEventInArchive(action.getAttribute("data-event-id"));
@@ -7445,6 +7578,18 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     });
 
     $("#boardStories").addEventListener("click", function (event) {
+      var storyFilter = event.target.closest("[data-story-filter]");
+      if (storyFilter) {
+        boardState.storyFilter = storyFilter.getAttribute("data-story-filter");
+        boardState.singleLimit = 60;
+        renderStories();
+        return;
+      }
+      if (event.target.closest("[data-single-more]")) {
+        boardState.singleLimit = (boardState.singleLimit || 60) + 60;
+        renderStories();
+        return;
+      }
       if (event.target.closest("[data-event-merge-mode]")) {
         boardState.eventMergeMode = !boardState.eventMergeMode;
         boardState.eventPicks = [];
@@ -7472,6 +7617,12 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     });
 
     $("#boardStories").addEventListener("change", function (event) {
+      if (event.target.id === "storySourceFilter") {
+        boardState.storySource = event.target.value;
+        boardState.singleLimit = 60;
+        renderStories();
+        return;
+      }
       var pick = event.target.closest("[data-event-pick]");
       if (!pick) return;
       var id = pick.getAttribute("data-event-pick");
@@ -7518,8 +7669,30 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     });
 
     $("#boardResearch").addEventListener("click", function (event) {
+      if (event.target.closest("[data-research-more]")) {
+        boardState.research.limit = (boardState.research.limit || 24) + 24;
+        renderResearch();
+        return;
+      }
+      var range = event.target.closest("[data-research-range]");
+      if (range) {
+        boardState.research.range = range.getAttribute("data-research-range");
+        boardState.research.limit = 24;
+        renderResearch();
+        return;
+      }
       var row = event.target.closest("[data-id]");
       if (row) openDrawer(row.getAttribute("data-id"));
+    });
+    $("#researchSearch").addEventListener("input", function (event) {
+      boardState.research.q = event.target.value;
+      boardState.research.limit = 24;
+      renderResearch();
+    });
+    $("#researchSource").addEventListener("change", function (event) {
+      boardState.research.source = event.target.value;
+      boardState.research.limit = 24;
+      renderResearch();
     });
 
     $("#boardPractice").addEventListener("click", function (event) {

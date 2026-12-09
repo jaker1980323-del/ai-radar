@@ -2134,6 +2134,9 @@ body.view-entity #mobileFilterBtn,body.view-board #mobileFilterBtn{display:none}
 .front-progress .pl b{font:600 10px var(--font-mono);color:var(--muted)}
 .front-progress .bar{height:3px;background:var(--line);position:relative;overflow:hidden}
 .front-progress .bar i{position:absolute;inset:0 auto 0 0;width:0;background:var(--accent);transition:width .2s}
+.brief-nums{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.brief-nums b{display:block;font:600 22px var(--font-display);line-height:1;color:var(--text)}
+.brief-nums span{display:block;margin-top:3px;font-size:9.5px;color:var(--dim-text)}
 
 .front-secondary{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
@@ -2464,9 +2467,9 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
 }
 /* hero insight: replace the single dry sentence with a compact evidence block */
 .hero-insight{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
-.hi-main{display:grid;grid-template-columns:84px minmax(0,1fr);gap:12px;align-items:start}
+.hi-main{display:flex;align-items:baseline;gap:10px}
 .hi-label{
-  font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--accent);
+  flex:none;font-size:10px;letter-spacing:.14em;font-weight:700;color:var(--accent);
   padding-top:2px;text-transform:uppercase;
 }
 .hi-main p{margin:0;font-size:13px;line-height:1.7;color:var(--text);max-width:none}
@@ -2607,7 +2610,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   html,body{overflow-x:hidden}
   .front-hero{grid-template-columns:minmax(0,1fr) !important;min-width:0}
   .front-hero > *,.front-body > *,.feature-card,.digest,.digest li{min-width:0}
-  .hi-main{grid-template-columns:1fr;gap:4px}
+  .hi-main{display:flex;flex-direction:column;gap:4px}
   .hi-grid{grid-template-columns:1fr;gap:12px}
   .hero-insight .hi-item:nth-child(2),.hero-insight .hi-item:nth-child(3){display:none}
   .hero-insight.is-open .hi-item:nth-child(2),.hero-insight.is-open .hi-item:nth-child(3){display:block}
@@ -3728,6 +3731,22 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
           '<span class="dg-cat ' + cat + '">' + CATS[cat] + "</span>" + esc(item.title) + "</a></li>";
       }).join("") +
       "</ol>" + digestMore + "</section>";
+  }
+
+  function briefNumsHtml(frontDay) {
+    var dayItems = items.filter(function (item) {
+      return dayKey(item.publishedAt) === frontDay && !isPaper(item);
+    });
+    var events = eventData.filter(function (event) {
+      return dayKey(event.last || event.first) === frontDay;
+    }).length;
+    var models = dayItems.filter(function (item) { return item.category === "model"; }).length;
+    var hardware = dayItems.filter(function (item) { return item.category === "hardware"; }).length;
+    return '<section class="brief-nums" aria-label="今日数字">' +
+      "<div><b>" + dayItems.length + "</b><span>今日条目</span></div>" +
+      "<div><b>" + events + "</b><span>事件</span></div>" +
+      "<div><b>" + models + "</b><span>模型</span></div>" +
+      "<div><b>" + hardware + "</b><span>硬件</span></div></section>";
   }
 
   function frontBriefHtml(exclude) {
@@ -6125,21 +6144,10 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         '<span class="num">' + pad2(index + 1) + '</span><span class="name">' + esc(story.title) + "</span>" +
         '<span class="cnt">' + (story.count || 0) + "</span></button>";
     }).join("");
-    var storyCount = storyData.filter(function (story) {
-      return dayKey(story.last || story.first) === frontDay;
-    }).length;
-    var models = todayList.filter(function (item) { return item.category === "model"; }).length;
-    var hardware = todayList.filter(function (item) { return item.category === "hardware"; }).length;
     var generated = DATA.generatedAt ? new Date(DATA.generatedAt) : null;
     var ok = health.filter(function (entry) { return entry.ok; }).length;
     return '<aside class="front-margin">' +
       (rows ? '<section class="mbox"><h3>事件线</h3>' + rows + "</section>" : "") +
-      '<section class="mbox"><h3>今日数字</h3><div class="front-nums">' +
-        "<div><b>" + todayList.length + "</b><span>新增条目</span></div>" +
-        "<div><b>" + storyCount + "</b><span>事件</span></div>" +
-        "<div><b>" + models + "</b><span>模型</span></div>" +
-        "<div><b>" + hardware + "</b><span>硬件</span></div>" +
-      "</div></section>" +
       '<section class="mbox"><h3>数据</h3><p class="muted">' + ok + " / " + health.length + " 源正常" +
         (generated ? " · " + esc(relTime(generated)) + " 更新" : "") + "</p></section></aside>";
   }
@@ -6161,7 +6169,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     }).length;
     var isToday = frontDay === todayKey();
     return '<section class="front-hero">' + frontHeroHtml(pick.hero, frontDay, pick.override) +
-        '<aside class="front-brief">' + frontBriefHtml(used) + frontProgressHtml(newsList, frontDay) + "</aside></section>" +
+        '<aside class="front-brief">' + frontBriefHtml(used) + frontProgressHtml(newsList, frontDay) +
+          briefNumsHtml(frontDay) + "</aside></section>" +
       (pick.features.length
         ? '<section class="front-secondary">' + pick.features.map(frontFeatureHtml).join("") + "</section>"
         : "") +

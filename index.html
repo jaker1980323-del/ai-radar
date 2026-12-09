@@ -5656,14 +5656,18 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var values = {};
     parts.forEach(function (part) { values[part.type] = part.value; });
     var now = Number(values.hour) * 60 + Number(values.minute);
-    var slots = [487, 727, 1087, 1327];
+    // 名义时间；GitHub 排队通常晚 50–70 分钟，所以展示预计窗口。
+    var slots = [400, 630, 730, 910, 1010, 1270];
     var next = slots.filter(function (slot) { return slot > now; })[0];
     var prefix = "今天";
     if (next === undefined) {
       next = slots[0];
       prefix = "明天";
     }
-    return prefix + " " + pad(Math.floor(next / 60)) + ":" + pad(next % 60);
+    var start = next + 50;
+    var end = next + 90;
+    return prefix + " " + pad(Math.floor(start / 60) % 24) + ":" + pad(start % 60) +
+      "–" + pad(Math.floor(end / 60) % 24) + ":" + pad(end % 60);
   }
 
   function renderFreshness() {
@@ -5675,7 +5679,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       return;
     }
     var ageHours = (Date.now() - generated.getTime()) / 3600000;
-    if (ageHours < 4) {
+    if (ageHours < 3) {
       bar.hidden = true;
       bar.innerHTML = "";
       return;

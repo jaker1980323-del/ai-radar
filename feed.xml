@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>AI 雷达 · 每日 AI 资讯</title>
+<link>https://jaker1980323-del.github.io/ai-radar/</link>
+<description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
+<language>zh-cn</language>
+<lastBuildDate>Sat, 12 Dec 2026 23:00:00 +0800</lastBuildDate>
+<item>
+<title>快手 Vision 设计 Agent 的多智能体与人机协同实践｜AICon北京</title>
+<link>https://www.infoq.cn/article/PdR8vDsy5Y5CFo6zMa53?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/PdR8vDsy5Y5CFo6zMa53?utm_source=rss&amp;utm_medium=article</guid>
+<description>介绍生产 Agent 与设计、性能专家协作的多智能体架构，探讨 Agent、工具与设计师的职责、人工接管边界，并从质量、修正成本和周期评估系统价值。</description>
+<pubDate>Sat, 12 Dec 2026 23:00:00 +0800</pubDate>
+</item>
+<item>
+<title>华为张熙伟：明年国内大模型加速迈向 10T 级规模，昇腾会进一步提升软件生态易用性、支撑下一代模型预训练</title>
+<link>https://www.ithome.com/1/041/040.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/041/040.htm</guid>
+<description>IT之家 12 月 12 日现场消息，以“AI 新时代共建新生态”为主题的 2026 昇腾开源软件大会，今日在北京中关村国际创新中心举办。 大会现场，华为副总裁、计算产品线总裁张熙伟发表致辞。他表示，AI 产业的发展充满想象和机遇，向上的高度源于向下的积累，昇腾将进一步与产业界深入实践交流，为开发者带来成就、为伙伴带来增长、为客户带来价值。…</description>
+<pubDate>Sat, 12 Dec 2026 20:51:41 +0800</pubDate>
+</item>
+<item>
+<title>DeepSeek Harness 0.3.0 首个候选版本发布：支持 QQ、Telegram、飞书等插件，前端升级至 React 19</title>
+<link>https://www.ithome.com/1/041/036.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/041/036.htm</guid>
+<description>IT之家 12 月 12 日消息，DeepSeek Harness 0.3.0-rc.1 版本今日正式发布。 作为 0.3.0 系列的首个候选版本，本次更新汇总了自 v0.2.2-rc.5 以来的主要变化，涉及新功能、交互体验、问题修复及开发者接口调整。…</description>
+<pubDate>Sat, 12 Dec 2026 20:31:45 +0800</pubDate>
+</item>
+<item>
+<title>How US and Chinese LLMs Build on Each Other</title>
+<link>https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on</link>
+<guid isPermaLink="true">https://magazine.sebastianraschka.com/p/how-us-and-chinese-llms-build-on</guid>
+<description>In a short Note on Substack, I recently wrote that US open-weight models wouldn’t be this good without Chinese open-weight models and vice versa.…</description>
+<pubDate>Sat, 12 Dec 2026 20:21:28 +0800</pubDate>
+</item>
+<item>
+<title>井贤栋：蚂蚁集团将在 AI 时代加大在港战略投入</title>
+<link>https://www.ithome.com/1/041/034.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/041/034.htm</guid>
+<description>IT之家 12 月 12 日消息，据新华社报道，12 月 12 日，蚂蚁集团董事长井贤栋在香港举行的 ATEC2026 科技精英赛总决赛上致辞表示， 蚂蚁集团将在 AI 时代加大在港战略投入 ，围绕 AI 科研、AI 应用等领域开展探索，参与香港人工智能产业生态建设。 井贤栋表示，香港拥有全球领先的金融体系、一流的科创氛围和具有全球视野的人才，又与大湾区深度联动。科研成果有机会在丰富的产业场景中接受检验，也有机会更好地迈向全球市场。…</description>
+<pubDate>Sat, 12 Dec 2026 20:20:26 +0800</pubDate>
+</item>
+<item>
+<title>惠普发布 Z2 Mini G3a 迷你工作站：最高搭载 AMD 锐龙 AI Max+ PRO 495、192GB 内存</title>
+<link>https://www.ithome.com/1/041/033.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/041/033.htm</guid>
+<description>IT之家 12 月 12 日消息，惠普本周新推出了一款 Z2 Mini G3a 迷你工作站，采用 AMD 锐龙 AI Max PRO 400 系列处理器平台，最高可选锐龙 AI Max+ PRO 495 处理器，并提供最高 192GB LPDDR5X 统一内存，面向专业 3D 设计、渲染以及本地 AI 模型运行等工作负载。 这款新机预计将于 2027 年 2 月在惠普官网开售，目前官方尚未公布具体售价。…</description>
+<pubDate>Sat, 12 Dec 2026 20:15:12 +0800</pubDate>
+</item>
+<item>
+<title>面向持续变化的长期工作：数字员工 Agent 的架构设计与落地实践｜AICon北京</title>
+<link>https://www.infoq.cn/article/EL2XLV18hFXzxo9WIqo2?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/EL2XLV18hFXzxo9WIqo2?utm_source=rss&amp;utm_medium=article</guid>
+<description>以 QoderWake 为载体，介绍以 Router、Task Coordinator、Worker 三层分工拆开语义理解与确定性调度的路由机制，分层沉淀、按作用域隔离的上下文与记忆管理，以及专家求助、主动响应、权限约束与多任务协同方案。</description>
+<pubDate>Sat, 12 Dec 2026 20:00:00 +0800</pubDate>
+</item>
+<item>
+<title>工程师让 AI 接管账号 48 小时：交友匹配 49 次，仅两名女性识破</title>
+<link>https://www.ithome.com/1/041/023.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/041/023.htm</guid>
+<description>IT之家 12 月 12 日消息，据《商业内幕》今日报道，爱尔兰都柏林一名科技公司软件工程师 Maahir Sharma 让 AI 智能体接管自己的 Hinge 交友软件账号连续 48 小时，期间由 AI 自动浏览用户资料、选择匹配对象并发送消息，最终成功获得 49 次匹配，向 20 多名女性发出约会邀请，其中 6 人同意赴约。…</description>
+<pubDate>Sat, 12 Dec 2026 19:01:08 +0800</pubDate>
+</item>
+<item>
+<title>我看着没问题：评判 AI 输出，需要你自身具备知识基础</title>
+<link>https://www.infoq.cn/article/H5K2ZsqZHIyT2mKm2E8C?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/H5K2ZsqZHIyT2mKm2E8C?utm_source=rss&amp;utm_medium=article</guid>
+<description>想要批判性审视 AI 的产出，需要自身稳固的长期记忆神经联结，单纯依赖生成式 AI 无法建立这类联结。</description>
+<pubDate>Sat, 12 Dec 2026 19:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Docker 首席产品官、纳德拉前顾问维洛索指责微软借 AI 安全计划打压开放权重模型</title>
+<link>https://www.ithome.com/1/041/022.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/041/022.htm</guid>
+<description>IT之家 12 月 12 日消息，据 Windows Latest 报道，曾在微软工作 15 年、并担任过 CEO 萨提亚 · 纳德拉（Satya Nadella）顾问的马特 · 维洛索（Mat Velloso）近日公开指责微软， 称其正借“AI 安全计划”之名打压开放权重模型 。维洛索直言，微软之所以欢迎这类模型，前提仅仅是它们“永远强不到能与闭源模型竞争”。…</description>
+<pubDate>Sat, 12 Dec 2026 18:56:31 +0800</pubDate>
+</item>
+<item>
+<title>面向企业 Agent 规模化生产的沙箱运行时：部署、状态与成本治理实践｜AICon北京</title>
+<link>https://www.infoq.cn/article/5175ki1D34fEiKI2DBkY?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/5175ki1D34fEiKI2DBkY?utm_source=rss&amp;utm_medium=article</guid>
+<description>基于腾讯云 CubeSandbox 支撑云函数与元宝等 Agent 业务的生产实践分享经验。</description>
+<pubDate>Sat, 12 Dec 2026 18:00:00 +0800</pubDate>
+</item>
+<item>
+<title>丘成桐：必须加大基础科学投入，让科学家与 AI 和产业界共同发展</title>
+<link>https://www.ithome.com/1/040/973.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/040/973.htm</guid>
+<description>IT之家 12 月 12 日消息，据《财经》杂志，12 月 11 日，菲尔兹奖得主、清华大学讲席教授丘成桐在特别主旨演讲中指出：“科学界对 AI 有很多不同看法。 我主张 AI 仍然是个工具 ，我们做研究，是为了揭开大自然的奥秘。既然目标是求真， 凡能帮助我们更快接近真理的工具，都该在合理的范围内使用 。” 目前，AI 虽拥有逻辑推理能力， 但无法提出有价值的问题或实现观念的跃迁 。…</description>
+<pubDate>Sat, 12 Dec 2026 16:32:41 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI 核心产品与平台负责人：GPT-6.3 Astra 能够根据时间要求调整回答</title>
+<link>https://www.ithome.com/1/040/972.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/040/972.htm</guid>
+<description>IT之家 12 月 12 日消息，今日，OpenAI 核心产品与平台负责人蒂博・索蒂奥（Thibault Sottiaux）发文称，GPT-6.3 Astra 能够较好地响应用户提出的时间限制。 索蒂奥表示，用户可以通过“我需要在两分钟内拿到答案或“这件事不急，你可以花 20 分钟处理，我更看重最终质量”等指令， 调整模型的响应节奏和输出质量 。…</description>
+<pubDate>Sat, 12 Dec 2026 16:32:33 +0800</pubDate>
+</item>
+<item>
+<title>“不会打造成 10 亿级国民 AI 应用”：微软高管称不希望用户拿 Copilot 点外卖，要帮你管钱和报税</title>
+<link>https://www.ithome.com/1/040/956.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/040/956.htm</guid>
+<description>IT之家 12 月 12 日消息，科技媒体 Windows Latest 昨日（12 月 11 日）发布博文，报道称当地时间 12 月 7~8 日在美国旧金山举办的 Fortune Brainstorm AI 大会上，微软 Copilot 执行副总裁雅各布 · 安德烈欧（Jacob Andreou）表示： “Copilot 不需要成为 10 亿用户规模的消费产品”。…</description>
+<pubDate>Sat, 12 Dec 2026 15:30:00 +0800</pubDate>
+</item>
+<item>
+<title>219 种情景推演全指向加速：Anthropic 称 2028 年底 AI 恐超越顶尖人类专家</title>
+<link>https://www.ithome.com/1/040/951.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/040/951.htm</guid>
+<description>IT之家 12 月 12 日消息，Anthropic 研究院于 12 月 10 日发布报告，称 219 种推演情景全部表明 AI 能力正在加速提升， 最快 2028 年底前后超越顶尖人类专家。 该研究报告使用 AECI（Anthropic Epoch Capabilities Index）内部指数衡量 AI 的整体能力水平。历史数据显示，每增加约 5 点，AI 能以 50% 成功率完成的软件任务时长大约翻一番。…</description>
+<pubDate>Sat, 12 Dec 2026 15:09:56 +0800</pubDate>
+</item>
+<item>
+<title>Japan&#x27;s Hokkaido spaceport finds a new frontier in Asia&#x27;s commercial space race</title>
+<link>https://www.digitimes.com/news/a20261209VL234/commercial-launch-manufacturing-asia-economy.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261209VL234/commercial-launch-manufacturing-asia-economy.html</guid>
+<description>The accelerating commercialization of the global space economy has catalyzed unprecedented investment in satellite manufacturing, enabling East Asian economies with established strengths in semiconductor manufacturing,…</description>
+<pubDate>Sat, 12 Dec 2026 14:20:59 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI enters China for hardware, not ChatGPT</title>
+<link>https://www.digitimes.com/news/a20261211VL216/openai-hardware-chatgpt-shanghai-luxshare.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211VL216/openai-hardware-chatgpt-shanghai-luxshare.html</guid>
+<description>OpenAI has set up its first company in China, and it is not there to sell ChatGPT. Aolian (Shanghai) Supply Chain Management Co. is registered for supply chain management, procurement, and electronics hardware sales.…</description>
+<pubDate>Sat, 12 Dec 2026 14:19:44 +0800</pubDate>
+</item>
+<item>
+<title>Samsung, TSMC, Tesla compete for engineers in Texas</title>
+<link>https://www.digitimes.com/news/a20261211VL214/texas-samsung-tsmc-tesla-production.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211VL214/texas-samsung-tsmc-tesla-production.html</guid>
+<description>Competition for engineers is intensifying in Texas as Samsung Electronics prepares to start mass production of 2nm chips in 2027, TSMC weighs a US$22.6 billion investment,…</description>
+<pubDate>Sat, 12 Dec 2026 14:19:29 +0800</pubDate>
+</item>
+<item>
+<title>Chinese AI labs move frontier workloads onto Huawei Ascend as Washington targets remote compute</title>
+<link>https://www.digitimes.com/news/a20261211VL204/huawei-ascend-chips-nvidia-deepseek.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211VL204/huawei-ascend-chips-nvidia-deepseek.html</guid>
+<description>China&#x27;s leading AI model developers are shifting from testing domestic accelerators to running production-scale workloads on them,…</description>
+<pubDate>Sat, 12 Dec 2026 14:18:47 +0800</pubDate>
+</item>
+<item>
+<title>Micron ships automotive LPDDR6 samples, advancing physical AI</title>
+<link>https://www.digitimes.com/news/a20261211PD236/micron-automotive-lpddr-bandwidth-data-development.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211PD236/micron-automotive-lpddr-bandwidth-data-development.html</guid>
+<description>Micron said it has become the first to ship qualified automotive-grade LPDDR6 memory samples, helping accelerate development of next-generation software-defined vehicles (SDVs) while laying the foundation for broader phy…</description>
+<pubDate>Sat, 12 Dec 2026 14:18:28 +0800</pubDate>
+</item>
+<item>
+<title>Taiyo Yuden targets AI MLCC demand with new Malaysia plant slated for FY28</title>
+<link>https://www.digitimes.com/news/a20261211PD233/demand-taiyo-yuden-mlcc-plant-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211PD233/demand-taiyo-yuden-mlcc-plant-2026.html</guid>
+<description>As demand from AI servers for high-end MLCCs surges, Taiyo Yuden is accelerating capital expenditures to expand production capacity.</description>
+<pubDate>Sat, 12 Dec 2026 14:18:09 +0800</pubDate>
+</item>
+<item>
+<title>DDI firms post November 2026 revenue growth on base effects as outlook remains tough</title>
+<link>https://www.digitimes.com/news/a20261211PD230/revenue-2026-driver-ic-ddi-growth.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211PD230/revenue-2026-driver-ic-ddi-growth.html</guid>
+<description>Five of six Taiwanese display driver IC (DDI) firms – Novatek Microelectronics, Raydium, Fitipower, Sitronix and ITH-KY – reported year-over-year revenue growth in November 2026, while FocalTech reported a decline.…</description>
+<pubDate>Sat, 12 Dec 2026 14:17:48 +0800</pubDate>
+</item>
+<item>
+<title>Macroblock targets scale-up AI optical communications, LED display growth by 2027</title>
+<link>https://www.digitimes.com/news/a20261211PD221/display-macroblock-2027-communications-growth.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211PD221/display-macroblock-2027-communications-growth.html</guid>
+<description>LED display driver IC (DDI) maker Macroblock expects to benefit in 2027 from growth in both China and overseas LED display shipments, despite severe &quot;involution&quot; in China&#x27;s LED display market.…</description>
+<pubDate>Sat, 12 Dec 2026 14:17:08 +0800</pubDate>
+</item>
+<item>
+<title>打造具身智能的“图灵测试”，蚂蚁ATEC2026让机器人上山“越野”</title>
+<link>https://www.leiphone.com/category/industrynews/kM16be2KGkCaqXrP.html</link>
+<guid isPermaLink="true">https://www.leiphone.com/category/industrynews/kM16be2KGkCaqXrP.html</guid>
+<description>香港麦理浩径起点附近，一条约1公里的山地环线成为机器人的考场。越野行进、垃圾拾取与分类投放、复杂地形越障，三项任务连续完成，限时60分钟。 12月12日，2026年度ATEC科技精英赛（以下简称“ATEC2026”）线下决赛在中国香港开幕。本届大赛以“AI and Robotics Real-World Extreme Challenge”为主题，经过线上赛和线下预选赛选拔，共有来自全球的20支赛队、131位选手入围，…</description>
+<pubDate>Sat, 12 Dec 2026 14:02:00 +0800</pubDate>
+</item>
+<item>
+<title>华为徐直军：要有底线思维，提前做好AI关键供应产能准备和国产化替代</title>
+<link>https://36kr.com/newsflashes/4108755651151366?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4108755651151366?f=rss</guid>
+<description>12月12日消息，华为“心声社区”日前发布华为轮值董事长徐直军在“2026全球核心供应伙伴大会”上的致辞。徐直军表示，将与各方共同推进中国人工智能战略落地。但面对未来技术发展和地缘政治的不确定性，若要实现共同的战略目标，我们还要面对三个关键挑战： 第一是供应资源挑战。…</description>
+<pubDate>Sat, 12 Dec 2026 14:00:19 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI时隔24天发布GPT-6.3，奥特曼为上一代模型致歉</title>
+<link>https://36kr.com/newsflashes/4108754519312129?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4108754519312129?f=rss</guid>
+<description>当地时间12月11日，OpenAI发布GPT-6.3 Astra。OpenAI CEO山姆·奥特曼（Sam Altman）在社交平台X上表示：“请原谅我们上一款模型的表现。我们真的回来了。” 距离OpenAI上一次发布GPT-6.2 Astra和Sol，仅过去24天。对于此次两代模型发布时间间隔较短，OpenAI否认是因为GPT-6.2市场反响平淡而赶着推出新模型。（澎湃新闻）</description>
+<pubDate>Sat, 12 Dec 2026 13:46:11 +0800</pubDate>
+</item>
+<item>
+<title>蚂蚁集团董事长井贤栋谈香港科创优势，AI时代将加大在港战略投入</title>
+<link>https://36kr.com/newsflashes/4108805090445065?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4108805090445065?f=rss</guid>
+<description>12月12日，在香港举行的 ATEC2026科技精英赛总决赛上，蚂蚁集团董事长井贤栋表示：香港是探索前沿科技、开展国际合作的重要平台，在科研成果走向产业应用和全球市场的过程中具有独特价值。蚂蚁集团将在 AI 时代加大在港战略投入，围绕AI科研、AI应用等领域开展探索，参与香港人工智能产业生态建设。近年来，蚂蚁持续投入 AI 基础研究与应用探索，希望让 AI 走进真实世界、惠及每一个人。…</description>
+<pubDate>Sat, 12 Dec 2026 13:32:40 +0800</pubDate>
+</item>
+<item>
+<title>蚂蚁集团董事长井贤栋：AI时代将加大在港战略投入</title>
+<link>https://36kr.com/newsflashes/4108683578721795?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4108683578721795?f=rss</guid>
+<description>12月12日，在香港举行的 ATEC2026科技精英赛总决赛上，蚂蚁集团董事长井贤栋表示：香港是探索前沿科技、开展国际合作的重要平台，在科研成果走向产业应用和全球市场的过程中具有独特价值。蚂蚁集团将在AI时代加大在港战略投入，围绕AI科研、AI应用等领域开展探索，参与香港人工智能产业生态建设。 井贤栋表示，香港拥有全球领先的金融体系、一流的科创氛围和具有全球视野的人才，又与大湾区深度联动。…</description>
+<pubDate>Sat, 12 Dec 2026 12:59:54 +0800</pubDate>
+</item>
+<item>
+<title>LiteLLM 1.113.3 发布</title>
+<link>https://docs.litellm.ai</link>
+<guid isPermaLink="true">https://docs.litellm.ai</guid>
+<description>版本 1.113.0 → 1.113.3。Library to easily interface with LLM API providers</description>
+<pubDate>Sat, 12 Dec 2026 12:38:40 +0800</pubDate>
+</item>
+<item>
+<title>[AINews] GPT-6.3 Astra: OpenAI&#x27;s 11th Birthday gift is smarter, 3x cheaper cost per task, native audio/video, incredible at 3D rendering, persistent mode</title>
+<link>https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/</link>
+<guid isPermaLink="true">https://latent.space/p/ainews-template-substack-style-c0d3c3f9f64c1b07/</guid>
+<description>Today’s model launch came a bit late, but the timing was perfect: With the very mixed reviews of GPT 6.2 last month , and Neon taking significant market share , OpenAI was due for a major correction,…</description>
+<pubDate>Sat, 12 Dec 2026 12:30:34 +0800</pubDate>
+</item>
+<item>
+<title>Kimi与华为昇腾完成K3.1Pro超节点训推适配</title>
+<link>https://36kr.com/newsflashes/4108672777209608?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4108672777209608?f=rss</guid>
+<description>《科创板日报》记者从2026昇腾开源软件大会上获悉，目前Kimi已经与华为昇腾合作，完成K3.1Pro大模型的超节点训推适配与协同优化，包括0 Day 推理适配以及128卡昇腾Atlas 950 SuperPOD LORA 的训练微调验证，基于昇腾打通了训练、推理与系统优化的完整链路。 (科创板日报）</description>
+<pubDate>Sat, 12 Dec 2026 12:28:02 +0800</pubDate>
+</item>
+<item>
+<title>[AINews] TRACE Act tracks Open Weights Downloads</title>
+<link>https://latent.space/p/ainews-template-substack-style-02ee96225573512b/</link>
+<guid isPermaLink="true">https://latent.space/p/ainews-template-substack-style-02ee96225573512b/</guid>
+<description>Yesterday we linked the first reports that Congress wants to know who’s downloading open weights. We went looking for the government ID requirement in the TRACE Act introduced Wednesday .…</description>
+<pubDate>Sat, 12 Dec 2026 09:57:00 +0800</pubDate>
+</item>
+<item>
+<title>MSI&#x27;s RTX 5070 Doctor Doom Edition Arrives Ahead of Avengers: Doomsday</title>
+<link>https://www.techpowerup.com/355743/msis-rtx-5070-doctor-doom-edition-arrives-ahead-of-avengers-doomsday</link>
+<guid isPermaLink="true">https://www.techpowerup.com/355743/msis-rtx-5070-doctor-doom-edition-arrives-ahead-of-avengers-doomsday</guid>
+<description>MSI has prepared a Doctor Doom-themed RTX 5070 graphics card for Avengers: Doomsday. The MSI GeForce RTX 5070 12G Doctor Doom Edition OC is a Marvel-licensed special edition that goes on sale in Taiwan on December 16,…</description>
+<pubDate>Sat, 12 Dec 2026 09:17:55 +0800</pubDate>
+</item>
+<item>
+<title>Vulkan 1.4.371 Released With Three New NVIDIA Extensions &amp; New Mesa Doraji Driver ID</title>
+<link>https://www.phoronix.com/news/Vulkan-1.4.371</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/Vulkan-1.4.371</guid>
+<description>week, bringing with it three new NVIDIA vendor extensions plus a new Mesa driver ID...</description>
+<pubDate>Sat, 12 Dec 2026 07:57:22 +0800</pubDate>
+</item>
+<item>
+<title>Adding GraphQL support to Datasette, and assembling queries with Datasette Agent (Advent Day 11)</title>
+<link>https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/</link>
+<guid isPermaLink="true">https://simonwillison.net/2026/Dec/11/adding-graphql-support-to-datasette/</guid>
+<description>The datasette-graphql plugin adds a GraphQL endpoint to Datasette, so you can run GraphQL queries against your data in SQLite.…</description>
+<pubDate>Sat, 12 Dec 2026 07:52:35 +0800</pubDate>
+</item>
+<item>
+<title>GPT-6.3 Astra</title>
+<link>https://simonwillison.net/2026/Dec/11/gpt-63-astra/</link>
+<guid isPermaLink="true">https://simonwillison.net/2026/Dec/11/gpt-63-astra/</guid>
+<description>Presumably OpenAI&#x27;s last flagship model of 2026? It looks like it&#x27;s a really good one. OpenAI&#x27;s self-reported benchmarks are strong: On Terminal-Bench 4.1,…</description>
+<pubDate>Sat, 12 Dec 2026 06:30:41 +0800</pubDate>
+</item>
+<item>
+<title>Save the Dates for PyTorch Conferences in 2027</title>
+<link>https://pytorch.org/blog/save-the-dates-for-pytorch-conferences-in-2027/</link>
+<guid isPermaLink="true">https://pytorch.org/blog/save-the-dates-for-pytorch-conferences-in-2027/</guid>
+<description>Expanding our footprint, PyTorch Conference will bring the global open source AI community together across Europe, China, India,…</description>
+<pubDate>Sat, 12 Dec 2026 03:27:20 +0800</pubDate>
+</item>
+<item>
+<title>Introducing GPT‑6.3 Astra</title>
+<link>https://openai.com/index/introducing-gpt-6-3-astra</link>
+<guid isPermaLink="true">https://openai.com/index/introducing-gpt-6-3-astra</guid>
+<description>We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.</description>
+<pubDate>Sat, 12 Dec 2026 03:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Commentary: Electronics and biotech industries converge to reshape Taiwan&#x27;s medical supply chain</title>
+<link>https://www.digitimes.com/news/a20261209PD223/biotech-medical-taiwan-equipment-supply-chain.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261209PD223/biotech-medical-taiwan-equipment-supply-chain.html</guid>
+<description>Electronics companies are moving beyond medical equipment to help biotech firms develop manufacturing processes, a shift that stands out at the 2026 Healthcare+ Expo Taiwan.…</description>
+<pubDate>Sat, 12 Dec 2026 01:01:00 +0800</pubDate>
+</item>
+<item>
+<title>AMD&#x27;s MOAT Is Using AI Agents To Port NVIDIA CUDA Programs To ROCm/HIP</title>
+<link>https://www.phoronix.com/news/AMD-MOAT-AI-Porting-CUDA-Code</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/AMD-MOAT-AI-Porting-CUDA-Code</guid>
+<description>AMD published an interesting blog post today on one of their newer software projects this year MOAT, which is short for Migration Orchestration via Automated Translation...</description>
+<pubDate>Sat, 12 Dec 2026 00:20:15 +0800</pubDate>
+</item>
+<item>
+<title>AI 带来 5–10 倍研发提速，为什么他们没走“减人降本”的路？</title>
+<link>https://www.infoq.cn/article/FQXLC0c3MgVK2xqKQfvf?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/FQXLC0c3MgVK2xqKQfvf?utm_source=rss&amp;utm_medium=article</guid>
+<description>AI 研发提效的核心价值不在压缩人力，而在释放产能以承接长期被搁置的个性化需求。</description>
+<pubDate>Fri, 11 Dec 2026 23:48:39 +0800</pubDate>
+</item>
+<item>
+<title>Transformers 5.27.1 发布</title>
+<link>https://github.com/huggingface/transformers</link>
+<guid isPermaLink="true">https://github.com/huggingface/transformers</guid>
+<description>版本 5.27.0 → 5.27.1。Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio,…</description>
+<pubDate>Fri, 11 Dec 2026 23:38:10 +0800</pubDate>
+</item>
+<item>
+<title>业务都在自己搭 Agent，技术团队该做什么？一次 Quick 共创实验</title>
+<link>https://www.infoq.cn/article/xPe4iaMpK3USmh5iTu0b?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/xPe4iaMpK3USmh5iTu0b?utm_source=rss&amp;utm_medium=article</guid>
+<pubDate>Fri, 11 Dec 2026 23:37:16 +0800</pubDate>
+</item>
+<item>
+<title>企业级自研 Agent 平台如何从 0 到 1、从 1 到 10：HClaw 货拉拉实践｜AICon北京</title>
+<link>https://www.infoq.cn/article/LVSBYo4UEY6mai0XfOOf?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/LVSBYo4UEY6mai0XfOOf?utm_source=rss&amp;utm_medium=article</guid>
+<description>货拉拉分享其自研 Agent 平台 HClaw 从轻量级飞书助理到企业级通用平台的演进路径与关键取舍。</description>
+<pubDate>Fri, 11 Dec 2026 23:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Advice for new people in ML</title>
+<link>https://www.interconnects.ai/p/advice-for-new-people-in-ml</link>
+<guid isPermaLink="true">https://www.interconnects.ai/p/advice-for-new-people-in-ml</guid>
+<description>I was invited to give a talk at the New in ML workshop at NeurIPS 2026. This workshop is designed for people attending their first ML conference in how to establish themselves in the research community,…</description>
+<pubDate>Fri, 11 Dec 2026 22:29:50 +0800</pubDate>
+</item>
+<item>
+<title>DoorDash 把大模型搜索费用砍了 98%，但拼信息时效性，还是原生搜索赢了</title>
+<link>https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/kgAOT6gg1xsOzKKoGUsp?utm_source=rss&amp;utm_medium=article</guid>
+<description>DoorDash 将检索与推理解耦，让大模型搜索成本降低 98%。</description>
+<pubDate>Fri, 11 Dec 2026 22:00:00 +0800</pubDate>
+</item>
+<item>
+<title>刚刚，国产AI视频模型实现24小时直播！1分钟比离线生成1秒还便宜</title>
+<link>https://www.qbitai.com/2026/12/516571.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/516571.html</guid>
+<pubDate>Fri, 11 Dec 2026 21:53:48 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI: GPT-6.3 Astra 上线 OpenRouter</title>
+<link>https://openrouter.ai/models/openai/gpt-6.3-astra</link>
+<guid isPermaLink="true">https://openrouter.ai/models/openai/gpt-6.3-astra</guid>
+<description>GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work.… · 上下文 1050K · 输入 $8.00/M</description>
+<pubDate>Fri, 11 Dec 2026 21:42:30 +0800</pubDate>
+</item>
+<item>
+<title>万元级国产AI眼镜王炸！雷鸟iO+用上芯片光刻工艺、自研4B大模型，联合腾讯阿里字节搞定生态</title>
+<link>https://zhidx.com/p/619693.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/619693.html</guid>
+<description>智东西 作者 | 云鹏 编辑 | 心缘 智东西12月11日报道，刚刚，消费级AR品牌雷鸟创新正式发布了第四代彩色光学系统，并亮出了即将首发搭载这一光学系统的双目全彩AI眼镜雷鸟iO+，这款产品将于明年春天正式发布，雷鸟创新创始人兼CEO李宏伟透露其售价近万元。 第四代彩色光学系统主要在核心器件微型化、光学工艺创新与精密制造等环节进行了升级。…</description>
+<pubDate>Fri, 11 Dec 2026 21:00:09 +0800</pubDate>
+</item>
+<item>
+<title>SDDAutopilot：让Agent端到端交付可验收软件的工程范式｜AICon北京</title>
+<link>https://www.infoq.cn/article/zDUe7WeAdyrHDvUH3O98?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/zDUe7WeAdyrHDvUH3O98?utm_source=rss&amp;utm_medium=article</guid>
+<description>聚焦一条规格驱动的流水线如何让 Agent 从需求自主跑到可验收交付，并在迭代中持续演进。</description>
+<pubDate>Fri, 11 Dec 2026 20:00:00 +0800</pubDate>
+</item>
+<item>
+<title>小米AI眼镜Pro接入蚂蚁灵影，支持虹膜支付，城市伴游覆盖全国5A景区</title>
+<link>https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html</link>
+<guid isPermaLink="true">https://www.leiphone.com/category/industrynews/RvaJVqi8h7oycfG0.html</guid>
+<description>12月10日，小米AI眼镜Pro全新发布，搭载与蚂蚁集团共建的虹膜支付及城市伴游服务。 小米与蚂蚁集团围绕虹膜核身场景展开深度合作。用户在主动开通并授权后，可使用支持虹膜核验的“看一下支付”功能。在商家发起支付后，用户通过眼镜查看商家收款码、浏览商户与付款信息，并进行按键确认，系统完成虹膜核验后即可完成付款。 技术层面，蚂蚁集团提供泛终端虹膜AI核身解决方案，依托虹膜的唯一性、稳定性和防伪性，构建面向 AI 眼镜支付场景的安全核身能力。…</description>
+<pubDate>Fri, 11 Dec 2026 19:29:00 +0800</pubDate>
+</item>
+<item>
+<title>Intel Releases Arc GPU Graphics Drivers 101.9261 WHQL</title>
+<link>https://www.techpowerup.com/355721/intel-releases-arc-gpu-graphics-drivers-101-9261-whql</link>
+<guid isPermaLink="true">https://www.techpowerup.com/355721/intel-releases-arc-gpu-graphics-drivers-101-9261-whql</guid>
+<description>Intel today released its latest Arc GPU drivers, version 101.9261 WHQL, providing game-ready support for multiple titles. First in line is support for Path of Exile 2 with DirectX 12,…</description>
+<pubDate>Fri, 11 Dec 2026 19:22:32 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic 换掉 Git，OpenAI 重做 Git 后端：AI 写代码越来越快，Git 还能跟上吗？</title>
+<link>https://www.infoq.cn/article/2ZMMMXa3cjke0K7SVW5P?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/2ZMMMXa3cjke0K7SVW5P?utm_source=rss&amp;utm_medium=article</guid>
+<description>OpenAI 用 Pando 扩展 Git，支撑编码智能体并发开发。</description>
+<pubDate>Fri, 11 Dec 2026 19:00:00 +0800</pubDate>
+</item>
+<item>
+<title>MiniMax还有高手！内部模型MIM，今起向科研机构分级开放</title>
+<link>https://www.qbitai.com/2026/12/516558.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/516558.html</guid>
+<pubDate>Fri, 11 Dec 2026 18:59:39 +0800</pubDate>
+</item>
+<item>
+<title>深耕生态 中兴通讯全智算场景适配RISC-V</title>
+<link>https://zhidx.com/p/619665.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/619665.html</guid>
+<description>近日，2026 RISC-V产业发展大会于上海召开。随着RISC-V从端侧加速走向服务器与智算中心，开放架构对真实业务的承载能力、配套的生态建设，成为本届大会关注的重点。 在本届大会展台上，搭载珠峰200（ZF200）处理器的 行业首款RISC-V企业级智算服务器中兴R6910 G4 重磅亮相。…</description>
+<pubDate>Fri, 11 Dec 2026 18:49:28 +0800</pubDate>
+</item>
+<item>
+<title>颜水成新作：当模型匹配最完美的 Harness，9B 小模型或能超过 DeepSeek、GLM</title>
+<link>https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html</link>
+<guid isPermaLink="true">https://www.leiphone.com/category/yanxishe/G5qKd028bpLX9CMI.html</guid>
+<description>RSI 的关键，在于找到模型与 Harness 最优配对 作者丨 高允毅 编辑丨岑 峰 大家都在追求更强的模型，更强的 Harness，但当两者各自迭代升级却不匹配，这正是 Agent 进化史上的最大“内耗”。 比如，模型习惯调用工具时，输出 XML 格式，但进化后的 Harness 却只接受 JSON 格式，那会导致任务失败；或者 Harness 新增了“上下文管理工具”，大模型还没学会，效率反而低下。…</description>
+<pubDate>Fri, 11 Dec 2026 18:42:00 +0800</pubDate>
+</item>
+<item>
+<title>Taiwan notebook industry, 3Q 2026</title>
+<link>https://www.digitimes.com/news/a20261211RS400/notebooks-shipments-demand-2026-taiwan.html?chid=2</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211RS400/notebooks-shipments-demand-2026-taiwan.html?chid=2</guid>
+<description>This report tracks global notebook (NB) shipments and Taiwan-based NB ODM shipments for the third quarter of 2026 and the outlook for the fourth quarter, examining supply-side and demand-side factors,…</description>
+<pubDate>Fri, 11 Dec 2026 18:31:00 +0800</pubDate>
+</item>
+<item>
+<title>AI Friendly 架构：大规模微服务的可读性实践｜AICon北京</title>
+<link>https://www.infoq.cn/article/DDXqFAMWS2BhDqhbMax7?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/DDXqFAMWS2BhDqhbMax7?utm_source=rss&amp;utm_medium=article</guid>
+<description>本次分享将阐述 AI Friendly 架构的标准与路径，并结合大规模微服务&amp;复杂系统下的实践，解析 AI 不友好架构的前世今生，以“可读性”提升做切入，介绍面向AI Friendly架构的一系列工作。</description>
+<pubDate>Fri, 11 Dec 2026 18:00:00 +0800</pubDate>
+</item>
+<item>
+<title>SK chairman sees AI agents, humanoid robots driving memory demand</title>
+<link>https://www.digitimes.com/news/a20261211VL222/demand-chairman-sk-group-sk-hynix-chips.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211VL222/demand-chairman-sk-group-sk-hynix-chips.html</guid>
+<description>SK Group chairman Tae-won Chey expects demand for memory chips to remain strong as AI agents and humanoid robots change how memory is consumed,…</description>
+<pubDate>Fri, 11 Dec 2026 17:47:15 +0800</pubDate>
+</item>
+<item>
+<title>Manufacturing, not design, remains China&#x27;s hurdle to chip self-sufficiency</title>
+<link>https://www.digitimes.com/news/a20261211VL220/self-sufficiency-design-ai-chip-manufacturing-production.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261211VL220/self-sufficiency-design-ai-chip-manufacturing-production.html</guid>
+<description>The main barrier to China&#x27;s AI chip self-sufficiency is now manufacturing and packaging at volume, rather than chip design, according to a recent research report.…</description>
+<pubDate>Fri, 11 Dec 2026 17:32:02 +0800</pubDate>
+</item>
+</channel>
+</rss>

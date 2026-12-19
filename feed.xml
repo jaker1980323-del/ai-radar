@@ -1,0 +1,428 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>AI 雷达 · 每日 AI 资讯</title>
+<link>https://jaker1980323-del.github.io/ai-radar/</link>
+<description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
+<language>zh-cn</language>
+<lastBuildDate>Sat, 19 Dec 2026 23:25:50 +0800</lastBuildDate>
+<item>
+<title>从 AI 试点到财务价值：Expedition 2026 带给财务领导者的启示 ｜ 技术趋势</title>
+<link>https://www.infoq.cn/article/GZzWNvLRwq5y0L503Id1?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/GZzWNvLRwq5y0L503Id1?utm_source=rss&amp;utm_medium=article</guid>
+<description>只有当财务团队能够信任 AI 的输出结果时，AI 才能真正得到应用。而这种信任建立在完善的数据治理、清晰的权责划分之上，并且在所有需要专业判断的环节保留人工参与机制。</description>
+<pubDate>Sat, 19 Dec 2026 23:25:50 +0800</pubDate>
+</item>
+<item>
+<title>医疗健康与生命科学领域 Agentic AI 供应商评估的 13 项战略考量 ｜ 技术趋势</title>
+<link>https://www.infoq.cn/article/Zp9qNuFgHAv1DtmMpgqS?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/Zp9qNuFgHAv1DtmMpgqS?utm_source=rss&amp;utm_medium=article</guid>
+<description>在医疗健康与生命科学领域评估 Agentic AI 供应商，需要在技术创新与监管要求之间取得平衡。</description>
+<pubDate>Sat, 19 Dec 2026 21:40:05 +0800</pubDate>
+</item>
+<item>
+<title>Looped Transformers, Qwen4 on the DGX Spark, and the Open-Weight Gap</title>
+<link>https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4</link>
+<guid isPermaLink="true">https://magazine.sebastianraschka.com/p/roundup-looped-transformers-qwen4</guid>
+<description>In between my longer Ahead of AI articles, I often post shorter write-ups on Substack Notes and other platforms discussing or sharing relatively timely LLM- and AI-related developments.…</description>
+<pubDate>Sat, 19 Dec 2026 20:51:30 +0800</pubDate>
+</item>
+<item>
+<title>移动端 AI 的成本与延迟预算：哪些在本地运行，哪些需要付费调用</title>
+<link>https://www.infoq.cn/article/OIzG06fr92lwmOs2L2lR?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/OIzG06fr92lwmOs2L2lR?utm_source=rss&amp;utm_medium=article</guid>
+<description>过去移动端优先看重用户活跃度、轻视服务成本；但按量计费的 AI 推理 API 让成本成为大头，延迟也难以把控。预先设定单次交互成本和响应等待上限，团队才能自主选型架构。</description>
+<pubDate>Sat, 19 Dec 2026 19:00:00 +0800</pubDate>
+</item>
+<item>
+<title>摩根士丹利：Anthropic 约 76% 算力用于训练、研发等，为其提供算力的谷歌仅 40%</title>
+<link>https://www.ithome.com/1/044/588.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/044/588.htm</guid>
+<description>IT之家 12 月 19 日消息，摩根士丹利分析师布莱恩 · 诺瓦克（Brian Nowak）及其团队在研报中表示，按 2026 年底预测口径， Anthropic 将其 76% 的算力投入到模型训练、研发及内部使用中 ；相比之下，Meta 的这一比例约为 64%，谷歌则为 40%。…</description>
+<pubDate>Sat, 19 Dec 2026 18:59:27 +0800</pubDate>
+</item>
+<item>
+<title>月之暗面首款 Flash 级模型：Kimi K3.2 Flash 曝光，保留百万上下文</title>
+<link>https://www.ithome.com/1/044/543.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/044/543.htm</guid>
+<description>IT之家 12 月 19 日消息，X 平台博主 @lyraxana 爆料称，Kimi K3.2 Flash 已经部署，目前正由早期测试者进行测试。 据悉，这是月之暗面推出的首款 Flash 级模型，在保留 1M 完整上下文窗口的同时，具备了视觉、视频处理及推理能力。 博主此前还表示，Kimi K3.2 在内部完成了最后一个关键节点，预计于本月发布。…</description>
+<pubDate>Sat, 19 Dec 2026 17:37:54 +0800</pubDate>
+</item>
+<item>
+<title>韩国公布 AI for All 上线三天数据：日均用户 203.3 万，三家企业瓜分 1700 亿韩元 GPU 补贴</title>
+<link>https://www.ithome.com/1/044/536.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/044/536.htm</guid>
+<description>IT之家 12 月 19 日消息，据首尔经济日报报道，韩国科学技术信息通信部 12 月 19 日表示，政府联合 SK 电讯、KT、Kakao 牵头三大财团共建的公共 AI 服务“AI for All”（“全民 AI”），自 12 月 15 日正式上线后三天内累计下载 120 万次， 日均用户 203.3 万人 ，活跃用户 63.1 万人。…</description>
+<pubDate>Sat, 19 Dec 2026 17:21:59 +0800</pubDate>
+</item>
+<item>
+<title>DeepSeek 更新自研分布式文件系统 3FS，首次公开系统论文</title>
+<link>https://www.ithome.com/1/044/502.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/044/502.htm</guid>
+<description>IT之家 12 月 19 日消息，深度求索（DeepSeek）昨日（12 月 18 日）更新自研开源分布式文件系统 3FS（Fire-Flyer File System，2025 年 2 月首次开源）， 并将 GitHub 默认分支迁移至 vnext。 此次更新面向数据清洗、训练和在线推理等环节，同时发布了一份 15 页的系统论文，披露了其大模型训练和推理背后的存储基础设施规模。…</description>
+<pubDate>Sat, 19 Dec 2026 14:49:39 +0800</pubDate>
+</item>
+<item>
+<title>腾讯WorkBuddy内置模型已接入Qwen4-Max</title>
+<link>https://36kr.com/newsflashes/4118772085903360?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4118772085903360?f=rss</guid>
+<description>36氪获悉，腾讯WorkBuddy内置模型宣布已接入Qwen4-Max。Qwen4-Max是最新一代千问大模型，基于Qwen4全新结构，拥有2.4万亿参数，具备原生视觉能力，支持百万token上下文窗口。腾讯WorkBuddy方面表示，因资源紧张，订阅用户优先调用，未来有资源会逐步面向所有用户开放。</description>
+<pubDate>Sat, 19 Dec 2026 14:31:37 +0800</pubDate>
+</item>
+<item>
+<title>[AINews] Live Duplex AI from OpenAI, Google, and Thinking Machines, under minimum wage! Plus: Atlassian CEO pod</title>
+<link>https://latent.space/p/ainews-gpt-live-1-2/</link>
+<guid isPermaLink="true">https://latent.space/p/ainews-gpt-live-1-2/</guid>
+<description>Four days ago, we covered Skydive&#x27;s move from screenshots to continuous screen video and audio for computer use. Competitor models all shipped in the last 3 days… only to be outdone on benchmarks by GPT-Live-1.2 ,…</description>
+<pubDate>Sat, 19 Dec 2026 14:17:33 +0800</pubDate>
+</item>
+<item>
+<title>支持 AI Agent 管理网盘：夸克 SVIP 年末 8.5 元 / 月低过 11.11</title>
+<link>https://www.ithome.com/1/044/467.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/044/467.htm</guid>
+<description>夸克 SVIP 年卡官方定价 300 元，日常大促价 158 元 / 年、25 元 / 月。 今日双年卡 + 15 天卡仅需 208 元 ，折合 8.5 元 / 月 ，每年仅需 101.9 元 ： 天猫 夸克网盘 SVIP 超级会员 2 年卡 赠 15 天卡 折后 208 元 直达链接 夸克目前已经支持 AI Agent 管理网盘，接入后，直接在你的 AI 助手（比如千问、Codex 等）对话框里下指令就行。…</description>
+<pubDate>Sat, 19 Dec 2026 12:56:44 +0800</pubDate>
+</item>
+<item>
+<title>韩国将把AI补贴与用户数量挂钩，三家企业角逐市场份额</title>
+<link>https://36kr.com/newsflashes/4118562511704065?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4118562511704065?f=rss</guid>
+<description>由韩国政府与SK电讯、KT和Kakao牵头的三大财团共同打造的公共人工智能服务“AI for All”，在上线三天内录得累计应用下载量120万次，平均日活跃用户203万。政府计划根据各服务的使用数据和表现，对明年用于“AI for All”图形处理器（GPU）租赁成本的1700亿韩元预算在企业间进行差异化分配。（新浪财经）</description>
+<pubDate>Sat, 19 Dec 2026 12:55:17 +0800</pubDate>
+</item>
+<item>
+<title>美官员私下推动AI接管部分空中交通管制工作</title>
+<link>https://36kr.com/newsflashes/4118600563625988?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/newsflashes/4118600563625988?f=rss</guid>
+<description>媒体查阅到多名美国联邦航空局内部人员消息以及一份近期会议一手记录，报道称，该局局长正大力推动人工智能接手部分原本由空中交通管制员承担的工作。联邦航空局局长布莱恩·贝德福德的这项构想尚处于早期阶段，没有明确落地时间表，可能耗时数年。但其目标比该局对外公开描述的人工智能应用设想更进一步。（新浪财经）</description>
+<pubDate>Sat, 19 Dec 2026 11:37:08 +0800</pubDate>
+</item>
+<item>
+<title>US targets Taiwan&#x27;s AI server trade in sweeping export crackdown</title>
+<link>https://www.digitimes.com/news/a20261219VL201/taiwan-supermicro-2026-nvidia.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261219VL201/taiwan-supermicro-2026-nvidia.html</guid>
+<description>Washington&#x27;s latest export blocklist reaches into Taiwan&#x27;s AI server trade. It names two companies whose executives were indicted in Taiwan this year in a case over Nvidia-based servers illegally shipped to China: an OTC…</description>
+<pubDate>Sat, 19 Dec 2026 11:25:09 +0800</pubDate>
+</item>
+<item>
+<title>SGLang 1.0.1 发布</title>
+<link>https://docs.sglang.io</link>
+<guid isPermaLink="true">https://docs.sglang.io</guid>
+<description>版本 1.0.0 → 1.0.1。SGLang is a fast serving framework for large language models and vision language models.</description>
+<pubDate>Sat, 19 Dec 2026 11:00:24 +0800</pubDate>
+</item>
+<item>
+<title>LiteLLM 1.114.2 发布</title>
+<link>https://docs.litellm.ai</link>
+<guid isPermaLink="true">https://docs.litellm.ai</guid>
+<description>版本 1.113.0 → 1.114.2。Library to easily interface with LLM API providers</description>
+<pubDate>Sat, 19 Dec 2026 10:35:59 +0800</pubDate>
+</item>
+<item>
+<title>US adds Taiwanese firms and Megaspeed&#x27;s Indonesian arm to Entity List after Senate hearing</title>
+<link>https://www.digitimes.com/news/a20261219VL200/entity-list-taiwan-nvidia-cloud-ubitus.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261219VL200/entity-list-taiwan-nvidia-cloud-ubitus.html</guid>
+<description>The US Commerce Department&#x27;s Bureau of Industry and Security (BIS) has added 47 entities across 12 destinations to its Entity List, including three Japan-based companies and Megaspeed International&#x27;s Indonesian unit,…</description>
+<pubDate>Sat, 19 Dec 2026 10:31:39 +0800</pubDate>
+</item>
+<item>
+<title>地平线公布最新技术进展，携手产业伙伴共赴物理AI新征程</title>
+<link>https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html</link>
+<guid isPermaLink="true">https://www.leiphone.com/category/chips/mrRCnNvUY7zzxP8g.html</guid>
+<description>12月18日，在高阶辅助驾驶加速走向主流市场、物理AI加快迈向规模化应用的关键阶段，以“新征程 共远征”为主题的2026地平线技术生态大会在深圳应势开幕。大会汇聚地平线生态与供应链伙伴，以及来自整车、具身智能等领域的产业决策者和行业专家，各方围绕智能汽车与智能机器人的技术演进、量产落地和生态协同展开深入探讨，共议物理AI从技术突破走向产业应用的新征程。地平线创始人兼CEO余凯博士发表开场主旨演讲，开启大会关于物理AI的深度讨论。…</description>
+<pubDate>Sat, 19 Dec 2026 10:09:00 +0800</pubDate>
+</item>
+<item>
+<title>Prime Intellect: INTELLECT-4 上线 OpenRouter</title>
+<link>https://openrouter.ai/models/prime-intellect/intellect-4</link>
+<guid isPermaLink="true">https://openrouter.ai/models/prime-intellect/intellect-4</guid>
+<description>INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect,… · 上下文 1049K · 输入 $0.10/M</description>
+<pubDate>Sat, 19 Dec 2026 10:07:52 +0800</pubDate>
+</item>
+<item>
+<title>Prime Intellect: INTELLECT-4 (free) 上线 OpenRouter</title>
+<link>https://openrouter.ai/models/prime-intellect/intellect-4:free</link>
+<guid isPermaLink="true">https://openrouter.ai/models/prime-intellect/intellect-4:free</guid>
+<description>INTELLECT-4 is a 284B-parameter Mixture-of-Experts model (13B active) from Prime Intellect,… · 上下文 1049K</description>
+<pubDate>Sat, 19 Dec 2026 10:07:52 +0800</pubDate>
+</item>
+<item>
+<title>KDE Plasma 6.9&#x27;s KWin Ends 2026 With Nice Multi-GPU Improvement</title>
+<link>https://www.phoronix.com/news/KDE-Plasma-6.9-More-Multi-GPU</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/KDE-Plasma-6.9-More-Multi-GPU</guid>
+<description>Among other nice year-end improvements now merged for KDE Plasma 6.9 is a nice multi-GPU improvement for the KWin compositor...</description>
+<pubDate>Sat, 19 Dec 2026 09:51:12 +0800</pubDate>
+</item>
+<item>
+<title>30B！Meta开源新模型：一张显卡就能跑，智能体编程打赢Kimi K3.1 Pro</title>
+<link>https://zhidx.com/p/622039.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/622039.html</guid>
+<description>智东西 编译 | 毕伟豪 编辑｜云鹏 智东西12月19日消息，刚刚，Meta正式发布Muse Glimmer 1.5，这是一款 拥有300亿参数的多模态稠密模型 ，重点强化了编程、Agent任务执行及多模态理解能力，支持超过100万Token的上下文窗口， 单张消费级显卡即可运行 。…</description>
+<pubDate>Sat, 19 Dec 2026 09:20:51 +0800</pubDate>
+</item>
+<item>
+<title>假如给AI喂上1亿小时的脑电波......</title>
+<link>https://36kr.com/p/4117288954155008?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/p/4117288954155008?f=rss</guid>
+<description>文 | 刘凌果 编辑 | 海若镜 “2030年左右，非侵入式脑机接口将成为我们日常生活的一部分。” 11月24日，亚马逊CTO沃纳·沃格尔斯在个人博客《2027年及未来技术趋势预测》写道。无创、安全、低成本，让非侵入式脑机接口有可能成为普通人的“第一款脑机接口”产品。 理想中，它有望带来一种近乎无感、又极高效的人机交互新模态。例如，脑控机器狗在地震灾区展开搜寻、意念给Agent派活儿，仅凭想法操控游戏角色等。…</description>
+<pubDate>Sat, 19 Dec 2026 09:00:45 +0800</pubDate>
+</item>
+<item>
+<title>When AI&#x27;s memory outgrows the GPU: The hidden opportunity behind Micron&#x27;s US$13 billion SSD business</title>
+<link>https://www.digitimes.com/news/a20261218VL221/micron-efficiency-ssd-business-nand.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261218VL221/micron-efficiency-ssd-business-nand.html</guid>
+<description>What if the next major efficiency breakthrough in artificial intelligence (AI) comes not from making models think faster, but from finding a cheaper way to store and retrieve their previous calculations?</description>
+<pubDate>Sat, 19 Dec 2026 08:22:02 +0800</pubDate>
+</item>
+<item>
+<title>Huawei eyes over 2 million AI chips in 2027 despite production constraints</title>
+<link>https://www.digitimes.com/news/a20261218VL226/huawei-2027-production-chips-capacity.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261218VL226/huawei-2027-production-chips-capacity.html</guid>
+<description>Huawei Technologies is reportedly aiming to ship more than 2 million AI chips in 2027, roughly double this year&#x27;s volume, as tighter US export controls drive Chinese customers toward domestic alternatives to Nvidia.</description>
+<pubDate>Sat, 19 Dec 2026 08:21:52 +0800</pubDate>
+</item>
+<item>
+<title>Europe turns to electronic waste to challenge China&#x27;s critical mineral dominance, but processing remains a bottleneck</title>
+<link>https://www.digitimes.com/news/a20261216VL216/europe-materials-industrial-manufacturing-recycling.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261216VL216/europe-materials-industrial-manufacturing-recycling.html</guid>
+<description>China&#x27;s longstanding dominance over the critical raw materials underpinning the world&#x27;s manufacturing ecosystems has exposed structural vulnerabilities across increasingly sophisticated industrial supply chains,…</description>
+<pubDate>Sat, 19 Dec 2026 08:17:48 +0800</pubDate>
+</item>
+<item>
+<title>Crowxis Brings Low-Profile Radeon RX 9050 to Japan for Around $300</title>
+<link>https://www.techpowerup.com/355954/crowxis-brings-low-profile-radeon-rx-9050-to-japan-for-around-usd-300</link>
+<guid isPermaLink="true">https://www.techpowerup.com/355954/crowxis-brings-low-profile-radeon-rx-9050-to-japan-for-around-usd-300</guid>
+<description>We have seen the low-profile Radeon RX 9050 floating around under the PowerColor brand, but it looks like that card will be available in Japan first under a different name.…</description>
+<pubDate>Sat, 19 Dec 2026 07:07:21 +0800</pubDate>
+</item>
+<item>
+<title>Capturing a Diffusion Trajectory in a CUDA Graph Inside a Running Speech Service</title>
+<link>https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/</link>
+<guid isPermaLink="true">https://pytorch.org/blog/capturing-a-diffusion-trajectory-in-a-cuda-graph-inside-a-running-speech-service/</guid>
+<description>TL;DR torch.cuda.graph is simple to use in an isolated benchmark. Our harder lesson came when we moved a captured graph into a service where other work runs on other threads.…</description>
+<pubDate>Sat, 19 Dec 2026 05:55:35 +0800</pubDate>
+</item>
+<item>
+<title>Meta: Muse Glimmer 1.5 上线 OpenRouter</title>
+<link>https://openrouter.ai/models/meta/muse-glimmer-1.5</link>
+<guid isPermaLink="true">https://openrouter.ai/models/meta/muse-glimmer-1.5</guid>
+<description>Muse Glimmer 1.5 is a 30B dense, open-weight multimodal model from Meta Superintelligence Labs,… · 上下文 1049K · 输入 $0.30/M</description>
+<pubDate>Sat, 19 Dec 2026 05:52:37 +0800</pubDate>
+</item>
+<item>
+<title>PyTorch and vLLM partner with Hugging Face on Xet-optimized container images</title>
+<link>https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/</link>
+<guid isPermaLink="true">https://pytorch.org/blog/pytorch-and-vllm-partner-with-hugging-face-on-xet-optimized-container-images/</guid>
+<description>TL;DR PyTorch and vLLM are partnering with Hugging Face on the release of the Hugging Face Xet-optimized container registry, cr.hf.co , which is now available to all.…</description>
+<pubDate>Sat, 19 Dec 2026 02:57:04 +0800</pubDate>
+</item>
+<item>
+<title>NVIDIA&#x27;s GeForce RTX 3070 Ti Returns to Chinese Stores With Repurposed RTX 3080 Ti Dies</title>
+<link>https://www.techpowerup.com/355947/nvidias-geforce-rtx-3070-ti-returns-to-chinese-stores-with-repurposed-rtx-3080-ti-dies</link>
+<guid isPermaLink="true">https://www.techpowerup.com/355947/nvidias-geforce-rtx-3070-ti-returns-to-chinese-stores-with-repurposed-rtx-3080-ti-dies</guid>
+<description>A few days ago, we learned that NVIDIA&#x27;s GeForce RTX 3070 Ti graphics cards are coming back to storefronts. Today, we learn that this GPU SKU is already being listed on Chinese stores like JD,…</description>
+<pubDate>Sat, 19 Dec 2026 02:31:21 +0800</pubDate>
+</item>
+<item>
+<title>The Battle for the Context Layer: Why Databricks Open-Sourced Unity Ontology</title>
+<link>https://latent.space/p/databricks-unity-ontology/</link>
+<guid isPermaLink="true">https://latent.space/p/databricks-unity-ontology/</guid>
+<description>This week Databricks announced the open-sourcing of Unity Ontology, a context layer for data that was previously known as Genie Ontology.…</description>
+<pubDate>Sat, 19 Dec 2026 01:59:00 +0800</pubDate>
+</item>
+<item>
+<title>DIGITIMES Insight: Smart cockpits evolve into personal AI agents as ecosystem integration becomes key</title>
+<link>https://www.digitimes.com/news/a20261216PD219/smart-cockpit-ai-agent-automotive-2030.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261216PD219/smart-cockpit-ai-agent-automotive-2030.html</guid>
+<description>As the global automotive industry accelerates its transition toward AI-defined vehicles (AIDVs), AI applications are expanding beyond autonomous driving and voice recognition into a broader range of automotive services.</description>
+<pubDate>Sat, 19 Dec 2026 01:28:00 +0800</pubDate>
+</item>
+<item>
+<title>Foxconn interview, part 1: why quantum computing&#x27;s payoff lies in the supply chain</title>
+<link>https://www.digitimes.com/news/a20261214PD209/quantum-computing-google-foxconn-microsoft-quantum.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261214PD209/quantum-computing-google-foxconn-microsoft-quantum.html</guid>
+<description>In the past two years, Google&#x27;s Willow chip and Microsoft&#x27;s work on topological qubits have pushed expectations for quantum computing to new highs.…</description>
+<pubDate>Sat, 19 Dec 2026 00:46:00 +0800</pubDate>
+</item>
+<item>
+<title>Google: Gemini Helium 上线 OpenRouter</title>
+<link>https://openrouter.ai/models/google/gemini-helium</link>
+<guid isPermaLink="true">https://openrouter.ai/models/google/gemini-helium</guid>
+<description>Gemini Helium is Google’s successor to Gemini Hydrogen. It accepts text, images, audio, PDFs and video and generates text.… · 上下文 1049K · 输入 $1.50/M</description>
+<pubDate>Sat, 19 Dec 2026 00:45:38 +0800</pubDate>
+</item>
+<item>
+<title>TSMC, Micron, ASE expansion drives Taiwan fab engineering suppliers into US market</title>
+<link>https://www.digitimes.com/news/a20261217PD213/fab-taiwan-tsmc-capex-expansion.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261217PD213/fab-taiwan-tsmc-capex-expansion.html</guid>
+<description>Growing capex and capacity expansion by major semiconductor manufacturers, including Taiwan Semiconductor Manufacturing Company (TSMC), Micron Technology, and ASE, alongside continued AI data center construction,…</description>
+<pubDate>Sat, 19 Dec 2026 00:05:00 +0800</pubDate>
+</item>
+<item>
+<title>Snapdragon X2 Linux Seeing Significant Performance Gains With Upcoming Kernel Patches</title>
+<link>https://www.phoronix.com/review/snapdragon-x2-linux-next</link>
+<guid isPermaLink="true">https://www.phoronix.com/review/snapdragon-x2-linux-next</guid>
+<description>With now having Qualcomm Snapdragon X2 hardware in the lab, recently I provided a fresh look at the Snapdragon X2 Elite Extreme Linux performance with the ASUS Zenbook A16.…</description>
+<pubDate>Fri, 18 Dec 2026 23:58:03 +0800</pubDate>
+</item>
+<item>
+<title>Dark Factories Are Total Bullshit — Atlassian CEO Mike Cannon-Brookes</title>
+<link>https://latent.space/p/atlassian/</link>
+<guid isPermaLink="true">https://latent.space/p/atlassian/</guid>
+<description>Watch the annotated episode on YouTube : 📺 https://youtu.be/5AC_gIAjrtg When swyx wrote his bull case for $TEAM at the time of the 2015 IPO, Atlassian was doing roughly $300M in revenue.…</description>
+<pubDate>Fri, 18 Dec 2026 23:00:00 +0800</pubDate>
+</item>
+<item>
+<title>49.43 分登顶 BIRD-Interact，openJiuwen DataSwarm 如何让 AI 读懂企业数据？</title>
+<link>https://www.infoq.cn/article/9l0UJw58NipkLM7vjAMU?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/9l0UJw58NipkLM7vjAMU?utm_source=rss&amp;utm_medium=article</guid>
+<description>近日，openJiuwen DataSwarm 以 49.43 分登顶 BIRD-Interact 原始数据库综合榜，查询、管理分项也均位列第一。DataSwarm 为什么能够登顶？当生成 SQL 越来越容易，企业真正需要的又是怎样的数据智能体？</description>
+<pubDate>Fri, 18 Dec 2026 22:31:16 +0800</pubDate>
+</item>
+<item>
+<title>我LibTV里拷打Seedance 2.6：机器人在新模型加持下也学会演戏了</title>
+<link>https://zhidx.com/p/621895.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/621895.html</guid>
+<description>智东西 作者 | 毕伟豪 编辑｜漠影 最近， 视频生成模型战场简直可以用惨烈来形容 。从画质、运镜到动作表现等等，各家可谓八仙过海，各显神通。 今天，LibTV正式上线字节跳动最新一代视频生成模型Seedance 2.6。这一次，字节选择了两个有些刁钻、却直接决定影视作品质量的突破方向—— 演技和导演能力 。 话不多说，先来看一段视频。我们 没有给出详细的分镜和表演指令 ，仅仅提供了剧情，剩下的都交给模型自由发挥。…</description>
+<pubDate>Fri, 18 Dec 2026 22:00:34 +0800</pubDate>
+</item>
+<item>
+<title>刚刚，MiniMax发布金融AI「终极考卷」，40位专家联手共创</title>
+<link>https://www.qbitai.com/2026/12/517972.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/517972.html</guid>
+<pubDate>Fri, 18 Dec 2026 21:33:17 +0800</pubDate>
+</item>
+<item>
+<title>Cloudflare 允许网站为 AI 代理提供搜索端点</title>
+<link>https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/VPXYELcGucNQp7TeU5EG?utm_source=rss&amp;utm_medium=article</guid>
+<description>Cloudflare 推出了 Search for Agents 功能。该功能通过其 AI 搜索服务对网站进行索引，并在网站自有域名的 /.well-known/search 路径下提供一个搜索端点，从而使 AI 代理能够直接查询内容，而不需要逐页爬取。</description>
+<pubDate>Fri, 18 Dec 2026 20:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Staying in the loop: Measuring human oversight of agent-mediated AI research</title>
+<link>https://openai.com/index/human-oversight-of-ai-research</link>
+<guid isPermaLink="true">https://openai.com/index/human-oversight-of-ai-research</guid>
+<description>OpenAI measures human oversight in AI research, tracking the decisions Codex makes when designing experiments and how often researchers can identify them.</description>
+<pubDate>Fri, 18 Dec 2026 19:30:00 +0800</pubDate>
+</item>
+<item>
+<title>Fireworks AI 上线 Hy4 flash</title>
+<link>https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499336&amp;idx=1&amp;sn=d0442170d194221797e69c4550362bdf</link>
+<guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&amp;mid=2247499336&amp;idx=1&amp;sn=d0442170d194221797e69c4550362bdf</guid>
+<description>腾讯混元 2026-12-18 19:07 广东 以极致性价比服务全球Agent与生产力场景 美国 AI 推理平台 Fireworks AI 已正式上线 Hy4 flash ，面向全球开发者与企业用户提供调用服务。 作为美国领先的 AI 云厂商，Fireworks 已完成 Hy4 flash 部署并开放即开即用的Serverless API，服务覆盖全球。目前模型在 Fireworks 平台已被多家海外云厂商与 API 网关接入。…</description>
+<pubDate>Fri, 18 Dec 2026 19:07:00 +0800</pubDate>
+</item>
+<item>
+<title>1万个Agent上岗！AI三年创收25亿，年Token调用量超14万亿，TCL晒出AI成绩单</title>
+<link>https://zhidx.com/p/621562.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/621562.html</guid>
+<description>智东西 作者 | 云鹏 编辑 | 心缘 智东西12月18日广州现场报道，今日，TCL召开全球技术创新大会（TIC 2026）。TCL科技CEO王成先报了一组数据：过去三年， AI在企业应用里累计给TCL带来约25亿元收益。 目前全集团跑着超 1万个智能体， 年Token调用量突破 14万亿， 超500名员工进入AI业务流程认证，认证 AI人才约2000人。…</description>
+<pubDate>Fri, 18 Dec 2026 19:00:37 +0800</pubDate>
+</item>
+<item>
+<title>对话陈安妮：搞破产了都要做仿生Agent</title>
+<link>https://www.qbitai.com/2026/12/517876.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/517876.html</guid>
+<pubDate>Fri, 18 Dec 2026 17:38:27 +0800</pubDate>
+</item>
+<item>
+<title>云图知行张凡：放弃地面采集，押注 AI 生成地图 | 世界模型 50 人</title>
+<link>https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html</link>
+<guid isPermaLink="true">https://www.leiphone.com/category/ai/S2zHeyvKvlk4lrFc.html</guid>
+<description>从高德到腾讯，一位深耕地图行业十余年的亲历者，如何用AI重绘世界地图。 作者丨 李秋悦 编辑丨 吴 彤 地图行业，早已越过了创业的黄金时代。 谷歌、高德、腾讯等地图厂商用十几年乃至几十年积累的地理数据，对一家创业公司而言，如果继续沿用传统路径采集、生产和维护全球地图，无疑是一笔沉重投入。 2025年7月，张凡离开腾讯，与两位高德时期老同事创办云图知行。他们选择了一条反常规的路径：不再依赖大规模地面采集，而是用大模型重新生产地图。…</description>
+<pubDate>Fri, 18 Dec 2026 17:38:00 +0800</pubDate>
+</item>
+<item>
+<title>从好莱坞工作室到车企与机器人团队，Seedance 客户生态亮相 FORCE 大会</title>
+<link>https://www.leiphone.com/category/industrynews/GY9mCJ8U13ouONut.html</link>
+<guid isPermaLink="true">https://www.leiphone.com/category/industrynews/GY9mCJ8U13ouONut.html</guid>
+<description>12 月 18 日，2026 火山引擎 FORCE 原动力大会 GenMedia 板块在上海世博中心举行。围绕 Seedance 视频生成模型及其创作生态，即梦、LibTV 专场的品牌方、内容团队与创作者与其他客户一并到场，覆盖影视制作、广告营销、电商短视频、游戏互动、汽车、机器人、教育、短剧出海等方向，分享 AI 进入真实生产链路的实践案例。…</description>
+<pubDate>Fri, 18 Dec 2026 17:23:00 +0800</pubDate>
+</item>
+<item>
+<title>穆拉蒂发新模型：能听出空气里的“尴尬”，边聊边生成网页</title>
+<link>https://zhidx.com/p/621714.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/621714.html</guid>
+<description>智东西 编译 | 杨京丽 编辑 | 李水青 智东西12月18日消息，今日，前OpenAI CTO米拉·穆拉蒂（Mira Murati）创立的Thinking Machines Lab推出 实时交互模型Inkling Interaction 公开预览版，同步面向美国用户免费开放网页端试用，并向首批设计合作伙伴开放Interaction API内测及开发者候补名单。…</description>
+<pubDate>Fri, 18 Dec 2026 17:10:47 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic 提供 1 亿美元去验证 AI 生成的生物学猜想</title>
+<link>https://www.solidot.org/story?sid=86206</link>
+<guid isPermaLink="true">https://www.solidot.org/story?sid=86206</guid>
+<description>Anthropic 称其 Claude AI 智能体团队通过分析公开的基因组数据，仅用两个月时间就生成了数万个新生物学假说。Anthropic 将其中数百个假说汇成一份猜想集 Claude Conjectures，提供最高 1 亿美元的资金用于支持独立研究人员通过实验进行验证。每个获批项目将获得 12 万美元的初始资助资金，以及 10 万美元的 Claude 使用额度。研究人员如果能在六个月内公开分享其研究进展，有资格申请额外资金。…</description>
+<pubDate>Fri, 18 Dec 2026 16:35:43 +0800</pubDate>
+</item>
+<item>
+<title>Kioxia to acquire Toshiba&#x27;s Philippine SSD assembly business as AI drives enterprise demand</title>
+<link>https://www.digitimes.com/news/a20261218PD238/kioxia-ssd-toshiba-nand-business.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261218PD238/kioxia-ssd-toshiba-nand-business.html</guid>
+<description>Japan-based NAND memory maker Kioxia Holdings will acquire Toshiba&#x27;s solid-state drive (SSD) assembly business in the Philippines to bring outsourced production in-house,…</description>
+<pubDate>Fri, 18 Dec 2026 16:20:35 +0800</pubDate>
+</item>
+<item>
+<title>当AI读懂业务对话：企业工作流智能体如何走进业务现场</title>
+<link>https://zhidx.com/p/621467.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/621467.html</guid>
+<description>智东西 作者 | 李水青 编辑 | 漠影 数万场对话背后，藏着多少服务漏洞和经营机会？ 每天早上，某大型快递企业的客服主管都要从一堆通话记录里寻找答案。哪些快递员服务不到位？哪些站点频繁出现揽收异常？他需要从海量通话记录中抽取样本，逐条核对、记录和归类，才能大致还原业务现场。即使如此，也难免遗漏问题。 这也是企业AI落地面临的一道现实难题。…</description>
+<pubDate>Fri, 18 Dec 2026 16:18:52 +0800</pubDate>
+</item>
+<item>
+<title>求购可灵AI老股份额；求购月之暗面老股份额｜资情留言板第188期</title>
+<link>https://36kr.com/p/4115772405155332?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/p/4115772405155332?f=rss</guid>
+<description>资产交易市场，信息瞬息万变，消息真假难辨，即使买卖双方花费大量的时间、精力，推动成交往往困难重重。为了能够帮助买卖双方更快速链接市场信息和潜在交易对手，避免不必要的投入与浪费，我们特地打造了这样一档栏目。 本文是这个栏目的第188期。如果你对本文提到的相关的交易线索感兴趣，希望接触这些潜在的交易对手，或者如果你手中直接握有希望交易的资金或者资产，欢迎与我们联系。…</description>
+<pubDate>Fri, 18 Dec 2026 16:10:25 +0800</pubDate>
+</item>
+<item>
+<title>Column: Why semiconductor materials can&#x27;t be replaced overnight</title>
+<link>https://www.digitimes.com/news/a20261218PD209/materials-eu.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261218PD209/materials-eu.html</guid>
+<description>An ECHA committee has backed use-based exemptions and transition periods in the EU&#x27;s PFAS restriction, but the final rules are not yet set.…</description>
+<pubDate>Fri, 18 Dec 2026 16:02:00 +0800</pubDate>
+</item>
+<item>
+<title>How we built Intelligent UI in ChatGPT</title>
+<link>https://openai.com/index/how-we-built-intelligent-ui</link>
+<guid isPermaLink="true">https://openai.com/index/how-we-built-intelligent-ui</guid>
+<description>Learn how OpenAI built Intelligent UI in ChatGPT using a new response format, server-side compiler, client runtime, and platform-native renderers.</description>
+<pubDate>Fri, 18 Dec 2026 16:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Introducing GPT-Live-1.2 with full-duplex video</title>
+<link>https://openai.com/index/introducing-gpt-live-1-2</link>
+<guid isPermaLink="true">https://openai.com/index/introducing-gpt-live-1-2</guid>
+<description>GPT-Live-1.2 brings full-duplex video to ChatGPT and the OpenAI API. It can see what you share while listening and responding to you in real time.</description>
+<pubDate>Fri, 18 Dec 2026 16:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Intel reportedly offers Korean chipmakers design services without a foundry switch</title>
+<link>https://www.digitimes.com/news/a20261217VL217/design-intel-intel-foundry-chipmakers-manufacturing.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261217VL217/design-intel-intel-foundry-chipmakers-manufacturing.html</guid>
+<description>Intel Foundry has approached South Korean neural processing unit (NPU) developers with chip design services that would allow them to continue using other foundries&#x27; manufacturing processes,…</description>
+<pubDate>Fri, 18 Dec 2026 15:50:08 +0800</pubDate>
+</item>
+<item>
+<title>Apple tightens China account switching with 90-day wait, phone verification</title>
+<link>https://www.digitimes.com/news/a20261218PD223/apple-region-mobile-phone-apps-switch.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261218PD223/apple-region-mobile-phone-apps-switch.html</guid>
+<description>Apple has further tightened its rules for switching the country or region of China Apple Accounts, adding a 90-day waiting period and requiring users who switch to the China region to verify a +86 mobile phone number.</description>
+<pubDate>Fri, 18 Dec 2026 15:40:35 +0800</pubDate>
+</item>
+<item>
+<title>小鹏、宇树、徐工都在用，火山引擎大模型开始深入实体业了</title>
+<link>https://zhidx.com/p/621789.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/621789.html</guid>
+<description>智东西 作者 | ZeR0 编辑 | 漠影 智东西12月18日报道，今日，在2026火山引擎FORCE原动力大会GenMedia主论坛上，火山引擎智能算法负责人吴迪介绍了GenMedia多模态模型矩阵在声音、图像、三维、视频与可交互世界等形态上的能力进展。 Seedance将过去依赖实拍、特效团队和长周期制作的影像内容，变成创作者可以用指令直接生成、反复迭代的生产工具。…</description>
+<pubDate>Fri, 18 Dec 2026 15:26:09 +0800</pubDate>
+</item>
+<item>
+<title>llm-openai-via-codex 0.1a1</title>
+<link>https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/</link>
+<guid isPermaLink="true">https://simonwillison.net/2026/Dec/18/llm-openai-via-codex/</guid>
+<description>Release: llm-openai-via-codex 0.1a1 I fixed this plugin for compatibility with the latest LLM releases. It uses your existing OpenAI Codex/ChatGPT session to provide access to models that are then billed to your existing…</description>
+<pubDate>Fri, 18 Dec 2026 15:10:13 +0800</pubDate>
+</item>
+</channel>
+</rss>

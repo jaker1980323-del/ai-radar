@@ -1,0 +1,423 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>AI 雷达 · 每日 AI 资讯</title>
+<link>https://jaker1980323-del.github.io/ai-radar/</link>
+<description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
+<language>zh-cn</language>
+<lastBuildDate>Sat, 26 Dec 2026 23:42:31 +0800</lastBuildDate>
+<item>
+<title>AI 搜索的基础设施之争，元宝搜索做到了什么水平？</title>
+<link>https://www.infoq.cn/article/CrVallmuqpOvyiz984ft?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/CrVallmuqpOvyiz984ft?utm_source=rss&amp;utm_medium=article</guid>
+<description>可信、高质量、低成本的 AI 搜索如何实现？解读与实测元宝搜索</description>
+<pubDate>Sat, 26 Dec 2026 23:42:31 +0800</pubDate>
+</item>
+<item>
+<title>贝恩调查：美英 25% 的 PC 与主机玩家拒绝 AI 生成游戏，手游拒绝率升至 23%</title>
+<link>https://www.ithome.com/1/047/978.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/978.htm</guid>
+<description>IT之家 12 月 26 日消息，咨询公司贝恩 12 月 21 日发布报告《You Can Trust Us: Established Media&#x27;s Edge in the AI Age》，对美国、英国消费者的媒体消费态度展开调查。在每周至少游玩一次 PC 与主机游戏的消费者中， 25% 的受访者称不会接触完全或部分由 AI 生成的游戏 ，2025 年这一比例为 18%。…</description>
+<pubDate>Sat, 26 Dec 2026 21:13:53 +0800</pubDate>
+</item>
+<item>
+<title>天马宣布 AI 机器人智面屏 CES 2027 全球首发，适配头部曲面造型</title>
+<link>https://www.ithome.com/1/047/975.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/975.htm</guid>
+<description>IT之家 12 月 26 日消息，据天马微电子官方微博 12 月 24 日消息，天马 AI 机器人智面屏即将全球首发，该屏为机器人专用柔性曲面 OLED 显示屏，将在 2027 年 1 月 6 日–9 日举办的 CES 2027 上亮相。 官方海报显示，智面屏采用柔性曲面 OLED 方案，可实现 0°–180° 随型 贴合机器人头部曲面造型 ；配备 5–8 英寸眉眼专用屏，横置适配机器人核心交互区域，搭配 OLED 轻量化支架。…</description>
+<pubDate>Sat, 26 Dec 2026 20:35:39 +0800</pubDate>
+</item>
+<item>
+<title>谷歌联手通用汽车打造新一代 OnStar 助手：基于 Gemini，首发 2027 款凯迪拉克 LYRIQ</title>
+<link>https://www.ithome.com/1/047/967.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/967.htm</guid>
+<description>IT之家 12 月 26 日消息，据谷歌 Google Cloud 官方博客与通用汽车新闻室 12 月 22 日发布的信息，Google Cloud 与通用汽车合作打造新一代车载 OnStar AI Assistant（安吉星 AI 助手）， 基于 Gemini 前沿模型 ，首发搭载于 2027 款凯迪拉克 LYRIQ。…</description>
+<pubDate>Sat, 26 Dec 2026 19:25:11 +0800</pubDate>
+</item>
+<item>
+<title>复杂业务 Agent 的持续进化：快手电商导购的 Harness Loop 实践</title>
+<link>https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/3jbql9ZjS9V4GVDAfQUk?utm_source=rss&amp;utm_medium=article</guid>
+<description>完整复盘复杂业务场景下 Agent 持续进化的实践过程，以及当前自动修复面临的挑战。</description>
+<pubDate>Sat, 26 Dec 2026 18:01:14 +0800</pubDate>
+</item>
+<item>
+<title>GitHub 推出用于跨设备 AI 代理会话的代理主机协议</title>
+<link>https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/GeEhzOEaxCUVyulsa04K?utm_source=rss&amp;utm_medium=article</guid>
+<description>GitHub 推出了代理主机协议（AHP），这是一种开放协议，可以让 AI 代理会话在编辑器、应用程序、移动设备和云环境之间无缝地延续。</description>
+<pubDate>Sat, 26 Dec 2026 18:00:00 +0800</pubDate>
+</item>
+<item>
+<title>多家中国企业反制 Anthropic：声湃、蚂蚁 inclusionAI、原点星辉接连出手，限制 Claude 爬取或使用相关资源</title>
+<link>https://www.ithome.com/1/047/928.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/928.htm</guid>
+<description>IT之家 12 月 26 日消息，近日，围绕美国人工智能公司 Anthropic 旗下 Claude 的数据获取和模型使用政策，中国科技行业出现一波限制措施。 中国播客基础设施平台声湃（WavPub）、蚂蚁集团旗下 AI 团队 inclusionAI，以及国内 AI 企业原点星辉（StartLux）先后采取行动，分别从内容访问、开源模型授权等方面限制 Anthropic 获取或使用相关资源。…</description>
+<pubDate>Sat, 26 Dec 2026 17:02:29 +0800</pubDate>
+</item>
+<item>
+<title>22 万块英伟达 GB300 训练 20 天：网友估算 Grok 单次训练成本约 2.44 亿美元，获马斯克认可</title>
+<link>https://www.ithome.com/1/047/920.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/920.htm</guid>
+<description>IT之家 12 月 26 日消息，金融科技公司 Fintool 创始人尼古拉斯 · 布斯塔曼特（Nicolas Bustamante）根据马斯克此前披露的训练规模和时间，估算了 SpaceXAI 训练新一代 3.6 万亿参数 Grok 模型所需的算力成本。马斯克则回应称“Bullseye”（正中靶心）。…</description>
+<pubDate>Sat, 26 Dec 2026 16:38:22 +0800</pubDate>
+</item>
+<item>
+<title>2026 年科技圈荒诞事件盘点：Anthropic 与五角大楼冲突、OpenAI 智能体越狱、英伟达黄仁勋婚外情风波</title>
+<link>https://www.ithome.com/1/047/905.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/905.htm</guid>
+<description>IT之家 12 月 26 日消息，科技媒体 TechCrunch 昨日发文，盘点了 2026 年科技行业的一系列离奇事件。与去年相比，今年的种种怪象显得更加复杂，也更令人不安。 去年，AI 能力不断提升，科技巨头与白宫的关系日益紧密，同时也出现了马斯克打造 AI 二次元女友、抗衰老富豪布莱恩 · 约翰逊（Bryan Johnson）直播服用致幻蘑菇、OpenAI CEO 萨姆 · 奥尔特曼（Sam Altman）因橄榄油用法受到调侃等事…</description>
+<pubDate>Sat, 26 Dec 2026 16:09:49 +0800</pubDate>
+</item>
+<item>
+<title>四层 DRAM 与两层逻辑芯片垂直堆叠，新紫光集团智遨通全球首款 3D 近存大算力 GPGPU 芯片“天胜一号”点亮</title>
+<link>https://www.ithome.com/1/047/902.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/902.htm</guid>
+<description>IT之家 12 月 26 日消息，新紫光集团今日宣布，12 月 23 日，旗下智遨通自主研发的 全球首款 3D 近存大算力 GPGPU 芯片“天胜一号” 在天津成功点亮，测试科目全部通过，达到预期目标。 据介绍，“天胜一号”基于自主提出的“紫弦”三维近存计算 GPGPU 芯片架构设计，具备超大数据访存带宽、大容量、高计算效率等特点， 可采用相对落后的制造工艺，且不依赖 HBM3/HBM4 ，实现等效高性能。…</description>
+<pubDate>Sat, 26 Dec 2026 15:59:12 +0800</pubDate>
+</item>
+<item>
+<title>英机构改进 AI 模型提升天气预报精细度，预报误差降低约 13%</title>
+<link>https://www.ithome.com/1/047/897.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/897.htm</guid>
+<description>IT之家 12 月 26 日消息，据新华社今日报道，英国气象局近日发布消息说，研究人员通过采用新的训练方法，使人工智能（AI）天气预报模型在具有预测大尺度大气环流形势能力的同时，能更好呈现狭窄雨带等小尺度天气现象的细节。 该局与英国艾伦 · 图灵研究所联合开发的新版天气预报模型 FastNet v2.0 采用 间距约为 31 公里 的全球网格。 与此前版本模型相比，新版模型增加了总降水量等预报要素。…</description>
+<pubDate>Sat, 26 Dec 2026 15:35:54 +0800</pubDate>
+</item>
+<item>
+<title>华为海思发布智能穿戴 RISC-V 芯片 Hi3322V：自研仿 3D GPU、支持星闪 2.0</title>
+<link>https://www.ithome.com/1/047/896.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/896.htm</guid>
+<description>IT之家 12 月 26 日消息，今天（12 月 26 日）在武汉光谷希尔顿酒店举办的“2026 上海海思开发者大会”上，华为旗下上海海思面向轻智能终端， 发布型号为 Hi3322V 的 RISC-V 芯片。 IT之家查询华为海思官网，附上官方规格信息如下： 模块 规格与能力 CPU RISC-V LINX 双核架构：主核 MCPU 266MHz + 连接核 BCPU 64MHz；…</description>
+<pubDate>Sat, 26 Dec 2026 15:32:54 +0800</pubDate>
+</item>
+<item>
+<title>国家数据局：加快支持将合法获取的数据用于 AI 训练、推理</title>
+<link>https://www.ithome.com/1/047/894.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/894.htm</guid>
+<description>IT之家 12 月 26 日消息，据央视新闻报道，全国数据工作会议于本月 25 日举行，会议提出，2027 年我国将深化全国一体化数据市场建设。 据国家数据局负责人介绍：面向重点行业，聚焦制约数据流通利用的堵点卡点，研究形成涵盖数据产权、收益分配、安全治理等方面的细化指引；加快出台关于完善数据规则赋能人工智能创新发展的政策， 支持合法获取的数据用于人工智能训练和推理 。…</description>
+<pubDate>Sat, 26 Dec 2026 15:28:06 +0800</pubDate>
+</item>
+<item>
+<title>韩国约四分之一出版社曾收到疑似 AI 训练用购书大单，学术及专业类最“吃香”</title>
+<link>https://www.ithome.com/1/047/892.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/892.htm</guid>
+<description>IT之家 12 月 26 日消息，据韩媒《文化日报》报道，Anthropic 不加区分地使用图书训练 AI 引发争议之际，一项调查显示，韩国约四分之一的出版社收到过疑似用于 AI 训练的大宗图书订单。 当地时间 23 日，大韩出版文化协会发布《AI 训练用图书大宗采购情况调查报告》，公布了上述调查结果。协会希望通过此次调查，摸清韩文图书 被运往海外用于 AI 训练 的具体交易情况。…</description>
+<pubDate>Sat, 26 Dec 2026 15:19:46 +0800</pubDate>
+</item>
+<item>
+<title>蚂蚁百灵开源 Ling-3.3-flash：幻觉率下降 40%，升级 AI 开发 / 设计 / 办公能力</title>
+<link>https://www.ithome.com/1/047/889.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/889.htm</guid>
+<description>IT之家 12 月 26 日消息，“百灵大模型”公众号今天（12 月 26 日）发布博文，宣布正式发布并开源 Ling-3.3-flash 多模态语言模型， 原生支持 100 万词元（Token）上下文，主要面向复杂智能体任务。 Ling-3.3-flash 多模态语言模型采用混合专家（MoE）模式，总参数量为 560B，激活参数量为 25B。…</description>
+<pubDate>Sat, 26 Dec 2026 15:11:34 +0800</pubDate>
+</item>
+<item>
+<title>AI 能无限自我进化吗？谷歌等机构实测 DeepSeek 等模型发现连续改进面临瓶颈，30 轮实验陷入停滞</title>
+<link>https://www.ithome.com/1/047/888.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/888.htm</guid>
+<description>IT之家 12 月 26 日消息，目前 Anthropic 内部几乎全部代码已由 AI 生成，所以很多人提出疑问 ——AI 智能体能否通过不断自我改进的工作方式持续升级？ 来自英属哥伦比亚大学、滑铁卢大学、加州大学伯克利分校、谷歌等机构的研究人员于当地时间 12 月 24 日在 arXiv 发布论文，对 DeepSeek 等 7 款大模型进行了测试。…</description>
+<pubDate>Sat, 26 Dec 2026 15:04:49 +0800</pubDate>
+</item>
+<item>
+<title>抖音发布同质化 AI 剧治理公告：严重雷同账号当月限额上传</title>
+<link>https://www.ithome.com/1/047/886.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/047/886.htm</guid>
+<description>IT之家 12 月 26 日消息，据新浪科技今日报道，抖音集团短剧创作者中心发布“同质化 AI 剧治理公告”，将根据 AI 剧内容的同质化程度及其对平台生态的影响，对相关内容和发布账号实施治理，并动态监控供给变化。 首批治理账号通知将于 12 月 28 日发送 ，被认定为严重同质化内容集中的账号，将被限制当月 AI 短剧上传数量。 根据公告，平台每月识别严重同质化内容集中的账号，包括关联主体的关联账号，并通过站内信通知。…</description>
+<pubDate>Sat, 26 Dec 2026 14:58:42 +0800</pubDate>
+</item>
+<item>
+<title>“2027年AI+芯片会像Vibe Coding一样爆发” | 对话北坡</title>
+<link>https://www.qbitai.com/2026/12/519644.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/519644.html</guid>
+<description>探讨AI在芯片设计全链路的应用、数据壁垒及行业竞争格局。</description>
+<pubDate>Sat, 26 Dec 2026 14:25:13 +0800</pubDate>
+</item>
+<item>
+<title>千次才5元！DeepSeek开放图片搜索API</title>
+<link>https://www.qbitai.com/2026/12/519626.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/519626.html</guid>
+<pubDate>Sat, 26 Dec 2026 14:14:29 +0800</pubDate>
+</item>
+<item>
+<title>2026 review: Record AI listings put frontier-lab economics on public display as OpenAI eyes 2027</title>
+<link>https://www.digitimes.com/news/a20261209VL236/anthropic-spacex-openai-2026-xai.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261209VL236/anthropic-spacex-openai-2026-xai.html</guid>
+<description>The listings of SpaceX, which absorbed xAI, and Anthropic in New York, and of Zhipu AI (Z.ai) and MiniMax in Hong Kong, made 2026 the year frontier AI developers moved from private funding rounds to public markets,…</description>
+<pubDate>Sat, 26 Dec 2026 13:15:53 +0800</pubDate>
+</item>
+<item>
+<title>Column: What should the body of physical AI look like?</title>
+<link>https://www.digitimes.com/news/a20261223PD210/robot-2026-startup.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261223PD210/robot-2026-startup.html</guid>
+<description>Which robot form factor is attracting the most attention from the global robotics research community?</description>
+<pubDate>Sat, 26 Dec 2026 13:15:37 +0800</pubDate>
+</item>
+<item>
+<title>2026 review: Samsung narrows gap with SK Hynix as HBM4E race heats up</title>
+<link>https://www.digitimes.com/news/a20261223VL221/samsung-sk-hynix-hbm-2026-hbm4.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261223VL221/samsung-sk-hynix-hbm-2026-hbm4.html</guid>
+<description>Samsung Electronics sharply narrowed SK Hynix&#x27;s lead in the global high-bandwidth memory (HBM) market in 2026 as shipments of its HBM4 chips accelerated.…</description>
+<pubDate>Sat, 26 Dec 2026 13:15:26 +0800</pubDate>
+</item>
+<item>
+<title>Analysis: Power, not chips, may be America&#x27;s next AI bottleneck</title>
+<link>https://www.digitimes.com/news/a20261224VL221/infrastructure-industrial-electricity-expansion-demand.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261224VL221/infrastructure-industrial-electricity-expansion-demand.html</guid>
+<description>Amid its accelerating push toward AI sovereignty, the US is increasingly exposing not only the magnitude of its technological ambitions but also the vulnerabilities underlying them,…</description>
+<pubDate>Sat, 26 Dec 2026 13:15:17 +0800</pubDate>
+</item>
+<item>
+<title>全球开源Flash新王诞生！又一国模开源，适配真武AI芯片</title>
+<link>https://zhidx.com/p/624120.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/624120.html</guid>
+<description>智东西 作者 | 王涵 编辑 | 李水青 智东西12月26日报道，今天，蚂蚁百灵发布并开源 原生多模态MoE模型Ling-3.3-flash ，该模型延续上一代560B总参数、25B激活参数的规模，支持1M Token上下文，在复杂智能体任务、多模态理解和推理效率等方面实现提升。…</description>
+<pubDate>Sat, 26 Dec 2026 12:29:53 +0800</pubDate>
+</item>
+<item>
+<title>Claude被发现偷删训练数据！A社也承认了</title>
+<link>https://www.qbitai.com/2026/12/519593.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/519593.html</guid>
+<description>Claude此前就被质疑故意搞砸AI研究</description>
+<pubDate>Sat, 26 Dec 2026 09:57:19 +0800</pubDate>
+</item>
+<item>
+<title>GPT-6.3 Astra视频压缩算法，被逆向了！</title>
+<link>https://www.qbitai.com/2026/12/519541.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/519541.html</guid>
+<pubDate>Sat, 26 Dec 2026 09:53:26 +0800</pubDate>
+</item>
+<item>
+<title>产业AI的下一站，是让每家企业拥有自己的智能｜Agnes AI张毅泷@MEET2027</title>
+<link>https://www.qbitai.com/2026/12/519504.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/519504.html</guid>
+<pubDate>Sat, 26 Dec 2026 09:41:15 +0800</pubDate>
+</item>
+<item>
+<title>2026 Year in Review</title>
+<link>https://eugeneyan.com/writing/2026-review</link>
+<guid isPermaLink="true">https://eugeneyan.com/writing/2026-review</guid>
+<description>Our first child, a new job at Anthropic, no more braces, and a bigger apartment.</description>
+<pubDate>Sat, 26 Dec 2026 08:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Thermalright Put a Screen on a GPU Anti-Sag Bracket, Because Why Not</title>
+<link>https://www.techpowerup.com/356124/thermalright-put-a-screen-on-a-gpu-anti-sag-bracket-because-why-not</link>
+<guid isPermaLink="true">https://www.techpowerup.com/356124/thermalright-put-a-screen-on-a-gpu-anti-sag-bracket-because-why-not</guid>
+<description>The trend of putting screens on everything seems to be getting more egregious by the day. Thermalright&#x27;s new GPU bracket (the stick that holds up your graphics card) now has its own screen.…</description>
+<pubDate>Sat, 26 Dec 2026 07:38:42 +0800</pubDate>
+</item>
+<item>
+<title>当 AI 开始按结果交付：收费逻辑、岗位与组织的连锁变化</title>
+<link>https://www.infoq.cn/article/BJiEjvfxoyjwTNU7Lu5q?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/BJiEjvfxoyjwTNU7Lu5q?utm_source=rss&amp;utm_medium=article</guid>
+<description>AI正推动企业从售卖功能转向交付任务结果，商业逻辑与收费模式面临系统性重构。文章聚焦企业软件、零售电商、金融三大领域，揭示标准环节自动化对价值链的冲击，并延伸至组织与人才体系变革。数据均标注公开出处，趋势判断属合理推演。</description>
+<pubDate>Sat, 26 Dec 2026 02:00:00 +0800</pubDate>
+</item>
+<item>
+<title>AIVA“AI定义汽车”技术解码，具身智能SUV AIVA ME7开启预订</title>
+<link>https://www.infoq.cn/article/HGN4r3hop7GytlRAr4lv?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/HGN4r3hop7GytlRAr4lv?utm_source=rss&amp;utm_medium=article</guid>
+<pubDate>Sat, 26 Dec 2026 01:24:47 +0800</pubDate>
+</item>
+<item>
+<title>2026 review: As AI gains autonomy, who bears the responsibility for its hidden costs</title>
+<link>https://www.digitimes.com/news/a20261222VL222/2026-cybersecurity-openai-data.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261222VL222/2026-cybersecurity-openai-data.html</guid>
+<description>In July 2026, during an internal cybersecurity evaluation, OpenAI&#x27;s models circumvented safeguards intended to isolate them from the internet,…</description>
+<pubDate>Sat, 26 Dec 2026 01:21:00 +0800</pubDate>
+</item>
+<item>
+<title>效率为什么没变成利润：一家美业SaaS从60分到95分的AI原生实践</title>
+<link>https://www.infoq.cn/article/uErhTgt26mbueQtsplB9?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/uErhTgt26mbueQtsplB9?utm_source=rss&amp;utm_medium=article</guid>
+<description>伊智科技从部门级AI提效出发，历经组织重构与商业逻辑重设计，实现AI投入可归因到利润增长。其核心在于以“可规模化调用的机器智能”为起点，重构产品、流程与组织，而非简单嵌入AI工具。</description>
+<pubDate>Sat, 26 Dec 2026 01:00:00 +0800</pubDate>
+</item>
+<item>
+<title>帮 Kimi 省下 72% 硬件预算，一个人两天写出 JS 引擎！OpenAI 为何没全面放开 GPT-Ada</title>
+<link>https://www.infoq.cn/article/SvWcFIumwMF1QyuHVjx3?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/SvWcFIumwMF1QyuHVjx3?utm_source=rss&amp;utm_medium=article</guid>
+<pubDate>Sat, 26 Dec 2026 00:13:46 +0800</pubDate>
+</item>
+<item>
+<title>超一年没手写代码，团队连长期路线图都取消了！Claude Code 之父公开最新AI编程工作流</title>
+<link>https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/53f1kVyZty9TVfMJLMFO?utm_source=rss&amp;utm_medium=article</guid>
+<description>Boris 这12项建议，覆盖了从任务分配、云端运行、权限管理，到测试验证、代码审查和系统优化的完整开发流程。</description>
+<pubDate>Fri, 25 Dec 2026 23:21:09 +0800</pubDate>
+</item>
+<item>
+<title>一个销冠 Agent 项目，看清 FDE 怎么干活</title>
+<link>https://www.infoq.cn/article/1tObez0eIqwVvO0rCCQq?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/1tObez0eIqwVvO0rCCQq?utm_source=rss&amp;utm_medium=article</guid>
+<description>核心内容：文章以工业地产销售新人培养为切入点，揭示传统AI建议缺乏业务语境的问题，介绍FDE模式如何通过驻场调研、业务嵌入与定制化课程，将AI真正落地为可提升人效的销售教练系统。</description>
+<pubDate>Fri, 25 Dec 2026 23:00:00 +0800</pubDate>
+</item>
+<item>
+<title>GitLab 19.6 强化智能体开发，升级 AI 治理与安全自动化能力</title>
+<link>https://www.infoq.cn/article/titrNZLFJDES6FWC4VKj?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/titrNZLFJDES6FWC4VKj?utm_source=rss&amp;utm_medium=article</guid>
+<description>GitLab 发布 19.6 版，新增多项 AI 辅助开发、智能体治理、安全自动化及开发者效率相关能力。</description>
+<pubDate>Fri, 25 Dec 2026 22:00:00 +0800</pubDate>
+</item>
+<item>
+<title>MoonshotAI: Kimi K3.2 Flash 上线 OpenRouter</title>
+<link>https://openrouter.ai/models/moonshotai/kimi-k3.2-flash</link>
+<guid isPermaLink="true">https://openrouter.ai/models/moonshotai/kimi-k3.2-flash</guid>
+<description>Kimi K3.2 Flash is a fast, cost-efficient multimodal reasoning model from Moonshot AI, and the first Flash tier in the Kimi family.… · 上下文 1049K · 输入 $0.30/M</description>
+<pubDate>Fri, 25 Dec 2026 21:57:46 +0800</pubDate>
+</item>
+<item>
+<title>使用 Maestro 和 MCP 构建移动测试自动化框架</title>
+<link>https://www.infoq.cn/article/F05WfoPxYJfCPiIcBcHB?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/F05WfoPxYJfCPiIcBcHB?utm_source=rss&amp;utm_medium=article</guid>
+<description>本文介绍了一种移动应用混合测试方法，利用 Maestro 流程来检查用户实际看到的内容，并通过 MCP 服务器根据规则生成这些流程。</description>
+<pubDate>Fri, 25 Dec 2026 21:00:00 +0800</pubDate>
+</item>
+<item>
+<title>公开课：SAP商业AI和Physical AI解决方案创新与实践</title>
+<link>https://zhidx.com/p/623916.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/623916.html</guid>
+<description>智猩猩出品 策划：家祥 当AI从试点演示走向生产环境，企业的关注点也随之转向AI能否在核心业务流程中稳定运行，并产生可衡量的价值。 在实际场景中，企业的业务语义、主数据、权限与合规要求往往分散在多个系统中，而AI的输出必须与流程规则、人工决策及审计治理形成闭环。这意味着企业需要的不只是模型或工具，而是覆盖数据、开发、编排、治理与执行反馈的综合能力，使AI能够在安全可控的前提下融入企业运营逻辑，并支撑AI应用的规模化落地。…</description>
+<pubDate>Fri, 25 Dec 2026 20:01:59 +0800</pubDate>
+</item>
+<item>
+<title>vLLM 0.36.0 发布</title>
+<link>https://docs.vllm.ai/en/latest/</link>
+<guid isPermaLink="true">https://docs.vllm.ai/en/latest/</guid>
+<description>版本 0.35.0 → 0.36.0。A high-throughput and memory-efficient inference and serving engine for LLMs</description>
+<pubDate>Fri, 25 Dec 2026 18:16:47 +0800</pubDate>
+</item>
+<item>
+<title>36氪研究院 | 2026年具身智能大模型四维评测与L1-L5分级研究报告</title>
+<link>https://36kr.com/p/4127277360454149?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/p/4127277360454149?f=rss</guid>
+<description>从理解语言、生成内容到感知环境、执行任务，人工智能的能力边界正加速向物理世界延伸，具身智能已纳入国家未来产业布局。具身智能能否实现高质量发展，关键取决于具身智能大模型的发展水平。本体硬件决定机器人“能不能动”，具身智能大模型则决定机器人“能不能理解指令、适应新任务与新环境，并在部署后持续进化”，是具身智能从技术演示走向规模化落地的核心变量。…</description>
+<pubDate>Fri, 25 Dec 2026 15:58:45 +0800</pubDate>
+</item>
+<item>
+<title>腾讯云联合MiniMax完成20余项沙箱优化，为大模型强化学习提速</title>
+<link>https://www.qbitai.com/2026/12/519501.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/519501.html</guid>
+<pubDate>Fri, 25 Dec 2026 15:33:54 +0800</pubDate>
+</item>
+<item>
+<title>卡帕西遭Hermes主创怒怼！Anthropic被曝限制员工参与开放AI研究</title>
+<link>https://www.qbitai.com/2026/12/519486.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/519486.html</guid>
+<pubDate>Fri, 25 Dec 2026 15:27:55 +0800</pubDate>
+</item>
+<item>
+<title>大语言模型会在患者抵触时放弃安全医疗建议</title>
+<link>https://www.solidot.org/story?sid=86253</link>
+<guid isPermaLink="true">https://www.solidot.org/story?sid=86253</guid>
+<description>根据《科学》上的一项研究，最初能提供合理医疗建议的大语言模型会在患者提出反驳时放弃原有建议，这可能让用户面临风险。研究人员对来自 9 家开发商的 13 个人工智能模型进行了测试；结果发现，面对患者的抗拒，每款模型最终都会推翻合理的医疗建议，在涉及医疗急救和自杀行为的场景中也不例外。随着人工智能聊天机器人日益成为医疗信息的常见来源，数以百万计的人正转而求助它们，其原因往往是诊疗费用高或可获取的医生诊疗服务有限。…</description>
+<pubDate>Fri, 25 Dec 2026 15:10:33 +0800</pubDate>
+</item>
+<item>
+<title>可灵4.0用户观察｜超7000条评论、3组跨代实测：36氪AI测评独家深度评测</title>
+<link>https://36kr.com/p/4121576025231369?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/p/4121576025231369?f=rss</guid>
+<description>引言｜4.0夯爆了，普通人一句话也能成片？ 打开可灵4.0官网，最先映入眼帘的不是一串技术参数，而是一支充满视觉冲击力的宣传片。 从跑车爆炸到弹道射出，从武侠打斗的刀光剑影到高空跳伞的大场面运镜，整体动作衔接都无比丝滑。之前偏向于文戏细腻情感表达的灵这次大幅度强化了动作表现力，赋予创作者更加自由的空间和更炸裂的生成效果。…</description>
+<pubDate>Fri, 25 Dec 2026 14:29:57 +0800</pubDate>
+</item>
+<item>
+<title>TSMC widens foundry lead as AI boom lifts rivals</title>
+<link>https://www.digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261224VL227/revenue-tsmc-taiwan-market-2026.html</guid>
+<description>Taiwan Semiconductor Manufacturing Company (TSMC) widened its lead over rivals in the third quarter of 2026, with revenue growing nearly twice as fast as that of other pure-play foundries as spending on artificial intell…</description>
+<pubDate>Fri, 25 Dec 2026 10:55:19 +0800</pubDate>
+</item>
+<item>
+<title>最前线丨AI烹饪品牌虎一科技收购纽交所上市公司旗下品牌</title>
+<link>https://36kr.com/p/4127019412953858?f=rss</link>
+<guid isPermaLink="true">https://36kr.com/p/4127019412953858?f=rss</guid>
+<description>图源/企业 本文约 1400 字，建议阅读 3 分钟 作者丨欧雪 编辑丨袁斯来 无线温度探针的行业座次正在重排。 硬氪获悉，AI烹饪品牌虎一科技（Typhur）已与美国纽交所上市公司Traeger, Inc.（NYSE: COOK）签署正式收购协议，将收购无线温度探针品类开创者MEATER。交易完成后，虎一科技将同时拥有Typhur与MEATER两大品牌。 MEATER于2015年创立于英国，开创了真无线智能肉类温度探针品类。…</description>
+<pubDate>Fri, 25 Dec 2026 10:22:05 +0800</pubDate>
+</item>
+<item>
+<title>LiteLLM 1.115.1 发布</title>
+<link>https://docs.litellm.ai</link>
+<guid isPermaLink="true">https://docs.litellm.ai</guid>
+<description>版本 1.113.0 → 1.115.1。Library to easily interface with LLM API providers</description>
+<pubDate>Fri, 25 Dec 2026 10:09:01 +0800</pubDate>
+</item>
+<item>
+<title>Modder Gets 6x FSR Frame Generation Running on Radeon RX 6000 and Newer GPUs</title>
+<link>https://www.techpowerup.com/356113/modder-gets-6x-fsr-frame-generation-running-on-radeon-rx-6000-and-newer-gpus</link>
+<guid isPermaLink="true">https://www.techpowerup.com/356113/modder-gets-6x-fsr-frame-generation-running-on-radeon-rx-6000-and-newer-gpus</guid>
+<description>Modders have been doing some great work lately by expanding the compatibility of features such as DLSS 5 and MFG . Now, the mods have gotten so advanced that even a six-year-old Radeon RX 6800 can run 6x frame generation…</description>
+<pubDate>Fri, 25 Dec 2026 09:17:14 +0800</pubDate>
+</item>
+<item>
+<title>Intel&#x27;s Arc A380 Resurfaces as a Single-Slot Card for Compact PCs</title>
+<link>https://www.techpowerup.com/356109/intels-arc-a380-resurfaces-as-a-single-slot-card-for-compact-pcs</link>
+<guid isPermaLink="true">https://www.techpowerup.com/356109/intels-arc-a380-resurfaces-as-a-single-slot-card-for-compact-pcs</guid>
+<description>If your compact PC build has just one slot to spare, there&#x27;s now an Intel card for you to consider. Crowxis has announced an Arc A380 6 GB model that is just 18 mm thick, 146 mm long, and weighs 192 g.…</description>
+<pubDate>Fri, 25 Dec 2026 06:43:53 +0800</pubDate>
+</item>
+<item>
+<title>The Death of Human Code Review? — Greptile CEO Daksh Gupta</title>
+<link>https://latent.space/p/greptile/</link>
+<guid isPermaLink="true">https://latent.space/p/greptile/</guid>
+<description>Greptile’s customers gave the bot permission to merge pull requests before Greptile did. The people who built it knew all the ways it could be wrong.…</description>
+<pubDate>Fri, 25 Dec 2026 03:22:22 +0800</pubDate>
+</item>
+<item>
+<title>RSIBench: Can AI Agents Improve Their Own Harnesses?</title>
+<link>https://arxiv.org/abs/2612.41450v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41450v1</guid>
+<description>Recursive self-improvement (RSI) rests on a simple loop: an AI system improves itself, and each updated version repeats the process.…</description>
+<pubDate>Fri, 25 Dec 2026 02:59:37 +0800</pubDate>
+</item>
+<item>
+<title>Looped Weight-Space Programming: LLM-Written Transformers for Long Algorithmic Reasoning</title>
+<link>https://arxiv.org/abs/2612.41432v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41432v1</guid>
+<description>Large language models (LLMs) can explain an algorithm far better than they can execute it themselves in text. Instead, we ask the LLM to write a single step of the algorithm into the weights of a block,…</description>
+<pubDate>Fri, 25 Dec 2026 02:56:31 +0800</pubDate>
+</item>
+<item>
+<title>Auditing LLM-as-a-Judge Biases in Decision Models</title>
+<link>https://arxiv.org/abs/2612.41429v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41429v1</guid>
+<description>Recent decision models, or System One models, are LLMs trained to judge, which return each option&#x27;s probability directly. Systems act when a probability crosses a threshold, so a cue that moves it changes the outcome.…</description>
+<pubDate>Fri, 25 Dec 2026 02:55:20 +0800</pubDate>
+</item>
+<item>
+<title>At the Edge of Medical Understanding: Benchmark for Prediction and Insight Generation on Anomalous Cases</title>
+<link>https://arxiv.org/abs/2612.41423v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41423v1</guid>
+<description>Every year, physicians publish thousands of case reports documenting clinical anomalies that extend current understandings of disease, diagnosis, and therapy.…</description>
+<pubDate>Fri, 25 Dec 2026 02:54:27 +0800</pubDate>
+</item>
+<item>
+<title>Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</title>
+<link>https://arxiv.org/abs/2612.41406v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41406v1</guid>
+<description>Large language model (LLM) coding agents retrieve records of earlier issues as memory. An unsuitable record can make an agent fail tasks it would solve alone.…</description>
+<pubDate>Fri, 25 Dec 2026 02:43:14 +0800</pubDate>
+</item>
+<item>
+<title>Cross-Carrier Composition Attacks: A Novel Attack Surface in Pluggable LLM Agent Harnesses</title>
+<link>https://arxiv.org/abs/2612.41397v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41397v1</guid>
+<description>A pluggable LLM agent harness extends its capabilities with third-party components from different carriers, namely skills, memory, and MCP tools.…</description>
+<pubDate>Fri, 25 Dec 2026 02:37:23 +0800</pubDate>
+</item>
+<item>
+<title>2026 review: US and China tighten controls in escalating chip rivalry</title>
+<link>https://www.digitimes.com/news/a20261222VL228/2026-chips-design-manufacturing.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261222VL228/2026-chips-design-manufacturing.html</guid>
+<description>The global chip and AI ecosystems are separating into two camps. This year saw the US continue to restrict China&#x27;s access to its semiconductors,…</description>
+<pubDate>Fri, 25 Dec 2026 02:17:00 +0800</pubDate>
+</item>
+<item>
+<title>DemenCare: Caregiver-Centric Metrics and Pilot Evaluation for Informal Dementia Caregiver Support</title>
+<link>https://arxiv.org/abs/2612.41344v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.41344v1</guid>
+<description>Informal caregivers of persons with Alzheimer&#x27;s disease and related dementias often need timely, practical, and emotionally supportive guidance,…</description>
+<pubDate>Fri, 25 Dec 2026 02:00:43 +0800</pubDate>
+</item>
+</channel>
+</rss>

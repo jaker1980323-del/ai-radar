@@ -3,6 +3,7 @@
     "enabled": false,
     "base_url": "https://api.deepseek.com",
     "model": "deepseek-chat",
-    "api_key_env": "DEEPSEEK_API_KEY"
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "translate_titles": false
   }
 }

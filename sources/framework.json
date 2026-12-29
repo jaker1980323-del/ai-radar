@@ -32,6 +32,41 @@
         "triton"
       ],
       "enabled": true
+    },
+    {
+      "id": "vllm-ascend-release",
+      "name": "vLLM Ascend",
+      "url": "https://api.github.com/repos/vllm-project/vllm-ascend/releases?per_page=10",
+      "pack": "framework",
+      "type": "github",
+      "titlePrefix": "vLLM Ascend 版本更新：",
+      "category": "framework",
+      "weight": 1.1,
+      "enabled": true,
+      "official": true,
+      "officialPriority": false,
+      "codeUpdate": true,
+      "timeout": 18,
+      "retries": 1,
+      "maxItems": 8,
+      "githubReleases": true
+    },
+    {
+      "id": "mindspore-release",
+      "name": "MindSpore",
+      "url": "https://github.com/mindspore-ai/mindspore/releases.atom",
+      "pack": "framework",
+      "type": "rss",
+      "titlePrefix": "MindSpore 版本更新：",
+      "category": "framework",
+      "weight": 1.1,
+      "enabled": true,
+      "official": true,
+      "officialPriority": false,
+      "codeUpdate": true,
+      "timeout": 18,
+      "retries": 1,
+      "maxItems": 8
     }
   ],
   "optionalSources": []

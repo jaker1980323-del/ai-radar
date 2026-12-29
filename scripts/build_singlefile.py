@@ -69,10 +69,10 @@ def main():
         raise SystemExit("index.html 里找不到 data.js 引用")
     html = html.replace(needle, "<script>window.NEWS_DATA = " + script + ";</script>")
     html = html.replace(
-        "<title>AI 雷达 · 模型 / 硬件 / 技术 / 实践 / 框架</title>",
-        "<title>AI 雷达 · 模型 / 硬件 / 技术 / 实践 / 框架</title>\n"
-        "<meta name=\"description\" content=\"模型 / 硬件 / 技术 / 实践 / 框架，AI 资讯、模型测评与周报。\">\n"
-        "<meta property=\"og:title\" content=\"AI 雷达 · AI 资讯与模型测评\">\n"
+        "<title>AI 雷达 · 昇腾决策与 FDE 交付</title>",
+        "<title>AI 雷达 · 昇腾决策与 FDE 交付</title>\n"
+        "<meta name=\"description\" content=\"昇腾决策简报、FDE 交付验证、模型与硬件资料库。\">\n"
+        "<meta property=\"og:title\" content=\"AI 雷达 · 昇腾决策与 FDE 交付\">\n"
         "<meta property=\"og:description\" content=\"精选厂商与媒体来源，模型 / 硬件 / 技术 / 实践 / 框架，含官方源、昨日推荐、周报与模型测评。\">\n"
         "<meta property=\"og:type\" content=\"website\">",
     )

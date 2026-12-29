@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark light">
-<title>AI 雷达 · 模型 / 硬件 / 技术 / 实践 / 框架</title>
+<title>AI 雷达 · 昇腾决策与 FDE 交付</title>
 <link rel="alternate" type="application/rss+xml" title="AI 雷达 RSS" href="feed.xml">
 <style>
 /* ===== Design tokens (single source of truth) ===== */
@@ -2793,6 +2793,96 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
  .front-hero .hero-dek{font-size:15px}
 }
 </style>
+<style>
+/* Ascend workspaces */
+body.view-desk #mobileFilterBtn,body.view-desk #unreadHint{display:none!important}
+.bottom-nav{grid-template-columns:repeat(4,1fr)!important}
+#deskView{--ds:var(--accent);font-size:15px;line-height:1.6;color:var(--text);overflow-wrap:anywhere;padding-bottom:40px}
+#deskView[data-role=fde]{--ds:var(--model)}
+#deskView :is(h1,h2,h3,h4,p){margin:0;line-height:1.45}
+#deskView h1{font:700 clamp(29px,3.1vw,46px)/1.25 var(--font-display);letter-spacing:.02em}
+#deskView h2{font-size:18px}
+#deskView h3{font-size:22px;margin:10px 0 6px}
+#deskView h4{font-size:15px}
+#deskView button,#deskView select{background:transparent;color:inherit;border:1px solid var(--line-strong);padding:8px 13px;border-radius:5px;cursor:pointer;font:500 14px/1.5 var(--font)}
+#deskView button:hover,#deskView select:focus{border-color:var(--ds)}
+#deskView button.on{color:var(--ds);border-color:var(--ds);background:color-mix(in srgb,var(--ds) 7%,transparent)}
+#deskView button.ds-primary,.ds-roles button.on{background:var(--ds)!important;color:var(--bg)!important;border-color:var(--ds)}
+#deskView a{color:var(--ds);text-decoration:none}
+#deskView a:hover{text-decoration:underline}
+.ds-head,.ds-heading,.ds-line,.ds-actions,.ds-tools,.ds-roles,.ds-docs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ds-head,.ds-heading,.ds-line{justify-content:space-between}
+.ds-head{padding:20px 0 16px}
+.ds-roles{gap:0}
+#deskView .ds-roles button{font-weight:600;padding:9px 23px;border-radius:4px 0 0 4px}
+#deskView .ds-roles button+button{border-radius:0 4px 4px 0}
+.ds-heading{margin:6px 0 26px}
+.ds-line{border-top:2px solid var(--text);padding:13px 0;border-bottom:1px solid var(--line)}
+#deskView small,.ds-by,.ds-caption,.ds-line span{font-size:13px;color:var(--muted)}
+.ds-layout,.ds-engine{display:grid;grid-template-columns:minmax(0,1.95fr) minmax(288px,1fr);gap:clamp(22px,4vw,56px)}
+.ds-story{padding:23px 0 28px;border-bottom:1px solid var(--line-strong)}
+.ds-kicker{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--ds)}
+.ds-kicker span{font-size:12px;margin-left:12px;padding-left:12px;border-left:1px solid var(--line-strong);color:var(--muted)}
+#deskView .ds-story h3{font:700 clamp(21px,2vw,29px)/1.4 var(--font-display)}
+#deskView .ds-story:first-of-type h3{font-size:clamp(25px,2.7vw,37px)}
+#deskView .ds-summary{line-height:1.8;margin:14px 0;color:var(--muted)}
+.ds-move{display:grid;grid-template-columns:4.5em 1fr;gap:10px 14px;border-left:3px solid var(--ds);padding:15px 18px;background:var(--bg-soft);margin:16px 0}
+.ds-move b,.ds-line b{color:var(--ds)}
+.ds-actions details a{display:block;padding:5px 0}
+.ds-actions summary{cursor:pointer;font-size:14px}
+.ds-panel{background:var(--panel);border:1px solid var(--line);border-top:2px solid var(--ds);padding:16px 22px 20px}
+.ds-numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;border-bottom:1px solid var(--line);padding:16px 0;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.ds-numbers strong{display:block;font:600 29px/1.3 var(--font-mono);color:var(--text)}
+.ds-bar{display:grid;grid-template-columns:68px 1fr 28px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.ds-bar i{height:6px;background:var(--line)}
+.ds-bar em{display:block;height:100%;background:var(--ds)}
+.ds-bar b{text-align:right}
+.ds-panel small,.ds-check small{display:block;margin-top:13px}
+.ds-check{margin-top:24px;border-top:2px solid var(--text);padding-top:12px}
+#deskView .ds-check h2{margin-bottom:12px}
+.ds-check article{padding-bottom:13px;border-bottom:1px solid var(--line)}
+#deskView .ds-check h4 a{color:var(--text);display:block;margin:6px 0;line-height:1.6}
+.ds-check p{font-size:14px;color:var(--muted)}
+.ds-tools{margin:0 0 20px}
+.ds-engine{grid-template-columns:minmax(255px,1fr) minmax(0,2fr);gap:32px}
+.ds-queue{max-height:800px;overflow-y:auto}
+#deskView .ds-queue button{width:100%;border:0;border-bottom:1px solid var(--line);text-align:left;border-radius:0;padding:14px 12px}
+#deskView .ds-queue button[aria-pressed=true],#deskView .ds-queue button:hover{background:color-mix(in srgb,var(--ds) 9%,transparent);box-shadow:inset 3px 0 var(--ds)}
+.ds-queue strong{display:block;margin-top:5px;font-size:15px;overflow-wrap:anywhere}
+.ds-queue small{display:flex;justify-content:space-between;gap:6px}
+#deskView [data-blocked=true]{color:var(--accent)}
+#dsValidation{min-width:0;scroll-margin-top:125px}
+#dsValidation .ds-tip{color:var(--muted);background:var(--bg-soft);border-left:3px solid var(--ds);padding:10px 14px;margin:14px 0;font-size:14px}
+.ds-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}
+.ds-fields label{font-size:14px;font-weight:600}
+.ds-fields label:nth-child(3){grid-column:1/-1}
+#deskView textarea{background:var(--panel);padding:9px 12px;font:400 14px/1.55 var(--font);color:var(--text);border:1px solid var(--line-strong);border-radius:4px;width:100%;display:block;margin-top:5px;resize:vertical}
+.ds-steps label{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.ds-steps label b{font:13px var(--font-mono);margin-right:10px;color:var(--ds)}
+#deskView select{font-size:14px;min-width:84px;padding:6px;background:var(--panel)}
+.ds-docs{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+@media(max-width:799px){
+ .ds-layout,.ds-engine{grid-template-columns:minmax(0,1fr);gap:20px}
+ .ds-head{padding:12px 0 6px}.ds-heading{margin:8px 0 17px}
+ #deskView .ds-caption{font-size:12px}
+ .ds-queue{max-height:195px}
+ .ds-fields{grid-template-columns:1fr}
+ .ds-move{padding:12px;gap:10px 6px;font-size:14px}
+ #deskView button{padding:8px 10px;font-size:13px}
+ .ds-actions,.ds-tools{gap:6px}
+ #deskView .ds-line span{font-size:12px}
+ #deskView .ds-tools button{flex:1 1 43%}
+}
+
+#deskView .ds-agenda{margin:-8px 0 22px;border-left:3px solid var(--ds);background:var(--panel);padding:12px 17px;font-size:15px;line-height:1.7}
+.ds-all summary{padding:16px 0;cursor:pointer;color:var(--ds)}
+#deskView .ds-all p{margin-bottom:13px;font-size:14px}
+#deskView h3{text-wrap:balance}
+#deskView .ds-queue{position:relative}
+#deskView .ds-queue button{position:relative}
+#deskView .ds-queue button[aria-pressed=true]{font-weight:600}
+#deskView .ds-steps label:has(option:checked[value="阻塞"]){color:var(--accent)}
+</style>
 </head>
 <body>
 
@@ -2804,7 +2894,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       <span class="brand-rule" aria-hidden="true"></span>
       <div>
         <h1>AI 雷达</h1>
-        <p>每日 AI 情报简报</p>
+        <p>昇腾产业与交付情报</p>
       </div>
     </div>
     <div class="masthead-meta" aria-label="今日概况">
@@ -2838,7 +2928,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     </div>
   </div>
   <nav class="shell viewbar" aria-label="视图">
-    <button class="tab active" data-view="feed" aria-current="page"><span id="feedTabLabel">今日</span> <b id="feedCount">0</b></button>
+    <button class="tab" data-view="desk">工作台</button>
+    <button class="tab" data-view="feed"><span id="feedTabLabel">今日</span> <b id="feedCount">0</b></button>
     <button class="tab" data-view="catalog">资料库 <b id="catalogCount">0</b></button>
     <button class="tab" data-view="board">归档 <b id="archiveCount">0</b></button>
     <button class="view-hint unread-hint" id="unreadHint" hidden></button>
@@ -2923,6 +3014,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   </aside>
 
   <main class="content" id="mainContent" tabindex="-1">
+    <section id="deskView" aria-label="昇腾工作台" hidden></section>
     <div id="feedView">
       <h2 class="sr-only">资讯流</h2>
       <div id="channelBar" role="group" aria-label="按信源查看"></div>
@@ -3105,9 +3197,13 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
 </div>
 
 <nav class="bottom-nav" aria-label="主导航">
-  <button type="button" data-view="feed" class="active" aria-current="page">
+  <button type="button" data-view="desk">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3zM3 10h18M11 10v10"/></svg>
+    <span>工作台</span>
+  </button>
+  <button type="button" data-view="feed">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg>
-    <span>今日</span><b id="bnFeed">0</b>
+    <span>资讯</span><b id="bnFeed">0</b>
   </button>
   <button type="button" data-view="catalog">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>
@@ -5505,9 +5601,293 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     applyView(true);
   }
 
+
+  // Management and engineering share a dated snapshot, not validation results.
+  const desk = (() => {
+    const root=$("#deskView"), params=new URLSearchParams(location.search);
+    let role=(params.get("role")||storeGet("airadar:role","lead"))==="fde"?"fde":"lead";
+    let span=params.get("period")==="30"?30:7, family=storeGet("airadar:family","昇腾栈"), chosen=storeGet("airadar:chosen","");
+    const records=storeGet("airadar:validation-v1",{})||{};
+    const anchor=dayKey(DATA.generatedAt)||todayKey();
+    function recent(i,n){
+      const age=(Date.parse(anchor)-Date.parse(dayKey(i.publishedAt)))/86400000;
+      return age>=0 && age<n && !i.dateUnknown;
+    }
+    const origin=i=>esc(i.source)+" · "+esc(dayKey(i.publishedAt).slice(5));
+    const link=(i,label="原文 ↗")=>`<a href="${esc(safeUrl(i.url))}" target="_blank" rel="noopener noreferrer">${esc(label)}</a>`;
+    const btn=(act,label,value="",cls="")=>`<button type="button" class="${cls}" data-job="${act}" data-value="${esc(value)}">${esc(label)}</button>`;
+    const source=i=>`<div class="ds-by">${esc(channelLabel(i))} · ${origin(i)}　${link(i)}</div>`;
+    const preview=i=>!!i.extra?.preview||/[\d._-](rc|beta|alpha|preview|nightly)(?:\d|[._-]|$)/i.test(version(i));
+    const asc=/昇腾|Ascend\b|torch[_-]?npu|\bCANN\b|MindIE|MindSpore|CloudMatrix|MindSpeed|华为.{0,8}(算力|芯片|超节点|集群)/i;
+    const peer=/摩尔线程|Moore Threads|寒武纪|壁仞|沐曦|英伟达|Nvidia|AMD\b|Instinct|Blackwell|Rubin|HBM|国产.{0,4}(算力|GPU)|真武|天数智芯/i;
+    const stack=/vllm|sglang|推理引擎|推理加速|KV.cache|prefill|推理服务|DeepInfer|量化部署|推理框架|推理优化|TTFT|推理吞吐/i;
+    const domestic=/DeepSeek|Qwen|千问|通义|MiniMax|混元|智谱|GLM[- ]|Kimi|豆包|阶跃|文心|Seed[-0-9]|MiMo/i;
+    const direct=i=>asc.test(i.title)||(i.official&&asc.test((i.summary||"").slice(0,150)));
+    function tag(i){
+      if(direct(i)) return "昇腾生态";
+      if(peer.test(i.title)) return "竞争格局";
+      if(stack.test(i.title)) return "推理效率";
+      if(i.category==="model"&&domestic.test(i.source+" "+i.title)) return "模型合作";
+      return "";
+    }
+    function version(i){
+      const m=(i.url||"").match(/\/releases\/tag\/([^?#]+)/);
+      if(m){try{return decodeURIComponent(m[1]);}catch(e){return m[1];}}
+      return i.title.replace(/^DeepSeek 代码更新：/,"");
+    }
+    function topic(i){
+      if(i.rumor||isPaper(i)||!recent(i,45)||i.channel==="archive"||(i.cautions||[]).some(c=>c!=="缺摘要"&&c!=="预发布"))return "";
+      if(direct(i))return "昇腾栈";
+      if(stack.test(i.title)||i.sourceId==="deepseek-github"||/PyTorch|Transformers|Triton/i.test(i.title))return "推理框架";
+      if(i.official&&!i.codeUpdate&&i.category==="model"&&domestic.test(i.source+" "+i.title)&&/开源|上线|发布|模型|推理|API|权重|更新|\d\.\d/i.test(i.title))return "模型接入";
+      return "";
+    }
+    const techRows=items.filter(topic).sort((a,b)=>Number(preview(a))-Number(preview(b))||Number(!!b.official)-Number(!!a.official)||Date.parse(b.publishedAt)-Date.parse(a.publishedAt));
+    const advice={
+      "昇腾生态":["现有项目能否沿用当前软件栈，取决于模型依赖和版本组合。","请交付团队选一个在用模型做回归，核对精度、时延与回退路径。"],
+      "竞争格局":["客户选型可能涉及替代方案。厂商标称算力无法直接换算成业务吞吐。","用相同模型、精度和服务目标比较每百万输出 token 的成本。"],
+      "推理效率":["推理优化可能改变所需卡数，实际收益取决于上下文长度与请求并发。","在典型负载下复测首字时延和吞吐，确认收益能否覆盖迁移成本。"],
+      "模型合作":["新模型可能带来适配需求，需确认权重、授权范围与客户场景。","核查权重及算子依赖，优先安排已有明确需求的模型试跑。"]
+    };
+    function briefing(){
+      const groups=new Map(),pending=[],covered=new Set();
+      for(const i of items){
+        if(!recent(i,span)||isPaper(i)||i.channel==="archive")continue;
+        const k=tag(i);
+        if(!k)continue;
+        const flags=i.cautions||[];
+        if(i.rumor||flags.length&&!(i.official&&i.codeUpdate&&flags.every(c=>c==="缺摘要"))){
+          if((i.rumor||flags.some(c=>/转述|预测/.test(c)))&&!flags.includes("夸张措辞"))pending.push(i);
+          continue;
+        }
+        if(!i.official&&channelOf(i)!=="specialist")continue;
+        const release=i.codeUpdate&&/\/releases\/tag\//.test(i.url);
+        if(i.codeUpdate&&(!release||preview(i)))continue;
+        const id=release?i.sourceId+dayKey(i.publishedAt):i.eventId||i.id;
+        if(!groups.has(id))groups.set(id,{k,rows:[],release});
+        groups.get(id).rows.push(i);
+      }
+      const all=Array.from(groups.values());
+      for(const g of all){
+        g.rows.sort((a,b)=>Number(b.official)-Number(a.official));
+        const i=g.rows[0];
+        g.title=g.release?i.source+(g.rows.length>1?" 同步更新 "+g.rows.length+" 个版本":" 发布 "+version(i)):i.title;
+        g.note=g.release?g.rows.map(version).join("  /  "):shortSummary(i.summary,135);
+        g.rank=(g.k==="昇腾生态"?8:0)+(i.official?2:0)+(i.score||0)+(recent(i,3)?1:0);
+        g.next=g.release?["发布标签对应不同的软件组合，现有客户环境的兼容性仍需验证。","先对照在用版本和官方配套表，再决定是否投入升级验证。"]:advice[g.k];
+      }
+      const picks=all.sort((a,b)=>b.rank-a.rank).filter(g=>{
+        if(covered.has(g.k))return false;
+        covered.add(g.k);return true;
+      });
+      pending.sort((a,b)=>Number(tag(b)==="昇腾生态")-Number(tag(a)==="昇腾生态"));
+      return {picks,pending:pending.slice(0,3),all};
+    }
+    function watchText(i){
+      if(/产能|出货|开工率/.test(i.title))return "核对统计周期、产能口径与实际出货，等待厂商披露。";
+      if(/发布|推出|上线/.test(i.title))return "查找正式发布公告、产品型号与可交付时间。";
+      return "追溯首发出处，并向相关厂商核实。";
+    }
+    function agenda(groups){
+      const own=groups.filter(g=>g.k==="昇腾生态");
+      const rel=own.filter(g=>g.release);
+      if(rel.length)return "升级评审 · "+Array.from(new Set(rel.map(g=>g.rows[0].source))).join("、")+" 有版本变化，建议先核对在用项目，再决定回归范围。";
+      if(own.length)return "生态跟进 · 本期有 "+own.length+" 项昇腾相关动态，建议先确认涉及的模型、客户场景与支持范围。";
+      return "本期未收录符合筛选条件的昇腾直接动态。外围动态供选型参考，不能据此推断适配状态。";
+    }
+    function management(){
+      const {picks,pending,all}=briefing();
+      const entries=picks.map((g,j)=>{
+        const i=g.rows[0];
+        return `<article class="ds-story">
+          <div class="ds-kicker">0${j+1}　${g.k}<span>${i.official?"官方发布":"专业媒体报道"}</span></div>
+          <h3>${esc(g.title)}</h3>${source(i)}
+          <p class="ds-summary">${esc(g.note)}</p>
+          <div class="ds-move"><b>影响判断</b><span>${g.next[0]}</span><b>建议动作</b><span>${g.next[1]}</span></div>
+          <div class="ds-actions">${btn("read","查看依据",i.id)}${topic(i)?btn("handoff","进入 FDE 验证 →",i.id):""}
+          ${g.rows.length>1?`<details><summary>全部原文 · ${g.rows.length}</summary>${g.rows.map(r=>link(r,g.release?version(r):r.source)).join("")}</details>`:""}</div>
+        </article>`;
+      }).join("");
+      return `<p class="ds-agenda">${esc(agenda(all))}</p><div class="ds-layout"><div>
+        <div class="ds-line"><h2>重点研判</h2><span>各议题选取一项 · 建议供讨论</span></div>
+        ${entries||'<p>所选时段没有符合条件的重点。可切换到近 30 天，或查看资讯。</p>'}
+        <details class="ds-all"><summary>查看全部相关事件 · ${all.length}</summary>${all.map(g=>`<p>${g.k} · ${origin(g.rows[0])}<br>${link(g.rows[0],g.title)}</p>`).join("")}</details>
+        </div><aside>
+        <section class="ds-panel"><h2>简报范围</h2>
+        <div class="ds-numbers"><div><strong>${all.length}</strong>相关事件</div><div><strong>${all.filter(g=>g.rows[0].official).length}</strong>含官方来源</div><div><strong>${all.filter(g=>g.k==="昇腾生态").length}</strong>昇腾生态</div></div>
+        ${Object.keys(advice).map(k=>{
+          const n=all.filter(g=>g.k===k).length;
+          return `<div class="ds-bar"><span>${k}</span><i><em style="width:${100*n/Math.max(1,all.length)}%"></em></i><b>${n}</b></div>`;
+        }).join("")}
+        <small>按主议题去重。同一项目同日发布的版本合并统计，待核实线索另列。</small></section>
+        <section class="ds-check"><h2>待核实线索</h2>
+        ${pending.map(i=>`<article><small>${origin(i)} · ${esc((i.cautions||[]).join(" / ")||"待核实")}</small><h4>${link(i,i.title)}</h4><p>${watchText(i)}</p></article>`).join("")||'<p>暂无需要跟进的线索。</p>'}</section>
+        <section class="ds-check"><h2>硬件资料</h2>${["910b","910c"].map(k=>btn("chip","昇腾 "+k.toUpperCase()+" ↗","huawei-ascend-"+k)).join(" ")}</section>
+        </aside></div>`;
+    }
+    function briefExport(){
+      const {picks,pending,all}=briefing();
+      const lines=["# 昇腾决策简报",`截至 ${anchor} · 近 ${span} 天 · 基于公开资料，研判与建议供讨论`];
+      lines.push("",agenda(all));
+      for(const g of picks)lines.push("","## "+g.k+" · "+g.title,g.note,"","影响判断　"+g.next[0],"建议动作　"+g.next[1],"",
+        ...g.rows.map(i=>"- "+dayKey(i.publishedAt)+" ["+i.source+" · "+(g.release?version(i):i.title)+"]("+i.url+")"));
+      if(pending.length)lines.push("","## 待核实线索（不能作为已确认事实引用）",...pending.map(i=>"- ["+i.title+"]("+i.url+")　"+watchText(i)));
+      exportMarkdown("昇腾简报-"+anchor+"-"+span+"天.md",lines);
+    }
+
+    const fields=[
+      ["env","设备与软件栈","卡型 × 卡数、驱动、固件、CANN、框架"],
+      ["model","模型与负载","模型版本、精度、输入 / 输出长度、并发"],
+      ["goal","验收标准","基线版本、精度容差、P95 时延目标"],
+      ["perf","实测结果","TTFT / TPOT（ms）、吞吐（token/s）、峰值显存"],
+      ["note","阻塞与下一步","复现条件、差异、回退版本或证据编号"]
+    ];
+    const stages=["未测","通过","阻塞"];
+    function checks(i){
+      if(records[i.id]?.tasks)return records[i.id].tasks;
+      return [({"昇腾栈":"核对卡型、驱动、固件、CANN 与框架配套版本","推理框架":"核对 NPU 插件、框架版本与依赖约束","模型接入":"确认权重许可、模型架构、量化格式和算子支持"})[topic(i)]||"核对依赖与版本",
+        "最小请求跑通，核对输入模板与输出格式","固定样本比对基线精度，检查异常输出","同负载复测时延、吞吐与峰值显存","验证持续运行与异常恢复，演练版本回退"];
+    }
+    function status(r){
+      const a=r?.steps||[];
+      if(a.includes("阻塞"))return "有阻塞";
+      if(a.filter(x=>x==="通过").length===5)return fields.slice(0,4).every(([k])=>r[k]?.trim())?"自测通过":"待补记录";
+      return a.includes("通过")||fields.some(([k])=>r?.[k]?.trim())?"验证中":"未验证";
+    }
+    const families=["昇腾栈","推理框架","模型接入","已记录"];
+    if(!families.includes(family))family="昇腾栈";
+    function listFor(k){
+      if(k==="已记录")return Object.values(records).filter(r=>r.item&&(r.item.manual||status(r)!=="未验证")).sort((a,b)=>b.time-a.time).map(r=>byId.get(r.item.id)||r.item);
+      return techRows.filter(i=>topic(i)===k);
+    }
+    function current(){return byId.get(chosen)||records[chosen]?.item;}
+    function field(r,k,name,hint){
+      return `<label>${name}<textarea rows="2" maxlength="800" data-field="${k}" placeholder="${hint}">${esc(r[k]||"")}</textarea></label>`;
+    }
+    function buildTask(){
+      const name=window.prompt("验证任务名称（仅填技术方案或版本，不要填写客户信息）");
+      if(!name?.trim())return;
+      const id="local-"+Date.now();
+      const item={id,manual:true,title:name.trim().slice(0,100),source:"自建任务",publishedAt:new Date().toISOString()};
+      records[id]={item,steps:[],time:Date.now()};
+      family="已记录";chosen=id;
+      persistRecords();
+    }
+    function persistRecords(){
+      try{localStorage.setItem("airadar:validation-v1",JSON.stringify(records));return true;}
+      catch(err){toast("本机存储不可用，请导出验证单");return false;}
+    }
+    function engineering(){
+      const rows=listFor(family);
+      if(!rows.some(i=>i.id===chosen))chosen=rows[0]?.id||"";
+      const i=current(),r=records[chosen]||{};
+      const queue=rows.map(x=>`<button data-job="pick" data-value="${esc(x.id)}" aria-pressed="${chosen===x.id}">
+        <small>${origin(x)} <span data-status="${esc(x.id)}">${status(records[x.id])}</span></small>
+        <strong>${preview(x)?"[预发布] ":""}${esc(version(x))}</strong></button>`).join("");
+      return `<div class="ds-tools">${families.map(k=>btn("family",k+"  "+listFor(k).length,k,k===family?"on":"")).join("")}</div>
+        <div class="ds-engine"><aside><div class="ds-line"><h2>验证候选</h2><small>${family==="已记录"?"本机记录":"近 45 天 · 官方优先"}</small></div>
+        <div class="ds-queue">${queue||"<p>暂无条目，请切换分类。</p>"}</div></aside>
+        <div id="dsValidation">${i?`<div class="ds-line"><h2>交付验证单</h2><b data-status="${esc(i.id)}">${status(r)}</b></div>
+          <h3>${esc(version(i))}</h3>${i.manual?"本机自建 · "+esc(dayKey(i.publishedAt)):source(i)}
+          <p class="ds-tip">${preview(i)?"预发布版本，仅供测试评估。":i.manual?"独立验证任务。":i.codeUpdate?"项目版本或代码变更不代表客户环境已兼容。":"候选信息来自公开资料，请先核实昇腾支持范围。"} 测试结论由你填写，保存在本浏览器。请勿录入客户敏感信息。</p>
+          <div class="ds-fields">${fields.slice(0,2).map(a=>field(r,...a)).join("")}</div>
+          <div class="ds-steps"><div class="ds-line"><h4>验收检查</h4><small id="dsProgress"></small></div>
+          ${checks(i).map((name,n)=>`<label><span><b>0${n+1}</b>${name}</span><select aria-label="${name}" data-step="${n}">${stages.map(v=>`<option${(r.steps||[])[n]===v?" selected":""}>${v}</option>`).join("")}</select></label>`).join("")}</div>
+          <div class="ds-fields">${fields.slice(2).map(a=>field(r,...a)).join("")}</div>
+          <div class="ds-actions">${btn("export","导出验证单 ↓","","ds-primary")}${r.time?btn("clear","清除本机记录"):""}<small id="dsSaved" role="status">${r.time?"已从本机读取":"填写后自动保存"}</small></div>`:"<p>选择一个候选版本，开始记录验证结果。</p>"}
+          <div class="ds-docs"><h4>配套资料</h4><a href="https://www.hiascend.com/document" target="_blank" rel="noopener">昇腾文档 ↗</a>
+          <a href="https://github.com/Ascend/pytorch/releases" target="_blank" rel="noopener">昇腾 PyTorch ↗</a>
+          <a href="https://docs.vllm.ai/projects/ascend/en/latest/" target="_blank" rel="noopener">vLLM Ascend ↗</a></div>
+        </div></div>`;
+    }
+    function progress(){
+      const r=records[chosen]||{};
+      if(!$("#dsProgress"))return;
+      if(records[chosen]&&!root.querySelector('[data-job="clear"]')){
+        $("#dsSaved").insertAdjacentHTML("beforebegin",btn("clear","清除本机记录"));
+      }
+      $("#dsProgress").textContent=(r.steps||[]).filter(v=>v==="通过").length+" / 5 通过";
+      root.querySelectorAll("[data-status]").forEach(n=>{
+        n.textContent=status(records[n.dataset.status]);
+        n.dataset.blocked=n.textContent==="有阻塞";
+      });
+      root.querySelector('[data-value="已记录"]').textContent="已记录  "+listFor("已记录").length;
+    }
+    function save(e){
+      const el=e.target,i=current();
+      if(!i||!el.matches("[data-step],[data-field]"))return;
+      const r=records[chosen]||(records[chosen]={steps:[],item:{id:i.id,extra:{preview:preview(i)},title:i.title,url:i.url,source:i.source,publishedAt:i.publishedAt,channel:i.channel,codeUpdate:i.codeUpdate},tasks:checks(i)});
+      if(el.dataset.field)r[el.dataset.field]=el.value;
+      else r.steps[Number(el.dataset.step)]=el.value;
+      r.time=Date.now();
+      try{
+        if(!persistRecords())throw new Error("storage unavailable");
+        $("#dsSaved").textContent="已保存到本机";
+      }catch(err){$("#dsSaved").textContent="本机存储不可用，请立即导出";}
+      progress();
+    }
+    function report(){
+      const i=current(),r=records[chosen]||{};
+      if(!i)return;
+      exportMarkdown("FDE-"+i.id+".md",["# 昇腾交付验证单",version(i),i.manual?"本机自建任务":"["+i.source+"]("+i.url+")",preview(i)?"预发布版本，仅供测试评估。":"",
+        "记录状态　"+status(r)+"（人工填写，仅适用于以下环境）",r.time?new Date(r.time).toLocaleString():"未记录","",
+        ...fields.map(([k,label])=>"## "+label+"\n"+(r[k]||"未填")+"\n"),
+        "## 验收检查",...(r.tasks||checks(i)).map((q,n)=>"- ["+((r.steps||[])[n]||"未测")+"] "+q)]);
+    }
+    function url(p){
+      p.set("role",role);
+      if(span===30)p.set("period","30");
+    }
+    function show(){
+      const lead=role==="lead";
+      root.dataset.role=role;
+      root.innerHTML=`<header class="ds-head">
+        <div class="ds-roles" role="group" aria-label="角色切换">${btn("role","管理简报","lead",lead?"on":"")}${btn("role","FDE 交付","fde",lead?"":"on")}</div>
+        <div class="ds-caption">公开信息 · 截至 ${esc(anchor)} ${anchor!==todayKey()?" · 历史快照":""}</div></header>
+        <div class="ds-heading"><h1>${lead?"昇腾决策简报":"昇腾交付工作台"}</h1>
+        <div class="ds-actions">${lead?btn("period","近 7 天","7",span===7?"on":"")+btn("period","近 30 天","30",span===30?"on":"")+btn("export","导出简报 ↓","","ds-primary"):btn("chip","910B 规格","huawei-ascend-910b")+btn("chip","910C 规格","huawei-ascend-910c")+btn("create","＋ 新建验证单","","ds-primary")}</div></div>
+        ${lead?management():engineering()}`;
+      root.querySelectorAll('[data-job="role"],[data-job="family"],[data-job="period"]').forEach(b=>b.setAttribute("aria-pressed",String(b.classList.contains("on"))));
+      progress();
+      const active=root.querySelector('.ds-queue [aria-pressed=true]');
+      if(active)active.parentElement.scrollTop=active.offsetTop;
+    }
+    root.addEventListener("input",save);
+    root.addEventListener("click",e=>{
+      const b=e.target.closest("[data-job]");
+      if(!b)return;
+      const {job,value}=b.dataset;
+      if(job==="read")return openDrawer(value);
+      if(job==="chip")return openEntity("hardware",value);
+      if(job==="export")return role==="lead"?briefExport():report();
+      const old=root.querySelector(".ds-queue"),queueOffset=old?.scrollTop||0;
+      if(job==="clear"){
+        if(!confirm("清除本条验证记录？本机数据清除后无法恢复。"))return;
+        delete records[chosen];persistRecords();
+      }
+      if(job==="create")buildTask();
+      if(job==="period")span=+value;
+      if(job==="role")role=value;
+      if(job==="family"){family=value;chosen="";}
+      if(job==="pick")chosen=value;
+      if(job==="handoff"){role="fde";family=topic(byId.get(value));chosen=value;}
+      storeSet("airadar:role",role);
+      storeSet("airadar:family",family);
+      storeSet("airadar:chosen",chosen);
+      show();syncUrl();
+      if(job==="pick"&&old)root.querySelector(".ds-queue").scrollTop=queueOffset;
+      const same=Array.from(root.querySelectorAll("[data-job]")).find(x=>x.dataset.job===job&&x.dataset.value===value);
+      if(same)same.focus({preventScroll:true});
+      if(job==="handoff"||job==="role")window.scrollTo(0,0);
+      if((job==="pick"||job==="create")&&innerWidth<800)$("#dsValidation").scrollIntoView({block:"start"});
+    });
+    return {show,url};
+  })();
+
   function syncUrl() {
     try {
       var params = new URLSearchParams();
+      desk.url(params);
       if (state.cat !== "all") params.set("cat", state.cat);
       if (state.focus !== "all") params.set("focus", state.focus);
       if (state.range !== "all") params.set("range", state.range);
@@ -5520,7 +5900,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       if (state.sort !== "time") params.set("sort", state.sort);
       if (drawerItemId) params.set("item", drawerItemId);
       var query = params.toString();
-      var target = location.pathname + (query ? "?" + query : "") + location.hash;
+      var target = location.pathname + (query ? "?" + query : "") + (location.hash || (state.view==="desk"?"#desk":"#feed"));
       history.replaceState(null, "", target);
     } catch (err) { /* file:// 或隐私模式忽略 */ }
   }
@@ -6346,7 +6726,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       tabLabel = "昨日";
     }
     $("#feedCount").textContent = displayCount;
-    $("#feedTabLabel").textContent = tabLabel;
+    $("#feedTabLabel").textContent = "资讯";
     var bnFeedCount = $("#bnFeed");
     if (bnFeedCount) bnFeedCount.textContent = todayCount;
     if (tab === "today") {
@@ -6692,6 +7072,9 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     document.body.classList.toggle("view-catalog", state.view === "catalog");
     document.body.classList.toggle("view-entity", state.view === "entity");
     document.body.classList.toggle("view-board", state.view === "board");
+    document.body.classList.toggle("view-desk",state.view === "desk");
+    $("#deskView").hidden=state.view!=="desk";
+    if(state.view==="desk")desk.show();
     $("#feedView").hidden = state.view !== "feed";
     $("#catalogView").hidden = state.view !== "catalog";
     $("#entityView").hidden = state.view !== "entity";
@@ -7213,11 +7596,19 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       saveProxyFile(true);
     });
 
+    function searchNews(){
+      if(state.view!=="feed"){
+        state.view="feed";
+        applyView(true);
+        window.scrollTo(0,0);
+      }
+    }
     $("#search").addEventListener("input", function (event) {
       syncSearchClear();
       if (event.isComposing) return;
       clearTimeout(searchTimer);
       searchTimer = setTimeout(function () {
+        searchNews();
         state.q = $("#search").value;
         syncSearchClear();
         renderFeed();
@@ -7225,6 +7616,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     });
 
     $("#search").addEventListener("compositionend", function () {
+      searchNews();
       clearTimeout(searchTimer);
       state.q = $("#search").value;
       syncSearchClear();
@@ -7888,6 +8280,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       tab.addEventListener("click", function () {
         state.view = tab.getAttribute("data-view");
         applyView(true);
+        window.scrollTo(0,0);
       });
     });
     $$(".bottom-nav [data-view]").forEach(function (button) {
@@ -8051,6 +8444,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var sheetTheme = $("#sheetThemeBtn");
     if (sheetTheme) sheetTheme.textContent = theme === "dark" ? "日间模式" : "夜间模式";
     var initialHash = location.hash || "";
+    if(initialHash === "#desk" || (!initialHash && !initialItem && !Array.from(new URLSearchParams(location.search).keys()).some(k=>!["role","period"].includes(k)))) state.view = "desk";
     var eventMatch = initialHash.match(/^#event\/(.+)$/);
     if (eventMatch) {
       state.view = "board";

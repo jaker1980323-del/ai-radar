@@ -1,15 +1,11 @@
-# AI 雷达 · AI 资讯总结
+# AI 雷达 · 昇腾决策与 FDE 交付
 
-一个跑在 PC 本地的 AI 资讯聚合页：**模型 / 硬件 / 技术 / 实践 / 框架** 五条主线，外加昨日推荐、单条解读与按自然周聚合的**周总结**。
-纯静态页面 + 一个 Python 采集脚本，不依赖服务器、不需要安装前端依赖，双击即可阅读。
+首页有两个工作台。原有新闻、搜索筛选、资料库、归档与周报从导航进入。无需服务器即可打开生成的单文件。
 
-![资讯流](preview-v2-desktop.png)
-
-![筛选抽屉](preview-v2-filter.png)
-
-![单条新闻解读](preview-drawer.png)
-
-![归档 · 周总结](preview-v2-archive.png)
+- **管理简报**（`?role=lead#desk`）按快照日期回看 7 或 30 天。按昇腾生态、竞争格局、推理效率与模型合作聚合，优先列出官方原文。点“查看全部相关事件”看其余依据。待核实线索不参与统计。导出的 Markdown 将判断建议与来源分开。主题归类和建议由本地规则产生，不能代替实际项目汇报。
+- **FDE 交付**（`?role=fde#desk`）按近 45 天的项目公告、框架和模型动态筛选验证候选。预发布版本有独立标记。可以从管理简报带入候选，或新建独立验证单。每个候选共用一份本地记录，多个环境请分别新建。五项检查通过且填完环境、模型、标准、结果，才能显示自测通过。记录为用户手填，页面不会连接设备执行测试。
+- 工作台切换只改变页面内容，没有用户权限隔离。验证记录存放在当前浏览器 localStorage，不随 GitHub Pages 更新上传，也不跨设备同步。清理浏览器、切换域名或更换本地文件路径可能无法读取旧记录。请使用“导出验证单”留档，勿填写敏感信息。
+- 项目公告来自昇腾 PyTorch、vLLM Ascend、MindSpore 等项目的公开发布记录。版本信息以对应标签及官方配套文档为准。
 
 ## 快速开始
 
@@ -219,7 +215,7 @@
 
 ## 信息源
 
-默认启用 42 个来源。栏目按主题划分，同一栏目中可以包含不同类型的发布者。
+默认启用 44 个来源。栏目按主题划分，同一栏目中可以包含不同类型的发布者。
 
 | Pack | 源 |
 |---|---|
@@ -228,7 +224,7 @@
 | 国产芯片 | 昇腾 PyTorch、摩尔线程 torch_musa、小米技术、半导体行业观察、芯东西、DigiTimes（全球产业报道） |
 | 专家 / 实践 | Simon Willison、Interconnects、Ahead of AI、Latent Space、One Useful Thing、Eugene Yan |
 | 论文 | arXiv cs.CL / cs.LG |
-| 框架 | PyPI 版本（vLLM、SGLang、Transformers、LangChain、LiteLLM、Triton）、PyTorch Blog |
+| 框架 | PyPI 版本（vLLM、SGLang、Transformers、LangChain、LiteLLM、Triton）、PyTorch Blog、vLLM Ascend、MindSpore |
 | 中文媒体 | 量子位、IT之家、InfoQ |
 
 **信源与推荐**

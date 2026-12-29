@@ -577,10 +577,17 @@ def assess(item, src):
                else "specialist" if src.get("id") in SPECIALIST
                else "platform" if src.get("type") in ("pypi", "openrouter") else "media")
     item["channel"] = channel
+    if channel == "code" and "/releases/tag/" in item["url"]:
+        extra = item.setdefault("extra", {})
+        tag = item["url"].split("/releases/tag/")[-1]
+        extra["preview"] = bool(extra.get("preview") or re.search(
+            r"(?:^|[.\d_-])(?:alpha|beta|rc|preview|dev|nightly)(?:\d|[._-]|$)", tag, re.I))
     if src.get("wechatBiz") and origin_matches(src, item["url"]):
         item["url"] = html_lib.unescape(item["url"])
     item["rumor"] = item["kind"] == "leak" or bool(UNCONFIRMED.search(title))
     reasons = []
+    if (item.get("extra") or {}).get("preview"):
+        reasons.append("预发布")
     if item["rumor"]:
         reasons.append("未证实")
     if HYPE.search(title):
@@ -990,6 +997,20 @@ def collect_github(src: dict, timeout: int) -> tuple[list[dict], str]:
         src["url"], timeout=request_timeout, proxy=src.get("proxy"), retries=int(src.get("retries", 1))
     )
     payload = json.loads(raw)
+    if src.get("githubReleases"):
+        if not isinstance(payload, list):
+            raise ValueError("GitHub 版本接口返回格式异常")
+        items = []
+        for release in payload:
+            tag = release.get("tag_name")
+            published = parse_datetime(release.get("published_at"))
+            link = release.get("html_url", "")
+            if release.get("draft") or not tag or not published or not origin_matches(src, link):
+                continue
+            info = {"version": tag, "preview": bool(release.get("prerelease"))}
+            summary = clip(strip_html(release.get("body") or ""), 240)
+            items.append(build_item(src, tag, link, summary, published, extra=info))
+        return items, "" if items else "未找到有效的公开版本"
     commits = payload if isinstance(payload, list) else [payload]
     items = []
     for commit in commits:

@@ -75,3 +75,25 @@ class SourceTests(unittest.TestCase):
                 page.write_text("<script>window.NEWS_DATA = " + json.dumps(payload) + ";</script>", encoding="utf-8")
                 restore(page, data)
             self.assertEqual(json.loads(data.read_text(encoding="utf-8"))["items"], ["03"])
+
+    def test_release_channel(self):
+        src = self.sources["vllm-ascend-release"]
+        row = {"html_url": "https://github.com/vllm-project/vllm-ascend/releases/tag/v1.0rc1",
+               "published_at": "2026-01-01T00:00:00Z", "tag_name": "v1.0rc1",
+               "prerelease": True, "body": "Candidate"}
+        payload = [row, dict(row, draft=True), dict(row, html_url="https://github.com/other/project/")]
+        with patch.object(c, "http_get", return_value=(json.dumps(payload).encode(), "", "")):
+            items, warning = c.collect_github(src, 5)
+        self.assertFalse(warning)
+        self.assertEqual(len(items), 1)
+        c.refresh_items(items, {"sources": [src]})
+        self.assertTrue(items[0]["official"])
+        self.assertIn("预发布", items[0]["cautions"])
+
+    def test_release_labels(self):
+        src = self.sources["mindspore-release"]
+        for tag, preview in [("v3.0.0.beta1", True), ("v2.1.0rc1", True), ("v2.1.0.post1", False)]:
+            item = self.article()
+            item["url"] = "https://github.com/mindspore-ai/mindspore/releases/tag/" + tag
+            c.assess(item, src)
+            self.assertEqual(item["extra"]["preview"], preview)

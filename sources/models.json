@@ -93,7 +93,10 @@
    "maxItems": 10,
    "enabled": true,
    "note": "微信公众号，经 wechat2rss.bestblogs.dev 公共桥接",
-   "official": true
+   "official": true,
+   "wechatBiz": "Mzk0OTYwNzc3NQ==",
+   "timeout": 18,
+   "retries": 1
   },
   {
    "id": "stepfun-wechat",
@@ -106,7 +109,10 @@
    "maxItems": 10,
    "enabled": true,
    "note": "微信公众号，经 wechat2rss.bestblogs.dev 公共桥接",
-   "official": true
+   "official": true,
+   "wechatBiz": "MzkyNTYxNzg5Mg==",
+   "timeout": 18,
+   "retries": 1
   },
   {
    "id": "kimi-wechat",
@@ -119,7 +125,10 @@
    "maxItems": 10,
    "enabled": true,
    "note": "微信公众号，经 wechat2rss.bestblogs.dev 公共桥接",
-   "official": true
+   "official": true,
+   "wechatBiz": "MzcwMjM3ODEzOA==",
+   "timeout": 18,
+   "retries": 1
   },
   {
    "id": "zhipu-wechat",
@@ -132,11 +141,14 @@
    "maxItems": 10,
    "enabled": true,
    "note": "微信公众号，经 wechat2rss.bestblogs.dev 公共桥接",
-   "official": true
+   "official": true,
+   "wechatBiz": "MzkyMzI3NzQ0Mg==",
+   "timeout": 18,
+   "retries": 1
   },
   {
    "id": "wenxin-wechat",
-   "name": "百度文心",
+   "name": "百度AI",
    "pack": "models",
    "type": "rss",
    "url": "https://wechat2rss.bestblogs.dev/feed/d0767d885e6ba213344fb0c0408c51331e23a994.xml",
@@ -145,7 +157,10 @@
    "maxItems": 10,
    "enabled": true,
    "note": "微信公众号，经 wechat2rss.bestblogs.dev 公共桥接",
-   "official": true
+   "official": true,
+   "wechatBiz": "MzI5NzUyMzM1Mg==",
+   "timeout": 18,
+   "retries": 1
   },
   {
    "id": "hunyuan-wechat",
@@ -158,7 +173,10 @@
    "maxItems": 10,
    "enabled": true,
    "note": "微信公众号，经 wechat2rss.bestblogs.dev 公共桥接",
-   "official": true
+   "official": true,
+   "wechatBiz": "MzkwODU2OTQyNQ==",
+   "timeout": 18,
+   "retries": 1
   },
   {
    "id": "minimax-wechat",
@@ -171,7 +189,74 @@
    "maxItems": 10,
    "enabled": true,
    "note": "微信公众号，经 wechat2rss.bestblogs.dev 公共桥接",
-   "official": true
+   "official": true,
+   "wechatBiz": "MzE5MTA3NzcxMQ==",
+   "timeout": 18,
+   "retries": 1
+  },
+  {
+   "id": "qwen-wechat",
+   "name": "千问大模型",
+   "pack": "models",
+   "type": "rss",
+   "url": "https://wechat2rss.bestblogs.dev/feed/fb2d3caa80ee27ca310b2f6af9e0094b0a723670.xml",
+   "enabled": true,
+   "timeout": 18,
+   "retries": 1,
+   "weight": 1.28,
+   "maxItems": 10,
+   "official": true,
+   "wechatBiz": "Mzk0ODg4NDI5NA==",
+   "note": "公开 RSS 桥接，核对微信文章域名与账号标识",
+   "category": "model"
+  },
+  {
+   "id": "bailian-wechat",
+   "name": "千问AI平台",
+   "pack": "models",
+   "type": "rss",
+   "url": "https://wechat2rss.bestblogs.dev/feed/39fc51b0b1316137e608c45da5dbbca4f9eb9538.xml",
+   "enabled": true,
+   "timeout": 18,
+   "retries": 1,
+   "weight": 1.28,
+   "maxItems": 10,
+   "official": true,
+   "wechatBiz": "MzIzOTU0NTQ0MA==",
+   "note": "公开 RSS 桥接，核对微信文章域名与账号标识",
+   "category": "model"
+  },
+  {
+   "id": "seed-wechat",
+   "name": "字节跳动Seed",
+   "pack": "models",
+   "type": "rss",
+   "url": "https://wechat2rss.bestblogs.dev/feed/6efd40bb335d2037f365d284cb5e00f0843e737e.xml",
+   "enabled": true,
+   "timeout": 18,
+   "retries": 1,
+   "weight": 1.28,
+   "maxItems": 10,
+   "official": true,
+   "wechatBiz": "MzkzMDY5MzYxNg==",
+   "note": "公开 RSS 桥接，核对微信文章域名与账号标识",
+   "category": "model"
+  },
+  {
+   "id": "doubao-wechat",
+   "name": "豆包",
+   "pack": "models",
+   "type": "rss",
+   "url": "https://wechat2rss.bestblogs.dev/feed/bf1c7509aaa835f9026a17e04b345fc7037b66c1.xml",
+   "enabled": true,
+   "timeout": 18,
+   "retries": 1,
+   "weight": 1.28,
+   "maxItems": 10,
+   "official": true,
+   "wechatBiz": "MzkzMTY2MzMzMQ==",
+   "note": "公开 RSS 桥接，核对微信文章域名与账号标识",
+   "category": "model"
   }
  ],
  "optionalSources": [

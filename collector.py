@@ -542,6 +542,69 @@ def tags_for(text: str) -> list[str]:
     return [name for name, _ in hits[:3]]
 
 
+HYPE = re.compile(r"炸裂|封神|神来了|杀疯|赢麻|爆火|遥遥领先|震撼全网|吊打|重磅来袭|全网沸腾|王炸|引爆|[！!]{2,}")
+PROMO = re.compile(r"限时抢|扫码领取|购买链接|付费推广|品牌推广|商业推广|赞助内容|广告合作|点击购买|sponsored (post|content)", re.I)
+UNCONFIRMED = re.compile(r"据传|疑似|传闻|传言|爆料|传出|^曝|消息人士|知情人士|或将|\b(?:rumou?rs?|leaks?|reportedly|allegedly)\b", re.I)
+SPECIALIST = {"servethehome", "chipsandcheese", "phoronix", "infoq", "zhidx", "semi-wechat", "digitimes"}
+
+
+def origin_matches(src, url):
+    """Match the article itself, not the RSS relay. Fail closed for changed accounts."""
+    try:
+        link = urlsplit(html_lib.unescape(url))
+        if link.scheme != "https" or not link.hostname:
+            return False
+        if src.get("wechatBiz"):
+            return (link.hostname == "mp.weixin.qq.com" and link.path == "/s"
+                    and [v for k, v in parse_qsl(link.query) if k == "__biz"] == [src["wechatBiz"]])
+        feed = urlsplit(src.get("url", ""))
+        if feed.hostname in ("github.com", "api.github.com"):
+            repo = feed.path.removeprefix("/repos/").strip("/").split("/")[:2]
+            return link.hostname == "github.com" and link.path.lower().startswith("/" + "/".join(repo).lower() + "/")
+        return link.hostname == feed.hostname
+    except (ValueError, TypeError):
+        return False
+
+
+def assess(item, src):
+    title = item["title"]
+    official = bool(src.get("official") and origin_matches(src, item["url"]))
+    item["official"] = official
+    item["officialPriority"] = official and src.get("officialPriority", True)
+    channel = ("archive" if not src else "code" if official and src.get("codeUpdate")
+               else "wechat" if official and src.get("wechatBiz") else "official" if official
+               else "paper" if src.get("pack") == "papers" else "expert" if src.get("pack") == "experts"
+               else "specialist" if src.get("id") in SPECIALIST
+               else "platform" if src.get("type") in ("pypi", "openrouter") else "media")
+    item["channel"] = channel
+    if src.get("wechatBiz") and origin_matches(src, item["url"]):
+        item["url"] = html_lib.unescape(item["url"])
+    item["rumor"] = item["kind"] == "leak" or bool(UNCONFIRMED.search(title))
+    reasons = []
+    if item["rumor"]:
+        reasons.append("未证实")
+    if HYPE.search(title):
+        reasons.append("夸张措辞")
+    if item.get("dateUnknown"):
+        reasons.append("日期待核")
+    if not (item.get("summary") or "").strip():
+        reasons.append("缺摘要")
+    if re.search(r"融资|股价|募资|财报|\b(raises?|financing|earnings|stock price)\b", title, re.I):
+        reasons.append("资本动态")
+    if re.search(r"据.{1,6}报道|外媒称|日媒称|网传|援引|消息称|据悉|according to", title, re.I):
+        reasons.append("转述")
+    if re.search(r"年度词|难忘瞬间|有奖|福利|征集令|挑战赛|年度回顾|倒计时|参会指南|大会预告", title):
+        reasons.append("活动宣传")
+    if not official and re.search(r"预计|有望|或将|拟于|传将|计划于|\b(?:forecast|may|could|expected to|to launch|to unveil|to announce|alleges?)\b",
+                                  title + " " + item.get("summary", "")[:150], re.I):
+        reasons.append("预测待核")
+    if channel == "archive":
+        reasons.append("历史来源")
+    if channel == "media" and not re.search(r"实测|拆解|评测|专访|实录|独家采访|深度(分析|报道|解读|调查)", title):
+        reasons.append("快讯")
+    item["cautions"] = reasons
+
+
 def score_item(item: dict, source_weight: float) -> float:
     value = 0.32 + source_weight * 0.16
     if item["category"] == "model":
@@ -583,6 +646,12 @@ def score_item(item: dict, source_weight: float) -> float:
     if item.get("bump") == "major":
         value += 0.07
 
+    # Apply deductions after the cap so a sensational title cannot hide behind saturated tags.
+    value = min(value, .96)
+    if item.get("channel") == "specialist" and item.get("kind") in ("benchmark", "hands-on", "interview"):
+        value += .04
+    penalties = {"未证实": .38, "夸张措辞": .23, "缺摘要": .14, "日期待核": .23, "历史来源": .25, "快讯": .12, "资本动态": .20, "转述": .12, "活动宣传": .22, "预测待核": .16}
+    value -= sum(penalties.get(reason, 0) for reason in item.get("cautions", []))
     return round(min(0.99, max(0.05, value)), 2)
 
 
@@ -603,6 +672,7 @@ def build_item(src: dict, title: str, url: str, summary: str,
     if url and not url.startswith("http"):
         url = urljoin(src.get("url", ""), url)
     seed = (src["id"] + "|" + (canon_url(url) or title)).encode("utf-8")
+    unknown = published is None
     published = (published or now_tz()).astimezone(TZ)
     return {
         "id": hashlib.sha1(seed).hexdigest()[:12],
@@ -614,6 +684,7 @@ def build_item(src: dict, title: str, url: str, summary: str,
         "officialPriority": bool(src.get("officialPriority", src.get("official"))),
         "codeUpdate": bool(src.get("codeUpdate")),
         "summary": summary,
+        **({"dateUnknown": True} if unknown else {}),
         "publishedAt": published.isoformat(timespec="seconds"),
         "lang": detect_lang(title + " " + summary),
         "extra": extra or {},
@@ -682,7 +753,11 @@ def collect_rss(src: dict, timeout: int) -> tuple[list[dict], str]:
         )
         entries = parse_feed(raw, src["url"])
     if not entries:
-        return [], "RSS 为空（今日可能无更新）"
+        return [], "RSS 为空或无法解析"
+    if src.get("wechatBiz") or src.get("official"):
+        entries = [e for e in entries if origin_matches(src, e["url"])]
+        if not entries:
+            raise ValueError("没有符合来源域名或公众号标识的文章")
     entries = expand_roundups(src, entries)
     if not entries:
         return [], "早报/晚报没有可用的 AI 条目"
@@ -988,6 +1063,10 @@ def process_source(src: dict, items: list[dict], noise_rx: re.Pattern,
     kept: list[dict] = []
     seen_ids = set()
     for item in items:
+        if (src.get("wechatBiz") or src.get("official")) and not origin_matches(src, item["url"]):
+            continue
+        if PROMO.search(item["title"]):
+            continue
         if exclude_rx and exclude_rx.search(item.get("url") or ""):
             continue
         published = parse_datetime(item.get("publishedAt"))
@@ -995,6 +1074,7 @@ def process_source(src: dict, items: list[dict], noise_rx: re.Pattern,
             continue
         if published > now_tz() + timedelta(hours=2):
             published = now_tz()
+            item["dateUnknown"] = True
             item["publishedAt"] = published.isoformat(timespec="seconds")
 
         text = item["title"] + " " + item.get("summary", "")
@@ -1031,6 +1111,7 @@ def process_source(src: dict, items: list[dict], noise_rx: re.Pattern,
         item["official"] = bool(src.get("official"))
         item["tags"] = tags_for(text)
         item["focus"] = focus_for(item["title"], item.get("summary", ""), bool(src.get("official")))
+        assess(item, src)
         item["score"] = score_item(item, float(src.get("weight", 1.0)))
         item.pop("_forced", None)
         if item["id"] in seen_ids:
@@ -1109,8 +1190,6 @@ def dedupe(items: list[dict]) -> list[dict]:
             same_versions = title_versions(existing["title"]) == title_versions(item["title"])
             if (same_versions and shared_phrase >= 14
                     and old_time and new_time and abs((old_time - new_time).total_seconds()) <= 72 * 3600):
-                if item.get("summary") and not existing.get("summary"):
-                    existing["summary"] = item["summary"]
                 also = existing.setdefault("also", [])
                 names = [entry["source"] if isinstance(entry, dict) else entry for entry in also]
                 if item["source"] not in names:
@@ -1118,7 +1197,7 @@ def dedupe(items: list[dict]) -> list[dict]:
                 continue
 
         if existing:
-            if item.get("summary") and not existing.get("summary"):
+            if existing["sourceId"] == item["sourceId"] and item.get("summary") and not existing.get("summary"):
                 existing["summary"] = item["summary"]
             if existing["sourceId"] != item["sourceId"]:
                 also = existing.setdefault("also", [])
@@ -1948,10 +2027,12 @@ def build_days(items: list[dict], today: date) -> list[dict]:
         def rank(item: dict) -> float:
             return impact_rank(item)
 
-        pool.sort(key=rank, reverse=True)
+        candidates = [i for i in pool if not i.get("rumor") and not i.get("cautions")
+                      and not i.get("codeUpdate") and i.get("pack") != "papers"]
+        candidates.sort(key=rank, reverse=True)
         per_source: dict[str, int] = {}
         picks = []
-        for item in pool:
+        for item in candidates:
             if per_source.get(item["sourceId"], 0) >= 1:
                 continue
             per_source[item["sourceId"]] = per_source.get(item["sourceId"], 0) + 1
@@ -2546,7 +2627,7 @@ def week_bounds(key: str) -> tuple[date, date]:
 
 def top_items(items: list[dict], category: str, limit: int,
               per_source: int | None = None) -> list[dict]:
-    pool = [item for item in items if item["category"] == category]
+    pool = [item for item in items if item["category"] == category and not item.get("rumor") and not item.get("cautions")]
     pool.sort(key=lambda entry: entry["score"], reverse=True)
     if not per_source:
         return pool[:limit]
@@ -2919,6 +3000,8 @@ def merge_previous(items: list[dict], previous: dict | None, retention_days: int
             continue
         if old["id"] in merged:
             current = merged[old["id"]]
+            if current.get("dateUnknown"):
+                current["publishedAt"] = old["publishedAt"]
             if old.get("summary") and not current.get("summary"):
                 current["summary"] = old["summary"]
             if old.get("impact") and not current.get("impact"):
@@ -3077,13 +3160,11 @@ def build_noise_rx(config: dict) -> re.Pattern:
 def refresh_items(items: list[dict], config: dict) -> list[dict]:
     """合并历史后重新分类/打标/打分，避免旧规则或旧分类残留。"""
     sources = config.get("sources") or []
+    by_id = {src["id"]: src for src in sources}
     weights = {source["id"]: float(source.get("weight", 1.0)) for source in sources}
     packs = {source["id"]: source.get("pack") for source in sources}
     official = {source["id"]: bool(source.get("official")) for source in sources}
-    official_priority = {
-        source["id"]: bool(source.get("officialPriority", source.get("official")))
-        for source in sources
-    }
+
     code_update = {source["id"]: bool(source.get("codeUpdate")) for source in sources}
     auto_sources = {source["id"] for source in sources if source.get("categoryMode") == "auto"}
     forced = {
@@ -3102,7 +3183,9 @@ def refresh_items(items: list[dict], config: dict) -> list[dict]:
             forced.setdefault(source["id"], "practice")
     for item in items:
         source_id = item.get("sourceId", "")
-        pack = packs.get(source_id)
+        if source_id in by_id:
+            item["source"] = by_id[source_id]["name"]
+        pack = packs.get(source_id, item.get("pack"))
         hint = "hardware" if pack == "china-chips" and source_id not in auto_sources else None
         text = item["title"] + " " + item.get("summary", "")
         kind = kind_for(item["title"], item.get("summary", ""), pack)
@@ -3121,13 +3204,10 @@ def refresh_items(items: list[dict], config: dict) -> list[dict]:
         item["kind"] = kind
         item["rumor"] = kind == "leak"
         item["pack"] = pack or ""
-        item["official"] = official.get(source_id, bool(item.get("official")))
-        item["officialPriority"] = official_priority.get(
-            source_id, bool(item.get("officialPriority", item.get("official")))
-        )
         item["codeUpdate"] = code_update.get(source_id, bool(item.get("codeUpdate")))
         item["tags"] = tags_for(text)
         item["focus"] = focus_for(item["title"], item.get("summary", ""), official.get(source_id, False))
+        assess(item, by_id.get(source_id, {}))
         item["score"] = score_item(item, weights.get(source_id, 1.0))
     return items
 
@@ -3170,7 +3250,9 @@ def collect_all(config: dict, timeout: int, verbose: bool, prev_versions: dict):
                     "id": source["id"],
                     "name": source["name"],
                     "pack": source.get("pack") or "",
-                    "ok": error is None,
+                    "ok": error is None and not (warning and not items),
+                    "latest": max((i["publishedAt"] for i in items if not i.get("dateUnknown")), default=""),
+                    "channel": "公众号" if source.get("wechatBiz") else "官方" if source.get("official") else "订阅",
                     "count": len(items),
                     "ms": int(elapsed * 1000),
                     "error": error or warning or "",
@@ -3217,17 +3299,18 @@ def main() -> int:
     previous_total = len((previous_snapshot or {}).get("items") or [])
     if previous_total >= 50 and len(items) < previous_total * 0.88:
         log("数据量异常下降：%d → %d（低于上次的 88%%），保留上次快照，本轮不写入" % (previous_total, len(items)))
-        return 0
+        return 1
 
     # 历史条目也按当前过滤规则清洗，避免改过 filters 后旧噪声残留
     noise_rx = build_noise_rx(config)
     now = now_tz()
     cleaned = []
     for item in items:
-        if noise_rx.search(item["title"] + " " + item.get("summary", "")):
+        if PROMO.search(item["title"]) or noise_rx.search(item["title"] + " " + item.get("summary", "")):
             continue
         published = parse_datetime(item.get("publishedAt"))
         if published and published > now + timedelta(hours=2):
+            item["dateUnknown"] = True
             item["publishedAt"] = now.isoformat(timespec="seconds")
         cleaned.append(item)
     items = refresh_items(cleaned, config)
@@ -3244,6 +3327,7 @@ def main() -> int:
     enriched = enrich_impacts(items, config, log)
     if enriched:
         log("补充社区讨论 %d 条" % enriched)
+    refresh_items(items, config)  # Recheck after summary enrichment.
     days = build_days(items, today)
     weeks = build_weeks(items, today)
     log("聚合出 %d 个自然周" % len(weeks))

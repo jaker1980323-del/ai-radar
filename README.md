@@ -20,7 +20,7 @@
 1. 确认本机有 Python 3.9+（安装时勾选 Add to PATH）
 2. 双击 **`更新资讯.bat`**
 3. 脚本会抓取一轮资讯，然后自动打开 `index.html`
-4. 以后每天点一次这个 bat 即可，数据时间看顶栏「34/34」弹层里的「数据状态」
+4. 以后每天点一次这个 bat 即可，数据时间看顶栏来源计数弹层里的「数据状态」
 
 > 第一次运行约 40–80 秒（含影响分析）；页面本身是本地快照，刷新网页不会产生新数据，必须重新运行采集脚本。
 > 没有 Python 也能正常阅读，只是数据停留在打包日期；也可以把绿色版 Python 放到 `runtime\python\python.exe`，脚本会自动识别。
@@ -81,7 +81,7 @@
 **界面与阅读**
 
 - 默认纸面浅色，可切换暖黑深色；报头带日期和当日条数，头条用 36px 衬线，其余卡片用无衬线；资料库/归档的数字用等宽字体
-- **单列 1180px 阅读画布**：取消左右常驻栏；筛选是左侧抽屉，数据状态 / 来源健康度收进顶栏「34/34」弹层
+- **单列 1180px 阅读画布**：取消左右常驻栏；筛选是左侧抽屉，数据状态 / 来源健康度收进顶栏来源计数弹层
 - **V3 UI 收口**：顶栏只留搜索 / 筛选 / 数据 / 更多，设置、主题、导出进「更多」；控件统一 36px 高、4px 圆角；资料库表头吸顶、斑马纹、选中行左侧标记；归档二级 tab 与顶部 tab 统一为下划线；移动端底栏加图标
 - 头条右侧是 60 秒速览 + 今日阅读进度；下面 3 条次要头条，再往下是单行快讯（默认 10 条，可展开）和事件线 / 今日数字
 - **人工置顶**：卡片或次要头条上的「置顶」可指定当天头条，并输入一句「为什么重要」；今日头条出现「编辑置顶」标记，可随时取消
@@ -219,20 +219,25 @@
 
 ## 信息源
 
-默认 34 个源，按 `pack` 分组，国内可直连的为主：
+默认启用 42 个来源。栏目按主题划分，同一栏目中可以包含不同类型的发布者。
 
 | Pack | 源 |
 |---|---|
-| 模型厂商 | OpenAI、Anthropic、Google AI、OpenRouter 新模型、DeepSeek 官方 GitHub、DeepSeek / 阶跃星辰 / Kimi / 智谱 / 文心 / 混元 / MiniMax 官方公众号 |
-| 硬件 / 算力 | TechPowerUp、Chips and Cheese、Phoronix、ServeTheHome、DigiTimes |
-| 国产芯片 | 芯东西、雷峰网、DigiTimes |
+| 模型厂商 | OpenAI、Anthropic、Google AI、OpenRouter 新模型、DeepSeek 官方 GitHub、DeepSeek / 阶跃星辰 / Kimi / 智谱 / 百度AI / 混元 / MiniMax / 千问大模型 / 千问AI平台 / 字节跳动Seed / 豆包 公众号 |
+| 硬件 / 算力 | NVIDIA 官方博客与开发者博客、AMD 与 Intel 新闻室、Chips and Cheese、Phoronix、ServeTheHome |
+| 国产芯片 | 昇腾 PyTorch、摩尔线程 torch_musa、小米技术、半导体行业观察、芯东西、DigiTimes（全球产业报道） |
 | 专家 / 实践 | Simon Willison、Interconnects、Ahead of AI、Latent Space、One Useful Thing、Eugene Yan |
 | 论文 | arXiv cs.CL / cs.LG |
 | 框架 | PyPI 版本（vLLM、SGLang、Transformers、LangChain、LiteLLM、Triton）、PyTorch Blog |
-| 中文媒体 | 量子位、36氪、IT之家、InfoQ、Solidot |
+| 中文媒体 | 量子位、IT之家、InfoQ |
 
-> 微信公众号本身没有 RSS/API，以上 7 个官方号通过 `wechat2rss.bestblogs.dev` 的公共桥接读取；如果桥接服务失效，可以在 `sources/models.json` 里换成自建 wechat2rss 或其他 RSS 地址。
-> 华为/昇腾官方公众号目前不在公共桥接列表中，昇腾资讯暂由 IT之家、芯东西、DeepSeek 官方号等覆盖。
+**信源与推荐**
+
+- 12 个厂商公众号和 1 个媒体公众号通过 [BestBlogs](https://github.com/ginobefun/BestBlogs) 的公开 RSS 桥接读取。采集时检查微信文章域名和 `wechatBiz`，不匹配的文章不入库。更换桥接时需保留原文链接及账号参数。该检查不能代替微信主体认证，也不保证每篇均为原创。
+- 软件适配动态来自 [昇腾](https://github.com/Ascend/pytorch/releases) 和 [摩尔线程](https://github.com/MooreThreads/torch_musa/releases) 的版本公告。产品和芯片新闻另看厂商新闻室与媒体报道。
+- 专业媒体按主题和编辑定位分组。厂商自述、技术媒体、个人观点分别标注。标题与摘要规则筛掉明确推广，标记未证实、预测、转述、夸张措辞及缺摘要等情况。被标记的文章保留在普通列表，不参加自动头条和速览。规则可能误判，重要结论应查阅原文并交叉核实。
+- 雷峰网、36氪、Solidot、TechPowerUp 移入可选来源。旧文章在保留期内显示为历史来源。来源状态中的日期是本轮最近入选文章日期，零入选和连接失败分开显示。
+- 自动发布前读取 gh-pages 的上一份单页快照，优先使用较新的数据。获取已存在的快照失败时中止发布。历史仍受 45 天和 900 条上限限制，本站不提供永久归档。
 
 配置拆成 `sources/` 目录，一个主题一个文件，`_global.json` 放全局过滤与影响分析：
 
@@ -252,7 +257,7 @@ sources/
 
 - 增删源、调整 `weight`（影响重要度）、`maxItems`
 - 用 `requireAi` 只保留标题命中的 AI 资讯（泛科技源用）
-- 用 `requireKeywords` 只保留硬件相关条目（TechPowerUp / Phoronix 等）
+- 用 `requireKeywords` 只保留硬件相关条目（NVIDIA 开发者 / Phoronix 等）
 - 用 `excludeUrl` 排除栏目页 / 视频页
 - `_global.json` 的 `filters.noise` 里加词，过滤招聘、融资、促销、活动等噪声
 
@@ -353,7 +358,7 @@ python -m unittest discover -s tests -v
 - **去重**：URL 规范化 + 标题归一化；跨源近似标题（同一事件）合并，保留权重更高的来源并标注「+N 家报道」；版本号不同（如 gpt-5 / gpt-5.1）不会被误合并
 - **分类**：模型 / 硬件 / 技术 / 实践 / 框架；`pack` 决定来源倾向（硬件包直接进硬件，专家包直接进实践），其余按关键词加权
 - **内容类型**：发布 / 评测 / 爆料 / 论文 / 实测 / 教程 / 访谈 / 观点 / 硬件 / 商业；爆料单独标记「未证实」
-- **硬件源过滤**：TechPowerUp、Phoronix 等用 `requireKeywords` 只保留 GPU / NPU / HBM / 加速器相关，促销与游戏内容直接丢弃
+- **硬件源过滤**：NVIDIA 开发者、Phoronix 等用 `requireKeywords` 只保留 GPU / NPU / HBM / 加速器相关，促销与游戏内容直接丢弃
 - **写入**：先写临时文件再原子替换；每次更新前把旧数据备份到 `backup/`，保留最近 5 次
 - **来源噪声**：OpenRouter 的 `Latest` 别名不进入资讯流；它只是同一模型的入口，不是新发布
 - **早报/晚报**：配置了 `roundup: true` 的源会把长文里的 AI 小节拆成独立条目，避免整条被“早报”关键词误杀

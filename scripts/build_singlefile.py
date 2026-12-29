@@ -73,7 +73,7 @@ def main():
         "<title>AI 雷达 · 模型 / 硬件 / 技术 / 实践 / 框架</title>\n"
         "<meta name=\"description\" content=\"模型 / 硬件 / 技术 / 实践 / 框架，AI 资讯、模型测评与周报。\">\n"
         "<meta property=\"og:title\" content=\"AI 雷达 · AI 资讯与模型测评\">\n"
-        "<meta property=\"og:description\" content=\"34 个源，模型 / 硬件 / 技术 / 实践 / 框架，含官方源、昨日推荐、周报与模型测评。\">\n"
+        "<meta property=\"og:description\" content=\"精选厂商与媒体来源，模型 / 硬件 / 技术 / 实践 / 框架，含官方源、昨日推荐、周报与模型测评。\">\n"
         "<meta property=\"og:type\" content=\"website\">",
     )
 

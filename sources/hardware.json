@@ -15,18 +15,6 @@
       "enabled": true
     },
     {
-      "id": "techpowerup",
-      "name": "TechPowerUp",
-      "pack": "hardware",
-      "type": "rss",
-      "url": "https://www.techpowerup.com/rss/news",
-      "weight": 0.95,
-      "category": "hardware",
-      "maxItems": 18,
-      "requireKeywords": "gpu|npu|hbm|accelerator|inference|training|nvidia|radeon|rtx|arc|chip|semiconductor|显存|芯片|算力",
-      "enabled": true
-    },
-    {
       "id": "phoronix",
       "name": "Phoronix",
       "pack": "hardware",
@@ -49,6 +37,64 @@
       "maxItems": 8,
       "requireKeywords": "gpu|accelerator|hbm|inference|nvidia|instinct|cuda",
       "enabled": true
+    },
+    {
+      "id": "nvidia-news",
+      "name": "NVIDIA 官方博客",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://blogs.nvidia.com/feed/",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 1.28,
+      "maxItems": 10,
+      "official": true,
+      "requireAi": true,
+      "categoryMode": "auto"
+    },
+    {
+      "id": "nvidia-dev",
+      "name": "NVIDIA 开发者",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://developer.nvidia.com/blog/feed/",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 1.28,
+      "maxItems": 10,
+      "official": true,
+      "categoryMode": "auto",
+      "requireKeywords": "GPU|CUDA|TensorRT|Blackwell|Rubin|inference|NVLink|accelerat|training|LLM"
+    },
+    {
+      "id": "amd-news",
+      "name": "AMD 新闻室",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://ir.amd.com/news-events/press-releases/rss",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 1.28,
+      "maxItems": 10,
+      "official": true,
+      "requireKeywords": "\\bAI\\b|GPU|CPU|Xeon|Instinct|EPYC|Ryzen|accelerat|semiconductor|data center|foundry"
+    },
+    {
+      "id": "intel-news",
+      "name": "Intel 新闻室",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://www.intc.com/news-events/press-releases/rss",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 1.28,
+      "maxItems": 10,
+      "official": true,
+      "requireKeywords": "\\bAI\\b|GPU|CPU|Xeon|Instinct|EPYC|Ryzen|accelerat|semiconductor|data center|foundry"
     }
   ],
   "optionalSources": [
@@ -64,6 +110,19 @@
       "proxy": "http://127.0.0.1:7890",
       "enabled": false,
       "note": "直连 403，需代理"
+    },
+    {
+      "id": "techpowerup",
+      "name": "TechPowerUp",
+      "pack": "hardware",
+      "type": "rss",
+      "url": "https://www.techpowerup.com/rss/news",
+      "weight": 0.95,
+      "category": "hardware",
+      "maxItems": 18,
+      "requireKeywords": "gpu|npu|hbm|accelerator|inference|training|nvidia|radeon|rtx|arc|chip|semiconductor|显存|芯片|算力",
+      "enabled": false,
+      "note": "暂停采集，历史记录保留。恢复前请复核可用性及内容相关性。"
     }
   ]
 }

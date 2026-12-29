@@ -9,31 +9,9 @@
       "pack": "media",
       "type": "rss",
       "url": "https://www.qbitai.com/feed",
-      "weight": 1.0,
+      "weight": 0.76,
       "requireAi": true,
-      "maxItems": 24,
-      "enabled": true
-    },
-    {
-      "id": "36kr",
-      "name": "36氪",
-      "pack": "media",
-      "type": "rss",
-      "url": "https://www.36kr.com/feed",
-      "weight": 0.85,
-      "requireAi": true,
-      "maxItems": 12,
-      "enabled": true
-    },
-    {
-      "id": "solidot",
-      "name": "Solidot",
-      "pack": "media",
-      "type": "rss",
-      "url": "https://www.solidot.org/index.rss",
-      "weight": 0.8,
-      "requireAi": true,
-      "maxItems": 10,
+      "maxItems": 7,
       "enabled": true
     },
     {
@@ -42,10 +20,10 @@
       "pack": "media",
       "type": "rss",
       "url": "https://www.ithome.com/rss/",
-      "weight": 0.8,
+      "weight": 0.76,
       "requireAi": true,
       "roundup": true,
-      "maxItems": 14,
+      "maxItems": 7,
       "enabled": true
     },
     {
@@ -61,5 +39,30 @@
       "enabled": true
     }
   ],
-  "optionalSources": []
+  "optionalSources": [
+    {
+      "id": "36kr",
+      "name": "36氪",
+      "pack": "media",
+      "type": "rss",
+      "url": "https://www.36kr.com/feed",
+      "weight": 0.85,
+      "requireAi": true,
+      "maxItems": 12,
+      "enabled": false,
+      "note": "暂停采集，历史记录保留。恢复前请复核可用性及内容相关性。"
+    },
+    {
+      "id": "solidot",
+      "name": "Solidot",
+      "pack": "media",
+      "type": "rss",
+      "url": "https://www.solidot.org/index.rss",
+      "weight": 0.8,
+      "requireAi": true,
+      "maxItems": 10,
+      "enabled": false,
+      "note": "暂停采集，历史记录保留。恢复前请复核可用性及内容相关性。"
+    }
+  ]
 }

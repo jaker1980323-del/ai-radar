@@ -9,11 +9,93 @@
       "pack": "china-chips",
       "type": "rss",
       "url": "https://www.zhidx.com/rss",
-      "weight": 1.25,
-      "maxItems": 14,
+      "weight": 1.0,
+      "maxItems": 9,
       "requireKeywords": "ai|芯片|算力|gpu|npu|模型|大模型|智算|半导体|晶圆|制程",
       "enabled": true
     },
+    {
+      "id": "digitimes",
+      "name": "DigiTimes",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://www.digitimes.com/rss/daily.xml",
+      "weight": 0.76,
+      "category": "hardware",
+      "maxItems": 7,
+      "requireKeywords": "ai|gpu|chip|semiconductor|tsmc|nvidia|amd|intel|hbm|server|wafer|芯片|晶圆|封测",
+      "enabled": true,
+      "categoryMode": "auto"
+    },
+    {
+      "id": "xiaomi-wechat",
+      "name": "小米技术",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://wechat2rss.bestblogs.dev/feed/8bbc1ba1d363e70cd42d1ce89fb9070cb075c3b3.xml",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 1.28,
+      "maxItems": 10,
+      "official": true,
+      "wechatBiz": "MzUxMDQxMDMyNg==",
+      "note": "公开 RSS 桥接，核对微信文章域名与账号标识",
+      "requireKeywords": "芯片|算力|玄戒|GPU|NPU|端侧|推理|MiMo|大模型|多模态",
+      "categoryMode": "auto"
+    },
+    {
+      "id": "semi-wechat",
+      "name": "半导体行业观察",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://wechat2rss.bestblogs.dev/feed/39f625822b35f7573a7e70d3b27a735a3c0d24a4.xml",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 0.94,
+      "maxItems": 6,
+      "official": false,
+      "wechatBiz": "Mzg2NDgzNTQ4MA==",
+      "note": "公开 RSS 桥接，核对微信文章域名与账号标识",
+      "requireKeywords": "GPU|NPU|HBM|算力|晶圆|制程|先进封装|光刻|AI芯片|昇腾|寒武纪|摩尔线程"
+    },
+    {
+      "id": "ascend-release",
+      "name": "昇腾 PyTorch",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://github.com/Ascend/pytorch/releases.atom",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 1.05,
+      "maxItems": 4,
+      "official": true,
+      "titlePrefix": "昇腾 PyTorch 适配更新：",
+      "codeUpdate": true,
+      "category": "framework",
+      "officialPriority": false
+    },
+    {
+      "id": "musa-release",
+      "name": "摩尔线程 torch_musa",
+      "pack": "china-chips",
+      "type": "rss",
+      "url": "https://github.com/MooreThreads/torch_musa/releases.atom",
+      "enabled": true,
+      "timeout": 18,
+      "retries": 1,
+      "weight": 1.05,
+      "maxItems": 4,
+      "official": true,
+      "titlePrefix": "摩尔线程 torch_musa 适配更新：",
+      "codeUpdate": true,
+      "category": "framework",
+      "officialPriority": false
+    }
+  ],
+  "optionalSources": [
     {
       "id": "leiphone",
       "name": "雷峰网",
@@ -23,21 +105,8 @@
       "weight": 1.05,
       "maxItems": 12,
       "requireKeywords": "ai|人工智能|芯片|算力|gpu|模型|机器人|自动驾驶|大模型|智能体",
-      "enabled": true
-    },
-    {
-      "id": "digitimes",
-      "name": "DigiTimes",
-      "pack": "china-chips",
-      "type": "rss",
-      "url": "https://www.digitimes.com/rss/daily.xml",
-      "weight": 1.15,
-      "category": "hardware",
-      "maxItems": 12,
-      "requireKeywords": "ai|gpu|chip|semiconductor|tsmc|nvidia|amd|intel|hbm|server|wafer|芯片|晶圆|封测",
-      "enabled": true,
-      "categoryMode": "auto"
+      "enabled": false,
+      "note": "暂停采集，历史记录保留。恢复前请复核可用性及内容相关性。"
     }
-  ],
-  "optionalSources": []
+  ]
 }

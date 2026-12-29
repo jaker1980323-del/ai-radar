@@ -2764,6 +2764,35 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   .kpi.chart{grid-column:1/-1}
 }
 </style>
+<style>
+.originals{border-block:1px solid color-mix(in srgb,currentColor 22%,transparent);padding:17px 0;margin:18px 0 24px}
+.originals h2{font-size:17px;margin:0 0 8px}
+.originals small{font-size:12px;opacity:.8;font-weight:400}
+.originals a{display:grid;grid-template-columns:190px 1fr;gap:6px;align-items:baseline;color:inherit;font-size:15px;line-height:1.55;padding:6px 0}
+.originals a:hover span{text-decoration:underline}
+@media(max-width:650px){.originals a{grid-template-columns:1fr;gap:2px}}
+#channelBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 10px}
+#channelBar button{font:inherit;font-size:13px;line-height:1.45;padding:8px 13px;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:5px;color:inherit;background:transparent;cursor:pointer}
+#channelBar button[aria-pressed=true]{background:#963c27;color:white;border-color:#963c27}
+#channelBar button:hover{border-color:#ab5237}
+#channelBar small{font-size:12px;opacity:.85;margin-left:6px;font-variant-numeric:tabular-nums}
+#channelRule{font-size:12px;line-height:1.65;margin:0 0 12px;opacity:.85}
+#channelRule summary{cursor:pointer;width:fit-content}
+#channelRule p{max-width:60em;margin:7px 0}
+.source-note{font-size:12px;color:inherit;opacity:.88}
+.stream-main .source-note{display:inline-block;margin-right:6px}
+.front-hero{padding-top:22px}
+@media(max-width:650px){
+ #channelBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #channelBar button{padding:9px 4px;font-size:13px}
+ #channelRule{margin-bottom:4px}
+ .front-hero{padding-top:16px}
+ .front-hero .front-brief{display:contents}
+ .front-hero .digest{grid-row:1}
+ .front-hero .digest li a{font-size:14px;line-height:1.55}
+ .front-hero .hero-dek{font-size:15px}
+}
+</style>
 </head>
 <body>
 
@@ -2896,10 +2925,11 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   <main class="content" id="mainContent" tabindex="-1">
     <div id="feedView">
       <h2 class="sr-only">资讯流</h2>
-      <div id="welcomeBar" class="welcome-bar" hidden>
-        <span>第一次来？先看「60 秒速览」；点「筛选」可只看昇腾 / 国产模型；带「官方」徽章的是厂商一手信息。</span>
-        <button data-welcome-close type="button">知道了</button>
-      </div>
+      <div id="channelBar" role="group" aria-label="按信源查看"></div>
+      <details id="channelRule"><summary>信源与推荐规则</summary>
+        <p>官方动态包括厂商官网、官方公众号与项目公告。公众号经第三方 RSS 转发，核对文章链接中的账号标识。官方代表发布者身份，性能数据仍需独立实测。</p>
+        <p>专业媒体覆盖技术与产业报道，仍可能包含转述。快讯、缺少摘要、标题夸张、转述、预测、活动宣传、资本动态、日期待核或未证实的内容保留在列表中，不参与自动头条和速览。各入口数字按全部收录统计。</p>
+      </details>
       <div class="feed-actions">
         <span id="feedScope"></span>
         <button id="readAllBtn" class="feed-action" type="button">全部标为已读</button>
@@ -3548,6 +3578,35 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     return isNaN(days) ? null : Date.now() - days * 86400000;
   }
 
+  var channelNames = {official:"官方发布",wechat:"官方公众号",code:"官方代码",specialist:"专业媒体",media:"媒体报道",expert:"作者观点",platform:"平台动态",archive:"历史来源",paper:"论文"};
+  var channelViews = {"all":"全部来源","@official":"官方动态","@wechat":"官方公众号","@media":"专业媒体"};
+  function channelOf(item) {
+    return item.channel || (item.codeUpdate ? "code" : item.official ? (/-wechat$/.test(item.sourceId) ? "wechat" : "official") :
+      isPaper(item) ? "paper" : item.pack === "experts" ? "expert" :
+      /^(infoq|zhidx|digitimes|chipsandcheese|servethehome|phoronix)$/.test(item.sourceId) ? "specialist" : "media");
+  }
+  function channelMatches(item, key) {
+    if (key === "all") return true;
+    if (key === "@official") return !!item.official;
+    if (key === "@wechat") return channelOf(item) === "wechat";
+    if (key === "@media") return channelOf(item) === "specialist";
+    return item.sourceId === key;
+  }
+  function channelLabel(item) {
+    return channelNames[channelOf(item)] || "其他来源";
+  }
+  function eligible(item) {
+    return !item.codeUpdate && !item.rumor && !isPaper(item) && !!(item.summary || "").trim() &&
+      !(item.cautions || []).length && !/炸裂|封神|神来了|杀疯|王炸|^曝|疑似|爆料|传闻/.test(item.title);
+  }
+  function renderChannels() {
+    $("#channelBar").innerHTML = Object.keys(channelViews).map(function(key) {
+      var count = items.filter(function(i){return channelMatches(i,key);}).length;
+      return '<button type="button" data-channel="' + key + '" aria-pressed="' + (state.source === key) + '">' +
+        channelViews[key] + '<small>' + count + '</small></button>';
+    }).join("");
+  }
+
   function filteredItems() {
     var q = state.q.trim().toLowerCase();
     var cutoff = rangeCutoff();
@@ -3557,7 +3616,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       if (state.cat !== "all" && item.category !== state.cat) return false;
       if (state.focus !== "all" && (item.focus || []).indexOf(state.focus) === -1) return false;
       if (state.packs.length && state.packs.indexOf(item.pack) === -1) return false;
-      if (state.source !== "all" && item.sourceId !== state.source) return false;
+      if (!channelMatches(item, state.source)) return false;
       if (state.unread && readSet.has(item.id)) return false;
       if (state.star && !starSet.has(item.id)) return false;
       if (state.follow) {
@@ -3620,7 +3679,10 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       return '<span class="focus-chip ' + focus + '">' +
         (focus === "ascend" ? "昇腾" : "国产模型") + "</span>";
     }).join("");
-    var officialChip = item.official ? '<span class="official-chip">官方</span>' : "";
+    var officialChip = item.official ? '<span class="official-chip">' + esc(channelLabel(item)) + '</span>' :
+      isPaper(item) ? "" : '<span class="source-note">' + esc(channelLabel(item)) + '</span>';
+    var notes = (item.cautions || []).filter(function(n){return n !== "未证实";});
+    if (notes.length) officialChip += '<span class="source-note">' + esc(notes.join(" · ")) + '</span>';
     var paperChip = isPaper(item) ? '<span class="paper-chip">论文</span>' : "";
     var event = eventFor(item);
     var eventChip = event && event.count > 1
@@ -3672,18 +3734,10 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   /* ---------------- 渲染：今日速览 ---------------- */
   function digestPool(exclude) {
     exclude = exclude || {};
-    var today = todayKey();
-    var pool = items.filter(function (item) { return dayKey(item.publishedAt) === today && !isPaper(item); });
-    if (pool.length < 3) {
-      pool = items.filter(function (item) {
-        var time = Date.parse(item.publishedAt);
-        return !isPaper(item) && time && Date.now() - time <= 36 * 3600 * 1000;
-      });
-    }
-    var substantive = pool.filter(function (item) {
-      return (item.tags || []).indexOf("版本发布") === -1;
+    var pool = items.filter(function (item) {
+      var age = Date.now() - Date.parse(item.publishedAt);
+      return eligible(item) && age >= 0 && age <= 36 * 3600 * 1000;
     });
-    if (substantive.length >= 3) pool = substantive;
     var sortedPool = pool.slice().sort(function (a, b) {
       return leadWeight(b) - leadWeight(a) || (b.score || 0) - (a.score || 0);
     });
@@ -3691,6 +3745,11 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var seenSource = {};
     var seenCategory = {};
     var seenEvent = {};
+    items.forEach(function(i) {
+      if (!exclude[i.id]) return;
+      var e = eventFor(i);
+      if (e && e.count > 1) seenEvent[e.id] = 1;
+    });
     sortedPool.forEach(function (item) {
       if (picked.length >= 4) return;
       if (exclude[item.id]) return;
@@ -3701,13 +3760,6 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       picked.push(item);
       seenSource[item.sourceId] = 1;
       seenCategory[item.category] = (seenCategory[item.category] || 0) + 1;
-      if (event && event.count > 1) seenEvent[event.id] = 1;
-    });
-    sortedPool.forEach(function (item) {
-      if (picked.length >= 4 || picked.indexOf(item) !== -1 || exclude[item.id]) return;
-      var event = eventFor(item);
-      if (event && event.count > 1 && seenEvent[event.id]) return;
-      picked.push(item);
       if (event && event.count > 1) seenEvent[event.id] = 1;
     });
     return picked;
@@ -3728,7 +3780,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       pool.map(function (item) {
         var cat = CATS[item.category] ? item.category : "tech";
         return '<li><a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="dg-cat ' + cat + '">' + CATS[cat] + "</span>" + esc(item.title) + "</a></li>";
+          '<span class="dg-cat ' + cat + '">' + CATS[cat] + "</span>" + esc(item.title) + ' <small class="source-note">· ' + esc(item.source) + (dayKey(item.publishedAt) === todayKey() ? "" : " · " + esc(dayKey(item.publishedAt).slice(5))) + "</small></a></li>";
       }).join("") +
       "</ol>" + digestMore + "</section>";
   }
@@ -3737,9 +3789,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var dayItems = items.filter(function (item) {
       return dayKey(item.publishedAt) === frontDay && !isPaper(item);
     });
-    var events = eventData.filter(function (event) {
-      return dayKey(event.last || event.first) === frontDay;
-    }).length;
+    var events = uniqueEventCount(dayItems);
     var models = dayItems.filter(function (item) { return item.category === "model"; }).length;
     var hardware = dayItems.filter(function (item) { return item.category === "hardware"; }).length;
     return '<section class="brief-nums" aria-label="今日数字">' +
@@ -3752,13 +3802,14 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   function frontBriefHtml(exclude) {
     var pool = digestPool(exclude);
     if (!pool.length) return "";
+    pool.forEach(function(i){exclude[i.id] = 1;});
     return '<section class="digest" aria-labelledby="frontBriefTitle">' +
       '<div class="digest-head"><h2 class="digest-title" id="frontBriefTitle">60 秒速览</h2>' +
-      '<span class="digest-sub">按重要度 · ' + pool.length + " 条</span></div><ol>" +
+      '<span class="digest-sub">近 36 小时 · ' + pool.length + " 条</span></div><ol>" +
       pool.map(function (item) {
         var cat = CATS[item.category] ? item.category : "tech";
         return '<li><a href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
-          '<span class="dg-cat ' + cat + '">' + CATS[cat] + "</span>" + esc(item.title) + "</a></li>";
+          '<span class="dg-cat ' + cat + '">' + CATS[cat] + "</span>" + esc(item.title) + ' <small class="source-note">· ' + esc(item.source) + (dayKey(item.publishedAt) === todayKey() ? "" : " · " + esc(dayKey(item.publishedAt).slice(5))) + "</small></a></li>";
       }).join("") + "</ol></section>";
   }
 
@@ -3777,7 +3828,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     list.sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
     var counts = { model: 0, hardware: 0, tech: 0, practice: 0, framework: 0 };
     list.forEach(function (item) { counts[item.category] = (counts[item.category] || 0) + 1; });
-    var picks = list.slice(0, 4).map(function (item) {
+    var picks = list.filter(eligible).slice(0, 4).map(function (item) {
       var impact = item.impact || {};
       var reason = "重要度 " + Number(item.score || 0).toFixed(2);
       if (impact.hn) reason = "HN " + impact.hn.points + " 分";
@@ -3861,7 +3912,10 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
 
   function drawerBody(item) {
     var impact = item.impact;
-    var html = '<section class="dr-sec"><h3>摘要</h3><p>' +
+    var html = '<section class="dr-sec"><h3>信源</h3><p>' + esc(item.source) + ' · ' + esc(channelLabel(item)) +
+      (item.official ? " · 发布方自述，指标请结合第三方实测" : "") +
+      ((item.cautions || []).length ? " · " + esc(item.cautions.join(" · ")) : "") +
+      '</p></section><section class="dr-sec"><h3>摘要</h3><p>' +
       highlight(item.summary || "暂无摘要，可直接阅读原文。", state.q) + "</p></section>";
 
     if (impact) {
@@ -5633,7 +5687,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     }
     if (state.source !== "all") {
       var sourceItem = items.filter(function (item) { return item.sourceId === state.source; })[0];
-      labels.push(["source", sourceItem ? sourceItem.source : state.source]);
+      labels.push(["source", sourceItem ? sourceItem.source : channelViews[state.source] || state.source]);
     }
     if (state.packs.length) {
       var packLabels = state.packs.map(function (id) {
@@ -5724,20 +5778,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       '<button class="new-dismiss" data-new-dismiss>知道了</button>';
   }
 
-  function initWelcome() {
-    var bar = $("#welcomeBar");
-    if (!bar) return;
-    if (storeGet("airadar:welcomed", false)) {
-      bar.hidden = true;
-      return;
-    }
-    bar.hidden = false;
-    bar.addEventListener("click", function (event) {
-      if (!event.target.closest("[data-welcome-close]")) return;
-      storeSet("airadar:welcomed", true);
-      bar.hidden = true;
-    });
-  }
+
 
   function initNewMarkers() {
     var stored = storeGet("airadar:newIds", []);
@@ -5839,8 +5880,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   }
 
   function leadFor(group) {
-    var candidates = group.filter(function (item) { return !item.codeUpdate; });
-    if (!candidates.length) candidates = group;
+    var candidates = group.filter(eligible);
     return candidates.slice().sort(function (a, b) {
       return (b.score || 0) - (a.score || 0) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
     })[0] || null;
@@ -5945,22 +5985,22 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   function leadWeight(item) {
     var factors = { model: 1, hardware: .97, tech: .93, practice: .82, framework: .86 };
     var weight = (item.score || 0) * (factors[item.category] || .9);
-    if (item.official) weight += .006;
+    if (item.officialPriority) weight += .12;
+    if (channelOf(item) === "specialist" && /benchmark|hands-on|interview/.test(item.kind)) weight += .06;
+    if (!eligible(item)) weight -= .55;
     if (item.kind === "release") weight += .008;
     if (item.kind === "benchmark") weight += .005;
     if (item.kind === "opinion" || item.kind === "tutorial" || item.kind === "hands-on") weight -= .008;
     weight += Math.min(relatedCount(item), 5) * .003;
     if ((item.focus || []).length) weight += .006;
-    if (item.lang === "en") weight -= .004;
+    if (item.lang === "en") weight -= .045;
     var titleLength = String(item.title || "").length;
     if (titleLength > 30) weight -= Math.min((titleLength - 30) * .001, .012);
     return weight;
   }
 
   function pickFrontPage(list, frontDay) {
-    var candidates = list.filter(function (item) { return !item.codeUpdate && !isPaper(item); });
-    if (!candidates.length) candidates = list.filter(function (item) { return !isPaper(item); });
-    if (!candidates.length) candidates = list;
+    var candidates = list.filter(eligible);
     var sorted = candidates.slice().sort(function (a, b) {
       return leadWeight(b) - leadWeight(a) || Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
     });
@@ -5991,14 +6031,6 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       used[item.id] = 1;
       sources[item.sourceId] = 1;
       cats[item.category] = (cats[item.category] || 0) + 1;
-      if (event && event.count > 1) usedEvents[event.id] = 1;
-    });
-    sorted.forEach(function (item) {
-      if (features.length >= 3 || used[item.id]) return;
-      var event = eventFor(item);
-      if (event && event.count > 1 && usedEvents[event.id]) return;
-      features.push(item);
-      used[item.id] = 1;
       if (event && event.count > 1) usedEvents[event.id] = 1;
     });
     var rest = list.filter(function (item) {
@@ -6039,7 +6071,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     return '<article class="card hero-card' + (read ? " is-read" : "") + (star ? " is-star" : "") + '" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + (isToday ? "今日头条" : "最新头条") + '，' + esc(item.title) + '">' +
       '<div class="hero-kicker"><span class="cat-tag ' + cat + '">' + CATS[cat] + "</span><span>" + (isToday ? "今日头条" : "最新头条 · " + esc(dayLabel(frontDay))) + "</span>" +
         (override ? "<span>编辑置顶</span>" : "") +
-        (item.official ? "<span>官方</span>" : "") + "</div>" +
+        ("<span>" + esc(channelLabel(item)) + "</span>") + "</div>" +
       '<h2 class="hero-title' + titleClass + '"><a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
         highlight(parts[0], state.q) + "</a></h2>" +
       (parts[1] ? '<p class="hero-sub">' + highlight(parts[1], state.q) + "</p>" : "") +
@@ -6079,7 +6111,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var eventMeta = event && event.count > 1 ? "事件 " + event.count + " 条 · " : "";
     return '<article class="card feature-card" data-id="' + esc(item.id) + '" tabindex="0" aria-label="' + esc(item.title) + '，' + esc(item.source) + '">' +
       '<div class="feature-kicker"><span class="cat-tag ' + cat + '">' + CATS[cat] + "</span>" +
-        esc(item.source) + " · " + esc(relTime(item.publishedAt)) + "</div>" +
+        esc(channelLabel(item)) + " · " + esc(item.source) + " · " + esc(relTime(item.publishedAt)) + "</div>" +
       '<h3 class="feature-title"><a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
         highlight(item.title, state.q) + "</a></h3>" +
       '<p class="feature-dek">' + highlight(shortSummary(item.summary, 78), state.q) + "</p>" +
@@ -6099,7 +6131,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     return '<article class="card stream-card' + (readSet.has(item.id) ? " is-read" : "") + '" data-id="' + esc(item.id) + '">' +
       '<span class="stream-time">' + esc(timeOf(item.publishedAt)) + "</span>" +
       '<span class="stream-cat ' + cat + '">' + CATS[cat] + "</span>" +
-      '<span class="stream-main"><a class="title stream-title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
+      '<span class="stream-main">' + ((item.cautions || []).length ? '<span class="source-note">' + esc(item.cautions.join(" · ")) + '</span>' : '') + '<a class="title stream-title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' +
         highlight(item.title, state.q) + "</a>" + eventChip + "</span>" +
       '<span class="stream-src">' + esc(item.source) + "</span></article>";
   }
@@ -6152,28 +6184,45 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
         (generated ? " · " + esc(relTime(generated)) + " 更新" : "") + "</p></section></aside>";
   }
 
+  function officialReading(exclude) {
+    var seen = new Set();
+    var chosen = items.filter(function(item) {
+      var age = Date.now() - Date.parse(item.publishedAt);
+      if (!item.official || !eligible(item) || exclude[item.id] || !(age >= 0 && age <= 7 * 86400000)) return false;
+      if (seen.has(item.sourceId)) return false;
+      seen.add(item.sourceId);
+      return true;
+    }).slice(0,3);
+    if (!chosen.length) return "";
+    return '<section class="originals" aria-label="近七天官方原文"><h2>官方原文 <small>近七天</small></h2>' +
+      chosen.map(function(i) {
+        return '<a target="_blank" rel="noopener noreferrer" href="' + esc(safeUrl(i.url)) + '"><small>' +
+          esc(dayKey(i.publishedAt).slice(5) + " · " + i.source) + '</small><span>' + esc(i.title) + '</span></a>';
+      }).join("") + "</section>";
+  }
+
   function frontPageHtml(todayList, frontDay) {
     var newsList = todayList.filter(function (item) { return !isPaper(item); });
-    var paperCount = items.filter(isPaper).length;
+    var paperCount = todayList.filter(isPaper).length;
     var pick = pickFrontPage(newsList.length ? newsList : todayList, frontDay);
     if (!pick.hero) return "";
     var used = {};
     used[pick.hero.id] = 1;
     pick.features.forEach(function (item) { used[item.id] = 1; });
+    var brief = frontBriefHtml(used);
     var shown = frontStreamOpen ? pick.rest : pick.rest.slice(0, 10);
     var more = pick.rest.length > shown.length
       ? '<div class="stream-more"><button type="button" data-stream-more>展开其余 ' + (pick.rest.length - shown.length) + " 条</button></div>"
       : "";
-    var storyCount = storyData.filter(function (story) {
-      return dayKey(story.last || story.first) === frontDay;
-    }).length;
+    var storyCount = uniqueEventCount(newsList);
     var isToday = frontDay === todayKey();
     return '<section class="front-hero">' + frontHeroHtml(pick.hero, frontDay, pick.override) +
-        '<aside class="front-brief">' + frontBriefHtml(used) + frontProgressHtml(newsList, frontDay) +
+        '<aside class="front-brief">' + brief + frontProgressHtml(newsList, frontDay) +
           briefNumsHtml(frontDay) + "</aside></section>" +
       (pick.features.length
         ? '<section class="front-secondary">' + pick.features.map(frontFeatureHtml).join("") + "</section>"
         : "") +
+      officialReading(used) +
       '<div class="front-body"><section class="front-stream">' +
         '<div class="stream-head"><h2>快讯</h2><span>' + (isToday ? "今日 " : "最新 ") + newsList.length + " 条新闻 · " + storyCount + " 个事件</span>" +
           (paperCount ? '<button class="stream-research" type="button" data-act="research">研究 ' + paperCount + " 篇</button>" : "") +
@@ -6212,7 +6261,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       });
       var orderedGroup = leadFirst(visibleGroup);
       feedDayItems[key] = orderedGroup;
-      var dayLead = orderedGroup[0];
+      var dayLead = orderedGroup[0] && eligible(orderedGroup[0]) ? orderedGroup[0] : null;
       feedDayLeads[key] = dayLead ? dayLead.id : null;
       var cardsHtml = expanded ? orderedGroup.map(function (item) {
         return cardHtml(item, dayLead && item.id === dayLead.id);
@@ -6230,6 +6279,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
 
   function renderFeed() {
     var list = filteredItems();
+    renderChannels();
     renderActiveFilters();
     updateUnreadHint();
     renderFreshness();
@@ -6245,16 +6295,19 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     var latestKey = list.length ? dayKey(list[0].publishedAt) : today;
     var frontDay = todayList.length >= 5 ? today : latestKey;
     var frontList = list.filter(function (item) { return dayKey(item.publishedAt) === frontDay; });
-    var showDigest = state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
+    var showDigest = state.range === "all" && state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
       !state.unread && !state.star && !state.follow && state.packs.length === 0;
-    var showFront = showDigest && state.sort === "time" && state.briefTab === "today" && frontList.length >= 5;
+    var showFront = showDigest && state.sort === "time" && state.briefTab === "today" && frontList.length >= 5 && frontList.some(eligible);
     var uniqueCount = uniqueEventCount(list);
     $("#feedScope").textContent = (showDigest ? "全部 " : "当前筛选 ") + list.length + " 条" +
       (uniqueCount < list.length ? " · 合并为 " + uniqueCount + " 个事件" : "");
     var readAllBtn = $("#readAllBtn");
-    var unreadInList = list.filter(function (item) { return !readSet.has(item.id); }).length;
+    var scopeDay = showDigest;
+    var readScope = scopeDay ? frontList.filter(function(i){return !isPaper(i);}) : list;
+    readAllBtn.dataset.day = scopeDay ? frontDay : "";
+    var unreadInList = readScope.filter(function (item) { return !readSet.has(item.id); }).length;
     readAllBtn.disabled = !unreadInList;
-    readAllBtn.textContent = unreadInList ? "标为已读 (" + unreadInList + ")" : "当前列表已全部已读";
+    readAllBtn.textContent = unreadInList ? (scopeDay ? (frontDay === today ? "标记今日新闻已读 (" : "标记本日新闻已读 (") : "标记结果已读 (") + unreadInList + ")" : (scopeDay ? "本日新闻已读完" : "当前列表已全部已读");
     var digest = showDigest ? digestHtml() : "";
     var hasYesterday = !!yesterdaySlot.querySelector(".y-card");
     var tab = "";
@@ -6263,6 +6316,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       else if (digest || showFront) tab = "today";
       else if (hasYesterday) tab = "yesterday";
     }
+    readAllBtn.hidden = tab === "yesterday";
     $("#briefBar").hidden = !tab;
     if (tab === "today" && showFront) {
       front.innerHTML = frontPageHtml(frontList, frontDay);
@@ -6297,7 +6351,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     if (bnFeedCount) bnFeedCount.textContent = todayCount;
     if (tab === "today") {
       $("#briefHint").textContent = frontDay === today
-        ? (todayCount ? "今日 " + todayCount + " 条更新" : "今日暂无更新 · 下面是最近一天")
+        ? (todayCount ? "新闻 " + frontList.filter(function(i){return !isPaper(i);}).length + " · 论文 " + frontList.filter(isPaper).length : "今日暂无更新 · 下面是最近一天")
         : "最新一天 · " + dayLabel(frontDay);
     } else if (tab === "yesterday") {
       $("#briefHint").textContent = "昨日回顾";
@@ -6588,10 +6642,11 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   }
 
   function renderHealth() {
-    var visible = state.healthOpen ? health : health.slice(0, 8);
+    var orderedHealth = health.slice().sort(function(a,b){return Number(a.ok) - Number(b.ok);});
+    var visible = state.healthOpen ? orderedHealth : orderedHealth.slice(0, 8);
     var rows = visible.map(function (entry) {
       return '<div class="health-row' + (entry.ok ? "" : " bad") + '" title="' + esc(entry.error || "") + '">' +
-        '<i class="st"></i><span>' + esc(entry.name) + '</span><span class="n">' + entry.count + "</span></div>";
+        '<i class="st"></i><span>' + esc(entry.name) + (entry.latest ? " · " + esc(entry.latest.slice(5,10)) : entry.ok ? (entry.count ? "" : " · 无入选") : " · 失败") + '</span><span class="n">' + entry.count + "</span></div>";
     }).join("");
     if (health.length > 8) {
       rows += '<button class="health-toggle" id="healthToggle">' +
@@ -6599,8 +6654,9 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     }
     var failed = health.filter(function (entry) { return !entry.ok; }).length;
     if (failed) {
-      rows += '<p class="note">本轮 ' + failed + ' 个源失败。海外源需要在 sources/ 对应包文件里配置代理后启用。</p>';
+      rows += '<p class="note">本轮 ' + failed + ' 个源失败，已保留历史记录。</p>';
     }
+    if (health.some(function(h){return h.latest;})) rows += '<p class="note">日期为本轮最新入选文章的发布日期。无入选表示未找到符合条件的文章。</p>';
     $("#healthList").innerHTML = rows || '<p class="note">暂无采集记录</p>';
 
     var generated = DATA.generatedAt ? new Date(DATA.generatedAt) : null;
@@ -6861,7 +6917,8 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
   }
 
   function readAllVisible() {
-    var list = filteredItems();
+    var day = $("#readAllBtn").dataset.day;
+    var list = filteredItems().filter(function(i){return !day || (!isPaper(i) && dayKey(i.publishedAt) === day);});
     var added = 0;
     list.forEach(function (item) {
       if (!readSet.has(item.id)) {
@@ -7198,6 +7255,14 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
       renderFeed();
     });
 
+    $("#channelBar").addEventListener("click", function(e) {
+      var btn = e.target.closest("[data-channel]");
+      if (!btn) return;
+      state.source = btn.dataset.channel;
+      state.briefTab = "today";
+      renderFilters();
+      renderFeed();
+    });
     $("#readAllBtn").addEventListener("click", readAllVisible);
 
     $("#catFilters").addEventListener("click", function (event) {
@@ -7793,7 +7858,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
 
     $("#exportBtn").addEventListener("click", function () {
       if (state.view === "catalog") {
-        toast("资料库请用顶栏「34/34」弹层里的「导出数据 JSON」");
+        toast("资料库请用顶栏来源状态弹层里的「导出数据 JSON」");
         return;
       }
       if (state.view === "board") {
@@ -8014,7 +8079,7 @@ html[data-theme="dark"] .tab.active{color:var(--text)}
     setRailAdvanced(state.range !== "all" || state.source !== "all" || state.sort !== "time");
     renderPackFilters();
     renderSavedViews();
-    initWelcome();
+
     initNewMarkers();
     renderYesterday();
     renderFeed();

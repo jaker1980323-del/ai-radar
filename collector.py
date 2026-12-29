@@ -3477,8 +3477,26 @@ def main() -> int:
             log("基准接口暂不可用，保留上一份榜单")
         log("基准：%s 周，前 %d 个模型" % (benchmarks.get("week") or "?", len(benchmarks.get("items") or [])))
 
+    signals = (previous_snapshot or {}).get("signals") or {}
+    if not args.dry_run:
+        from scripts.signals import collect
+
+        def fetch_signal(url):
+            raw, final, mime = http_get(url, timeout=8, retries=0)
+            if final.split("/")[:3] != url.split("/")[:3]:
+                raise ValueError("Unexpected source")
+            return decode_bytes(raw, mime)
+
+        try:
+            signals = collect(fetch_signal, strip_html, signals, now_tz())
+            log("公告 %d 条，模型支持组合 %d 项" % (len(signals["notices"]), len(signals["matrix"]["rows"])))
+        except Exception as err:
+            log("公告及适配表更新失败：" + str(err))
+            signals = dict(signals, stale=True)
+
     payload = {
         "schema": 1,
+        "signals": signals,
         "generatedAt": now_tz().isoformat(timespec="seconds"),
         "items": items,
         "weeks": weeks,

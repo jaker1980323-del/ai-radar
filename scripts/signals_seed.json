@@ -1,0 +1,404 @@
+{
+  "matrix": {
+    "rows": [
+      {
+        "model": "DeepSeek-V4-Flash",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 28
+      },
+      {
+        "model": "DeepSeek-V4-Pro",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 29
+      },
+      {
+        "model": "DeepSeek-V3.1",
+        "device": "950DT Products",
+        "status": "停止维护",
+        "line": 30
+      },
+      {
+        "model": "GLM-5.1",
+        "device": "950DT Products",
+        "status": "停止维护",
+        "line": 31
+      },
+      {
+        "model": "GLM-5.2",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 32
+      },
+      {
+        "model": "GLM-5.3",
+        "device": "950DT&950PR Products",
+        "status": "上游支持",
+        "line": 33
+      },
+      {
+        "model": "DeepSeek-V4-Flash",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 45
+      },
+      {
+        "model": "DeepSeek-V4-Pro",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 46
+      },
+      {
+        "model": "DeepSeek-V3/3.1",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 47
+      },
+      {
+        "model": "DeepSeek-V3.2",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 48
+      },
+      {
+        "model": "DeepSeek-R1",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 49
+      },
+      {
+        "model": "DeepSeekOCR2",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 50
+      },
+      {
+        "model": "GLM-4.x",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 51
+      },
+      {
+        "model": "GLM-5",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 52
+      },
+      {
+        "model": "GLM-5.1",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 53
+      },
+      {
+        "model": "GLM-5.2",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 54
+      },
+      {
+        "model": "GLM-5.3",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 55
+      },
+      {
+        "model": "Kimi-K2-Thinking",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 59
+      },
+      {
+        "model": "MiniMax-M2.5/2.7",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 60
+      },
+      {
+        "model": "Qwen3-Dense",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 61
+      },
+      {
+        "model": "Qwen3-30B-A3B",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 62
+      },
+      {
+        "model": "Qwen3-Coder-30B-A3B",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 63
+      },
+      {
+        "model": "Qwen3-235B-A22B",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 64
+      },
+      {
+        "model": "Qwen3-Next",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 65
+      },
+      {
+        "model": "Qwen2.5-Math-RM-72B",
+        "device": "A2",
+        "status": "停止维护",
+        "line": 66
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "device": "950DT&950PR Products",
+        "status": "上游支持",
+        "line": 113
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "device": "950PR&950DT Products",
+        "status": "上游支持",
+        "line": 114
+      },
+      {
+        "model": "GLM-5.4 (Experimental)",
+        "device": "950DT Products",
+        "status": "实验性",
+        "line": 115
+      },
+      {
+        "model": "Kimi-K3",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 118
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 119
+      },
+      {
+        "model": "MiniMax-M3",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 120
+      },
+      {
+        "model": "MiniMax-M3.1-Flash",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 121
+      },
+      {
+        "model": "Qwen3.5-397B-A17B",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 124
+      },
+      {
+        "model": "Qwen3.6-27B",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 125
+      },
+      {
+        "model": "Qwen3.6-35B-A3B",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 126
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "device": "950PR&950DT Products",
+        "status": "上游支持",
+        "line": 127
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "device": "950DT Products",
+        "status": "上游支持",
+        "line": 128
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "device": "950DT Products",
+        "status": "实验性",
+        "line": 129
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 142
+      },
+      {
+        "model": "GLM-5.3-Flash",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 143
+      },
+      {
+        "model": "GLM-5.4 (Experimental)",
+        "device": "A2/A3",
+        "status": "实验性",
+        "line": 144
+      },
+      {
+        "model": "Kimi-K2.5",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 145
+      },
+      {
+        "model": "Kimi-K2.6",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 146
+      },
+      {
+        "model": "Kimi-K3",
+        "device": "A3",
+        "status": "上游支持",
+        "line": 147
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "device": "A3",
+        "status": "上游支持",
+        "line": 148
+      },
+      {
+        "model": "MiniMax-M3",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 149
+      },
+      {
+        "model": "MiniMax-M3.1-Flash",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 150
+      },
+      {
+        "model": "Qwen3.8-Flash-Next",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 151
+      },
+      {
+        "model": "Qwen4-35B-A3B",
+        "device": "A2/A3",
+        "status": "实验性",
+        "line": 152
+      },
+      {
+        "model": "Qwen3-VL",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 153
+      },
+      {
+        "model": "Qwen3-VL-30B-A3B",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 154
+      },
+      {
+        "model": "Qwen3-VL-235B-A22B",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 155
+      },
+      {
+        "model": "Qwen3.5-397B-A17B",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 156
+      },
+      {
+        "model": "Qwen3.5-27B",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 157
+      },
+      {
+        "model": "Qwen3.6-27B",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 158
+      },
+      {
+        "model": "Qwen3.6-35B-A3B",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 159
+      },
+      {
+        "model": "Qwen3.8-27B",
+        "device": "A2/A3",
+        "status": "上游支持",
+        "line": 160
+      },
+      {
+        "model": "Qwen3-Omni-30B-A3B-Thinking",
+        "device": "A2/A3",
+        "status": "停止维护",
+        "line": 161
+      }
+    ],
+    "date": "2026-12-29",
+    "url": "https://github.com/vllm-project/vllm-ascend/blob/3f890258a62f558a234ab4d8b8c9bd4c1223eb41/docs/source/user_guide/support_matrix/supported_models.md"
+  },
+  "notices": [
+    {
+      "name": "市局2026年算力租赁项目",
+      "url": "https://ggzyfw.beijing.gov.cn/jyxxcggg/20261120/5797268.html",
+      "buyer": "北京市公安局本级行政(本级)",
+      "region": "北京",
+      "source": "北京市公共资源交易服务平台",
+      "posted": "2026-11-20",
+      "budget": "7267.83万元",
+      "deadline": "2026-12-11T09:30+08:00",
+      "terms": [
+        "算力租赁"
+      ]
+    },
+    {
+      "name": "大模型算力服务器采购项目",
+      "url": "https://cgzb.tyut.edu.cn/info/1114/36090.htm",
+      "buyer": "太原理工大学",
+      "region": "山西",
+      "source": "太原理工大学",
+      "posted": "2026-11-27",
+      "budget": "830000元",
+      "deadline": "2026-12-17T09:00+08:00",
+      "terms": [
+        "GPU计算服务器",
+        "GPU计算服务器1套",
+        "具身智能训练服务器",
+        "高性能推理服务器1套",
+        "高性能推理服务器",
+        "具身智能训练服务器1套"
+      ]
+    },
+    {
+      "name": "郑州大学信息化办公室、网络管理中心郑州大学AI算力设备租赁采购项目",
+      "url": "https://www7.zzu.edu.cn/ztb/info/1126/21253.htm",
+      "buyer": "郑州大学",
+      "region": "河南",
+      "source": "郑州大学",
+      "posted": "2026-12-02",
+      "budget": "600000元",
+      "deadline": "2026-12-14T09:00+08:00",
+      "terms": [
+        "算力设备租赁",
+        "FP16算力不低于12PFLOPS",
+        "租期6个月"
+      ]
+    }
+  ]
+}

@@ -5,7 +5,21 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 02:15:58 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 04:30:14 +0800</lastBuildDate>
+<item>
+<title>国芯训国模！摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训</title>
+<link>https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</guid>
+<description>随着新一代 GPU 陆续推出，AI Coding 究竟能在多大程度上缩短软件生态的建设周期，也将成为检验 MUSA 6 实际价值的一个重要指标。</description>
+<pubDate>Thu, 31 Dec 2026 04:30:14 +0800</pubDate>
+</item>
+<item>
+<title>Open-Source Nouveau + NVK Around 60% The Performance Of NVIDIA&#x27;s Driver For 2026</title>
+<link>https://www.phoronix.com/review/nvidia-nouveau-eoy2026</link>
+<guid isPermaLink="true">https://www.phoronix.com/review/nvidia-nouveau-eoy2026</guid>
+<description>As part of my year-end benchmarking rituals tend to be a fresh look at open-source Nouveau graphics driver stack compared to the official NVIDIA Linux driver stack.…</description>
+<pubDate>Thu, 31 Dec 2026 02:45:55 +0800</pubDate>
+</item>
 <item>
 <title>周鸿祎：未来网络攻击数量或增十倍以上，支付行业须从“人看告警”转向智能体自主作战</title>
 <link>https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</link>
@@ -95,13 +109,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/031.htm</guid>
 <description>IT之家 12 月 30 日消息，最高人民法院知识产权法庭今日发文，称人工智能系统不能作为专利法意义上的发明人。 据介绍，史蒂芬 ·L· 泰勒（Stephen·Lee·Thaler，以下简称泰勒）向包括我国在内的全球 18 个主要法域提出同族专利申请，并要求将其人工智能系统“达布斯（DABUS）”登记为发明人。…</description>
 <pubDate>Wed, 30 Dec 2026 21:34:09 +0800</pubDate>
-</item>
-<item>
-<title>国芯训国模！摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训</title>
-<link>https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</guid>
-<description>随着新一代 GPU 陆续推出，AI Coding 究竟能在多大程度上缩短软件生态的建设周期，也将成为检验 MUSA 6 实际价值的一个重要指标。</description>
-<pubDate>Wed, 30 Dec 2026 21:27:14 +0800</pubDate>
 </item>
 <item>
 <title>微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现、明年有超 10 万台人形机器人出货，大多数在中国制造</title>
@@ -416,13 +423,6 @@
 <guid isPermaLink="true">https://zhidx.com/p/625070.html</guid>
 <description>智东西 作者 | 陈骏达 编辑 | 心缘 智东西12月30日报道，今年年末，网络安全领域接连拉响警报。从大模型厂商到普通企业， AI既成为攻击者觊觎的新目标，也正在成为他们手中的攻击工具。 今天，彭博社报道称，新加坡正遭遇一轮网络攻击潮，医疗、机场、银行等多个行业接连中招：樟宜机场约170万名旅客信息遭窃，NHG Health约110万人的个人医疗信息遭未经授权访问，Maybank新加坡分行约22.7万新元资金被盗，…</description>
 <pubDate>Wed, 30 Dec 2026 13:19:27 +0800</pubDate>
-</item>
-<item>
-<title>16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元</title>
-<link>https://www.ithome.com/1/049/661.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/661.htm</guid>
-<description>IT之家 12 月 30 日消息，科技媒体 Wccftech 昨日（12 月 29 日）发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，16GB 内存设备也能本地跑通。 IT之家注：官方推文显示为 16GB RAM，在官方支持文档中并未明确说明是内存还是显存，这里以推文的 RAM 内存翻译。…</description>
-<pubDate>Wed, 30 Dec 2026 12:57:54 +0800</pubDate>
 </item>
 </channel>
 </rss>

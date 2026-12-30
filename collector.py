@@ -3410,8 +3410,14 @@ def main() -> int:
     from pathlib import Path
     prior=previous_snapshot or {}
     previous_snapshot=copy.deepcopy(prior)
-    clock=Clock(now_tz(),restore(prior,args.checkpoint),args.force_full or args.fresh)
+    clock=Clock(now_tz(),restore(prior,args.checkpoint),args.force_full or args.fresh,scheduled=os.getenv("GITHUB_EVENT_NAME")=="schedule")
     due=set(clock.work)
+    # Changed official sources must be checked before publishing revised cards.
+    from scripts.cadence import digest
+    revision=digest([Path(ROOT,"catalog","hardware.json").read_text(encoding="utf8"),
+                     Path(ROOT,"scripts","hardware_sources.py").read_text(encoding="utf8")])
+    if prior.get("hardwareRevision")!=revision:
+        due.add("hardware")
     log("本次到期 "+(", ".join(sorted(due)) or "无"))
     previous = None if args.fresh else previous_snapshot
     prev_versions: dict[str, str] = {}
@@ -3425,7 +3431,7 @@ def main() -> int:
         payload=dict(prior,generatedAt=clock.stamp)
         # A skipped trigger must not move any successful check forward.
         payload["refresh"]=restore(prior,args.checkpoint)
-        checkpoint(prior,payload,args.checkpoint)
+        checkpoint(prior,payload,args.checkpoint,due,clock.stamp)
         if os.environ.get("GITHUB_OUTPUT"):
             with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf8") as output:
                 output.write("publish=false\n")
@@ -3526,10 +3532,14 @@ def main() -> int:
         from scripts.field_health import check, records
 
         def fetch_signal(url):
-            raw, final, mime = http_get(url, timeout=10, retries=0,
+            raw, final, mime = http_get(url, timeout=14, retries=0,
                 max_bytes=12_000_000 if '/git/trees/' in url else 4_000_000)
             if final.split("/")[:3] != url.split("/")[:3]:
                 raise ValueError("Unexpected source")
+            if urlsplit(url).path.lower().endswith(".pdf"):
+                if not raw.startswith(b"%PDF-"):
+                    raise ValueError("PDF unavailable")
+                return raw
             return decode_bytes(raw, mime)
 
         def failed(key, error):
@@ -3626,6 +3636,7 @@ def main() -> int:
         "schema": 1,
         "refresh": clock.snapshot(),
         "calendar": today.isoformat(),
+        "hardwareRevision": revision,
         "siteRevision": site_hash(Path(ROOT)),
         "evidence": evidence,
         "linkHealth": link_health,
@@ -3662,7 +3673,7 @@ def main() -> int:
             log("  [%s] %.2f %s" % (item["category"], item["score"], item["title"][:70]))
         return 0
 
-    changed=checkpoint(prior,payload,args.checkpoint)
+    changed=checkpoint(prior,payload,args.checkpoint,due,clock.stamp)
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf8") as output:
             output.write("publish="+str(changed).lower()+"\n")

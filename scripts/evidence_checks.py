@@ -5,6 +5,7 @@ import json
 import re
 from scripts.cadence import digest
 from scripts.performance import BASE, FILES, extract
+from scripts.hardware_sources import RULES, document, verify
 
 
 def hardware(rows, old, fetch, strip, clock):
@@ -18,16 +19,26 @@ def hardware(rows, old, fetch, strip, clock):
         except Exception:
             return None
 
-    urls=sorted({r["sources"][0] for r in rows if r.get("sources")})
-    if not urls:
+    targeted=[r for r in rows if r["id"] in RULES]
+    urls=sorted({r["sources"][0] for r in rows if r.get("sources") and r["id"] not in RULES})
+    if not rows:
         raise ValueError("Missing hardware sources")
     with ThreadPoolExecutor(max_workers=4) as pool:
         values=dict(zip(urls,pool.map(probe,urls)))
+        def probe_exact(r):
+            return verify(r["id"],r["sources"],lambda url:document(url,fetch,strip))
+        exact=dict(zip([r["id"] for r in targeted],pool.map(probe_exact,targeted)))
     results={}
+    ok={}
     for r in rows:
         key=r["id"]
         prior=old.get(key,{})
+        if key in exact:
+            ok[key]=exact[key] is not None
+            results[key]=exact[key] or prior
+            continue
         value=values.get((r.get("sources") or [""])[0])
+        ok[key]=value is not None
         ref=digest({k:v for k,v in r.items() if k not in ("news","newsCount")})
         if value is None:
             results[key]=prior
@@ -35,7 +46,7 @@ def hardware(rows, old, fetch, strip, clock):
         baseline=prior.get("baseline") if prior.get("card")==ref else None
         results[key]=dict(card=ref,baseline=baseline or value,current=value,
                           review=not value or bool(baseline and baseline!=value))
-    clock.group("hardware",{r["id"]:values.get(r["sources"][0]) is not None for r in rows})
+    clock.group("hardware",ok)
     for key,r in results.items():
         if r.get("review") and clock.rows["hardware/"+key]["status"]=="ok":
             clock.mark("hardware/"+key,"review","未提取规格或原文变动")

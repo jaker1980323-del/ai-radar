@@ -3,6 +3,7 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 import hashlib
+import os
 import json
 import threading
 import time
@@ -19,7 +20,8 @@ def elapsed(stamp, now):
 
 
 class Clock:
-    def __init__(self, now, prior=None, force=False):
+    def __init__(self, now, prior=None, force=False, scheduled=False):
+        self.scheduled=scheduled
         self.now = now
         self.stamp = now.isoformat(timespec="seconds")
         self.force = force
@@ -29,6 +31,13 @@ class Clock:
     def due(self, key):
         row = self.rows.get(key, {})
         age = elapsed(row.get("success"), self.now)
+        # A late run at :52 followed by an on-time :17 still covers two slots.
+        # Only schedule events may advance on a slot boundary. Other triggers
+        # keep the elapsed-time gate unless explicitly forced.
+        if self.scheduled and 0 <= age < INTERVALS[key]*3600:
+            slot=lambda dt:int(dt.timestamp()-17*60)//3600
+            if slot(self.now)-slot(datetime.fromisoformat(row["success"]))>=INTERVALS[key]:
+                return True
         return (self.force or row.get("status") == "failed"
                 or age < 0 or age >= INTERVALS[key]*3600)
 
@@ -131,12 +140,22 @@ def site_hash(root):
     return digest([(p,(root/p).read_text(encoding="utf8")) for p in names])
 
 
-def checkpoint(previous, data, statefile):
+def checkpoint(previous, data, statefile, work=(), started=None):
     current = fingerprint(data)
     changed = not previous or current != fingerprint(previous)
     data["runState"]=current
     result = dict(refresh=data["refresh"], backoff=limits.active(), signature=current)
     if statefile:
+        path=Path(statefile)
+        history=json.loads(path.read_text(encoding="utf8")).get("runs",[]) if path.is_file() else []
+        if started and os.getenv("GITHUB_RUN_ID"):
+            run={"id":os.environ["GITHUB_RUN_ID"],"attempt":os.getenv("GITHUB_RUN_ATTEMPT","1"),
+                 "event":os.getenv("GITHUB_EVENT_NAME"),"start":started,"tasks":sorted(work),
+                 "status":{k:data["refresh"]["rows"][k]["status"] for k in work},
+                 "changed":changed,"signature":current}
+            history=[x for x in history if (x["id"],x["attempt"])!=(run["id"],run["attempt"])]
+            history.append(run)
+        result["runs"]=history[-96:]
         Path(statefile).write_text(json.dumps(result,ensure_ascii=False,sort_keys=True),encoding="utf8")
     return changed
 

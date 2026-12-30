@@ -8669,6 +8669,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       return esc(date(row.success)+" · "+flag+(late?" · 已过期":"")+(row.detail?" · "+row.detail:""));
     };
     const labels=new Map(health.map(h=>[h.id,h.name]));
+    for(const card of catalog.hardware||[])labels.set(card.id,card.name);
     $("#refreshPanel").hidden=false;
     $("#refreshInfo").innerHTML=`<p>北京时间 · 最近检查 ${esc(date(snapshot.checked))}。以下为最近成功检查时间，部分成功可展开查看单源。超出周期 30 分钟标记过期。无内容变化时保留原发布版本。</p>`+
       Object.entries(names).map(([k,title])=>{
@@ -8677,8 +8678,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         const summary=`<b>${title} · ${h}h</b>　${line(r,h)}`;
         if(!list.length)return `<div>${summary}</div>`;
         return `<details><summary style="cursor:pointer">${summary}</summary>${list.map(([n,row])=>{
-          const id=n.slice(k.length+1),target=k==="performance"?DATA.evidence?.performance?.[id]?.source:k==="hardware"?catalog.hardware?.find(x=>x.id===id)?.sources?.[0]:k==="links"?id:"";
-          return `<div>${target?refLink(target,id):esc(labels.get(id)||id)}　${line(row,h)}</div>`;
+          const id=n.slice(k.length+1),target=k==="performance"?DATA.evidence?.performance?.[id]?.source:k==="hardware"?(DATA.evidence?.hardware?.[id]?.source||catalog.hardware?.find(x=>x.id===id)?.sources?.[0]):k==="links"?id:"";
+          return `<div>${target?refLink(target,labels.get(id)||id):esc(labels.get(id)||id)}　${line(row,h)}</div>`;
         }).join("")}</details>`;
       }).join("")+"<p>硬件与性能检测到变动后保留已审核配置，待人工复核。资讯和关联事件同步重算。GitHub 排队可能延迟。</p>";
   }

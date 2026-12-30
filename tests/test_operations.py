@@ -58,6 +58,17 @@ class Operations(unittest.TestCase):
         self.assertEqual(first["rows"][2]["kind"],"RC")
         self.assertIn("发布待核",first["rows"][0]["kind"])
 
+    def test_diff_from_same_file_only(self):
+        from scripts.upstream import enrich
+        base="https://github.com/sgl-project/sglang"
+        a,b="a"*40,"b"*40
+        row=dict(org="SGLang", prior=base+"/blob/"+a+"/x", url=base+"/blob/"+b+"/x",
+                 compare=base+"/compare/"+a+"..."+b, key="original", time="first")
+        enrich([row],lambda _:json.dumps(dict(files=[
+            dict(filename="y",patch="+ wrong model"),dict(filename="x",patch="- --tp 1\n+ --tp 2",additions=1,deletions=1)])))
+        self.assertEqual(row["patch"],"- --tp 1\n+ --tp 2")
+        self.assertEqual((row["key"],row["time"]),("original","first"))
+
     def test_document_changed_once(self):
         def doc(blob,size):
             return {"library":{"docs":[dict(path="recipe.md",name="A",url="https://example.org",

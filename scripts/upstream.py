@@ -93,6 +93,41 @@ def changes(old, new, stamp):
                    title=a+" → "+b, url=new["stack"]["url"],note="vLLM Ascend 安装依赖变化，升级前核对驱动与镜像配套。")
 
 
+def enrich(rows, fetch):
+    """Read bounded public compare responses, retaining the original observation key/time."""
+    groups = {}
+    for r in rows:
+        if not r.get("prior") or "patch" in r or r.get("org") not in REPOS:
+            continue
+        repo = REPOS[r["org"]]
+        base = "https://github.com/"+repo
+        pair = r.get("compare","").removeprefix(base+"/compare/")
+        if not re.fullmatch(r"[a-f0-9]{40}\.\.\.[a-f0-9]{40}", pair):
+            continue
+        prefix = base+"/blob/"+pair.split("...")[1]+"/"
+        if r["url"].startswith(prefix):
+            groups.setdefault((repo,pair),{})[r["url"][len(prefix):]] = r
+    for (repo,pair), paths in list(groups.items())[:4]:
+        try:
+            data = json.loads(fetch(f"https://api.github.com/repos/{repo}/compare/{pair}"))
+            for f in data.get("files", []):
+                r = paths.get(f["filename"])
+                if not r or not f.get("patch"):
+                    continue
+                lines = [s[0]+" "+s[1:].strip()[:130] for s in f["patch"].splitlines()
+                         if s.startswith(("+","-")) and s[1:].strip()]
+                params = [s for s in lines if re.search(r"--[a-z]|[A-Z_]{4,}=|[AT]P\d|950[PD]|A[23]\b",s)]
+                if not lines:
+                    continue
+                r["patch"] = "\n".join((params or lines)[:12])
+                r["note"] = f'文件共新增 {f["additions"]} 行、删除 {f["deletions"]} 行。节选可能跨多个示例，按原文核对角色与设备。'
+                if pair=="392c0963a2fae1a4fa7b920afeb63abda0d27b8f...7f5fda55d6132c8f57d707e49125e869ea51be29" and f["filename"].endswith("/DeepSeek-V4.1-Flash.md"):
+                    r["note"] = ("A2 · Memcache KV 池化 §5.4.3：D 侧开启前缀缓存，P/D 移除显式 KV 预算，"
+                                 "显存利用率参数 0.97 → 0.96。迁移前复核两侧 KV 容量和 HCCL 配置，不外推 950DT。")
+        except (OSError,ValueError,KeyError,TypeError):
+            continue
+
+
 def collect(fetch, previous, old, new, now):
     stamp = now.isoformat(timespec="seconds")
     rows = {i["key"]:i for i in previous.get("rows",[])}
@@ -112,5 +147,6 @@ def collect(fetch, previous, old, new, now):
                 errors.append(label)
     for item in changes(old,new,stamp):
         rows.setdefault(item["key"],item)
-    return dict(rows=sorted(rows.values(),key=lambda i:datetime.fromisoformat(i["time"].replace("Z","+00:00")).timestamp(),reverse=True)[:180],
-                checked=stamp, errors=errors, stats=stats)
+    current = sorted(rows.values(),key=lambda i:datetime.fromisoformat(i["time"].replace("Z","+00:00")).timestamp(),reverse=True)[:180]
+    enrich(current, fetch)
+    return dict(rows=current, checked=stamp, errors=errors, stats=stats)

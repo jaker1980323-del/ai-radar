@@ -147,7 +147,7 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  });
  const feed=DATA.upstream||{}, history=feed.rows||[];
  function migration(x){
-   const s=x.title+" "+(x.note||"");
+   const s=x.title+" "+(x.note||"")+" "+(x.patch||"");
    if(/hccl|alltoall|flashcomm|deepep/i.test(s))return "对照通信组、网卡和 EP 拓扑，复测跨节点尾延时。";
    if(/quant|w[48]a|fp8|int8/i.test(s))return "核对量化描述文件和权重格式，保留原镜像做精度回归。";
    if(/mtp|draft|dspark/i.test(s))return "固定草稿步数，检查接受率、显存与逐 token 时延。";
@@ -158,7 +158,7 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  function updates(org,kind){
    return history.filter(x=>(org===any||org===x.org)&&(kind===any||kind===x.kind)).map(x=>`
     <details class="kb-card"><summary>${esc(x.time.slice(0,10))} · ${esc(x.org)} · ${esc(x.kind)}<br>${esc(x.title)}</summary>
-    <p>${x.prior?refLink(x.prior,"前版配置")+"　":""}${esc(x.time)}　${esc(x.note||"影响范围待核")}</p><p>迁移建议　${migration(x)}</p>${refLink(x.url,"原文")}　${x.compare?refLink(x.compare,"变更对照"):""}</details>`).join("")||"<p>当前采集窗口无匹配记录。</p>";
+    <p>${x.prior?refLink(x.prior,"前版配置")+"　":""}${esc(x.time)}　${esc(x.note||"影响范围待核")}</p>${x.patch?`<details><summary>原文差异节选 · − 移除 / + 新增</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(x.patch)}</pre></details>`:""}<p>迁移建议　${migration(x)}</p>${refLink(x.url,"原文")}　${x.compare?refLink(x.compare,"变更对照"):""}</details>`).join("")||"<p>当前采集窗口无匹配记录。</p>";
  }
  function upstream(){
    return `<section class="intel-box radar-tool"><h2>上游变更 · ${history.length}</h2><p>${esc(feed.checked||"尚无快照")} · 每库检查最近 15 个发布、50 个近期更新的关闭 PR，精选相关条目。版本箭头表示同渠道前次发布。原文摘录仅作定位，未提及的型号和版本待核。关注对应框架或模型可在站内查看更新。</p>

@@ -5,7 +5,21 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 01:16:40 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 02:15:58 +0800</lastBuildDate>
+<item>
+<title>周鸿祎：未来网络攻击数量或增十倍以上，支付行业须从“人看告警”转向智能体自主作战</title>
+<link>https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</guid>
+<description>网络安全须转向“以模治模、以智能体防御智能体”的新一代安全理念，并构建“先敌发现、实时防护、主动反制三位一体”的AI全自动防御体系。</description>
+<pubDate>Thu, 31 Dec 2026 02:15:58 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic 工程负责人警告：大模型每升级一次，就有一批创业公司消失</title>
+<link>https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</guid>
+<description>靠给大模型补短板的创企，可能模型一次更新就让你的企业消失。</description>
+<pubDate>Thu, 31 Dec 2026 02:07:40 +0800</pubDate>
+</item>
 <item>
 <title>AI 说“做完了”，客户凭什么付钱？</title>
 <link>https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</link>
@@ -13,11 +27,32 @@
 <pubDate>Thu, 31 Dec 2026 01:16:40 +0800</pubDate>
 </item>
 <item>
+<title>马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</title>
+<link>https://www.ithome.com/1/050/061.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/061.htm</guid>
+<description>IT之家 12 月 30 日消息，据《纽约时报》报道，马斯克旗下 SpaceX 工程师秘密利用 Anthropic 的人工智能模型训练自家 Grok 聊天机器人，被 Anthropic 发现后，相关访问权限遭到切断， 涉及数百名参与数据标注和模型训练的员工 。 Anthropic 发现后向 SpaceX 管理层提出交涉，SpaceX 随后关闭相关员工的模型访问权限， 并叫停利用 Anthropic 模型训练 Grok 的项目 。…</description>
+<pubDate>Wed, 30 Dec 2026 23:58:41 +0800</pubDate>
+</item>
+<item>
 <title>Old Input Keypads &amp; Mid-2000s Skype/VoIP Headset Drivers Retired In Linux 7.5</title>
 <link>https://www.phoronix.com/news/Linux-7.5-Input</link>
 <guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Input</guid>
 <description>Linux 7.5 input subsystem updates include the removals of some old device drivers...</description>
 <pubDate>Wed, 30 Dec 2026 23:53:04 +0800</pubDate>
+</item>
+<item>
+<title>AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现</title>
+<link>https://www.ithome.com/1/050/058.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/058.htm</guid>
+<description>IT之家 12 月 30 日消息，X 用户 @ayro0x 昨日发帖称，OpenAI 最新 GPT-6.3 Astra 模型仅用 3 分钟 51 秒就找到了 MH370。相比之下，人类耗时 12 年，花费约 2 亿美元 （IT之家注：现汇率约合 13.36 亿元人民币） ，扫描超过 12 万平方公里海域，仍未找到飞机主体残骸。 这一消息很快在各大平台传播开来，仅 X 平台原文目前浏览量就已经超过 56 万次。…</description>
+<pubDate>Wed, 30 Dec 2026 23:39:26 +0800</pubDate>
+</item>
+<item>
+<title>Notebooks built Taiwan battery maker Celxpert, but its comeback rides on drones and AI servers</title>
+<link>https://www.digitimes.com/news/a20261230PD222/celxpert-2026-shipments-taiwan-revenue.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD222/celxpert-2026-shipments-taiwan-revenue.html</guid>
+<description>A sharp fall in notebook shipments in the second half of 2026, with little momentum in sight, is driving component suppliers to look elsewhere for growth.…</description>
+<pubDate>Wed, 30 Dec 2026 23:28:00 +0800</pubDate>
 </item>
 <item>
 <title>玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布</title>
@@ -74,20 +109,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/011.htm</guid>
 <description>IT之家 12 月 30 日消息，联想 AI 主机 P7（正式版）现已开售，搭载 80GB 内存 + 1TB SSD， 售价 19999 元 。 联想 AI 主机 P7 采用此芯 P1 SoC（12 核 Arm v9.2 CPU、45TOPS）+ 后摩 M50 dNPU（160 TOPS INT8）的异构 AI 计算架构，实现 INT4/INT8 混合精度量化推理，基准测试精度达到 BF16 全精度的 98.3%，…</description>
 <pubDate>Wed, 30 Dec 2026 20:20:23 +0800</pubDate>
-</item>
-<item>
-<title>周鸿祎：未来网络攻击数量或增十倍以上，支付行业须从“人看告警”转向智能体自主作战</title>
-<link>https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</guid>
-<description>网络安全须转向“以模治模、以智能体防御智能体”的新一代安全理念，并构建“先敌发现、实时防护、主动反制三位一体”的AI全自动防御体系。</description>
-<pubDate>Wed, 30 Dec 2026 20:01:33 +0800</pubDate>
-</item>
-<item>
-<title>Anthropic 工程负责人警告：大模型每升级一次，就有一批创业公司消失</title>
-<link>https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</guid>
-<description>靠给大模型补短板的创企，可能模型一次更新就让你的企业消失。</description>
-<pubDate>Wed, 30 Dec 2026 20:01:33 +0800</pubDate>
 </item>
 <item>
 <title>国产GPU高光时刻：这片晶圆，纯国产的！</title>
@@ -402,27 +423,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD232/asus-business-president-investigation-governance.html</guid>
 <description>Asus has demoted Albert Chang from corporate vice president to associate vice president and removed him as head of three businesses, following an internal investigation.…</description>
 <pubDate>Wed, 30 Dec 2026 12:32:13 +0800</pubDate>
-</item>
-<item>
-<title>Techman Robot steps up cybersecurity as chip, defense customers seek certifications</title>
-<link>https://www.digitimes.com/news/a20261230PD231/cybersecurity-techman-certification-management-security.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD231/cybersecurity-techman-certification-management-security.html</guid>
-<description>Techman Robot is strengthening its cybersecurity on three fronts as semiconductor and defense customers begin requesting recognized security certifications, the company said.</description>
-<pubDate>Wed, 30 Dec 2026 12:22:40 +0800</pubDate>
-</item>
-<item>
-<title>用自研真武 810 练出世界最强音：阿里 Qwen-Audio-4-TTS 模型登顶权威 AI 榜单双第一</title>
-<link>https://www.ithome.com/1/049/656.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/656.htm</guid>
-<description>IT之家 12 月 30 日消息， 阿里巴巴今天（12 月 30 日）发布新一代 Qwen-Audio-4 系列语音模型，涵盖实时交互（Live）、语音合成（TTS）和语音识别（ASR），部分后训练在阿里自研的平头哥真武 AI 芯片上完成。 费用方面，三款模型均已通过千问 AI 平台提供 API 服务，其中 Live 模型每分钟低至 0.18 元。…</description>
-<pubDate>Wed, 30 Dec 2026 12:20:19 +0800</pubDate>
-</item>
-<item>
-<title>Tokyo Electron, Tokyo Seimitsu ramp up wafer prober capacity as AI drives testing demand</title>
-<link>https://www.digitimes.com/news/a20261230PD226/wafer-testing-capacity-demand-tokyo-electron.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD226/wafer-testing-capacity-demand-tokyo-electron.html</guid>
-<description>Artificial intelligence (AI) is driving semiconductor chips toward greater sophistication and increasing testing requirements,…</description>
-<pubDate>Wed, 30 Dec 2026 12:12:11 +0800</pubDate>
 </item>
 </channel>
 </rss>

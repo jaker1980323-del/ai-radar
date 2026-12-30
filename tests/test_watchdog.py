@@ -83,6 +83,19 @@ class WatchdogTests(unittest.TestCase):
         self.assertEqual(r["scheduled"],0)
         self.assertEqual(len(r["gaps"]),24)
 
+    def test_idle_push_is_not_a_poll_and_partial_is_visible(self):
+        first=self.state["runs"][0]
+        first["status"]["upstream"]="partial"
+        later=(self.start+timedelta(minutes=15)).isoformat()
+        self.state["runs"].append(dict(first,id="2",event="push",start=later,status={},changed=False))
+        r,_=self.check(55)
+        self.assertEqual((r["idle"],r["skipped"],r["changed"]),(1,0,1))
+        self.assertEqual(r["lastRun"],later)
+        self.assertEqual(r["lastCollection"],first["start"])
+        self.assertEqual(r["timeline"][0]["tasks"],[])
+        self.assertEqual(r["timeline"][1]["degraded"],["upstream"])
+        self.assertEqual(self.check(1500)[0]["timeline"],[])
+
     def test_state_and_branches_are_separate(self):
         workflow=Path(".github/workflows/monitor.yml").read_text(encoding="utf8")
         self.assertIn('cron: "7,37 * * * *"',workflow)

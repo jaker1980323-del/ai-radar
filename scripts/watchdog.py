@@ -83,12 +83,24 @@ def report(now, state, actions, previous, run_id, outcome="", published=None):
             attempts[-1]["result"]="incomplete"
         elif any(v=="partial" for v in applied["status"].values()):
             attempts[-1]["result"]="partial"
+    # A run can deploy code without contacting any sources. Keep these axes separate.
+    actual=[r for r in observed if r["status"]]
+    timeline=[]
+    for r in reversed(history):
+        tasks=list(r["status"])
+        degraded=[k for k in tasks if r["status"][k] in ("partial","failed","review")]
+        timeline.append(dict(id=r["id"],event=r["event"],start=r["start"],tasks=tasks,
+                             degraded=degraded,changed=bool(r["changed"])))
     return dict(checked=stamp,issue=issue,grace=GRACE,scheduled=len(scheduled),
                 latestScheduled=scheduled[-1]["start"] if scheduled else None,
                 maxOffset=max(offsets,default=None),late=sum(x>=30 for x in offsets),
                 checkedSlots=len(slots),gaps=gaps,due=due,attempts=attempts,
                 failedRuns=failures,pageStatus=page_status,duplicates=duplicates,
-                skipped=sum(not r["changed"] for r in history),
+                timeline=timeline,signature=state["signature"],
+                lastRun=observed[-1]["start"],
+                lastCollection=actual[-1]["start"] if actual else None,
+                idle=sum(not r["status"] for r in history),
+                skipped=sum(bool(r["status"]) and not r["changed"] for r in history),
                 changed=sum(bool(r["changed"]) for r in history),
                 sourceErrors=[k for k,v in rows.items() if v["status"]=="failed"],
                 lastCheck=state["refresh"]["checked"],run=run_id),request

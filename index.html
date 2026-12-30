@@ -4396,7 +4396,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     const caution=i.rumor||(i.cautions||[]).some(c=>/夸张|转述|预测|未证实/.test(c));
     const own=/昇腾|Ascend\b|MindIE|\bCANN\b|torch[_-]?npu/i.test(i.title+" "+i.source);
     const release=/发布|开源|上市|适配|上线|停服|停售|涨价|降价|停止维护|供货|量产|release|launch|deprecat/i.test(i.title)||i.kind==="release"||/\/releases\/tag\//.test(i.url);
-    const demand=/算力|芯片|推理|部署|招标|中标|量化|GPU|NPU|vLLM|SGLang|MoE|[Pp]refill/i.test(i.title);
+    const demand=/算力|芯片|推理|(?:模型|本地|单机|集群|私有化|多机)部署|招标|中标|量化|GPU|NPU|vLLM|SGLang|MoE|[Pp]refill/i.test(i.title);
     const points=Math.max(0,Number(i.impact?.hn?.points)||0);
     const theme=topicLexicon.find(([,re])=>re.test(i.title))?.[0];
     const reach=topicReach.get(theme),coverage=reach?.size||0;
@@ -7555,7 +7555,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     [/昇腾|Ascend\b|MindIE|MindSpore|\bCANN\b|torch[_-]?npu/i,"昇腾生态","涉及哪些产品代际和客户现网版本？","先核对文档中的芯片型号、CANN 版本和运行时依赖。",50,50],
     [/量化|低比特|[FWI]\d+A\d+|FP[48]\b|INT[48]\b|quantiz/i,"量化与显存","降低显存占用后，客户目标上下文和并发能否同时满足？","对照权重格式、激活精度和 KV 缓存配置，区分权重大小与运行峰值。",20,40],
     [/算子|kernel\b|attention|index_select|kv.cache|prefill|MoE\b|解码|flashinfer/i,"推理与算子","收益覆盖整条推理链路，还是只覆盖单个算子？","对照输入形状、精度和目标设备。单算子加速比不能直接换算成昇腾整机吞吐。",12,40],
-    [/vllm|sglang|部署|推理|inference|serving|吞吐|时延/i,"部署与性能","客户的时延要求下，每卡能承载多少并发？","核对并行策略、输入输出长度和并发，再比较首字时延与吞吐。",22,36],
+    [/vllm|sglang|(?:模型|本地|单机|集群|私有化|推理|多机)部署|部署(?:模型|大模型|Qwen|DeepSeek)|推理|inference|serving|吞吐|时延/i,"部署与性能","客户的时延要求下，每卡能承载多少并发？","核对并行策略、输入输出长度和并发，再比较首字时延与吞吐。",22,36],
     [/招标|中标|供货|停产|算力集群|数据中心|data cent(?:er|re)|HBM|封装|芯片|GPU\b|NPU\b/i,"算力供给","区分计划规模和已交付规模，留意供货地区与时间。","核对卡型、显存和互联带宽，区分单卡与整机规格。",30,12],
     [/降价|涨价|调价|定价|pricing/i,"服务价格","价格变化覆盖哪些客户、区域和生效日期？","区分输入、输出和缓存计费，按实际请求比例估算成本。",30,10],
     [/开源|权重|大模型|世界模型|Qwen|DeepSeek|Kimi[\s-]*K?\d|MiniMax[\s-]*M?\d|GLM[-\d]|混元|豆包|Llama/i,"模型生态","客户能拿到权重自行部署，还是只能调用托管服务？","先找权重、许可证和对应版本的推理示例，再查昇腾适配情况。",24,22]
@@ -7563,13 +7563,15 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   function readingTopic(i){return readingTopics.find(t=>t[0].test(i.title));}
   function readingScore(i){
     const t=readingTopic(i);
-    const bonus=t?t[desk.role()==="fde"?5:4]:0;
+    const engineering=desk.role()==="fde";
+    const stack=/\bvllm\b|\bsglang\b|MindIE|CANN\b|torch[_-]?npu/i.test(i.title);
+    const bonus=(t?t[engineering?5:4]:0)+(engineering&&stack?42:0);
     return itemRank(i).smart+bonus+(i.official?10:0)-(/最强|第一！|疯狂|碾压|吊打|反超/.test(i.title)?24:0);
   }
   function readingOrder(a,b){return readingScore(b)-readingScore(a)||byPriority("smart")(a,b);}
   function readingCandidate(i){
     return eligible(i)&&!i.dateUnknown&&i.channel!=="archive"&&(i.official||channelOf(i)==="specialist"||readingTopic(i))&&
-      !/爆火|疯狂预言|第一！|吊打|最强|反超|一文看懂|周报|盘点/.test(i.title);
+      !/爆火|新王|疯狂预言|第一！|吊打|最强|反超|一文看懂|周报|盘点/.test(i.title);
   }
   function whyFor(i){
     const t=readingTopic(i);

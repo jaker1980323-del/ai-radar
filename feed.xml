@@ -27,6 +27,20 @@
 <pubDate>Thu, 31 Dec 2026 01:16:40 +0800</pubDate>
 </item>
 <item>
+<title>Faster Muse Spark Open decoding on AMD MI350X with TLX kernels</title>
+<link>https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/</link>
+<guid isPermaLink="true">https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/</guid>
+<description>TL;DR TLX kernels improve time per output token (TPOT) of Muse Spark Open (MXFP4) on 8x AMD MI350X (TP8/EP8) by 19–61% at batch size 1–64 compared with stock SGLang 1.0.0 (median of 3 runs): 61% lower at batch size 1,…</description>
+<pubDate>Thu, 31 Dec 2026 01:00:07 +0800</pubDate>
+</item>
+<item>
+<title>Column: Why Taiwan&#x27;s new PFAS rules could put chipmaking trade secrets at risk</title>
+<link>https://www.digitimes.com/news/a20261229PD207/taiwan-materials-data.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261229PD207/taiwan-materials-data.html</guid>
+<description>Taiwan plans to place 169 per- and polyfluoroalkyl substances (PFAS) under new reporting rules from January 1, 2027, a move that will test how far the semiconductor supply chain can open its chemical data to regulators w…</description>
+<pubDate>Thu, 31 Dec 2026 00:05:00 +0800</pubDate>
+</item>
+<item>
 <title>马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</title>
 <link>https://www.ithome.com/1/050/061.htm</link>
 <guid isPermaLink="true">https://www.ithome.com/1/050/061.htm</guid>
@@ -409,20 +423,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/049/661.htm</guid>
 <description>IT之家 12 月 30 日消息，科技媒体 Wccftech 昨日（12 月 29 日）发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，16GB 内存设备也能本地跑通。 IT之家注：官方推文显示为 16GB RAM，在官方支持文档中并未明确说明是内存还是显存，这里以推文的 RAM 内存翻译。…</description>
 <pubDate>Wed, 30 Dec 2026 12:57:54 +0800</pubDate>
-</item>
-<item>
-<title>Commentary: CXMT&#x27;s Pentagon reprieve is no US-China chip thaw</title>
-<link>https://www.digitimes.com/news/a20261230VL203/cxmt-dram-hesai-2027.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL203/cxmt-dram-hesai-2027.html</guid>
-<description>A court ruling took China&#x27;s biggest DRAM maker off the 1260H list. Tougher chip-tool controls, a 2027 federal ban and weak HBM yields still stand in its way.…</description>
-<pubDate>Wed, 30 Dec 2026 12:39:57 +0800</pubDate>
-</item>
-<item>
-<title>Asus demotes physical AI, motherboard leader after internal probe</title>
-<link>https://www.digitimes.com/news/a20261230PD232/asus-business-president-investigation-governance.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD232/asus-business-president-investigation-governance.html</guid>
-<description>Asus has demoted Albert Chang from corporate vice president to associate vice president and removed him as head of three businesses, following an internal investigation.…</description>
-<pubDate>Wed, 30 Dec 2026 12:32:13 +0800</pubDate>
 </item>
 </channel>
 </rss>

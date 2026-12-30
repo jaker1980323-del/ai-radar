@@ -1260,8 +1260,8 @@ body{
   border-color:var(--line) !important;
 }
 .week-card.is-current{
-  border-color:var(--accent) !important;
-  box-shadow:none !important;
+  border-color:var(--accent);
+  box-shadow:none;
 }
 .catalog-card{border-radius:4px !important;background:var(--panel) !important}
 .catalog-card:hover{transform:none;border-color:var(--line-strong) !important}
@@ -1325,11 +1325,11 @@ body{
   padding:0 !important;gap:22px !important;
 }
 .cat-seg{
-  border-radius:0 !important;background:transparent !important;
-  padding:7px 0 !important;border-bottom:2px solid transparent;
+  border-radius:0;background:transparent;
+  padding:7px 0;border-bottom:2px solid transparent;
 }
 .cat-seg.active{
-  background:transparent !important;box-shadow:none !important;
+  background:transparent;box-shadow:none;
   border-bottom-color:var(--accent);font-weight:600;
 }
 #catalogSearch{
@@ -1368,15 +1368,15 @@ body{
 .cal-title{font-family:var(--font-display);font-size:21px;font-weight:600}
 .cal-nav{border-radius:2px;background:transparent}
 .board-tabs{
-  border:0 !important;border-radius:0 !important;background:transparent !important;
-  padding:0 !important;gap:22px !important;width:max-content;
+  border:0;border-radius:0;background:transparent;
+  padding:0;gap:22px;width:max-content;
 }
 .board-tab{
-  border-radius:0 !important;background:transparent !important;
-  padding:7px 0 !important;border-bottom:2px solid transparent;
+  border-radius:0;background:transparent;
+  padding:7px 0;border-bottom:2px solid transparent;
 }
 .board-tab.active{
-  background:transparent !important;box-shadow:none !important;
+  background:transparent;box-shadow:none;
   border-bottom-color:var(--accent);font-weight:600;
 }
 .cal-cell{
@@ -1408,20 +1408,20 @@ body{
 .cal-event .tag.leak{color:var(--framework)}
 .kpi-row{gap:0 26px}
 .kpi{
-  border:0 !important;border-top:2px solid var(--text) !important;
-  border-radius:0 !important;background:transparent !important;
-  padding:12px 0 !important;
+  border:0;border-top:2px solid var(--text);
+  border-radius:0;background:transparent;
+  padding:12px 0;
 }
 .kpi b{font-size:27px;font-weight:600;letter-spacing:0}
 .week-card{
-  border:0 !important;border-top:2px solid var(--text) !important;
-  border-bottom:1px solid var(--line) !important;
-  border-radius:0 !important;background:transparent !important;
-  padding:16px 0 !important;
+  border:0;border-top:2px solid var(--text);
+  border-bottom:1px solid var(--line);
+  border-radius:0;background:transparent;
+  padding:16px 0;
 }
 .week-card.is-current{
-  border-top-color:var(--accent) !important;
-  box-shadow:none !important;
+  border-top-color:var(--accent);
+  box-shadow:none;
 }
 .wk-title h2{
   font-family:var(--font-display);
@@ -2401,13 +2401,13 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
 }
 .board-tab{
   padding:10px 0;border:0;border-bottom:2px solid transparent;border-radius:0;
-  background:transparent !important;box-shadow:none !important;
+  background:transparent;box-shadow:none;
   font-size:12px;color:var(--dim-text);
 }
 .board-tab:hover{color:var(--text)}
 .board-tab.active{
   color:var(--text);border-bottom-color:var(--accent);font-weight:600;
-  background:transparent !important;
+  background:transparent;
 }
 .board-tab b{font:9.5px var(--font-mono);color:var(--dim-text);margin-left:3px;font-weight:500}
 .board-tab.active b{color:var(--accent)}
@@ -2417,7 +2417,7 @@ body.cat-detail-open .cat-workbench{grid-template-columns:minmax(0,1fr) 330px}
   padding-bottom:12px;border-bottom:1px solid var(--line);
 }
 .cat-switch{gap:20px !important}
-.cat-seg{padding:6px 0 !important;font-size:12px !important}
+.cat-seg{padding:6px 0;font-size:12px}
 #catalogSearch{
   height:34px;max-width:360px;flex:1;min-width:190px;
   border-radius:var(--r-xs);background:transparent;font-size:12px;
@@ -2572,12 +2572,12 @@ body.cmdk-open{overflow:hidden}
 
 .kpi-row{border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line);gap:0 !important}
 .kpi{
-  background:transparent !important;border:0 !important;border-left:1px solid var(--line) !important;
-  border-radius:0 !important;padding:14px 18px !important;
+  background:transparent;border:0;border-left:1px solid var(--line);
+  border-radius:0;padding:14px 18px;
 }
-.kpi:first-child{border-left:0 !important;padding-left:0 !important}
-.kpi b{font-size:30px !important;font-weight:600}
-.week-card{border-radius:var(--r-xs) !important;box-shadow:none !important}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi b{font-size:30px;font-weight:600}
+.week-card{border-radius:var(--r-xs);box-shadow:none}
 
 .empty,.catalog-empty,.board-empty,.brief-empty{
   padding:30px 20px !important;text-align:center;
@@ -3261,6 +3261,284 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 .rank-tools{gap:5px}
 }
 </style>
+<style>
+/* Reading and reference views */
+:is(#feedView,#catalogView,#boardView){--ux-shadow:0 3px 14px #122c5006;--ux-soft:color-mix(in srgb,var(--accent) 6%,var(--panel));min-width:0}
+.ux-heading,.ux-heading h2,.week-nav{display:flex;align-items:center;gap:12px}
+.ux-heading{justify-content:space-between;margin:2px 0 16px}
+.ux-heading h2{margin:0;font:700 24px/1.35 var(--font-display);letter-spacing:0}
+.ux-heading svg{box-sizing:content-box;padding:8px;background:var(--panel-2);color:var(--accent);border-radius:11px}
+.ux-note{color:var(--muted);font-size:14px}
+.ux-action,.week-nav button,.week-nav select{border:1px solid var(--line-strong);background:var(--panel);color:var(--muted);border-radius:9px;padding:8px 14px;font-size:14px;cursor:pointer}
+.ux-action[aria-pressed=true],.ux-action:hover,.week-nav button:enabled:hover{border-color:var(--accent);color:var(--accent);background:var(--ux-soft)}
+:is(#feedView,#catalogView,#boardView) :is(button,a,select,summary,input):focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.ux-filters,#catalogView .cat-toolbar,#boardView .board-tabs,#catalogGrid:not(:empty),#boardView .week-card,#weeklyKpi .kpi,#feedView .front-page>.digest,#feedView .front-stream,#feedView .day-cards,#feedView .mbox,#catalogView .hw-events-wrap{background:var(--panel);border:1px solid var(--line);border-radius:15px!important;box-shadow:var(--ux-shadow)!important}
+.ux-filters{display:grid;grid-template-columns:1fr auto;gap:10px 18px;align-items:center;padding:14px 18px}
+#feedView #channelBar,#feedRanks .rank-tools,#feedView .feed-actions,#feedView #channelRule{margin:0;padding:0;border:0;opacity:1}
+#feedView #channelBar button,#feedRanks .rank-tools button,#boardView .board-tab,#catalogView .cat-seg{font:600 14px/1.45 var(--font)!important;padding:9px 14px!important;background:none;border-radius:9px!important;border:0;color:var(--muted);letter-spacing:0;box-shadow:none}
+#feedView #channelBar button:hover,#feedRanks .rank-tools button:hover,#boardView .board-tab:hover,#catalogView .cat-seg:hover{background:var(--bg-soft);color:var(--accent)}
+#feedView #channelBar [aria-pressed=true],#catalogView .cat-seg.active,#boardView .board-tab.active{color:var(--panel);background:var(--accent)!important}
+#feedView #channelBar small{font:500 12px var(--font);margin-left:7px}
+#feedRanks .rank-tools button[aria-pressed=true]{background:var(--panel-2);color:var(--accent)}
+#feedView .feed-actions{grid-area:2/2;display:flex;gap:14px;justify-content:flex-end;align-items:center;font-size:13px;flex-wrap:wrap}
+#feedView #channelRule{grid-column:2;justify-self:end;color:var(--muted);font-size:13px}
+#feedView #channelRule[open]{grid-column:1/-1;grid-row:3;justify-self:stretch;line-height:1.8;background:var(--bg-soft);border-radius:9px;padding:13px}
+#feedView #channelRule p{max-width:none}
+#feedRanks{grid-area:2/1;min-width:0}
+#feedRanks .rank-tools{gap:5px}
+#feedRanks .rank-tools details{margin-left:8px}
+#feedRanks .rank-tools details[open]{flex-basis:100%}
+#feedView .brief-bar{padding:0;margin:14px 0;border:0}
+#feedView .brief-tab{font-size:15px;font-weight:600;padding:9px 4px}
+#feedView .brief-hint,#feedView .card-meta,#feedView .hero-byline{font-size:13px}
+#feedView #staleBar{padding:9px 13px;margin:12px 0;background:color-mix(in srgb,var(--hardware) 6%,var(--panel));border:0;border-radius:9px;font-size:13px;line-height:1.65;color:var(--muted)}
+#feedView #staleBar b,#feedView #staleBar a{color:var(--hardware)}
+#feedView .front-hero{grid-template-columns:minmax(0,1.75fr) minmax(320px,1fr);align-items:start;gap:24px;padding:0;background:none;border:0}
+#feedView .front-hero .hero-card{border:1px solid var(--line)!important;background:linear-gradient(145deg,var(--panel) 60%,var(--ux-soft))!important;padding:26px 28px!important;border-radius:16px!important;box-shadow:var(--ux-shadow);height:auto;min-width:0}
+#feedView .hero-card .hero-kicker{font-size:13px;gap:9px}
+#feedView .hero-title{font-size:clamp(24px,2.15vw,32px);line-height:1.35;margin:16px 0 0;overflow-wrap:anywhere}
+#feedView .hero-sub{font-size:18px;line-height:1.5}
+#feedView .hero-dek{font-size:15px;line-height:1.75}
+#feedView .hero-insight{border:0;background:var(--bg-soft);padding:14px 17px;border-radius:11px}
+#feedView .hi-grid{margin-top:12px}
+#feedView .hi-main p,#feedView .hi-item p,#feedView .hi-label{font-size:14px}
+#feedView .hero-actions{border:0;margin:16px 0 0;padding:0;gap:8px;flex-wrap:wrap}
+#feedView .hero-actions :is(button,a){border:1px solid var(--line-strong);padding:7px 13px;border-radius:8px;color:var(--muted);font-size:13px;background:var(--panel)}
+#feedView .hero-actions button:first-child{background:var(--accent);color:var(--panel);border-color:var(--accent)}
+#feedView .front-brief{display:block;min-width:0;padding:18px 21px;border:1px solid var(--line);background:var(--panel);border-radius:15px}
+#feedView .front-brief .rank-top{border:0;margin:0;padding:0}
+#feedView .front-brief .rank-top button{grid-template-columns:27px minmax(0,1fr);align-items:start;padding:13px 0;gap:7px;font-size:15px}
+#feedView .front-brief .rank-labels{grid-column:2;margin:0}
+#feedView .rank-top em{padding-top:2px;font-size:15px;font-weight:700}
+#feedView .rank-top button:first-of-type em{color:var(--hardware)}
+#feedView .front-nums{grid-template-columns:repeat(4,1fr);margin-top:10px}
+#feedView .front-nums span,#feedView .front-progress{font-size:12px}
+#feedView .front-nums b{font-size:19px}
+#feedView .front-page>.digest{padding:18px 22px;margin:16px 0}
+#feedView .front-page>.digest ol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}
+#feedView .digest li a,#feedView .stream-title,#feedView .originals a{font-size:15px;line-height:1.65}
+#feedView .front-stream,#feedView .mbox{padding:18px 21px}
+#feedView .day-cards{padding:0 20px;overflow-wrap:anywhere}
+#feedView .day-cards .card{padding:17px 0;border-bottom:1px solid var(--line);background:transparent}
+#feedView .day-cards .card:last-child{border-bottom:0}
+#feedView .day-cards .card-title{font-size:17px;line-height:1.5}
+#feedView .day-cards .summary{font-size:14px;line-height:1.75;margin:7px 0}
+#feedView.ux-compact .day-cards .card{padding:12px 0}
+#feedView.ux-compact .day-cards :is(.summary,.rank-labels,.tags,.kind-chip,.focus-chip){display:none}
+#feedView.ux-compact .day-cards .card-title{font-size:15px}
+#feedView.ux-compact .day-cards .card-meta{margin-top:4px;font-size:12px}
+#catalogView .cat-toolbar{padding:13px 16px;gap:12px;flex-wrap:wrap;display:flex;margin-bottom:10px}
+#catalogView .cat-switch{display:flex;gap:4px!important;margin:0;align-items:center}
+#catalogView .cat-seg.active b{color:inherit}
+#catalogView .cat-seg:after,#boardView .board-tab:after{display:none}
+#catalogView #catalogSearch,#catalogView .cat-select{height:38px!important;background:var(--bg-soft);border:1px solid var(--line);padding:0 12px;border-radius:9px;color:var(--text);font-size:14px}
+#catalogView #catalogSearch{flex:1;max-width:none;min-width:150px}
+#catalogView .cat-actions{border-radius:9px;align-items:center}
+#catalogView .cat-actions button{height:36px!important;font-size:13px!important;padding:0 13px!important}
+#catalogView #catalogHelp{font-size:13px;color:var(--muted);line-height:1.65;margin:10px 2px 14px}
+#catalogView .cat-main,#catalogGrid{min-width:0}
+#catalogGrid:not(:empty){padding:0 16px 6px}
+#catalogGrid .rank-tools{margin:13px 0}
+#catalogView .cat-table thead th{background:var(--bg-soft);color:var(--muted);height:41px;font-size:13px;letter-spacing:0}
+#catalogView .cat-table th button{font-size:13px;letter-spacing:0}
+#catalogView .cat-table td,#catalogView .cat-table th{padding:13px 10px;font-size:14px;line-height:1.45}
+#catalogView .cat-table td.ct-num{font:500 13px/1.45 var(--font);font-variant-numeric:tabular-nums}
+#catalogView .ct-name strong{font:650 16px/1.4 var(--font-display);color:var(--text)}
+#catalogView .ct-name{min-width:132px;overflow-wrap:anywhere}
+#catalogView .ct-note{font-size:12px;max-width:52ch}
+#catalogView .is-hardware .ct-num{white-space:normal;overflow-wrap:anywhere;max-width:195px}
+#catalogView .cat-row:nth-child(even){background:transparent}
+#catalogView .cat-row:is(:hover,.is-selected){background:var(--ux-soft)}
+#catalogView .cat-row:hover .ct-name strong{color:var(--accent)}
+#catalogView .ct-compare{width:32px;height:32px;border-radius:9px;font-size:18px}
+#catalogView .rank-labels{margin:4px 0 0;gap:5px}
+#catalogView .rank-labels span{padding:2px 6px;border-radius:5px;font-size:12px}
+#catalogView .hw-events-wrap{padding:18px}
+#catalogView .hw-stat{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:12px}
+#catalogView .catalog-detail{background:var(--panel);padding:18px;border:1px solid var(--line);border-radius:14px}
+#catalogView .catalog-detail p{font-size:14px;line-height:1.7}
+#boardView .board-tabs{background:var(--panel)!important;padding:7px;gap:6px;align-items:center;display:flex;overflow:auto;margin:0 0 16px}
+#boardView .board-tab.active b{color:inherit}
+#boardView .board-tab{flex:none;white-space:nowrap}
+#boardWeekly{display:flex;flex-direction:column}
+#boardWeekly[hidden],#boardView .week-card[hidden],.week-nav[hidden]{display:none!important}
+#weeklyKpi{order:-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(220px,1.25fr);gap:14px!important;border:0;padding:0;margin:0 0 16px}
+#weeklyKpi .kpi{background:var(--panel);padding:16px 20px;min-width:0;margin:0}
+#weeklyKpi .kpi b{font:700 28px/1.25 var(--font-display);font-variant-numeric:tabular-nums}
+#weeklyKpi .kpi span{font-size:14px}
+#weeklyKpi .kpi small{font-size:12px}
+#weeklyKpi .kpi.chart{grid-column:auto}#weeklyKpi .chart svg{max-width:100%;height:55px}
+#boardView .week-nav{gap:8px;margin:0 0 14px;flex-wrap:wrap;font-size:14px}
+.week-nav button:disabled{cursor:default;opacity:.5}
+.week-nav label{font-weight:600;margin-right:4px}
+#boardView .week-card{padding:23px 24px;margin:0 0 18px}
+#boardView .week-card.is-current{border-top:3px solid var(--accent)}
+#boardView .wk-title h2{font-size:21px}
+#boardView .wk-total{font-size:24px}
+#boardView .wk-range,#boardView .wk-delta,#boardView .wk-badge{font-size:13px}
+#boardView .wk-badge{background:var(--panel-2);color:var(--accent);padding:4px 9px;border-radius:6px}
+#boardView .wk-overview{max-width:78ch;font-size:15px;line-height:1.8;margin:12px 0}
+#boardView .wk-stats{align-items:center;background:var(--bg-soft);padding:16px 20px;border-radius:12px;justify-content:space-between;gap:16px}
+#boardView .wk-counts{flex:1;justify-content:space-around;gap:10px}
+#boardView .wk-counts b{font-size:23px}
+#boardView .wk-counts span{font-size:13px}
+#boardView .wk-cols{gap:18px;padding-top:4px;border:0;margin-top:18px}
+#boardView .wk-col h4{font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px}
+#boardView .wk-col li{font-size:14px;line-height:1.55;margin:10px 0}
+#boardView .wk-col li a{-webkit-line-clamp:3}
+#boardView .wk-col li .s{margin-top:3px;font-size:12px}
+#boardView .wk-papers,#boardView .wk-insights{padding:14px;background:var(--bg-soft);border:0;border-radius:10px}
+#boardView .wk-papers a,#boardView .wk-insights li{font-size:14px;line-height:1.6}
+#boardView .wk-export{border-radius:8px;background:var(--panel-2);padding:9px 13px;color:var(--accent);font-size:13px}
+#boardView .board-pane:not(#boardWeekly){border-radius:15px;padding:20px;border:1px solid var(--line);background:var(--panel)}
+@media(max-width:1050px){
+.ux-filters{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#feedView .feed-actions{grid-area:3/1/4/-1;justify-content:space-between}
+#feedView #channelRule[open]{grid-row:4}
+#feedRanks{grid-column:1/-1}
+#weeklyKpi{grid-template-columns:repeat(2,minmax(0,1fr))}
+#feedView .front-hero{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+#feedView .front-hero .hero-card{grid-row:1}
+#feedView .front-brief .rank-top button{grid-template-columns:26px minmax(0,1fr) auto}
+#feedView .front-brief .rank-labels{grid-column:auto}
+#catalogView .cat-toolbar .cat-switch{order:0}
+#catalogView .cat-actions{order:1}
+#catalogView #catalogSearch{order:2;flex-basis:52%}
+#catalogView .cat-tools{order:3;flex:1}
+#catalogView .cat-select{flex:1}
+}
+@media(max-width:850px){
+#catalogView .cat-table,#catalogView .cat-table tbody{display:block;width:100%;min-width:0}
+#catalogView .cat-table thead{display:none}
+#catalogView .cat-table tr.cat-row{display:grid;position:relative;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:9px 5px;border-top:1px solid var(--line);padding:16px 0}
+#catalogView .cat-table tr.cat-row td{display:block;min-width:0;border:0;text-align:left;white-space:normal;padding:0;font-size:13px;max-width:none;box-shadow:none;overflow-wrap:anywhere}
+#catalogView .cat-table tr.cat-row .ct-name{grid-column:1/-1;padding-right:35px}
+#catalogView .cat-table tr.cat-row .ct-num:before,#catalogView .cat-table tr.cat-row .ct-type:before,#catalogView .cat-table tr.cat-row .ct-org:before{content:attr(data-caption);display:block;font-size:11px;color:var(--muted);margin-bottom:3px}
+#catalogView .cat-table.is-models tr.cat-row td:last-child{position:absolute;right:0;top:14px}
+#catalogView .cat-table.is-models tr.cat-row td:last-child:before{display:none}
+#catalogView .cat-table.is-hardware tr.cat-row .ct-name{padding-right:0}
+#catalogView .cat-table.is-hardware tr.cat-row td:nth-child(5){grid-column:span 2}
+#catalogView .cat-table.is-hardware tr.cat-row td:nth-child(4){grid-column:span 1}
+#catalogView .rank-labels span{font-size:11px}
+#catalogView .cat-row.is-selected{border-color:var(--accent)}
+#catalogView .ct-compare{width:36px;height:36px}
+}
+@media(max-width:700px){
+.ux-heading{margin:0 0 10px}
+.ux-heading h2{font-size:20px;gap:8px}
+.ux-heading svg{padding:6px;width:19px;height:19px}
+.ux-note{font-size:13px}
+.ux-action{font-size:13px;padding:7px 10px}
+.ux-filters{padding:10px;grid-template-columns:minmax(0,1fr) auto;gap:7px}
+#feedView #channelBar{grid-column:1/-1;grid-template-columns:repeat(4,minmax(0,1fr));display:grid;gap:2px}
+#feedView #channelBar button{font-size:12px!important;padding:6px 1px!important}
+#feedView #channelBar small{display:block;margin:1px 0 0}
+#feedView #channelRule{grid-area:4/1/5/-1;font-size:12px;justify-self:start}
+#feedView .feed-actions{font-size:12px;gap:5px}
+#feedView .feed-action{font-size:12px}
+#feedRanks .rank-tools{gap:3px}
+#feedRanks .rank-tools button{font-size:12px!important;padding:7px 8px!important}
+#feedRanks .rank-tools details{font-size:12px;margin-left:2px}
+#feedView #staleBar{margin:8px 0;font-size:12px}
+#feedView .brief-bar{margin:6px 0}
+#feedView .front-hero{margin:6px 0}
+#feedView .front-hero .hero-card,#feedView .front-brief,#feedView .front-stream,#feedView .mbox,#feedView .day-cards,#feedView .front-page>.digest{padding:15px!important}
+#feedView .hero-title{font-size:22px;margin-top:10px}
+#feedView .hero-sub{font-size:16px}
+#feedView .hero-dek{font-size:14px;margin-top:10px}
+#feedView .hero-actions{gap:5px}
+#feedView .hero-actions :is(button,a){padding:7px 9px;font-size:12px}
+#feedView .front-brief .rank-top button{grid-template-columns:22px minmax(0,1fr);font-size:14px}
+#feedView .front-brief .rank-labels{grid-column:2}
+#feedView .front-page>.digest ol{grid-template-columns:1fr}
+#feedView .hero-insight{padding:12px}
+#feedView .day-cards{padding-block:0!important}
+#catalogView .cat-toolbar{padding:10px;gap:8px}
+#catalogView .cat-actions button,#catalogView .cat-seg{font-size:12px!important;padding:6px 8px!important}
+#catalogView .cat-actions{height:34px}
+#catalogView .cat-tools,#catalogView #catalogSearch{flex:1 1 100%}
+#catalogView .cat-select{max-width:100%;width:40%;min-width:0}
+#catalogGrid:not(:empty){padding:0 12px}
+#catalogView #catalogHelp{font-size:12px}
+#boardView .board-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;padding:6px;margin-bottom:10px}
+#boardView .board-tab{font-size:13px!important;padding:8px 6px!important;flex:1 0 22%}
+#weeklyKpi{gap:8px!important;margin-bottom:10px}
+#weeklyKpi .kpi{padding:12px}
+#weeklyKpi .kpi b{font-size:22px}
+#weeklyKpi .chart svg{height:35px}
+#boardView .week-nav{gap:5px}
+.week-nav label{display:none}
+.week-nav select{flex:1;min-width:0;width:90px}
+.week-nav select,.week-nav button{font-size:12px;padding:9px 5px}
+#boardView .week-card,#boardView .board-pane:not(#boardWeekly){padding:14px}
+#boardView .wk-head{display:flex;align-items:start;flex-wrap:wrap;gap:6px}
+#boardView .wk-title{gap:7px}
+#boardView .wk-title h2{font-size:18px}
+#boardView .wk-total{font-size:17px}
+#boardView .wk-overview{font-size:14px}
+#boardView .wk-stats{padding:12px;justify-content:center;gap:10px}
+#boardView .wk-counts{width:100%;flex:1 0 100%;gap:6px}
+#boardView .wk-counts b{font-size:18px}
+#boardView .wk-cols{display:grid;grid-template-columns:1fr;gap:12px}
+#boardView .wk-col li{font-size:15px}
+#boardView .wk-papers,#boardView .wk-insights{padding:11px}
+}
+</style>
+<style>
+.mobile-sort{display:none}
+#feedView .day-cards .card{content-visibility:auto;contain-intrinsic-block-size:auto 160px}
+#feedView.ux-compact .day-cards .card{contain-intrinsic-block-size:auto 88px}
+#catalogView .cat-switch,#boardView .board-tabs{gap:5px!important}
+#catalogView .cat-seg.active b,#boardView .board-tab.active b{color:inherit!important}
+#catalogView .cat-actions button.active{background:var(--panel-2)!important;color:var(--accent)}
+#boardView .week-card{background:var(--panel)!important}
+#boardView .week-card.is-current{border-color:var(--line)!important;border-top-color:var(--accent)!important}
+#boardView .kpi.chart{min-width:0}
+#boardView .board-pane{min-width:0;overflow-wrap:anywhere}
+#feedView .front-page>.digest:empty{display:none}
+@media(max-width:850px){
+.mobile-sort{display:flex;gap:12px;align-items:center;font-size:13px;color:var(--muted);justify-content:space-between;padding:0 2px}
+.mobile-sort select{background:var(--panel);border-radius:9px;border:1px solid var(--line-strong);padding:8px 12px;font-size:14px;color:var(--text)}
+#catalogGrid .rank-tools{display:none}
+#catalogView #catalogGrid .cat-table tr:first-child{border-top:0}
+#catalogView .cat-toolbar{gap:7px}
+}
+</style>
+<style>
+#weeklyKpi .kpi{grid-column:auto!important;padding-inline:16px!important}
+#boardView .board-tabs{gap:4px!important;padding:6px!important}
+#catalogView .hw-filters{display:flex;flex-wrap:wrap;gap:7px!important;margin:12px 0!important}
+#catalogView .hw-filter{background:var(--panel)!important;color:var(--muted);padding:8px 13px!important;border:1px solid var(--line)!important;border-radius:9px!important;font-size:14px}
+#catalogView .hw-filter.active{background:var(--panel-2)!important;border-color:var(--accent)!important;font-weight:600}
+#catalogView .hw-events-wrap{padding:13px 17px!important;background:var(--panel)!important;border:1px solid var(--line)!important;margin-bottom:12px}
+#catalogView .hw-events-wrap summary{font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
+#catalogView .hw-event .t{font-size:14px;line-height:1.55}
+#catalogView .hw-event .s,#catalogView .hw-event .d{font-size:12px}
+#boardView .cal-cell.selected{outline:2px solid var(--accent);outline-offset:-2px;background:var(--panel-2)!important;border-radius:8px!important}
+#boardView .cal-day{font-size:14px}
+#boardView .bench-table{font-size:14px}
+@media(max-width:700px){
+#boardView .board-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+#weeklyKpi .kpi{padding:12px!important}
+#catalogView .hw-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+#catalogView .hw-filter{font-size:13px;padding:9px 2px!important}
+#boardView .cal-day{font-size:13px}
+#boardView .bench-table{font-size:12px}
+}
+</style>
+<style>
+.ux-results{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+#catalogReset{color:var(--accent);font-size:13px;border:0;padding:6px;background:none}
+#catalogReset:hover{text-decoration:underline}
+#catalogView .cat-table .ct-org{overflow-wrap:anywhere}
+#boardView .board-tab{min-height:38px}
+@media(max-width:480px){
+.ux-results{display:grid;gap:0;text-align:right}
+#catalogReset{padding:4px 0;text-align:right}
+#catalogView .cat-actions button{min-height:34px}
+#catalogView .cat-seg{min-height:36px}
+}
+</style>
 </head>
 <body>
 
@@ -3396,8 +3674,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   <main class="content" id="mainContent" tabindex="-1">
     <section id="deskView" aria-label="昇腾工作台" hidden></section>
     <div id="feedView">
-      <h2 class="sr-only">资讯流</h2>
-      <div id="channelBar" role="group" aria-label="按信源查看"></div>
+      <header class="ux-heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 5h13v14H5a2 2 0 0 1-2-2V5h1 M17 9h4v8a2 2 0 0 1-2 2h-2 M7 9h6 M7 12h6 M7 15h3"/></svg>资讯速览</h2><button id="densityBtn" class="ux-action" aria-pressed="false">精简阅读</button></header>
+      <div class="ux-filters"><div id="channelBar" role="group" aria-label="按信源查看"></div>
       <details id="channelRule"><summary>信源与推荐规则</summary>
         <p>官方动态包括厂商官网、官方公众号与项目公告。公众号经第三方 RSS 转发，核对文章链接中的账号标识。官方代表发布者身份，性能数据仍需独立实测。</p>
         <p>专业媒体覆盖技术与产业报道，仍可能包含转述。快讯、缺少摘要、标题夸张、转述、预测、活动宣传、资本动态、日期待核或未证实的内容保留在列表中，不参与自动头条和速览。各入口数字按全部收录统计。</p>
@@ -3406,10 +3684,11 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         <span id="feedScope"></span>
         <button id="readAllBtn" class="feed-action" type="button">全部标为已读</button>
       </div>
+      <div id="feedRanks"></div></div>
       <div id="staleBar" class="stale-bar" hidden></div>
       <div id="newBar" class="new-bar" hidden></div>
       <div id="activeFilters" class="active-filters" hidden></div>
-      <div id="feedRanks"></div>
+      <div id="rankStandalone"></div>
       <div class="brief-bar" id="briefBar" hidden>
         <div class="brief-tabs">
           <button class="brief-tab active" data-brief="today">今日</button>
@@ -3423,7 +3702,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       <div id="feedList"></div>
     </div>
     <div id="catalogView" hidden>
-      <h2 class="sr-only">资料库</h2>
+      <header class="ux-heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 4h4v16H4z M9 4h4v16H9z M14 6l4-1 3 14-4 1z"/></svg>模型与硬件</h2><div class="ux-results"><span class="ux-note" id="resultHint" aria-live="polite"></span><button type="button" id="catalogReset" hidden>清空筛选</button></div></header>
       <div class="cat-toolbar">
         <div class="cat-switch">
           <button class="cat-seg active" data-cat-view="models">模型 <b id="modelCount">0</b></button>
@@ -3446,19 +3725,18 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
           <button class="cat-compare" id="csvBtn" title="导出当前筛选为 CSV">CSV</button>
         </div>
       </div>
-      <p class="cat-help" id="catalogHelp">点表头排序；点行看右侧详情；「+」加入对比。</p>
+      <label class="mobile-sort">按字段排序<select id="phoneSort"></select></label>
+      <p class="cat-help" id="catalogHelp">选择模型查看详情，点 + 加入对比。</p>
       <div id="hardwareDash" hidden>
-        <div class="hw-stats" id="hwStats"></div>
         <div class="hw-filters" id="hwFilters"></div>
-        <div class="hw-events-wrap">
-          <h4>本月硬件事件</h4>
+        <details class="hw-events-wrap">
+          <summary>本月硬件事件</summary>
           <div class="hw-events" id="hwEvents"></div>
-        </div>
+        </details>
       </div>
       <div class="cat-workbench">
         <div class="cat-main">
           <div id="catalogGrid" class="catalog-grid"></div>
-          <div id="hwSpecLib" class="hw-spec-lib" hidden></div>
         </div>
         <aside id="catalogDetail" class="catalog-detail" aria-label="条目详情" hidden></aside>
       </div>
@@ -3470,7 +3748,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     </div>
     <div id="entityView" hidden></div>
     <div id="boardView" hidden>
-      <h2 class="sr-only">归档</h2>
+      <header class="ux-heading"><h2><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true"><path d="M4 5h16v15H4z M4 10h16 M8 3v4 M16 3v4 M8 14h3 M14 14h2 M8 17h2"/></svg>趋势与归档</h2><span class="ux-note" id="archiveHint"></span></header>
       <div class="board-tabs">
         <button class="board-tab active" data-board="weekly">周总结</button>
         <button class="board-tab" data-board="calendar">日历</button>
@@ -3481,6 +3759,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         <button class="board-tab" data-board="practice">实践</button>
       </div>
       <div id="boardWeekly" class="board-pane">
+        <div class="week-nav"><label for="pickWeek">查看周报</label><select id="pickWeek" aria-label="选择周报"></select><button type="button" data-week-step="1">上一周</button><button type="button" data-week-step="-1">下一周</button></div>
         <div class="kpi-row" id="weeklyKpi"></div>
         <div id="weekList"></div>
       </div>
@@ -4802,20 +5081,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       var group = hwGroup(entry.type);
       counts[group] = (counts[group] || 0) + 1;
     });
-    $("#hwStats").innerHTML = [
-      ["GPU", counts.GPU, "gpu"],
-      ["NPU", counts.NPU, "npu"],
-      ["PPU", counts.PPU, "ppu"],
-      ["GPU 系统", counts["系统"], ""],
-      ["其他加速器", counts["加速器"], ""]
-    ].map(function (row) {
-      return '<div class="hw-stat ' + row[2] + '"><b>' + row[1] + "</b><span>" + row[0] + "</span></div>";
-    }).join("");
-
     var filters = [["all", "全部"], ["GPU", "GPU"], ["NPU", "NPU"], ["PPU", "PPU"], ["系统", "系统"], ["加速器", "加速器"]];
     $("#hwFilters").innerHTML = filters.map(function (row) {
       return '<button class="hw-filter' + (hwType === row[0] ? " active" : "") +
-        '" data-hw-type="' + row[0] + '">' + row[1] + "</button>";
+        '" data-hw-type="' + row[0] + '">' + row[1] + " · " + (row[0]==="all"?catalog.hardware.length:counts[row[0]]) + "</button>";
     }).join("");
 
     var month = dayKey(new Date()).slice(0, 7);
@@ -4850,8 +5119,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     if (key === "output") return Number(entry.outputPrice) || 0;
     if (key === "review") return entry.review && entry.review.overall ? Number(entry.review.overall) : -1;
     if (key === "news") return catNewsCount(entry);
-    if (key === "memory") return parseFloat(entry.memory) || 0;
-    if (key === "bandwidth") return parseFloat(entry.bandwidth) || 0;
+    if (key === "memory") return (parseFloat(entry.memory)||0)*(/TB/i.test(entry.memory)?1000:1);
+    if (key === "bandwidth") return (parseFloat(entry.bandwidth)||0)*(/TB/i.test(entry.bandwidth)?1000:1);
     if (key === "tdp") return parseFloat(entry.tdp) || 0;
     if (key === "price") return parseFloat(String(entry.price || "").replace(/[^0-9.]/g, "")) || 0;
     return 0;
@@ -4860,6 +5129,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   $("#catalogGrid").addEventListener("click",e=>{
     const b=e.target.closest("[data-model-sort]");if(!b)return;
     catState.sort=b.dataset.modelSort;catState.dir="desc";renderCatalog();
+  });
+  $("#phoneSort").addEventListener("change",e=>{
+    [catState.sort,catState.dir]=e.target.value.split(":");
+    renderCatalog();
   });
   function sortCatalog(list, kind) {
     var dir = catState.dir === "asc" ? 1 : -1;
@@ -4929,7 +5202,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
           '<td class="ct-num">' + esc(entry.price || "—") + "</td>" +
           '<td class="ct-num">' + catNewsCount(entry) + "</td>";
       }
-      return row + "</tr>";
+      const fields=isModel?["模型","厂商","上下文","输入","输出","测评","资讯","对比"]:["设备","厂商","类型","显存","带宽","功耗","参考价格","资讯"];
+      let idx=0;
+      return row.replace(/<td class=/g,()=>'<td data-caption="'+fields[idx++]+'" class=') + "</tr>";
     }).join("");
 
     return '<table class="cat-table' + (isModel ? " is-models" : " is-hardware") + '">' + head +
@@ -4992,7 +5267,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       host.hidden = true;
       host.innerHTML = "";
     }
-    $$("#catalogGrid .cat-row.is-selected, #hwSpecLib .cat-row.is-selected").forEach(function (row) {
+    $$("#catalogGrid .cat-row.is-selected").forEach(function (row) {
       row.classList.remove("is-selected");
     });
   }
@@ -5005,7 +5280,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     document.body.classList.add("cat-detail-open");
     var backdrop = $("#catDetailBackdrop");
     if (backdrop) backdrop.hidden = false;
-    $$("#catalogGrid .cat-row, #hwSpecLib .cat-row").forEach(function (row) {
+    $$("#catalogGrid .cat-row").forEach(function (row) {
       row.classList.toggle("is-selected", row.getAttribute("data-cat-id") === id);
     });
   }
@@ -5123,38 +5398,25 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     $("#followFilter").classList.toggle("active", followOnly);
     list = sortCatalog(list, kind);
     catState.rows = list.slice();
-
-    var withNews = kind === "hardware"
-      ? list.filter(function (entry) { return catNewsCount(entry) > 0; })
-      : list;
-    var withoutNews = kind === "hardware"
-      ? list.filter(function (entry) { return catNewsCount(entry) === 0; })
-      : [];
+    const phoneOptions=(kind==="models"?[["smart","新热综合"],["created","上架时间"],["hot","热度"],["context","上下文"],["input","输入价格"],["output","输出价格"],["review","测评"]]:[["name","设备名称"],["memory","显存"],["bandwidth","带宽"],["tdp","功耗"]]).concat([["news","资讯数量"]]);
+    $("#phoneSort").innerHTML=phoneOptions.flatMap(([key,label])=>["desc","asc"].map(dir=>`<option value="${key}:${dir}" ${catState.sort===key&&catState.dir===dir?"selected":""}>${label} ${dir==="asc"?"↑":"↓"}</option>`)).join("");
+    $("#catalogReset").hidden=!(query||catState.org!=="all"||followOnly||(kind==="models"?catState.price!=="all":hwType!=="all"));
+    if(catState.selectedId&&!list.some(x=>x.id===catState.selectedId))closeCatalogDetail();
+    $("#resultHint").textContent="当前 "+list.length+(kind==="models"?" 个模型":" 款硬件");
 
     var grid = $("#catalogGrid");
-    if (!withNews.length) {
+    if (!list.length) {
       grid.innerHTML = '<div class="catalog-empty">' +
-        (list.length ? "这些条目还没有相关资讯，已归入下方规格库。" : "没有匹配的模型或硬件。试试换个关键词。") +
+        "没有匹配的模型或硬件。试试换个关键词。" +
         "</div>";
     } else {
-      grid.innerHTML = (kind==="models"?`<div class="rank-tools">${[["smart","新热综合"],["created","最新上架"],["hot","使用与关注"]].map(([k,t])=>`<button data-model-sort="${k}" aria-pressed="${k===catState.sort}">${t}</button>`).join("")}</div>`:"")+catalogTable(kind, withNews);
-    }
-
-    var specLib = $("#hwSpecLib");
-    if (!withoutNews.length) {
-      specLib.hidden = true;
-      specLib.innerHTML = "";
-    } else {
-      specLib.hidden = false;
-      specLib.innerHTML = '<details class="spec-lib"' + (withNews.length < 3 ? " open" : "") +
-        "><summary>规格库 · 暂无资讯的硬件 " + withoutNews.length + " 款</summary>" +
-        catalogTable(kind, withoutNews) + "</details>";
+      grid.innerHTML = (kind==="models"?`<div class="rank-tools">${[["smart","新热综合"],["created","最新上架"],["hot","使用与关注"]].map(([k,t])=>`<button data-model-sort="${k}" aria-pressed="${k===catState.sort}">${t}</button>`).join("")}</div>`:"")+catalogTable(kind, list);
     }
 
     var help = $("#catalogHelp");
     if (help) help.textContent = kind === "models"
-      ? "点表头排序；点行看右侧详情；「+」加入对比。"
-      : "点表头排序；点行看右侧详情；0 资讯的条目收在规格库。";
+      ? "输入与输出均为每百万 token 的美元价格。点 + 加入对比。"
+      : "点设备名称查看规格与来源，点「对比」并排查看两款设备。";
 
     var selected = catState.selectedId ? findEntity(kind, catState.selectedId) : null;
     if (selected) renderCatalogDetail(selected, kind);
@@ -5166,8 +5428,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     var active = compareMode && catState.view === "models";
     $("#compareBar").hidden = !active;
     $("#compareBtn").classList.toggle("active", active);
-    $("#compareBtn").disabled = catState.view !== "models";
-    $("#compareBtn").style.opacity = catState.view === "models" ? "" : ".45";
+    $("#compareBtn").disabled = catState.view==="hardware" && (catalog.hardware||[]).length<2;
+    $("#compareBtn").title=catState.view==="hardware"?"硬件规格对比":"模型对比";
     $("#compareCount").textContent = "已选 " + compareIds.length + " / " + COMPARE_MAX;
   }
 
@@ -6272,9 +6534,15 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
        `<tr><th>资料</th>${devices.map(d=>`<td>${(d.sources||[]).map((s,n)=>link({url:s},"来源 "+(n+1)+" ↗")).join(" ")||"暂无"}</td>`).join("")}</tr>`;
       compare.querySelector("small").textContent=devices[0]===devices[1]?"当前选择相同，请更换其中一款。":"仅展示资料库现有字段。未确认参数请以厂商文档为准，跨精度数据不可直接比较。";
     }
-    function openHardware(){
+    function openHardware(preferred){
       if(hardware.length<2)return toast("硬件资料不足");
       compare.innerHTML=`<form method="dialog"><h2>硬件规格对比</h2><button aria-label="关闭对比">×</button></form><small></small><table><thead><tr><th>设备</th>${["950pr","950dt"].map((k,j)=>`<td><select aria-label="设备 ${j+1}">${hardware.map((d,n)=>`<option value="${n}"${d.id==="huawei-ascend-"+k?" selected":""}>${esc(d.name)}</option>`).join("")}</select></td>`).join("")}</tr></thead><tbody></tbody></table>`;
+      const idx=hardware.findIndex(d=>d.id===preferred);
+      if(idx>=0){
+        const [left,right]=compare.querySelectorAll("select");
+        if(right.value===String(idx))right.value=left.value;
+        left.value=String(idx);
+      }
       comparison();compare.showModal();
     }
     compare.addEventListener("change",comparison);
@@ -6835,7 +7103,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       const same=Array.from(root.querySelectorAll("[data-job]")).find(x=>x.dataset.job===job&&x.dataset.value===value);
       same?.focus({preventScroll:true});
     });
-    return {show,url};
+    return {show,url,openHardware};
   })();
 
   function syncUrl() {
@@ -7523,14 +7791,15 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       }).join("") + "</section>";
   }
 
-  function frontPageHtml(todayList, frontDay) {
+  function frontPageHtml(todayList, frontDay,featured) {
     var newsList = todayList.filter(function (item) { return !isPaper(item); });
     var paperCount = todayList.filter(isPaper).length;
-    var pick = pickFrontPage(newsList.length ? newsList : todayList, frontDay);
+    var pick = featured||pickFrontPage(newsList.length ? newsList : todayList, frontDay);
     if (!pick.hero) return "";
     var used = {};
     used[pick.hero.id] = 1;
     pick.features.forEach(function (item) { used[item.id] = 1; });
+    $$("#rankStandalone [data-rank-id]").forEach(b=>{used[b.dataset.rankId]=1;});
     var brief = frontBriefHtml(used);
     var shown = frontStreamOpen ? pick.rest : pick.rest.slice(0, 10);
     var more = pick.rest.length > shown.length
@@ -7539,12 +7808,12 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     var storyCount = uniqueEventCount(newsList);
     var isToday = frontDay === todayKey();
     return '<section class="front-hero">' + frontHeroHtml(pick.hero, frontDay, pick.override) +
-        '<aside class="front-brief">' + brief + frontProgressHtml(newsList, frontDay) +
+        '<aside class="front-brief">' + frontProgressHtml(newsList, frontDay) +
           briefNumsHtml(frontDay) + "</aside></section>" +
       (pick.features.length
         ? '<section class="front-secondary">' + pick.features.map(frontFeatureHtml).join("") + "</section>"
         : "") +
-      officialReading(used) +
+      brief + officialReading(used) +
       '<div class="front-body"><section class="front-stream">' +
         '<div class="stream-head"><h2>快讯</h2><span>' + (isToday ? "今日 " : "最新 ") + newsList.length + " 条新闻 · " + storyCount + " 个事件</span>" +
           (paperCount ? '<button class="stream-research" type="button" data-act="research">研究 ' + paperCount + " 篇</button>" : "") +
@@ -7599,8 +7868,14 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     return html;
   }
 
-  function feedRankBar(list){
-    const seen=new Set();
+  let compactFeed=storeGet("airadar:compact-feed",false)===true;
+  $("#densityBtn").addEventListener("click",()=>{
+    compactFeed=!compactFeed;
+    storeSet("airadar:compact-feed",compactFeed);
+    renderFeed();
+  });
+  function feedRankBar(list,excluded=[]){
+    const seen=new Set(excluded.map(i=>i.eventId||i.id));
     const mode=state.sort;
     const top=list.filter(i=>eligible(i)&&itemRank(i).age<7).sort(byPriority(mode)).filter(i=>{
       const k=i.eventId||i.id;
@@ -7612,14 +7887,17 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       <details><summary>排序依据</summary><p>热度参考同一事件的来源数、近 7 天相关话题的官方与专业媒体来源数、可用的 Hacker News 讨论积分与时效。重要度侧重昇腾相关性、产品变动、来源质量及原始评分。综合推荐兼顾两者，待核实与归档内容降权。来源数量不能代表独立核实或阅读量。</p></details></div>
       ${mode==="time"||!top.length||state.briefTab==="yesterday"&&mode==="smart"?"":`<div class="rank-top"><b>近 7 天 · ${mode==="smart"?"综合重点":mode==="hot"?"话题热度":"重要事件"}</b>${top.map((i,n)=>`<button data-rank-id="${esc(i.id)}"><em>0${n+1}</em><span>${esc(headline(i))}</span>${rankLabels(i)}</button>`).join("")}</div>`}`;
   }
-  $("#feedRanks").addEventListener("click",e=>{
+  $("#feedView").addEventListener("click",e=>{
     const b=e.target.closest("button");if(!b)return;
     if(b.dataset.rankId)return openDrawer(b.dataset.rankId);
     if(b.dataset.mode){state.sort=b.dataset.mode;state.briefTab="today";renderFilters();renderFeed();}
   });
   function renderFeed() {
     var list = filteredItems();
-    $("#feedRanks").innerHTML=feedRankBar(list);
+    $("#feedView").classList.toggle("ux-compact",compactFeed);
+    $("#densityBtn").setAttribute("aria-pressed",String(compactFeed));
+    $("#densityBtn").textContent=compactFeed?"恢复图文":"精简阅读";
+    $("#rankStandalone").replaceChildren();
     renderChannels();
     renderActiveFilters();
     updateUnreadHint();
@@ -7636,11 +7914,16 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     var latestKey = list.length ? dayKey(list[0].publishedAt) : today;
     var frontDay = todayList.length >= 5 ? today : latestKey;
     var frontList = list.filter(function (item) { return dayKey(item.publishedAt) === frontDay; });
-    var showDigest = state.sort==="smart" && state.range === "all" && state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
+    var showDigest = !compactFeed && state.sort==="smart" && state.range === "all" && state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
       !state.unread && !state.star && !state.follow && state.packs.length === 0;
-    var showFront = showDigest && state.sort === "smart" && state.briefTab === "today" && frontList.length >= 5 && frontList.some(eligible);
+    var showFront = !compactFeed && showDigest && state.sort === "smart" && state.briefTab === "today" && frontList.length >= 5 && frontList.some(eligible);
+    const featured=showFront?pickFrontPage(frontList.filter(i=>!isPaper(i)),frontDay):null;
+    $("#feedRanks").innerHTML=feedRankBar(list,featured?.hero?[featured.hero,...featured.features]:[]);
+    const top=$("#feedRanks .rank-top");
+    if(top&&!compactFeed)$("#rankStandalone").appendChild(top);
+    else top?.remove();
     var uniqueCount = uniqueEventCount(list);
-    $("#feedScope").textContent = (showDigest ? "全部 " : "当前筛选 ") + list.length + " 条" +
+    $("#feedScope").textContent = (list.length===items.length ? "全部 " : "当前筛选 ") + list.length + " 条" +
       (uniqueCount < list.length ? " · 合并为 " + uniqueCount + " 个事件" : "");
     var readAllBtn = $("#readAllBtn");
     var scopeDay = showDigest;
@@ -7660,7 +7943,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     readAllBtn.hidden = tab === "yesterday";
     $("#briefBar").hidden = !tab;
     if (tab === "today" && showFront) {
-      front.innerHTML = frontPageHtml(frontList, frontDay);
+      front.innerHTML = frontPageHtml(frontList, frontDay,featured);
+      const side=front.querySelector(".front-brief");
+      if(top&&side)side.prepend(top);
       digestSlot.innerHTML = "";
       yesterdaySlot.style.display = "none";
     } else if (tab === "today") {
@@ -7711,7 +7996,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       return;
     }
 
-    if (["score","hot","time"].includes(state.sort)) {
+    if (compactFeed||["score","hot","time"].includes(state.sort)) {
+      if(compactFeed&&state.sort==="smart")list.sort(byPriority("smart"));
       front.innerHTML = "";
       var scoreLead = state.sort==="time"?null:list.find(eligible);
       var seenScoreEvents = {};
@@ -7883,11 +8169,27 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       dots + "</svg>";
   }
 
+  function pickWeek(key){
+    const select=$("#pickWeek"),cards=$$("#weekList .week-card");
+    select.value=key;
+    cards.forEach(c=>c.hidden=!!key&&c.dataset.week!==key);
+    const index=weeks.findIndex(w=>w.key===key);
+    $('[data-week-step="1"]').disabled=index<0||index>=weeks.length-1;
+    $('[data-week-step="-1"]').disabled=index<=0;
+  }
+  $("#pickWeek").addEventListener("change",e=>pickWeek(e.target.value));
+  $$(".week-nav button").forEach(b=>b.addEventListener("click",()=>{
+    const i=weeks.findIndex(w=>w.key===$("#pickWeek").value);
+    const target=weeks[i+Number(b.dataset.weekStep)];
+    if(i>=0&&target)pickWeek(target.key);
+  }));
   function renderWeekly() {
     var archiveCount = $("#archiveCount");
     if (archiveCount) archiveCount.textContent = weeks.length;
     var bnArchiveCount = $("#bnArchive");
     if (bnArchiveCount) bnArchiveCount.textContent = weeks.length;
+    $(".week-nav").hidden=!weeks.length;
+    $("#archiveHint").textContent=weeks.length+" 个自然周";
     if (!weeks.length) {
       $("#weeklyKpi").innerHTML = "";
       $("#weekList").innerHTML = '<div class="empty"><p>还没有周报数据，先运行一次采集脚本。</p></div>';
@@ -7903,7 +8205,11 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       '<div class="kpi"><span>最近一周</span><b>' + latest.count + '</b><small>' + esc(latest.startText) + " – " + esc(latest.endText) + "</small></div>" +
       '<div class="kpi chart"><span>近 ' + Math.min(8, weeks.length) + " 周趋势</span>" + trendSvg() + "</div>";
 
+    const current=$("#pickWeek").value;
+    $("#pickWeek").innerHTML=weeks.map(w=>`<option value="${esc(w.key)}">${esc(w.label||w.key)} · ${esc(w.startText)}–${esc(w.endText)}</option>`).join("")+'<option value="">全部周报</option>';
     $("#weekList").innerHTML = weeks.map(weekCard).join("");
+    pickWeek($("#pickWeek").dataset.ready&&(!current||weeks.some(w=>w.key===current))?current:weeks[0].key);
+    $("#pickWeek").dataset.ready="1";
   }
 
   /* ---------------- 侧栏 ---------------- */
@@ -8953,12 +9259,6 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       selectCatalogEntry(row.getAttribute("data-cat-kind"), row.getAttribute("data-cat-id"));
     });
 
-    $("#hwSpecLib").addEventListener("click", function (event) {
-      var row = event.target.closest("[data-cat-kind]");
-      if (!row) return;
-      selectCatalogEntry(row.getAttribute("data-cat-kind"), row.getAttribute("data-cat-id"));
-    });
-
     $("#catalogDetail").addEventListener("click", function (event) {
       if (event.target.closest("[data-detail-close]")) {
         closeCatalogDetail();
@@ -9157,7 +9457,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     });
 
     $("#compareBtn").addEventListener("click", function () {
-      if (catState.view !== "models") return;
+      if(catState.view==="hardware")return desk.openHardware(catState.selectedId);
       compareMode = !compareMode;
       renderCatalog();
       updateCompareBar();
@@ -9188,6 +9488,13 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       if (button) openDrawer(button.getAttribute("data-event-id"));
     });
 
+    $("#catalogReset").addEventListener("click",()=>{
+      catState.q=$("#catalogSearch").value="";
+      catState.org=catState.price=hwType="all";
+      followOnly=false;
+      renderCatalog();
+      $("#catalogSearch").focus({preventScroll:true});
+    });
     $("#catalogSearch").addEventListener("input", function (event) {
       catState.q = event.target.value;
       renderCatalog();

@@ -3562,7 +3562,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 .rad-box ol{list-style:none;padding:0;margin:8px 0}
 .rad-box p,.rad-box small{color:var(--muted);margin:6px 0}
 .rad-box summary{cursor:pointer;font-weight:650}
-.rad-box .rank-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}</style><style>#radObject{min-width:0;max-width:100%;padding:7px;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:8px}#radWatch .rad-box{margin:6px 0;padding:10px 15px}#radWatch button{max-width:100%;white-space:normal}#radBadge[hidden]{display:none}</style></head>
+.rad-box .rank-tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}</style><style>#radObject{min-width:0;max-width:100%;padding:7px;background:var(--bg);color:inherit;border:1px solid var(--line);border-radius:8px}#radWatch .rad-box{margin:6px 0;padding:10px 15px}#radWatch button{max-width:100%;white-space:normal}#radBadge[hidden]{display:none}</style><style>.cmdk-item{grid-template-columns:68px minmax(0,1fr);overflow-wrap:anywhere}.cmdk-item em,.cmdk-type,.cmdk-group>span{font-size:12px}.cmdk-item b{font-size:14px}.rad-hit{overflow-wrap:anywhere;line-height:1.75}.rad-hit a{color:var(--accent)}.rad-hit p,.rad-hit h2{margin:10px 0}.rad-hit .ds-actions{margin-top:14px}</style><style>.cmd-expand{color:var(--accent);padding:7px 10px;font-size:13px}.rad-hit .ds-actions,.rad-plan .ds-actions{flex-wrap:wrap}.rad-hit button,.rad-plan button{white-space:normal;overflow-wrap:anywhere;max-width:100%}.cmdk-results{overscroll-behavior:contain}.cmdk-item span{min-width:0}</style></head>
 <body>
 
 <a class="skip-link" href="#mainContent">跳到正文</a>
@@ -3589,7 +3589,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     <div class="spacer"></div>
     <label class="search">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.2-3.2"></path></svg>
-      <input id="search" type="search" placeholder="搜索标题、标签或来源" aria-label="搜索资讯" aria-keyshortcuts="Control+K" title="全站搜索：Ctrl+K" autocomplete="off">
+      <input id="search" type="search" placeholder="搜索模型、部署、报错或资讯" aria-label="搜索全站" aria-keyshortcuts="Control+K" title="全站搜索：Ctrl+K" autocomplete="off">
       <button class="search-kbd" id="searchCmdk" type="button" title="打开全站搜索">Ctrl K</button>
       <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索" hidden>×</button>
     </label>
@@ -3905,8 +3905,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   <div class="cmdk-panel" role="dialog" aria-modal="true" aria-label="全站搜索">
     <div class="cmdk-input-wrap">
       <span aria-hidden="true">⌕</span>
-      <input id="cmdkInput" type="search" placeholder="搜索资讯、模型、芯片、事件…" autocomplete="off" aria-label="全站搜索">
-      <kbd>Esc</kbd>
+      <input id="cmdkInput" type="search" placeholder="模型、框架、硬件、算子、报错…" autocomplete="off" aria-label="全站搜索">
+      <button class="cmd-expand" id="closeSearch" aria-label="关闭搜索">关闭</button>
     </div>
     <div class="cmdk-results" id="cmdkResults"></div>
     <div class="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span>Ctrl K</span></div>
@@ -3918,6 +3918,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 
 <noscript><p style="padding:40px;text-align:center">需要启用 JavaScript 才能查看资讯。</p></noscript>
 
+<script src="catalog/field.js"></script>
 <script src="data.js"></script>
 <script>
 (function () {
@@ -4105,15 +4106,15 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 
   var cmdkIndex = 0;
   var cmdkButtons = [];
-  function openCmdk() {
+  function openCmdk(value="") {
     var overlay = $("#cmdk");
     if (!overlay) return;
     overlay.hidden = false;
     document.body.classList.add("cmdk-open");
     var input = $("#cmdkInput");
-    input.value = "";
-    renderCmdk("");
-    setTimeout(function () { input.focus(); }, 20);
+    input.value = value;
+    renderCmdk(value);
+    input.focus({preventScroll:true});
   }
   function closeCmdk() {
     var overlay = $("#cmdk");
@@ -4122,75 +4123,161 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     document.body.classList.remove("cmdk-open");
     cmdkIndex = 0;
   }
-  function cmdkSearch(query) {
-    var q = String(query || "").trim().toLowerCase();
-    var groups = [];
-    var feed = items.filter(function (item) {
-      if (!q) return dayKey(item.publishedAt) === todayKey() && !isPaper(item);
-      return [item.title, item.summary, item.source, (item.tags || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0;
-    }).slice(0, q ? 6 : 5);
-    if (feed.length) groups.push({ label: "资讯", kind: "item", rows: feed });
-    var modelPool = (catalog.models || []).concat(catalog.hardware || []);
-    var entities = modelPool.filter(function (entry) {
-      if (!q) return (entry.newsCount || 0) > 0;
-      if(dsVersion(q))return revision(entry)===dsVersion(q);
-      return [entry.name, entry.org, entry.vendor, (entry.aliases || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0;
-    }).slice(0, q ? 5 : 3);
-    if (entities.length) groups.push({ label: "资料库", kind: "entity", rows: entities });
-    var events = eventData.filter(function (event) {
-      if (!q) return true;
-      return [event.title, event.summary, (event.sources || []).join(" ")].join(" ").toLowerCase().indexOf(q) >= 0;
-    }).slice(0, q ? 5 : 3);
-    if (events.length) groups.push({ label: "事件", kind: "event", rows: events });
-    return groups;
+  // Construct once, outside the input handler. Keep revisions intact when matching.
+  const field=window.RADAR_FIELD;
+  const {plans:curatedPlans,topics:fieldGuides,refs:extraRefs}=field;
+  function resourceLink(url,title){
+    const mark=DATA.linkHealth?.results?.[url.split("#")[0]];
+    return refLink(url,title)+(mark&&mark!=="ok"?` <small>${mark==="gone"?"链接失效":"本轮未能验证"}</small>`:"");
   }
-  function renderCmdk(query) {
-    var root = $("#cmdkResults");
-    if (!root) return;
-    var groups = cmdkSearch(query);
-    var count = 0;
-    if (!groups.length) {
-      root.innerHTML = '<div class="cmdk-empty">没有匹配的资讯、模型或事件</div>';
-      cmdkButtons = [];
-      return;
+  function goRef(id,label){
+    return `<button type="button" class="btn" data-locate="${esc(id)}">${esc(label)}</button>`;
+  }
+  function connections(ids){
+    return ids.map(id=>{
+      const d=extraRefs.find(r=>r.id===id)||curatedPlans.find(r=>r.id===id);
+      return goRef(id,d?(d.title||d.engine+" · "+d.model+" "+d.device):"DS1214 · 950DT");
+    }).join(" ");
+  }
+  function topicBody(t){
+    return `<p><b>适用场景</b>　${esc(t.scope)}</p><p><b>版本与参数</b>　${esc(t.knobs)}</p><p>相关模型　${esc(t.models)}</p>
+      <div class="ds-actions">${connections(t.links)}</div>
+      <p>${t.links.map(id=>extraRefs.find(d=>d.id===id)||curatedPlans.find(d=>d.id===id)).filter(Boolean).map(d=>resourceLink(d.url,d.title||d.model+" "+d.device)).join("　")} ${t.links.includes("ds1214")?refLink(v41Code+"#L"+(t.id==="wide"?1260:477),"官方拓扑"):""}</p>`;
+  }
+  function planBody(d){
+    const related=({"Kimi-K3":["perf-k"],"HY4.1-Flash":["hy-d","perf-h","hf-hy41"],"Qwen4-35B-A3B":["pr25999","rc35","hf-q4"],"GLM-5.3-Flash":["post2","hf-glm53"],"GLM-5.4":["hf-glm54"],"Kimi-K3.1-Pro":["hf-k31"]})[d.model]||[];
+    return `<p><b>${esc(d.engine+" · "+d.device+" · "+d.status)}</b>　${esc(d.version)}</p>
+      <p>${esc(d.precision)} · ${esc(d.mode)}<br>${esc(d.note)}</p>
+      <p>${resourceLink(d.url,"命令和配置原文")}　${d.weight?resourceLink(d.weight,d.id==="hy41-950dt"?"P 权重":"权重"):"权重见原文"} · ${field.checked} 核对 · 非本站实测</p>
+      <div class="ds-actions">${connections(related)}</div>`;
+  }
+  function guidePanel(){
+    return `<section class="intel-box"><div class="intel-title"><h2>推理与算子专题</h2><small>按场景定位到参数与原文</small></div><div class="kb-cards">${fieldGuides.map(t=>`<article class="kb-card"><h3>${goRef(t.id,t.title)}</h3><p>${esc(t.scope)}</p><small>${esc(t.models)}</small></article>`).join("")}</div></section>`;
+  }
+  function linkSummary(){
+    const health=DATA.linkHealth||{},pairs=Object.entries(health.results||{}),bad=pairs.filter(([,v])=>v!=="ok");
+    return `<details class="rad-plan"><summary>原文可用性 · ${esc(health.date||"待检查")} · ${pairs.length?`${pairs.length-bad.length}/${pairs.length} 可访问`:"未取得状态"}</summary>
+    <p>仅检查精选配置、权重介绍及参考页面。HTTP 可访问不保证内容、行号或下载权限。404 / 410 标失效，限流和超时标待核实。</p>
+    ${bad.map(([u,v])=>`<p>${resourceLink(u,u.split("/").pop())}</p>`).join("")}</details>`;
+  }
+  function performanceProof(m){
+    const id=({"tencent/hy4.1-flash":"perf-h","moonshotai/kimi-k3":"perf-k"})[m.id];
+    const r=extraRefs.find(x=>x.id===id);
+    return r?`<div class="rad-reference"><b>${esc(r.title)} · 上游公开口径</b><p>${esc(r.note)}</p>${resourceLink(r.url,"原文")} · ${field.checked} 核对，非本站测试或 API 端点承诺</div>`:"";
+  }
+  function auditPanel(){
+    const keys=[...new Set(curatedPlans.map(d=>d.model))],devices=["A2","A3","950DT","950PR"];
+    let count=0;
+    const rows=keys.map(name=>`<p><b>${esc(name)}</b>　${devices.map(device=>{
+      const found=curatedPlans.filter(d=>d.model===name&&d.device===device);
+      const motor=(DATA.knowledge?.motor?.rows||[]).find(r=>evidenceKey(r.name)===evidenceKey(name)&&r.device===device);
+      count+=found.length+Number(!!motor);
+      return `<span>${device}　${found.map(d=>goRef(d.id,(d.engine==="SGLang"?"S":"V")+(d.status==="实验性"?"*":""))).join(" ")}${motor?goRef("motor/"+motor.path,"M"):""}${!motor&&!found.length?"未知":""}</span>`;
+    }).join("　")}</p>`).join("");
+    return `<details class="rad-plan"><summary>部署资料覆盖 · ${count} / ${keys.length*12} 个组合 · 点击查证据</summary>
+    <p>抽查 6 个型号 × 4 种硬件 × 3 个栈，按精确名称和硬件统计已定位的配置或模板。V 为 vLLM Ascend，S 为 SGLang，M 为 Motor，* 表示实验性。未列出的栈未核实。A5 目录不折算为 950DT 或 950PR。</p>${rows}<p>${field.checked} 核对固定提交，支持状态以对应版本为准。</p></details>`;
+  }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-locate]");
+    if(!b)return;
+    const record=indexRecords().find(x=>x.id===b.dataset.locate);
+    if(!record)return;
+    if(!$("#catalogModal").hidden)$("#catalogModal [data-cat-close]")?.click();
+    desk.locate(record.id,record.kind);
+  });
+
+  const searchKey=s=>String(s||"").normalize("NFKC").toLowerCase()
+    .replace(/(\d)_(?=\d)/g,"$1.").replace(/千问|通义/g,"qwen").replace(/智谱/g,"glm")
+    .replace(/大\s*ep|宽\s*ep/gi,"wideep").replace(/pd\s*分离|预填充解码分离/gi,"pd")
+    .replace(/[\s_-]+/g,"");
+  let lookupIndex=null,expandedSearch=new Set();
+  const searchGroups={model:"模型",plan:"部署方案",topic:"技术专题",hardware:"硬件",doc:"官方技术资料",item:"原始资讯",event:"事件"};
+  function indexRecords(){
+    if(lookupIndex)return lookupIndex;
+    const data=[];
+    function add(kind,id,name,meta,words="",target=null){
+      data.push({kind,id,name,meta,target,titleKey:searchKey(name),text:searchKey([name,meta,words].join("|"))});
     }
-    root.innerHTML = groups.map(function (group) {
-      return '<div class="cmdk-group"><span>' + group.label + "</span>" + group.rows.map(function (row) {
-        var isEntity = group.kind === "entity";
-        var isEvent = group.kind === "event";
-        var id = row.id;
-        var label = row.name || row.title;
-        var meta = isEntity
-          ? (row.org || row.vendor || "") + (row.review && row.review.overall ? " · " + row.review.overall : "")
-          : (isEvent ? (row.sourceCount || row.count || 0) + " 家来源 · " + row.count + " 条" : row.source + " · " + relTime(row.publishedAt));
-        var type = isEntity ? ((row.inputPrice !== undefined || row.context) ? "模型" : "硬件") : (isEvent ? "事件" : "资讯");
-        var index = count++;
-        return '<button type="button" class="cmdk-item" data-index="' + index + '" data-cmdk-kind="' +
-          (isEntity ? "entity" : (isEvent ? "event" : "item")) + '" data-id="' + esc(id) + '">' +
-          '<span class="cmdk-type">' + type + "</span><span><b>" + esc(label) + "</b><em>" + esc(meta) + "</em></span></button>";
-      }).join("") + "</div>";
-    }).join("");
-    cmdkButtons = Array.prototype.slice.call(root.querySelectorAll(".cmdk-item"));
-    cmdkIndex = 0;
-    if (cmdkButtons[0]) cmdkButtons[0].classList.add("active");
+    for(const e of catalog.models||[])add("model",e.id,weightInfo(e)[0],e.org||"",[e.id,revision(e)?"DS"+revision(e):"",weightInfo(e)[5]].join(" "));
+    for(const e of catalog.hardware||[])add("hardware",e.id,e.name,e.vendor,(e.aliases||[]).join(" "));
+    for(const rev of ["1214","1017"])add("plan","ds"+rev,"DS"+rev+" · DeepSeek V4.1 Flash "+rev,rev==="1214"?"950DT 1P1D / Wide EP · A2 / A3 / 950PR":"1017 · SGLang PD 分离 / vLLM Ascend",rev==="1214"?"PD 分离 混部 vLLM Ascend W4A8 MXFP":"FP4 W4A8 950DT 950PR A3");
+    for(const d of curatedPlans)add("plan",d.id,d.model+" · "+d.device,d.engine+" · "+d.precision,d.note+" "+d.mode,d);
+    for(const t of fieldGuides)add("topic",t.id,t.title,t.scope,[t.tags,t.knobs,t.models].join(" "),t);
+    for(const d of extraRefs)add("doc",d.id,d.title,d.date+" · "+d.org,d.note,d);
+    for(const [source,group] of [["vLLM Ascend",DATA.knowledge?.library],["SGLang",DATA.knowledge?.sg]]){
+      for(const d of group?.docs||[]){
+        const title=d.name+(d.title&&d.title!==d.name?" · "+d.title:"");
+        add("doc",source+"/"+d.path,title,source+" · "+d.kind+" · "+(d.observed||group.date||"日期未知"),[d.tip,...(d.examples||[]).map(x=>x.tab+" "+x.section+" "+Object.entries(x.flags).flat().join(" "))].join(" "),d);
+      }
+    }
+    for(const r of DATA.knowledge?.motor?.rows||[]){
+      add("plan","motor/"+r.path,r.name+" · "+r.device,"MindIE Motor · "+r.engine+" · "+(r.mode==="split"?"PD 分离":"混部"),r.variant+" "+r.hardware,r);
+    }
+    for(const r of Object.values(DATA.knowledge?.releases||{}))if(r.url)add("doc","release/"+r.name,r.name+" "+r.tag,"GitHub Release · "+r.published,"版本 修复",r);
+    for(const x of items)add("item",x.id,x.title,x.source+" · "+dayKey(x.publishedAt),[x.titleZh,x.tags?.join(" "),x.summary?.slice(0,280)].join("|"));
+    for(const x of eventData)if(x.count>1)add("event",x.id,x.title,x.count+" 篇报道");
+    lookupIndex=data;
+    return data;
   }
-  function openCmdkResult(button) {
-    if (!button) return;
-    var kind = button.getAttribute("data-cmdk-kind");
-    var id = button.getAttribute("data-id");
+  function cmdkSearch(query){
+    const q=String(query||"").trim().slice(0,140),key=searchKey(q);
+    const parts=q.replace(/大\s*EP/ig,"WideEP").replace(/PD\s*分离/ig,"PD").split(/\s+/).map(searchKey).filter(Boolean);
+    const buckets=new Map();
+    for(const x of indexRecords()){
+      if(parts.includes("pd")&&!/(^|[^a-z])pd(?![a-z])|pd分离|1p1d|disaggregat/i.test([x.name,x.meta,x.target?.mode,x.target?.tags].join(" ")))continue;
+      if(!key&&!["model","topic","plan","item"].includes(x.kind))continue;
+      if(key&&!x.text.includes(key)&&!parts.every(p=>x.text.includes(p)))continue;
+      if(x.kind==="item"&&key&&/^(glm|qwen|mtp|950|pd|wideep)$/.test(key)&&!x.titleKey.includes(key))continue;
+      const score=key?(x.titleKey===key?100:x.titleKey.startsWith(key)?80:x.titleKey.includes(key)?60:parts.every(p=>x.titleKey.includes(p))?45:20):0;
+      if(!buckets.has(x.kind))buckets.set(x.kind,[]);
+      buckets.get(x.kind).push({x,score});
+    }
+    return Object.keys(searchGroups).filter(k=>buckets.has(k)).map(kind=>{
+      const a=buckets.get(kind).sort((a,b)=>b.score-a.score);
+      const limit=key?6:3;
+      return {kind,label:searchGroups[kind]+" · "+a.length,more:a.length>limit,rows:a.slice(0,expandedSearch.has(kind)?a.length:limit).map(r=>r.x),score:a[0].score};
+    }).sort((a,b)=>b.score-a.score);
+  }
+  function sharePath(obj){
+    const base=location.href.split(/[?#]/)[0],id=encodeURIComponent(obj.id);
+    if(obj.kind==="item")return base+"?item="+id+"#feed";
+    if(obj.kind==="event")return base+"#event/"+id;
+    if(["model","hardware"].includes(obj.kind))return base+"#entity/"+(obj.kind==="model"?"models":"hardware")+"/"+id;
+    return base+"?role=fde&section="+(obj.kind==="plan"?"models":"tech")+"&ref="+id+"#desk";
+  }
+  function searchDetail(id){
+    const r=indexRecords().find(o=>o.id===id&&["plan","topic","doc"].includes(o.kind));
+    if(!r)return "<p>当前快照找不到这条资料，请重新搜索。</p>";
+    const d=r.target;
+    let body="";
+    if(!d)body=deployPicker("DeepSeek-V4.1-Flash-"+id.slice(2),true);
+    else if(r.kind==="topic")body=topicBody(d);
+    else if(d.roles)body=deployPicker(d.name,true,d.device)+refLink(d.url,"Motor 原始配置");
+    else if(r.kind==="plan")body=planBody(d);
+    else body=`<p>${esc(d.note||d.tip||d.event||"请按原文核对版本和适用范围。")}</p>${resourceLink(d.url,"官方原文")}　${d.source?refLink(d.source,"固定提交"):""}${d.kind==="模型"?deployPicker(d.name):""}`;
+    return `<section class="intel-box rad-hit"><small>${esc(r.kind==="topic"?"技术专题 · "+field.checked:r.meta)}</small><h2>${esc(r.name)}</h2>${body}<div class="ds-actions"><button data-job="learn" data-value="${r.kind==="plan"?"models":"tech"}">返回技术库</button><button data-share-hit="${esc(r.id)}">复制直达链接</button></div></section>`;
+  }
+  function renderCmdk(query,expand=false){
+    if(!expand)expandedSearch.clear();
+    const root=$("#cmdkResults"),groups=cmdkSearch(query);
+    root.innerHTML=groups.map(g=>`<div class="cmdk-group"><span>${esc(g.label)}</span> ${g.more?`<button type="button" class="cmd-expand" data-more-kind="${g.kind}">${expandedSearch.has(g.kind)?"收起":"显示全部"}</button>`:""}${g.rows.map(r=>`<button type="button" class="cmdk-item" data-cmdk-kind="${r.kind}" data-id="${esc(r.id)}"><span class="cmdk-type">${esc(searchGroups[r.kind])}</span><span><b>${esc(r.name)}</b><em>${esc(r.meta)}</em></span></button>`).join("")}</div>`).join("")+
+      (groups.length?"":'<div class="cmdk-empty">未匹配。可尝试模型代号、设备名、报错代码或算子英文名。</div>')+
+      (query.trim()?`<button class="cmdk-item" data-cmdk-kind="filter"><span>筛选</span><b>在资讯中搜索「${esc(query.slice(0,60))}」</b></button>`:"");
+    cmdkButtons=[...root.querySelectorAll(".cmdk-item")];cmdkIndex=0;
+    cmdkButtons[0]?.classList.add("active");
+    root.scrollTop=0;
+  }
+  function openCmdkResult(button){
+    if(!button)return;
+    const {cmdkKind:kind,id}=button.dataset,query=$("#cmdkInput").value.trim();
     closeCmdk();
-    if (kind === "item") {
-      openDrawer(id);
-    } else if (kind === "event") {
-      openEventInArchive(id);
-    } else {
-      var model = (catalog.models || []).filter(function (entry) { return entry.id === id; })[0];
-      state.view = "catalog";
-      catState.view = model ? "models" : "hardware";
-      catState.selectedId = id;
-      applyView(true);
-      selectCatalogEntry(catState.view, id);
+    if(kind==="filter"){
+      state.q=query;$("#search").value=query;state.view="feed";applyView(true);renderFeed();syncSearchClear();return;
     }
+    if(kind==="item"){openDrawer(id);syncUrl();return;}
+    if(kind==="event"){openEventInArchive(id);return;}
+    if(kind==="hardware"||kind==="model"){openEntity(kind==="model"?"models":"hardware",id);return;}
+    desk.locate(id,kind);
   }
   function moveCmdk(delta) {
     if (!cmdkButtons.length) return;
@@ -4320,9 +4407,12 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     return { y: Number(parts.year), m: Number(parts.month), d: Number(parts.day) };
   }
   function pad(n) { return n < 10 ? "0" + n : "" + n; }
+  var dayMemo=new Map();
   function dayKey(value) {
-    var p = dayParts(value);
-    return p ? p.y + "-" + pad(p.m) + "-" + pad(p.d) : "";
+    if(typeof value==="string"&&dayMemo.has(value))return dayMemo.get(value);
+    const p=dayParts(value),result=p?p.y+"-"+pad(p.m)+"-"+pad(p.d):"";
+    if(typeof value==="string"&&dayMemo.size<12000)dayMemo.set(value,result);
+    return result;
   }
   function dayLabel(key) {
     var p = key.split("-").map(Number);
@@ -5248,7 +5338,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     const snapshot=DATA.knowledge?.stack?.versions||{};
     return `<p>vLLM Ascend · ${status.map(r=>refLink(matrixSource.url+"#L"+r.line,r.status==="上游支持"?"官方支持 · 矩阵":r.status)).join(" / ")||"支持状态未知"} · 本站未实测</p>
       <p>${docs.map(r=>refLink(r.source||r.url,r.framework||"vLLM Ascend")).join("　")} ${[...new Set(docs.flatMap(r=>r.weights||[]))].map(u=>refLink(u,u.split("/").pop())).join(" ")}</p>
-      ${examples.join("")||"<p>未匹配到该设备的启动参数，不能从教程名称推断支持。</p>"}
+      ${curatedPlans.filter(d=>evidenceKey(d.model)===key&&d.device===device).map(planBody).join("")}
+      ${examples.join("")||(!curatedPlans.some(d=>evidenceKey(d.model)===key&&d.device===device)?"<p>未匹配到该设备的启动参数，不能从教程名称推断支持。</p>":"")}
       <p>MindIE Motor · ${configs.length?"官方模板，节点数须核对调度配置":"未匹配精确型号和硬件"} </p>
       ${configs.map(t=>`<p>${esc(t.engine)} · ${t.mode==="split"?"PD 分离":"混部"} · ${esc(t.variant)}　${refLink(t.url,"配置")} ${t.env?refLink(t.env,"环境变量"):""}<br>${t.roles.map(a=>esc([a.role,"实例 "+(a.instances??"?"),"Pod/实例 "+(a.pods??"?"),"NPU/Pod "+(a.npu??"?"),Object.entries(a.parallel).map(([k,v])=>k+v).join("/")].join(" · "))).join("<br>")}</p>`).join("")}
       <p>架构、参数量、许可证、量化及各框架的适配版本未核实项均为未知。环境快照 vLLM ${esc(snapshot.vLLM||"未知")} / Ascend ${esc(snapshot["vLLM Ascend"]||"未知")}，不代表本组合的验证结果。</p>`;
@@ -5257,24 +5348,25 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     const b=e.target.closest("[data-rad-entity]");
     if(b)openEntity("models",b.dataset.radEntity);
   });
-  function deployPicker(name,open=false){
+  function deployPicker(name,open=false,preferred="950DT"){
     const devices=["950DT","950PR","A2","A3","A5"].filter(k=>!dsVersion(name)||k!=="A5");
     return `<details class="rad-plan" data-model="${esc(name)}" ${open?"open":""}><summary>${esc(name)} · 分硬件查部署依据</summary>
-    <label>目标硬件　<select aria-label="目标硬件">${devices.map(d=>`<option>${d}</option>`).join("")}</select></label>
-    <div class="rad-plan-body">${open?devicePlan(name,devices[0]):""}</div></details>`;
+    <label>目标硬件　<select aria-label="目标硬件">${devices.map(d=>`<option ${preferred===d?"selected":""}>${d}</option>`).join("")}</select></label>
+    <div class="rad-plan-body">${open?devicePlan(name,preferred):""}</div></details>`;
   }
   document.addEventListener("toggle",e=>{
     const el=e.target;
-    if(el.matches?.(".rad-plan")&&el.open)el.querySelector(".rad-plan-body").innerHTML=devicePlan(el.dataset.model,el.querySelector("select").value);
+    if(el.matches?.(".rad-plan[data-model]")&&el.open)el.querySelector(".rad-plan-body").innerHTML=devicePlan(el.dataset.model,el.querySelector("select").value);
   },true);
   document.addEventListener("change",e=>{
-    const el=e.target.closest(".rad-plan");
+    const el=e.target.closest(".rad-plan[data-model]");
     if(el)el.querySelector(".rad-plan-body").innerHTML=devicePlan(el.dataset.model,e.target.value);
   });
   function weightInfo(entry){
     const rev=revision(entry);
     if(rev)return ["DeepSeek V4.1 Flash "+rev,"DeepseekV41 · MoE","763B（HF 权重统计）","MIT",hf41+rev,rev==="1214"?"MXFP / W4A8":"FP4 / W4A8 / W8A8"];
     return ({
+      "tencent/hy4.1-flash":["HY4.1-Flash","MoE · Engram","未知","见模型卡","https://huggingface.co/tencent/Hy4.1-flash","P W4A4 / D W4A8"],
       "qwen/qwen4-35b-a3b":["Qwen4-35B-A3B","Qwen4 MoE","57B（HF 文件统计，非型号名或激活量）","Apache-2.0","https://huggingface.co/Qwen/Qwen4-35B-A3B","未知"],
       "z-ai/glm-5.4":["GLM-5.4","Loop Transformer","754B（HF 权重统计）","自定义条款，见仓库","https://huggingface.co/zai-org/GLM-5.4","未知"]
     })[entry.id]||[entry.name,"未知","未知","未知","","未知"];
@@ -5292,6 +5384,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   function compareEvidence(models){
     return `<p class="cat-note">价格为美元 / 百万 token，来自 OpenRouter · ${esc(dayKey(catalog.generatedAt||DATA.generatedAt))} 快照。权重精度与任务准确率分别记录，条件不齐时不排名。未知表示没有可核验的同条件数据。</p>
     ${models.map(m=>`<p>${refLink("https://openrouter.ai/"+m.id,m.id)}　${weightInfo(m)[4]?refLink(weightInfo(m)[4],"官方权重 · 2026-12-30"):"未确认权重"}</p>`).join("")}
+    ${models.map(performanceProof).join("")}
     ${models.some(m=>revision(m)==="1017")?performanceNote("A3")+performanceNote("950PR / 950DT"):""}`;
   }
   function evidenceHtml(entry){
@@ -5299,7 +5392,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     const links=rev?[]:evidenceFor(entry);
     if(rev)return weightCard(entry)+deployPicker("DeepSeek-V4.1-Flash-"+rev,true)+`<p class="cd-empty">其他版本的教程与模板仅作导航。</p>`+deployPicker("DeepSeek-V4.1-Flash");
     if(/[-_](?:20\d{6}|\d{4})$/.test(entry.id||"")&&!/\d{4}$/.test(entry.name))return weightCard(entry)+"<p>服务 ID 包含独立快照，端点适配状态未知。</p>";
-    return weightCard(entry)+deployPicker(entry.name)+`<div class="cd-news"><h3>昇腾 · 同名型号资料</h3>${links.length?links.map(l=>`<a style="display:block;color:var(--accent);padding:6px 0;overflow-wrap:anywhere" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join(""):'<p class="cd-empty">本次同步未匹配到该型号，适配状态未知。</p>'}</div>`;
+    return weightCard(entry)+performanceProof(entry)+deployPicker(entry.name)+`<div class="cd-news"><h3>昇腾 · 同名型号资料</h3>${links.length?links.map(l=>`<a style="display:block;color:var(--accent);padding:6px 0;overflow-wrap:anywhere" href="${esc(safeUrl(l.url))}" target="_blank" rel="noopener noreferrer">${esc(l.label)} ↗</a>`).join(""):'<p class="cd-empty">本次同步未匹配到该型号，适配状态未知。</p>'}</div>`;
   }
   function catalogTable(kind, list) {
     var isModel = kind === "models";
@@ -6766,6 +6859,26 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         (alertRe.test(t)||g.release)&&"风险"
       ].filter(Boolean);
     }
+    function marketLines(data){
+      const scope=[["全球芯片与平台",/NVIDIA|AMD|Intel|Google TPU/],["国产芯片",/摩尔线程|寒武纪|壁仞|沐曦|海光|昆仑芯|燧原|天数智芯|平头哥/]];
+      const past=briefing(span).scoped;
+      const complete=new Set(items.filter(i=>!i.dateUnknown&&dayAge(i.publishedAt)<span*2).map(i=>dayKey(i.publishedAt))).size===span*2;
+      return scope.map(([label,re])=>{
+        const match=g=>g.brands.some(b=>re.test(b));
+        const rows=data.scoped.filter(match),g=rows[0];
+        const trend=complete?`前期 ${past.filter(match).length} → 本期 ${rows.length} 件`:`本期 ${rows.length} 件 · 对比期数据不齐`;
+        if(!g)return [label,trend,"无符合条件的变化"];
+        const i=g.rows[0];
+        return [label,trend,(i.official?"官方披露":"专业媒体 · 待一手核实")+" · "+dayKey(i.publishedAt),g.title,i.url,g.next[0],g.next[1]];
+      });
+    }
+    function executivePulse(data){
+      const lines=marketLines(data);
+      const changes=extraRefs.filter(x=>/^GitHub/.test(x.org)&&dayAge(x.date)<span);
+      return `<details class="ds-all"><summary>全球与国产竞品 · 近 ${span} 天变化与行动</summary><p>按公开事件统计，本期含今天，来源覆盖可能变化。数字不代表市场份额。</p>
+        ${lines.map(([k,n,src,title,url,impact,next])=>`<p><b>${k} · ${n}</b><br>${esc(src)} ${url?refLink(url,title)+"<br>推断　"+esc(impact)+"<br>行动　"+esc(next):""}</p>`).join("")}
+        <b>已核对版本变化</b>${changes.map(x=>`<p>${x.date} · ${resourceLink(x.url,x.title)}<br>${esc(x.note)}</p>`).join("")||"<p>本时段未收录经原文核对的版本差异，最新发布见技术动态。</p>"}</details>`;
+    }
     function signalStrip(groups){
       return `<details class="ds-all"><summary>产业观察 · 竞品、供需、成本、机会与风险</summary>${["竞品","供需","成本","机会","风险"].map(k=>{
         const g=groups.find(g=>dimensions(g).includes(k));
@@ -6774,6 +6887,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function judgement(g){
       const t=g.title+" "+g.rows[0].title;
+      if(/Moore Threads|摩尔线程/i.test(t)&&/S6000/i.test(t))return ["S6000 发布会让国产集群选型多一个候选。公开的集群设计规模不能当作已投产容量。","让方案团队取得可交付机型和软件清单，用同一客户模型与输入长度对照昇腾方案的有效吞吐和组网成本。","哪些国产替代项目需要加入 S6000 对照？"];
+      if(/index_select/i.test(t)&&/AMD/i.test(t))return ["该优化落在 AMD 上的索引反向算子，不能按标题倍数估算昇腾整机收益。","从推荐训练项目的 profiler 中查 index_select 反向耗时占比及重复索引率，再决定是否安排 NPU 算子优化。","现网训练是否存在同类索引热点？"];
+      if(/HY4\.1[- ]?Flash/i.test(t))return ["公开的 950DT 示例可用于评估私有化意向，尚无证据将其平移到 A2、A3。","先确认客户目标卡型。950DT 的 P、D 两侧需分别准备 W4A4 与 W4A8 权重。","哪些机会具备两种权重和 950DT 资源？"];
       if(alertRe.test(t))return ["若在用版本或供货范围被覆盖，可能影响上线或续约。","交付负责人核对受影响版本、库存及替代方案。","是否需要启动回退或替代方案评审？"];
       if(g.release&&g.rows.some(i=>/github\.com\/Ascend\/pytorch/i.test(i.url))){
         const targets=[...new Set(g.rows.map(r=>version(r).match(/pytorch([\d.]+)/i)?.[1]).filter(Boolean))];
@@ -6930,7 +7046,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         `:""}<div class="ds-layout"><div>
         <div class="intel-title"><h2>${(panel==="risk"?"新闻风险信号":panels[panel])} · ${shown.length}</h2><small>${panel==="risk"?"标题命中风险词，待核实影响":"按事件归并 · 规则研判"}</small></div>
 
-        ${panel==="brief"?signalStrip(scoped):""}
+        ${panel==="brief"?executivePulse(data)+signalStrip(scoped):""}
         ${entries||'<p>所选时段没有符合条件的重点。可切换到近 30 天，或查看资讯。</p>'}
         <details class="ds-all"><summary>本页事件索引 · ${index.length}</summary>${index.map(g=>`<p>${g.k} · ${origin(g.rows[0])}<br>${link(g.rows[0],g.title)}</p>`).join("")}</details>
         </div><aside>
@@ -6959,6 +7075,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         lines.push("","## 上游维护状态 · 全部硬件 · "+(table.date||"暂无数据"),"仅含公开文档。未附本机核对与测试结果。",...flagged.map(r=>"- "+r.model+" · "+r.device+" · ["+r.status+"]("+table.url+"#L"+r.line+")"),"","## 观测到的状态变化 · "+changesInSpan().length,...changesInSpan().map(c=>"- "+c.seen+" · "+c.model+" · "+c.device+" · ["+c.prior+"]("+c.oldUrl+") → ["+c.status+"]("+c.url+")"),"","## 新闻风险信号");
       }
       if(panel==="brief"){
+        lines.push("","## 竞品变化（公开事件，本期含今天）",...marketLines(data).map(([k,n,src,t,u,i,a])=>`- ${k} · ${n} · ${src}${u?" ["+t+"]("+u+") · 推断 "+i+" · 行动 "+a:""}`));
         lines.push("","## 产业观察");
         for(const dim of ["竞品","供需","成本","机会","风险"]){
           const g=scoped.find(g=>dimensions(g).includes(dim));
@@ -7083,6 +7200,12 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       <details><summary>数据口径</summary><p>新热综合按热度 60% 与上架新近度 40% 排序。热度参考 ${link({url:chart.url||"https://openrouter.ai/rankings"},"OpenRouter 周榜 ↗")}（${esc(chart.week||"暂无数据")}）同名版本公开 token 用量之和，以及近 30 天相关标题的事件与来源数。仅为本站覆盖范围内的信号，不代表全市场份额。上架日为已匹配的 OpenRouter 条目日期，非模型首发日。无数据不补值。${catalog.listingsCached?"上架信息来自缓存。":""}</p></details></div>`;
     }
     function filterDocs(){
+      const result=matchingDocs();
+      if(!searchDoc||dsVersion(searchDoc)||deployment!=="all")return result;
+      const matches=cmdkSearch(searchDoc).filter(g=>["plan","topic","doc"].includes(g.kind)).flatMap(g=>g.rows).filter(x=>!framework||x.meta.includes(framework)).slice(0,8);
+      return (matches.length?`<div class="ds-actions">${matches.map(r=>goRef(r.id,r.name)).join("")}</div>`:"")+result;
+    }
+    function matchingDocs(){
       const q=normalized(searchDoc),kind=kinds[section];
       if(kind==="模型"&&dsVersion(searchDoc.trim())){
         const rev=dsVersion(searchDoc.trim()),entry=(catalog.models||[]).find(e=>revision(e)===rev);
@@ -7121,7 +7244,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     function libraryView(){
       const chips=section==="models"?deployment!=="all"?[...new Set(templates.filter(t=>t.mode===deployment).map(t=>modelNames.find(([,re])=>re.test(t.name.replace(/_/g,"-")))?.[0]).filter(Boolean))]:["DS1214","DeepSeek","Qwen","GLM","Kimi","MiniMax","混元","950DT"]:section==="ops"?["量化","注意力","Triton","MoE","KV"]:["量化","并行","解码","缓存"];
       return `<section class="intel-box kb-library">${heading(sections[section],"vLLM Ascend · "+stamp(lib)+"　/　SGLang · "+stamp(sg))}
-      ${section==="models"?orderControls()+(deployment!=="all"?motorGuide():""):""}
+      ${section==="models"?auditPanel()+linkSummary()+orderControls()+(deployment!=="all"?motorGuide():""):""}
       <div class="kb-search"><select id="kbFramework" ${section==="models"&&deployment!=="all"?"hidden":""} aria-label="按框架筛选">${["","vLLM Ascend","SGLang"].map(f=>`<option value="${f}" ${framework===f?"selected":""}>${f||"全部框架"}</option>`).join("")}</select><input type="search" id="kbSearch" placeholder="搜索模型、技术或参数名" value="${esc(searchDoc)}" aria-label="搜索官方资料">
       ${["",...chips].map(q=>btn("kb-search",q||"全部",q,q===searchDoc?"on":"")).join("")}</div>
       <div id="kbResults">${filterDocs()}</div>
@@ -7129,9 +7252,12 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function changeView(){
       const delta=(config.changes||[]).filter(r=>onWindow(r.date));
+      const releaseDiff=releases.flatMap(r=>(r.changes||[]).filter(c=>onWindow(c.date)).map(c=>({...c,name:r.name})));
       const changedTemplates=templates.filter(r=>onWindow(r.observed));
       return `<section class="intel-box">${heading("技术变更","近 "+span+" 天 · 采集观测")}
         <p>环境配套变化 ${delta.length} 项　·　教程与算子变更 ${recentDocs().length} 篇　·　模型支持变化 ${changesInSpan().length} 项　·　Motor 模板变更 ${changedTemplates.length} 份</p>
+        <p>稳定版标签变化 ${releaseDiff.length} 项 · 仅记录已观测的前后版本，RC 与维护分支分开展示。</p>
+        ${releaseDiff.map(r=>`<p>${esc(r.date)}　${esc(r.name)}　${resourceLink(r.oldUrl,r.before)} → ${resourceLink(r.url,r.after)}</p>`).join("")}
         ${changedTemplates.map(r=>`<p>${esc(r.observed)}　${link(r,r.engine+" · "+r.name+" / "+r.device+" · "+modeName[r.mode]+" ↗")}</p>`).join("")}
         <p>首次收录建立基线。文档修改可能只涉及文字，未记录变化不代表上游没有更新。</p>
         ${delta.map(c=>`<p>${esc(c.date)}　${esc(c.name)}　${esc(c.before)} → ${esc(c.after)}</p>`).join("")}
@@ -7141,12 +7267,18 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function updatesView(){
       const news=techRows.filter(i=>i.official&&recent(i,span)).slice(0,18);
-      return `<div class="kb-layout"><div>${changeView()}<section class="intel-box">${heading("官方技术动态","近 "+span+" 天")}
+      return `<div class="kb-layout"><div>${linkSummary()}<section class="intel-box"><h2>已核对的版本差异与配置影响</h2>${extraRefs.filter(x=>x.org.startsWith("GitHub")).map(x=>`<p>${x.date} · ${resourceLink(x.url,x.title)}<br>${esc(x.note)}</p>`).join("")}</section>${changeView()}<section class="intel-box">${heading("官方技术动态","近 "+span+" 天")}
       ${news.map(i=>`<div class="kb-news"><small>${origin(i)} · ${preview(i)?"预发布":topic(i)}</small><h3>${link(i,i.title+" ↗")}</h3></div>`).join("")||"<p>本期未收录符合条件的发布。</p>"}</section></div><aside>${releaseView()}</aside></div>`;
+    }
+    let located=params.get("ref")||"";
+    function locate(id,kind){
+      located=id;role="fde";section=kind==="plan"?"models":"tech";searchDoc="";deployment="all";framework="";
+      state.view="desk";storeSet("airadar:role",role);applyView(true);syncUrl();
+      $(".rad-hit")?.scrollIntoView({block:"center"});
     }
     function engineering(){
       return `<nav class="intel-tabs kb-nav" aria-label="FDE 知识分类">${Object.entries(sections).map(([k,t])=>`<button data-job="learn" data-value="${k}" aria-pressed="${section===k}">${t}${kinds[k]?" · "+docs.filter(r=>r.kind===kinds[k]).length:""}</button>`).join("")}</nav>
-       ${section==="stack"?stackView():section==="updates"?updatesView():libraryView()}`;
+       ${located?searchDetail(located):section==="stack"?stackView():section==="updates"?updatesView():(section==="tech"||section==="ops"?guidePanel():"")+libraryView()}`;
     }
     function techBrief(){
       const systems=combo.filter(r=>/950/.test(r.device)),supported=systems.filter(r=>r.status==="上游支持");
@@ -7170,9 +7302,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function url(p){
       p.set("role",role);
+      if(role==="fde"&&located&&state.view==="desk")p.set("ref",located);
       if(role==="fde")p.set("section",section);
-      if(role==="fde"&&section==="models"){
-        if(dsVersion(searchDoc))p.set("model",searchDoc);
+      if(role==="fde"&&section==="models"&&!located){
+        if(searchDoc)p.set("model",searchDoc);
         if(deployment!=="all")p.set("pd",deployment);
         if(modelOrder!=="smart")p.set("order",modelOrder);
       }
@@ -7219,7 +7352,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     });
     root.addEventListener("input",e=>{
       if(e.target.id==="kbSearch"){
-        searchDoc=e.target.value.trim();
+        searchDoc=e.target.value.trim();syncUrl();
         $("#kbResults").innerHTML=filterDocs();
         root.querySelectorAll('[data-job="kb-search"]').forEach(b=>b.classList.toggle("on",b.dataset.value===searchDoc));
       }
@@ -7228,6 +7361,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       const b=e.target.closest("[data-job]");
       if(!b)return;
       const {job,value}=b.dataset;
+      if(["role","learn","matrix"].includes(job))located="";
       if(job==="order"){
         leadMode=value;chartDay="";show();
         root.querySelector('.lead-sort [aria-pressed=true]')?.focus({preventScroll:true});return;
@@ -7310,18 +7444,11 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       if(job==="role"){role=value;searchDoc="";}
       storeSet("airadar:role",role);
       show();syncUrl();
-      if(job==="role"){renderFeed();window.scrollTo(0,0);}
+      if(job==="role"){window.scrollTo(0,0);}
       const same=Array.from(root.querySelectorAll("[data-job]")).find(x=>x.dataset.job===job&&x.dataset.value===value);
       same?.focus({preventScroll:true});
     });
-    function openVersion(rev){
-      role="fde";section="models";deployment="all";framework="";searchDoc="DS"+rev;
-      storeSet("airadar:role",role);
-      state.view="desk";state.q="";$("#search").value="";
-      applyView(true);syncUrl();syncSearchClear();
-      $("#kbResults")?.scrollIntoView({block:"center"});
-    }
-    return {show,url,openHardware,openVersion,role:()=>role};
+    return {show,url,openHardware,locate,role:()=>role};
   })();
 
   function syncUrl() {
@@ -7972,6 +8099,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }).join("")}</section>`;
   }
   function renderFeed() {
+    if(!$("#yesterdaySlot").dataset.ready){renderYesterday();$("#yesterdaySlot").dataset.ready="1";}
     $("#feedView").dataset.role=desk.role();
     var list = filteredItems();
     $("#feedView").classList.toggle("ux-compact",compactFeed);
@@ -8564,6 +8692,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     $("#feedView").hidden = state.view !== "feed";
     if(state.view==="feed" && $("#feedView").dataset.role!==desk.role())renderFeed();
     $("#catalogView").hidden = state.view !== "catalog";
+    if(state.view==="catalog"&&!$("#catalogGrid").childElementCount)renderCatalog();
     $("#entityView").hidden = state.view !== "entity";
     $("#boardView").hidden = state.view !== "board";
     if (state.view === "board") renderBoard();
@@ -9004,8 +9133,15 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       openCmdk();
     });
     $("#digestBtn").addEventListener("click", exportDailyDigest);
+    $("#closeSearch").addEventListener("click",closeCmdk);
     $("#cmdkInput").addEventListener("input", function (event) { renderCmdk(event.target.value); });
     $("#cmdkResults").addEventListener("click", function (event) {
+      const more=event.target.closest("[data-more-kind]")?.dataset.moreKind;
+      if(more){
+        if(expandedSearch.has(more))expandedSearch.delete(more);else expandedSearch.add(more);
+        renderCmdk($("#cmdkInput").value,true);
+        $("#cmdkResults [data-more-kind="+more+"]")?.scrollIntoView({block:"nearest"});return;
+      }
       openCmdkResult(event.target.closest("[data-cmdk-kind]"));
     });
     $("#cmdk").addEventListener("click", function (event) {
@@ -9017,7 +9153,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         if ($("#cmdk").hidden) openCmdk(); else closeCmdk();
         return;
       }
-      if ($("#cmdk").hidden) return;
+      if ($("#cmdk").hidden||event.isComposing||event.target.matches("[data-more-kind]")) return;
       if (event.key === "Escape") {
         event.preventDefault();
         closeCmdk();
@@ -9088,35 +9224,32 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       saveProxyFile(true);
     });
 
-    function searchNews(){
-      const rev=dsVersion($("#search").value.trim());
-      if(rev){desk.openVersion(rev);return true;}
-      if(state.view!=="feed"){
-        state.view="feed";
-        applyView(true);
-        window.scrollTo(0,0);
-      }
+    function suggestAll(){
+      clearTimeout(searchTimer);
+      const input=$("#search"),q=input.value;
+      syncSearchClear();
+      if(!q.trim()){state.q="";renderFeed();return;}
+      searchTimer=setTimeout(()=>{
+        if(input.value!==q||document.activeElement!==input)return;
+        input.value=state.q;syncSearchClear();openCmdk(q);
+      },180);
     }
-    $("#search").addEventListener("input", function (event) {
-      syncSearchClear();
-      if (event.isComposing) return;
-      clearTimeout(searchTimer);
-      searchTimer = setTimeout(function () {
-        if(searchNews())return;
-        state.q = $("#search").value;
-        syncSearchClear();
-        renderFeed();
-      }, 150);
+    $("#search").addEventListener("input",e=>{if(!e.isComposing)suggestAll();});
+    $("#search").addEventListener("compositionend",suggestAll);
+    $("#search").addEventListener("keydown",e=>{
+      if(e.key==="Enter"&&!e.isComposing){
+        clearTimeout(searchTimer);
+        const q=e.target.value;e.target.value=state.q;syncSearchClear();openCmdk(q);openCmdkResult(cmdkButtons[0]);
+      }
     });
-
-    $("#search").addEventListener("compositionend", function () {
-      clearTimeout(searchTimer);
-      if(searchNews())return;
-      state.q = $("#search").value;
-      syncSearchClear();
-      renderFeed();
+    document.addEventListener("click",async e=>{
+      const b=e.target.closest("[data-share-hit]");
+      if(!b)return;
+      const row=indexRecords().find(r=>r.id===b.dataset.shareHit);
+      if(!row)return;
+      try{await navigator.clipboard.writeText(sharePath(row));toast("已复制直达链接");}
+      catch{window.prompt("复制直达链接",sharePath(row));}
     });
-
     $("#searchClear").addEventListener("click", function () {
       clearTimeout(searchTimer);
       $("#search").value = "";
@@ -9962,12 +10095,13 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     renderPackFilters();
     renderSavedViews();
 
-    renderUpdates();
     initNewMarkers();
-    renderYesterday();
-    renderFeed();
-    renderCatalog();
-    renderWeekly();
+    updateUnreadHint();
+    if(state.view!=="desk")renderUpdates();
+    $("#feedCount").textContent=items.filter(i=>dayKey(i.publishedAt)===todayKey()).length;
+    $("#catalogCount").textContent=(catalog.models||[]).length+(catalog.hardware||[]).length;
+    $("#archiveCount").textContent=weeks.length;
+    if(state.view==="feed")renderFeed();
     renderHealth();
     renderMasthead();
     if (state.view === "entity") renderEntity();

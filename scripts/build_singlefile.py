@@ -67,6 +67,9 @@ def main():
     needle = '<script src="data.js"></script>'
     if needle not in html:
         raise SystemExit("index.html 里找不到 data.js 引用")
+    with open(os.path.join(ROOT, "catalog", "field.js"), encoding="utf-8") as handle:
+        field = handle.read()
+    html = html.replace('<script src="catalog/field.js"></script>', "<script>" + field.replace("</", "<\\/") + "</script>")
     html = html.replace(needle, "<script>window.NEWS_DATA = " + script + ";</script>")
     html = html.replace(
         "<title>AI 雷达 · 昇腾决策与 FDE 交付</title>",

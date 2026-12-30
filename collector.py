@@ -2428,6 +2428,10 @@ def product_event(title):
     suffix = title[match.end() + (variant.end() if variant else 0):]
     revision = re.match(r"[\s-]*(\d{4,8}|fp8|w4a8|w8a8|rc\d+|a\d+b|thinking|preview|instruct)(?![a-z0-9])", suffix, re.I)
     edition = (variant[1].lower() if variant else "") + ("-" + revision[1].lower() if revision else "")
+    # Quantized weights may change independently of a base checkpoint.
+    formats = re.findall(r"(?<![a-z0-9])(?:w[48]a[48](?:c8)?|mxfp[48]|int[48]|fp[48]|bf16)(?![a-z0-9])", title, re.I)
+    if formats:
+        edition += ":" + "/".join(sorted({fmt.lower() for fmt in formats}))
     if re.search(r"\bTEE\b", title, re.I):
         edition += "-tee"
     return (_BRAND.get(brand, brand).replace("-", ""), code, edition, actions[0])
@@ -3493,6 +3497,7 @@ def main() -> int:
             log("基准接口暂不可用，保留上一份榜单")
         log("基准：%s 周，前 %d 个模型" % (benchmarks.get("week") or "?", len(benchmarks.get("items") or [])))
 
+    link_health = (previous_snapshot or {}).get("linkHealth") or {}
     knowledge = (previous_snapshot or {}).get("knowledge") or {}
     signals = (previous_snapshot or {}).get("signals") or {}
     if not args.dry_run:
@@ -3518,8 +3523,15 @@ def main() -> int:
             log("官方资料刷新失败：" + str(err))
             knowledge = dict(knowledge, stale=True)
 
+        try:
+            from scripts.field_health import check, records
+            link_health = check(http_get, records(), now_tz().date().isoformat(), link_health)
+        except Exception as err:
+            log("技术资料链接复核失败：" + str(err))
+
     payload = {
         "schema": 1,
+        "linkHealth": link_health,
         "signals": signals,
         "knowledge": knowledge,
         "generatedAt": now_tz().isoformat(timespec="seconds"),

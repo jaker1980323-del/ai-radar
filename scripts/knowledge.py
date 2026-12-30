@@ -158,6 +158,15 @@ def sglang_index(tree, previous, day):
     return dict(docs=docs, date=day)
 
 
+def release_changes(old, tag, url, day):
+    """Keep transitions only when the monitored stable tag actually changes."""
+    history = list(old.get("changes", []))
+    if old.get("tag") and old["tag"] != tag:
+        history.insert(0, dict(before=old["tag"], after=tag, date=day,
+                               oldUrl=old.get("url", ""), url=url))
+    return history[:16]
+
+
 def collect(fetch, previous, now):
     day = now.date().isoformat()
     def guarded(job, fallback):
@@ -170,7 +179,9 @@ def collect(fetch, previous, now):
         data = json.loads(fetch(f"https://api.github.com/repos/{repo}/releases/latest"))
         if data.get("prerelease") or data.get("draft") or not data["html_url"].startswith(f"https://github.com/{repo}/releases/"):
             raise ValueError("Invalid release")
-        return dict(name=name, tag=data["tag_name"], url=data["html_url"],
+        old = previous.get("releases", {}).get(name, {})
+        changes = release_changes(old, data["tag_name"], data["html_url"], day)
+        return dict(name=name, tag=data["tag_name"], url=data["html_url"], changes=changes,
                     published=datetime.fromisoformat(data["published_at"].replace("Z", "+00:00")).date().isoformat(), date=day)
 
     def library():

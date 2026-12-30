@@ -1,0 +1,429 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>AI 雷达 · 每日 AI 资讯</title>
+<link>https://jaker1980323-del.github.io/ai-radar/</link>
+<description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
+<language>zh-cn</language>
+<lastBuildDate>Wed, 30 Dec 2026 22:00:00 +0800</lastBuildDate>
+<item>
+<title>AI 时代，我们该如何守住人类的主体性</title>
+<link>https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8?utm_source=rss&amp;utm_medium=article</guid>
+<description>在 AI 时代，数据叙事者必须始终掌控 AI 智能体，而领导者应当描绘 AI 的未来图景，并采用自下而上的方式扩大成功实践。</description>
+<pubDate>Wed, 30 Dec 2026 22:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Copilot Fusion 优化智能体编码任务的每一轮交互以降低成本</title>
+<link>https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&amp;utm_medium=article</guid>
+<description>Copilot Fusion 将多模型编排、基于轮次的自适应推理强度、智能路由和提示词缓存优化结合在一起，能够在大幅降低成本的同时提升代码智能体的表现。</description>
+<pubDate>Wed, 30 Dec 2026 21:00:00 +0800</pubDate>
+</item>
+<item>
+<title>周鸿祎：未来网络攻击数量或增十倍以上，支付行业须从“人看告警”转向智能体自主作战</title>
+<link>https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</guid>
+<description>网络安全须转向“以模治模、以智能体防御智能体”的新一代安全理念，并构建“先敌发现、实时防护、主动反制三位一体”的AI全自动防御体系。</description>
+<pubDate>Wed, 30 Dec 2026 20:01:33 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic 工程负责人警告：大模型每升级一次，就有一批创业公司消失</title>
+<link>https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</guid>
+<description>靠给大模型补短板的创企，可能模型一次更新就让你的企业消失。</description>
+<pubDate>Wed, 30 Dec 2026 20:01:33 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI 董事长布雷特：AI 将取代一线电销岗位，单通电话成本可降两个数量级</title>
+<link>https://www.ithome.com/1/049/999.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/999.htm</guid>
+<description>IT之家 12 月 30 日消息，据《商业内幕》（Business Insider）北京时间 12 月 30 日报道，OpenAI 董事长兼初创公司 Sierra 联合创始人布雷特・泰勒（Bret Taylor）表示，企业未来可以保留核心销售团队，同时将与潜在客户的首次对话交由 AI 处理，这可能会消除对一线销售开发（SDR）人员的需求。…</description>
+<pubDate>Wed, 30 Dec 2026 19:16:50 +0800</pubDate>
+</item>
+<item>
+<title>NVIDIA Develops Open-Source VA-API Driver Built Atop Vulkan Video</title>
+<link>https://www.phoronix.com/news/NVIDIA-VA-API-On-Vulkan</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/NVIDIA-VA-API-On-Vulkan</guid>
+<description>As an interesting open-source holiday present from NVIDIA, they developed a Video Acceleration API (VA-API) implementation built atop the Vulkan Video interfaces...</description>
+<pubDate>Wed, 30 Dec 2026 19:11:44 +0800</pubDate>
+</item>
+<item>
+<title>中国科学院研发自进化元求解器：引入 AI 大语言模型智能体自主设计和优化算法，用一套算法解决多个问题</title>
+<link>https://www.ithome.com/1/049/998.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/998.htm</guid>
+<description>IT之家 12 月 30 日消息，据新华社今日报道，中国科学院软件研究所团队自主研发出自进化元求解器 Yuan-Solver，通过大语言模型智能体自主设计算法、优化求解器，实现不同类型约束与优化问题的协同求解。 中国科学院软件研究所约束求解与决策智能研究中心蔡少伟团队与晞德求索公司联合研发了这一系统。该求解器在布尔可满足性（SAT）、伪布尔问题（PBS）和混合整数规划（MIP）多个标准测试集上实现全部实例求解。…</description>
+<pubDate>Wed, 30 Dec 2026 19:10:31 +0800</pubDate>
+</item>
+<item>
+<title>还不卸载 Claude？为抓账号倒卖，Anthropic偷塞“间谍软件”：OpenAI也动过这念头</title>
+<link>https://www.infoq.cn/article/6I20FatNIYxGLVf8XfLM?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/6I20FatNIYxGLVf8XfLM?utm_source=rss&amp;utm_medium=article</guid>
+<description>“Anthropic 现在显然也没有什么道德制高点可以站了。”</description>
+<pubDate>Wed, 30 Dec 2026 19:04:22 +0800</pubDate>
+</item>
+<item>
+<title>昔日废弃数据，明日AI资产：2027年，企业如何重新规划数据与人才？</title>
+<link>https://www.infoq.cn/article/jJ44jytQByUMHKpVbPk9?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/jJ44jytQByUMHKpVbPk9?utm_source=rss&amp;utm_medium=article</guid>
+<description>AI改变工作方式，企业仍需重视年轻技术人才培养</description>
+<pubDate>Wed, 30 Dec 2026 19:00:59 +0800</pubDate>
+</item>
+<item>
+<title>我用AI创业开发游戏，居然真赚到广告费了</title>
+<link>https://zhidx.com/p/623137.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/623137.html</guid>
+<description>AI应用风向标（公众号：ZhidxcomAI） 作者｜毕伟豪 编辑｜漠影 我一直很讨厌小游戏看广告复活这件事，直到发现了一个 能干大（缺）好（德）事儿 的应用。 智东西12月30日报道，事情还得从我前几天扫荡应用商店说起，那天我看到了一个 用AI快速生成应用和游戏的App ，简洁十分简陋，名字非常魔丸—— 灵珠AI 。…</description>
+<pubDate>Wed, 30 Dec 2026 19:00:11 +0800</pubDate>
+</item>
+<item>
+<title>AI开始攻克基础科学，国产算力迎来新战场</title>
+<link>https://zhidx.com/p/625197.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/625197.html</guid>
+<description>智东西 作者 | 王涵 编辑 | 漠影 一项始于近20年前的科研构想，最终走到了全球高性能计算领域的领奖台。 最近，2026年ACM戈登·贝尔奖揭晓，中国科学技术大学团队联合多家单位凭借 铁钼辅因子电子结构研究 获奖，依托包括全国产十万卡AI超集群 曙光8000 在内的国产高端计算机完成。 这项研究试图借助计算方法，揭示固氮酶如何在常温常压下将空气中的氮气转化为氨，为理解自然固氮机制提供新的依据。…</description>
+<pubDate>Wed, 30 Dec 2026 18:40:09 +0800</pubDate>
+</item>
+<item>
+<title>[AINews] AI Engineer Europe: the Major Themes of 2027</title>
+<link>https://latent.space/p/ainews-gemini-4-breach/</link>
+<guid isPermaLink="true">https://latent.space/p/ainews-gemini-4-breach/</guid>
+<description>While AINews usually focuses on making a browsable “first draft of history” on a daily basis, something I get do once per quarter is to round up the most important themes of the most recent few months,…</description>
+<pubDate>Wed, 30 Dec 2026 18:40:07 +0800</pubDate>
+</item>
+<item>
+<title>vLLM Ascend 版本更新：v0.35.0rc2</title>
+<link>https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc2</link>
+<guid isPermaLink="true">https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc2</guid>
+<description>## v0.35.0rc2 - 2026.12.30 v0.35.0rc2 is a **bug-fix release** based on rc1, aligned with upstream **vLLM v0.35.0**. **Model support remains unchanged from rc1;…</description>
+<pubDate>Wed, 30 Dec 2026 18:18:38 +0800</pubDate>
+</item>
+<item>
+<title>AI 出手又圆一梦：华为 Mate 40 Pro 手机成功用上鸿蒙 HarmonyOS 7 系统</title>
+<link>https://www.ithome.com/1/049/979.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/979.htm</guid>
+<description>IT之家 12 月 30 日消息，据博主 @小白测评 分享，在 AI 的辅助下， 他成功让华为 Mate 40 Pro 手机用上了鸿蒙 HarmonyOS 7 系统 。 从博主分享的照片来看，他手中的华为 Mate 40 Pro 用上的是鸿蒙 HarmonyOS 7.0.0.107 SP8 版本，设备型号能正常显示为 HUAWEI Mate 40 Pro。同时画面还显示，沉浸光感等特性也可以正常触发。…</description>
+<pubDate>Wed, 30 Dec 2026 18:13:19 +0800</pubDate>
+</item>
+<item>
+<title>AI 说“做完了”，客户凭什么付钱？</title>
+<link>https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</guid>
+<pubDate>Wed, 30 Dec 2026 17:32:54 +0800</pubDate>
+</item>
+<item>
+<title>AI 挑战“数学大统一理论”：约 1800 万行代码、近 100GB 的“神级证明”空降开源社区</title>
+<link>https://www.ithome.com/1/049/914.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/914.htm</guid>
+<description>IT之家 12 月 30 日消息，《科学美国人》12 月 29 日报道，一名匿名 GitHub 用户借助人工智能（AI）， 公开了一份包含约 1,800 万行代码的数学研究成果，声称证明朗兰兹纲领（Langlands program）的大部分内容。 IT之家注：朗兰兹纲领也称“数学大统一理论”由数学家罗伯特 · 朗兰兹在 20 世纪 60 年代末提出。它想在数论、表示论和代数几何之间建立系统的对应关系。…</description>
+<pubDate>Wed, 30 Dec 2026 17:20:02 +0800</pubDate>
+</item>
+<item>
+<title>消息称意大利因担忧算力需求有限放弃投标欧盟 AI 超级工厂补贴</title>
+<link>https://www.ithome.com/1/049/913.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/913.htm</guid>
+<description>IT之家 12 月 30 日消息，彭博社当地时间昨日报道称， 意大利政府与企业组成的财团已放弃投标欧盟 AI 超级工厂补贴计划 ，原因是担忧欧洲有限的算力需求不足以证明投资建设的合理性。 欧盟委员会今年 7 月末宣布将通过欧盟和成员国政府向 7 座 AI 超级工厂数据中心提供合计 100 亿欧元 （IT之家注：现汇率约合 711.43 亿元人民币） 的补贴。…</description>
+<pubDate>Wed, 30 Dec 2026 17:16:37 +0800</pubDate>
+</item>
+<item>
+<title>TSMC to lead high-end compute chip packaging in 2027; ASE and Amkor expand capacity</title>
+<link>https://www.digitimes.com/news/a20261230RS400/tsmc-high-end-packaging-capacity-2027.html?chid=2</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230RS400/tsmc-high-end-packaging-capacity-2027.html?chid=2</guid>
+<description>This report examines supply and demand factors for the CoWoS/CoWoS-like packaging market in 2027, covering packaging for high-end cloud AI accelerators and server CPUs.…</description>
+<pubDate>Wed, 30 Dec 2026 17:10:53 +0800</pubDate>
+</item>
+<item>
+<title>New business growth in central and southern Taiwan outpaces national average</title>
+<link>https://www.digitimes.com/news/a20261230PD214/taiwan-growth-expansion-development.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD214/taiwan-growth-expansion-development.html</guid>
+<description>Taiwan&#x27;s small and medium-sized enterprises (SMEs) account for 80% of the country&#x27;s employment, or about 9.224 million people, and 98.85% of all businesses, or approximately 1.739 million firms,…</description>
+<pubDate>Wed, 30 Dec 2026 16:44:00 +0800</pubDate>
+</item>
+<item>
+<title>上海：到 2030 年智能算力规模力争突破 500EFlops、互联网国际出口带宽力争突破 15Tbps</title>
+<link>https://www.ithome.com/1/049/849.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/849.htm</guid>
+<description>IT之家 12 月 30 日消息，上海市经济和信息化委员会 12 月 29 日印发《上海市新型信息基础设施高质量发展行动方案（2027-2030 年）》。其中提出，到 2030 年形成“万兆接入、千星互联、百 E 计算、十 T 出口”的基础设施服务能力。 《方案》明确，上海到 2030 年要实现 L4 级自智网络（IT之家注：L4 级自智网络指网络在限定范围内具备自动感知、决策与闭环优化能力），并持续扩大量子城域网覆盖范围。…</description>
+<pubDate>Wed, 30 Dec 2026 16:42:00 +0800</pubDate>
+</item>
+<item>
+<title>全球首个原生全双工全模态智能体模型，面壁智能 MiniCPM-o 5.5 正式开源</title>
+<link>https://www.ithome.com/1/049/823.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/823.htm</guid>
+<description>IT之家 12 月 30 日消息，面壁智能官方今日宣布，MiniCPM-o 5.5 正式开源。据介绍， 这也是全球首个原生全双工全模态智能体模型（35B-A3B MoE） ，支持“边听边看边说，边思考边行动”。 支持实时语音回应、静默操作与智能 UI 呈现。 边聊边在后台推进任务，随时打断、随时调整。 根据看到的实时画面，触发 IoT 设备与机器人。…</description>
+<pubDate>Wed, 30 Dec 2026 16:19:22 +0800</pubDate>
+</item>
+<item>
+<title>Taiwan taps 137 supply chain firms to help 70 startups land global orders at CES 2027</title>
+<link>https://www.digitimes.com/news/a20261230PD225/ces-tta-taiwan-supply-chain-2027.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD225/ces-tta-taiwan-supply-chain-2027.html</guid>
+<description>Taiwan Tech Arena (TTA), established by the National Science and Technology Council (NSTC), will lead 70 Taiwanese startups and 137 domestic supply chain companies to CES 2027,…</description>
+<pubDate>Wed, 30 Dec 2026 16:15:00 +0800</pubDate>
+</item>
+<item>
+<title>安卓版 Skydive？谷歌 Gemini Live 新功能曝光：让 AI 直接操控安卓应用</title>
+<link>https://www.ithome.com/1/049/817.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/817.htm</guid>
+<description>IT之家 12 月 30 日消息，科技媒体 Android Authority 今日发文，报道称其在拆解安卓版 Google App 17.88 版本后，发现谷歌可能在给 Gemini Live 谋划新功能， 让 AI 能够直接操控安卓应用 ，听起来似乎有些像 OpenAI 的 Skydive。…</description>
+<pubDate>Wed, 30 Dec 2026 16:13:32 +0800</pubDate>
+</item>
+<item>
+<title>美国 AI 数据中心与居民争水：100MW 设施日耗水约 200 万升可抵 6500 户家庭用量，微软赞助人工海狸水坝推进生态修复</title>
+<link>https://www.ithome.com/1/049/816.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/816.htm</guid>
+<description>IT之家 12 月 30 日消息，据《金融时报》今日报道，美国 AI 数据中心扩张正在加剧当地水资源竞争。 数据显示，亚马逊、微软、谷歌、Meta 在美国运营的数据中心中，近四分之三位于水资源高度紧张地区及其周边。而四家公司在美国规划中的站点里，约四分之一处于“极高”水资源压力区域。 随着这些科技巨头不断建设大型数据中心，企业开始通过修复河流、建设湿地、改善供水管网等项目抵消用水量，但相关做法也引发争议。…</description>
+<pubDate>Wed, 30 Dec 2026 16:09:50 +0800</pubDate>
+</item>
+<item>
+<title>Google could match Nvidia&#x27;s AI chip output in 2027</title>
+<link>https://www.digitimes.com/news/a20261230VL216/google-nvidia-2027-ai-chip-production.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL216/google-nvidia-2027-ai-chip-production.html</guid>
+<description>Google expects its artificial intelligence (AI) chip production at contract manufacturers, including Taiwan Semiconductor Manufacturing Company (TSMC),…</description>
+<pubDate>Wed, 30 Dec 2026 16:06:08 +0800</pubDate>
+</item>
+<item>
+<title>阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化，百轮操作稳如初</title>
+<link>https://www.ithome.com/1/049/815.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/815.htm</guid>
+<description>IT之家 12 月 30 日消息，千问大模型官方微信公众今日发布公告，宣布阿里巴巴 Qwen-Image-3.5 新一代图像生成与编辑一体模型正式发布。官方称，Qwen-Image-3.5 支持文生图、图生图和多轮连续编辑。相比上一代，模型生成图像更快，对指令的理解更准确，也更善于保留画面中不需要改动的部分。 据介绍，从电商和品牌广告到影视分镜、社交媒体创作，这次升级主要带来了四项能力。…</description>
+<pubDate>Wed, 30 Dec 2026 16:04:43 +0800</pubDate>
+</item>
+<item>
+<title>微软 CEO 纳德拉长文谈 AI：只有能够掌握自己命运的人，才会觉得自己身处黄金时代</title>
+<link>https://www.ithome.com/1/049/814.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/814.htm</guid>
+<description>IT之家 12 月 30 日消息，读完艾达 · 帕尔默的历史著作《发明文艺复兴：黄金时代的神话》后，微软 CEO 萨提亚 · 纳德拉开始思考两个更大的问题：AI 究竟会把世界带向何方？这项技术究竟能否利大于弊？ 在这本书中，帕尔默对人们眼中文艺复兴的浪漫色彩提出质疑，挑战了 14 至 17 世纪是艺术与科学蓬勃发展的黄金时代这一传统认知。…</description>
+<pubDate>Wed, 30 Dec 2026 16:03:47 +0800</pubDate>
+</item>
+<item>
+<title>消息称字节 Seedance 3.0 规模在视频生成模型中“前所未见”，并强化 Agent 能力</title>
+<link>https://www.ithome.com/1/049/808.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/808.htm</guid>
+<description>IT之家 12 月 30 日消息，据晚点 LatePost 今日消息，字节计划在 2027 年春节前后推出 Seedance 3.0，报道称“其参数规模在视频生成模型中 前所未见 ”，字节还将重点强化该模型的 Agent 功能。 12 月 16 日， 字节跳动火山引擎推出 Seedance 2.6 模型 。…</description>
+<pubDate>Wed, 30 Dec 2026 15:51:12 +0800</pubDate>
+</item>
+<item>
+<title>“AI 黑客”威胁日益严峻，曝印度央行下令要求各银行开展网络攻防演练</title>
+<link>https://www.ithome.com/1/049/805.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/805.htm</guid>
+<description>IT之家 12 月 30 日消息，今天（30 日）下午，路透社援引三名直接知情人士消息称，印度央行将要求各银行模拟超过 24 种网络攻击和欺诈场景，检验自身防御能力。全球金融机构正面临黑客利用先进 AI 工具发动攻击的威胁。 据知情人士透露，印度储备银行上周向各银行下发书面指导意见，要求银行评估一旦遭遇可能危及客户数据和资金安全的网络攻击，能否有效抵御并作出应对。…</description>
+<pubDate>Wed, 30 Dec 2026 15:45:37 +0800</pubDate>
+</item>
+<item>
+<title>刚道歉删完追踪程序，Claude 桌面版又被抓包暗藏两套“监控脚本”</title>
+<link>https://www.ithome.com/1/049/799.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/799.htm</guid>
+<description>IT之家 12 月 30 日消息，开发者 u/Present_Hawk5463 今天（12 月 30 日）在 Reddit 社区发帖，除了引发“间谍软件”风波的 Umber Finch 外， 在最新修复版 20.3155.2 中，依然存在 Sift 和 Glistening Summit 两套设备指纹识别机制。…</description>
+<pubDate>Wed, 30 Dec 2026 15:33:55 +0800</pubDate>
+</item>
+<item>
+<title>Jochu bets on AI server racks to drive 2027 growth</title>
+<link>https://www.digitimes.com/news/a20261229PD231/2027-growth-component-revenue-production.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261229PD231/2027-growth-component-revenue-production.html</guid>
+<description>Taiwanese component manufacturer Jochu Technology expects its server rack business to drive revenue and earnings growth in 2027 as it expands production capacity in Vietnam and converts a home furnishings production line…</description>
+<pubDate>Wed, 30 Dec 2026 15:33:00 +0800</pubDate>
+</item>
+<item>
+<title>樟宜机场、银行、博彩公司接连中招，新加坡遭遇大规模 AI 辅助网络攻击</title>
+<link>https://www.ithome.com/1/049/748.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/748.htm</guid>
+<description>IT之家 12 月 30 日消息，据彭博社当地时间 12 月 30 日报道，新加坡正遭遇一波波网络攻击浪潮，导致数百万人的个人数据遭到泄露，暴露出这一全球数字化程度最高经济体之一的薄弱环节，也让这座国际金融中心面临在 AI 辅助威胁下加固防线的巨大压力。 作为全球最繁忙、最受赞誉的航空枢纽之一，樟宜机场的运营商已出现在近来不断扩大的遭袭机构名单中，一同中招的还有多家银行以及国有博彩运营商。…</description>
+<pubDate>Wed, 30 Dec 2026 15:14:34 +0800</pubDate>
+</item>
+<item>
+<title>Taiwan turns to on-site power, storage and energy savings as AI lifts demand</title>
+<link>https://www.digitimes.com/news/a20261230PD229/electricity-industrial-demand-taiwan-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD229/electricity-industrial-demand-taiwan-2026.html</guid>
+<description>Taiwan&#x27;s Energy Administration will promote energy conservation, self-generated distributed power and energy storage to keep energy supply from falling behind industrial demand,…</description>
+<pubDate>Wed, 30 Dec 2026 15:06:10 +0800</pubDate>
+</item>
+<item>
+<title>India&#x27;s chip packaging push faces risk of limited capacity for new customers in 2027</title>
+<link>https://www.digitimes.com/news/a20261230VL213/india-packaging-capacity-production-2027.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL213/india-packaging-capacity-production-2027.html</guid>
+<description>Some of India&#x27;s emerging semiconductor packaging facilities risk committing much of their initial production capacity to strategic partners,…</description>
+<pubDate>Wed, 30 Dec 2026 14:52:25 +0800</pubDate>
+</item>
+<item>
+<title>韩国砸钱力推青年从事 AI 行业：雇主每招一人两年最高可领 5400 万韩元</title>
+<link>https://www.ithome.com/1/049/701.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/701.htm</guid>
+<description>IT之家 12 月 30 日消息，据《商业内幕》（Business Insider）当地时间 12 月 30 日报道，韩国为了推动未就业青年进入人工智能（AI）领域工作，正推出一项由政府承担部分薪资的补贴计划。 韩国雇佣劳动部于韩国时间 2026 年 12 月 29 日发布消息称， 该部门将为雇佣青年从事 AI 核心岗位的企业发放补贴，每人每月最高 225 万韩元（IT之家注：现汇率约合 11,248 元人民币），…</description>
+<pubDate>Wed, 30 Dec 2026 14:45:49 +0800</pubDate>
+</item>
+<item>
+<title>Sand.ai 发布视频模型 MAGI-2.5：参考素材从 20 增至 70 个，价格不变</title>
+<link>https://www.ithome.com/1/049/695.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/695.htm</guid>
+<description>IT之家 12 月 30 日消息，三呆科技 Sand.ai 今日发布 MAGI-2.5 视频生成模型。 官方表示，相比 MAGI-2，MAGI-2.5 的画面更加稳定，人物皮肤更加细腻真实，声音的层次和质感也有了显著提升；进一步提升了模型对复杂指令的遵循能力，使其更加适合 Agent 调用。 IT之家获悉，MAGI-2.5 单次生成可使用的参考素材数量由原来的 20 个增加到 70 个 ： 参考图片 最多 50 张。…</description>
+<pubDate>Wed, 30 Dec 2026 14:38:49 +0800</pubDate>
+</item>
+<item>
+<title>Hanmi Semiconductor readies hybrid bonder for next-gen HBM</title>
+<link>https://www.digitimes.com/news/a20261230VL211/hanmi-hbm-hybrid-bonding-equipment-development-testing.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL211/hanmi-hbm-hybrid-bonding-equipment-development-testing.html</guid>
+<description>Hanmi Semiconductor has completed development of its second-generation hybrid bonder and is preparing to supply the equipment to a global memory chipmaker for testing, South Korean media outlet FETV reported,…</description>
+<pubDate>Wed, 30 Dec 2026 14:31:17 +0800</pubDate>
+</item>
+<item>
+<title>全球最大对冲基金桥水创始人达利欧警告 AI 就像“新物种”，担忧人类会被取代</title>
+<link>https://www.ithome.com/1/049/690.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/690.htm</guid>
+<description>IT之家 12 月 30 日消息，即将迈入 2027 年，亿万富翁、全球最大对冲基金桥水基金创始人瑞 · 达利欧对 AI 的疑虑又深了几分。在他看来，AI 就像一种有着自己思想的生物。 当地时间 28 日，达利欧在 Substack 发表年末随笔，从精神信仰、善恶的本质一路谈到全人类的福祉。贯穿全文的核心话题，是他对 AI 日渐加深的疑虑。 在达利欧看来，AI 是一种智慧生物，很容易就能取代人类。“在我看来，AI 似乎有了自己的思想。…</description>
+<pubDate>Wed, 30 Dec 2026 14:28:51 +0800</pubDate>
+</item>
+<item>
+<title>魅族 AI 小方块核心配置曝光：工程版搭载紫光展锐 8 核 5G 处理器、后置 5000 万像素镜头</title>
+<link>https://www.ithome.com/1/049/689.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/689.htm</guid>
+<description>IT之家 12 月 30 日消息，博主 @数码闲聊站 今日发文，爆料了“打赢复活赛”的魅族 AI 小方块核心配置信息。 4 英寸 1200*1080p 120Hz OLED ，四等边小方屏， 工程版是紫光展锐 8 核 5G 处理器 + 8GB 内存 + 额定 2450mAh + 33W 快充头，前置 8Mp， 后置 50Mp ，聚碳酸酯机身，重量 99g，FlymeAIOS。…</description>
+<pubDate>Wed, 30 Dec 2026 14:25:59 +0800</pubDate>
+</item>
+<item>
+<title>AI圈的疯狂预言，可能半年内就要实现了｜对话面壁智能李宇轩</title>
+<link>https://zhidx.com/p/624361.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/624361.html</guid>
+<description>智东西 作者 | 江宇 编辑 | 心缘 10天前，硅谷知名投资人Elad Gil的一篇长文引爆硅谷，马斯克、李飞飞等大佬纷纷评论。其中提到的一项关键技术趋势，就是令大模型能力突飞猛进的RSI（递归自我改进，Recursive Self-Improvement）。 智东西12月28日报道，近日，在面壁智能TechDay期间，智东西与 国内RSI领域的一线研究者、面壁智能智能进化首席科学家李宇轩 进行了一场深度对话。…</description>
+<pubDate>Wed, 30 Dec 2026 14:22:09 +0800</pubDate>
+</item>
+<item>
+<title>B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成、生活兴趣测评更受青睐</title>
+<link>https://www.qbitai.com/2026/12/520088.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520088.html</guid>
+<description>12月30日，B站「AI无限竞技场」发布2026 AI测评趋势观察，同步升级模型测评榜单</description>
+<pubDate>Wed, 30 Dec 2026 14:13:28 +0800</pubDate>
+</item>
+<item>
+<title>阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一</title>
+<link>https://www.qbitai.com/2026/12/520085.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520085.html</guid>
+<description>12月30日，阿里发布全新一代语音模型Qwen-Audio-4系列</description>
+<pubDate>Wed, 30 Dec 2026 14:06:28 +0800</pubDate>
+</item>
+<item>
+<title>韩国出台公共机构 AI 智能体来电接听指南：AI 辱骂或反复来电时，客服有权挂断</title>
+<link>https://www.ithome.com/1/049/673.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/673.htm</guid>
+<description>IT之家 12 月 30 日消息，据韩媒 Etnews 今天报道，韩国政府现已制定一份紧急指南，旨在应对 AI 智能体向公共机构拨打电话的情况。该指南将保障客户人员的权益，赋予他们部分情况下自主决定是否挂断电话的权利。 据报道，该指南由韩国科学技术信息通信部、行政安全部、个人信息保护委员会等部门制定，希望缓解 AI 智能体使用量激增，导致政府等机构客服工作量激增。…</description>
+<pubDate>Wed, 30 Dec 2026 13:38:00 +0800</pubDate>
+</item>
+<item>
+<title>169 元起：小米无线领夹麦克风 1 月 4 日开启众筹，主打轻巧机身、三挡 AI 降噪</title>
+<link>https://www.ithome.com/1/049/670.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/670.htm</guid>
+<description>IT之家 12 月 30 日消息，小米无线领夹麦克风现已在有品平台上架，1 月 4 日开启众筹，该产品主打轻巧机身、三挡 AI 降噪， 售价 169 元（一发一收）起 。 据介绍，这款产品采用 AI 降噪算法，可有效区分人声和环境噪音，过滤 20-100Hz 低频噪音，录制清晰的人声。发射器重量不到 10g，采用小巧的机身设计，佩戴几乎无感。…</description>
+<pubDate>Wed, 30 Dec 2026 13:25:04 +0800</pubDate>
+</item>
+<item>
+<title>年末AI大劫案发酵！谷歌、银企都被偷，公安部紧急预警</title>
+<link>https://zhidx.com/p/625070.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/625070.html</guid>
+<description>智东西 作者 | 陈骏达 编辑 | 心缘 智东西12月30日报道，今年年末，网络安全领域接连拉响警报。从大模型厂商到普通企业， AI既成为攻击者觊觎的新目标，也正在成为他们手中的攻击工具。 今天，彭博社报道称，新加坡正遭遇一轮网络攻击潮，医疗、机场、银行等多个行业接连中招：樟宜机场约170万名旅客信息遭窃，NHG Health约110万人的个人医疗信息遭未经授权访问，Maybank新加坡分行约22.7万新元资金被盗，…</description>
+<pubDate>Wed, 30 Dec 2026 13:19:27 +0800</pubDate>
+</item>
+<item>
+<title>16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元</title>
+<link>https://www.ithome.com/1/049/661.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/661.htm</guid>
+<description>IT之家 12 月 30 日消息，科技媒体 Wccftech 昨日（12 月 29 日）发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型，16GB 内存设备也能本地跑通。 IT之家注：官方推文显示为 16GB RAM，在官方支持文档中并未明确说明是内存还是显存，这里以推文的 RAM 内存翻译。…</description>
+<pubDate>Wed, 30 Dec 2026 12:57:54 +0800</pubDate>
+</item>
+<item>
+<title>Commentary: CXMT&#x27;s Pentagon reprieve is no US-China chip thaw</title>
+<link>https://www.digitimes.com/news/a20261230VL203/cxmt-dram-hesai-2027.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL203/cxmt-dram-hesai-2027.html</guid>
+<description>A court ruling took China&#x27;s biggest DRAM maker off the 1260H list. Tougher chip-tool controls, a 2027 federal ban and weak HBM yields still stand in its way.…</description>
+<pubDate>Wed, 30 Dec 2026 12:39:57 +0800</pubDate>
+</item>
+<item>
+<title>Asus demotes physical AI, motherboard leader after internal probe</title>
+<link>https://www.digitimes.com/news/a20261230PD232/asus-business-president-investigation-governance.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD232/asus-business-president-investigation-governance.html</guid>
+<description>Asus has demoted Albert Chang from corporate vice president to associate vice president and removed him as head of three businesses, following an internal investigation.…</description>
+<pubDate>Wed, 30 Dec 2026 12:32:13 +0800</pubDate>
+</item>
+<item>
+<title>Techman Robot steps up cybersecurity as chip, defense customers seek certifications</title>
+<link>https://www.digitimes.com/news/a20261230PD231/cybersecurity-techman-certification-management-security.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD231/cybersecurity-techman-certification-management-security.html</guid>
+<description>Techman Robot is strengthening its cybersecurity on three fronts as semiconductor and defense customers begin requesting recognized security certifications, the company said.</description>
+<pubDate>Wed, 30 Dec 2026 12:22:40 +0800</pubDate>
+</item>
+<item>
+<title>用自研真武 810 练出世界最强音：阿里 Qwen-Audio-4-TTS 模型登顶权威 AI 榜单双第一</title>
+<link>https://www.ithome.com/1/049/656.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/656.htm</guid>
+<description>IT之家 12 月 30 日消息， 阿里巴巴今天（12 月 30 日）发布新一代 Qwen-Audio-4 系列语音模型，涵盖实时交互（Live）、语音合成（TTS）和语音识别（ASR），部分后训练在阿里自研的平头哥真武 AI 芯片上完成。 费用方面，三款模型均已通过千问 AI 平台提供 API 服务，其中 Live 模型每分钟低至 0.18 元。…</description>
+<pubDate>Wed, 30 Dec 2026 12:20:19 +0800</pubDate>
+</item>
+<item>
+<title>Tokyo Electron, Tokyo Seimitsu ramp up wafer prober capacity as AI drives testing demand</title>
+<link>https://www.digitimes.com/news/a20261230PD226/wafer-testing-capacity-demand-tokyo-electron.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD226/wafer-testing-capacity-demand-tokyo-electron.html</guid>
+<description>Artificial intelligence (AI) is driving semiconductor chips toward greater sophistication and increasing testing requirements,…</description>
+<pubDate>Wed, 30 Dec 2026 12:12:11 +0800</pubDate>
+</item>
+<item>
+<title>IDMs move to fill InP gap ahead of silicon photonics showdown; Taiwanese companies race to stake their claims</title>
+<link>https://www.digitimes.com/news/a20261230PD227/tsmc-inp-photonics-silicon-vpec.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD227/tsmc-inp-photonics-silicon-vpec.html</guid>
+<description>TSMC&#x27;s Compact Universal Photonic Engine (COUPE) and CoWoS have become the leading high-end advanced packaging technologies.…</description>
+<pubDate>Wed, 30 Dec 2026 12:05:25 +0800</pubDate>
+</item>
+<item>
+<title>China&#x27;s AI data center energy storage firms face long payback periods at home, ecosystem barriers abroad</title>
+<link>https://www.digitimes.com/news/a20261230PD224/data-center-aidc-electricity-price.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD224/data-center-aidc-electricity-price.html</guid>
+<description>China&#x27;s AI data center (AIDC) energy storage industry is facing mounting challenges at home and abroad.</description>
+<pubDate>Wed, 30 Dec 2026 11:42:50 +0800</pubDate>
+</item>
+<item>
+<title>Counterpoint：2035 年全球物理 AI 设备出货量将超 3500 万台</title>
+<link>https://www.ithome.com/1/049/598.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/598.htm</guid>
+<description>IT之家 12 月 30 日消息，CES 2027 即将开幕，物理 AI 预计将成为本届展会的核心焦点。随着人形机器人与自动驾驶技术逐步从概念演示走向商业落地，相关产业链也在持续扩张。 据 Counterpoint Research 物理 AI 研究数据，全球物理 AI 设备出货量预计将从 2025 年的 280 万台 增长至 2035 年的 3500 万台以上 ，年复合增长率达 29% 。…</description>
+<pubDate>Wed, 30 Dec 2026 11:42:49 +0800</pubDate>
+</item>
+<item>
+<title>deepin 27 正式版发布：时尚任务栏回归，小 U 同学升级桌面级 AI 能力</title>
+<link>https://www.ithome.com/1/049/594.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/594.htm</guid>
+<description>IT之家 12 月 30 日消息，deepin 27 正式版今日发布，该版本回归三段式悬浮“时尚模式”任务栏、将内置 AI 助手“小 U 同学”升级为桌面级 Agent 形态，同时带来离线语音输入、截图表格识别等能力，系统底层覆盖 X86_64、ARM64、Loong64、RISC-V 64 四大架构。…</description>
+<pubDate>Wed, 30 Dec 2026 11:40:44 +0800</pubDate>
+</item>
+<item>
+<title>Hyundai takes Level 4 autonomous driving push to Silicon Valley with Nvidia, in-house AI</title>
+<link>https://www.digitimes.com/news/a20261230PD219/hyundai-autonomous-driving-nvidia-development-silicon-valley.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD219/hyundai-autonomous-driving-nvidia-development-silicon-valley.html</guid>
+<description>Hyundai Motor Group is accelerating its push into advanced autonomous driving, with plans to consolidate research and development (R&amp;D) resources across Hyundai Motor, Kia,…</description>
+<pubDate>Wed, 30 Dec 2026 11:35:46 +0800</pubDate>
+</item>
+<item>
+<title>中国支付清算协会回应“黑客借 AI 攻击银企直连账户”：仅企业端财务系统遭零星攻击</title>
+<link>https://www.ithome.com/1/049/579.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/579.htm</guid>
+<description>IT之家 12 月 30 日消息，据央视新闻今天（30 日）上午报道，近日“黑客借助 AI 攻击多家银企直连账户”引发关注，对此，中国支付清算协会表示， 初步核实，目前主要是与银行机构和支付机构直连的企业端的财务系统遭到零星攻击。支付机构未接入企业与银行机构间的直连付款通道。…</description>
+<pubDate>Wed, 30 Dec 2026 11:34:12 +0800</pubDate>
+</item>
+<item>
+<title>LPKF plans glass substrate hub in South Korea as AI demand grows</title>
+<link>https://www.digitimes.com/news/a20261230VL208/equipment-glass-substrate-laser-production-packaging.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL208/equipment-glass-substrate-laser-production-packaging.html</guid>
+<description>German laser equipment maker LPKF plans to open its first overseas glass substrate application center in South Korea in 2027 as Asian chip packaging companies prepare to commercialize next-generation substrates for artif…</description>
+<pubDate>Wed, 30 Dec 2026 11:30:00 +0800</pubDate>
+</item>
+<item>
+<title>实验室排错能力反超 Claude Opus 5.5：月之暗面发布 Kimi 生命科学套件，用 AI 帮科学家破局研发</title>
+<link>https://www.ithome.com/1/049/575.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/575.htm</guid>
+<description>IT之家 12 月 30 日消息，月之暗面今天（12 月 30 日）发布“Kimi 生命科学”套件，已在 Kimi Work 和 Kimi.com 同步上线。 该套件集成约 20 个专业科研技能，并连接 10 余个生物医学数据库，涵盖 PubMed、Open Targets、ChEMBL、UniProt 等。它可由 Kimi 按研究任务自动调用，支持靶点评估、组学分析、蛋白质设计、科研绘图与论文撰写。…</description>
+<pubDate>Wed, 30 Dec 2026 11:28:49 +0800</pubDate>
+</item>
+<item>
+<title>Gemini 代码被盗和 AI 监管加码致美股科技股承压，标普 500 现“死亡交叉”</title>
+<link>https://www.ithome.com/1/049/568.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/568.htm</guid>
+<description>IT之家 12 月 30 日消息，彭博社昨日（12 月 29 日）发布博文， 受谷歌 Gemini 两款模型代码遭窃影响 ，叠加美国可能加强 AI 监管等消息，美股周二下跌，债券收益率上升。 Alphabet 领跌大型科技股，芯片股同步走弱，市场担心 AI 热潮可能放缓。截至纽约时间下午 1 点 48 分，标普 500 指数下跌 0.5%，纳斯达克 100 指数下跌 0.6%，道琼斯工业平均指数下跌 0.2%。…</description>
+<pubDate>Wed, 30 Dec 2026 11:09:48 +0800</pubDate>
+</item>
+</channel>
+</rss>

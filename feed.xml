@@ -5,7 +5,56 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 06:45:31 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 07:34:06 +0800</lastBuildDate>
+<item>
+<title>《纽约时报》曝 Grok 秘密蒸馏 Claude 模型超一年，马斯克怒斥“地球最垃圾报纸”</title>
+<link>https://www.ithome.com/1/050/073.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/073.htm</guid>
+<description>IT之家 12 月 31 日消息，当地时间 30 日，《纽约时报》援引 5 名知情人士消息称，过去一年多来，SpaceX 的工程师和负责 AI 训练的数据标注人员 一直在对比 Grok 与 Anthropic 模型给出的答案 。其中 3 人透露，他们有时甚至会 把 Anthropic 模型的回答直接上传给 Grok 。 知情人士透露，SpaceX 工程师后来专门启动了一个项目，利用 Anthropic 的模型训练 Grok 的编程模型。…</description>
+<pubDate>Thu, 31 Dec 2026 07:34:06 +0800</pubDate>
+</item>
+<item>
+<title>16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元</title>
+<link>https://www.ithome.com/1/049/661.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/661.htm</guid>
+<description>科技媒体 Wccftech 12 月 29 日发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型。&gt;&gt;</description>
+<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic 工程师就 Claude 桌面版“越界”防欺诈测试致歉：大家完全有理由生气</title>
+<link>https://www.ithome.com/1/049/444.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/444.htm</guid>
+<description>Claude Code 团队工程师艾迪 · 奥斯马尼表示，用户发现了这样的代码，公司又没有充分沟通，大家完全有理由生气。&gt;&gt;</description>
+<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
+</item>
+<item>
+<title>AI 出手又圆一梦：华为 Mate 40 Pro 手机成功用上鸿蒙 HarmonyOS 7 系统</title>
+<link>https://www.ithome.com/1/049/979.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/979.htm</guid>
+<description>据博主 @小白测评 分享，在 AI 的辅助下，他成功让华为 Mate 40 Pro 手机用上了鸿蒙 7 系统。从博主分享的图片来看，系统版本号为 7.0.0.107 SP8，设备型号能正确显示，沉浸光感等特性也可正常触发。&gt;&gt;</description>
+<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
+</item>
+<item>
+<title>马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</title>
+<link>https://www.ithome.com/1/050/061.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/061.htm</guid>
+<description>据《纽约时报》报道，SpaceX 工程师曾秘密使用 Anthropic 旗下 Claude 等 AI 模型训练自有聊天机器人 Grok，涉及数百名参与数据标注和模型训练的员工。&gt;&gt;</description>
+<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
+</item>
+<item>
+<title>谷歌承认旗下两款最强 Gemini 4 AI 模型被盗，曝 FBI 介入调查</title>
+<link>https://www.ithome.com/1/049/450.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/049/450.htm</guid>
+<description>据谷歌介绍，尚未发现黑客篡改 AI 模型或访问客户数据、训练数据的迹象，各项产品和业务运转正常。据彭博社披露，谷歌正配合执法部门调查入侵事件，追查黑客身份，美国联邦调查局（FBI）也参与了调查。&gt;&gt;</description>
+<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
+</item>
+<item>
+<title>前微软高管：C# 扼杀 Win11 客户端开发，AI 时代应回归 Win32</title>
+<link>https://www.ithome.com/1/050/070.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/070.htm</guid>
+<description>IT之家 12 月 31 日消息，戴维 · 索贝斯基（David Sobeski）于 12 月 29 日在 X 平台发布推文， 认为 C#“扼杀”了 Windows 客户端开发，AI 时代应回归 Win32。 IT之家查询公开资料，索贝斯基是一位美国资深科技与产品高管，职业生涯超过三十年。他曾在微软（1994~2006）、雅虎、迪士尼、Salesforce、阿迪达斯和惠普担任要职，目前常驻西雅图，担任技术顾问。…</description>
+<pubDate>Thu, 31 Dec 2026 07:22:14 +0800</pubDate>
+</item>
 <item>
 <title>How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure</title>
 <link>https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/</link>
@@ -60,13 +109,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261229PD207/taiwan-materials-data.html</guid>
 <description>Taiwan plans to place 169 per- and polyfluoroalkyl substances (PFAS) under new reporting rules from January 1, 2027, a move that will test how far the semiconductor supply chain can open its chemical data to regulators w…</description>
 <pubDate>Thu, 31 Dec 2026 00:05:00 +0800</pubDate>
-</item>
-<item>
-<title>马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</title>
-<link>https://www.ithome.com/1/050/061.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/061.htm</guid>
-<description>IT之家 12 月 30 日消息，据《纽约时报》报道，马斯克旗下 SpaceX 工程师秘密利用 Anthropic 的人工智能模型训练自家 Grok 聊天机器人，被 Anthropic 发现后，相关访问权限遭到切断， 涉及数百名参与数据标注和模型训练的员工 。 Anthropic 发现后向 SpaceX 管理层提出交涉，SpaceX 随后关闭相关员工的模型访问权限， 并叫停利用 Anthropic 模型训练 Grok 的项目 。…</description>
-<pubDate>Wed, 30 Dec 2026 23:58:41 +0800</pubDate>
 </item>
 <item>
 <title>Old Input Keypads &amp; Mid-2000s Skype/VoIP Headset Drivers Retired In Linux 7.5</title>
@@ -213,13 +255,6 @@
 <guid isPermaLink="true">https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc2</guid>
 <description>## v0.35.0rc2 - 2026.12.30 v0.35.0rc2 is a **bug-fix release** based on rc1, aligned with upstream **vLLM v0.35.0**. **Model support remains unchanged from rc1;…</description>
 <pubDate>Wed, 30 Dec 2026 18:18:38 +0800</pubDate>
-</item>
-<item>
-<title>AI 出手又圆一梦：华为 Mate 40 Pro 手机成功用上鸿蒙 HarmonyOS 7 系统</title>
-<link>https://www.ithome.com/1/049/979.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/979.htm</guid>
-<description>IT之家 12 月 30 日消息，据博主 @小白测评 分享，在 AI 的辅助下， 他成功让华为 Mate 40 Pro 手机用上了鸿蒙 HarmonyOS 7 系统 。 从博主分享的照片来看，他手中的华为 Mate 40 Pro 用上的是鸿蒙 HarmonyOS 7.0.0.107 SP8 版本，设备型号能正常显示为 HUAWEI Mate 40 Pro。同时画面还显示，沉浸光感等特性也可以正常触发。…</description>
-<pubDate>Wed, 30 Dec 2026 18:13:19 +0800</pubDate>
 </item>
 <item>
 <title>AI 挑战“数学大统一理论”：约 1800 万行代码、近 100GB 的“神级证明”空降开源社区</title>
@@ -388,41 +423,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL211/hanmi-hbm-hybrid-bonding-equipment-development-testing.html</guid>
 <description>Hanmi Semiconductor has completed development of its second-generation hybrid bonder and is preparing to supply the equipment to a global memory chipmaker for testing, South Korean media outlet FETV reported,…</description>
 <pubDate>Wed, 30 Dec 2026 14:31:17 +0800</pubDate>
-</item>
-<item>
-<title>全球最大对冲基金桥水创始人达利欧警告 AI 就像“新物种”，担忧人类会被取代</title>
-<link>https://www.ithome.com/1/049/690.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/690.htm</guid>
-<description>IT之家 12 月 30 日消息，即将迈入 2027 年，亿万富翁、全球最大对冲基金桥水基金创始人瑞 · 达利欧对 AI 的疑虑又深了几分。在他看来，AI 就像一种有着自己思想的生物。 当地时间 28 日，达利欧在 Substack 发表年末随笔，从精神信仰、善恶的本质一路谈到全人类的福祉。贯穿全文的核心话题，是他对 AI 日渐加深的疑虑。 在达利欧看来，AI 是一种智慧生物，很容易就能取代人类。“在我看来，AI 似乎有了自己的思想。…</description>
-<pubDate>Wed, 30 Dec 2026 14:28:51 +0800</pubDate>
-</item>
-<item>
-<title>魅族 AI 小方块核心配置曝光：工程版搭载紫光展锐 8 核 5G 处理器、后置 5000 万像素镜头</title>
-<link>https://www.ithome.com/1/049/689.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/689.htm</guid>
-<description>IT之家 12 月 30 日消息，博主 @数码闲聊站 今日发文，爆料了“打赢复活赛”的魅族 AI 小方块核心配置信息。 4 英寸 1200*1080p 120Hz OLED ，四等边小方屏， 工程版是紫光展锐 8 核 5G 处理器 + 8GB 内存 + 额定 2450mAh + 33W 快充头，前置 8Mp， 后置 50Mp ，聚碳酸酯机身，重量 99g，FlymeAIOS。…</description>
-<pubDate>Wed, 30 Dec 2026 14:25:59 +0800</pubDate>
-</item>
-<item>
-<title>AI圈的疯狂预言，可能半年内就要实现了｜对话面壁智能李宇轩</title>
-<link>https://zhidx.com/p/624361.html</link>
-<guid isPermaLink="true">https://zhidx.com/p/624361.html</guid>
-<description>智东西 作者 | 江宇 编辑 | 心缘 10天前，硅谷知名投资人Elad Gil的一篇长文引爆硅谷，马斯克、李飞飞等大佬纷纷评论。其中提到的一项关键技术趋势，就是令大模型能力突飞猛进的RSI（递归自我改进，Recursive Self-Improvement）。 智东西12月28日报道，近日，在面壁智能TechDay期间，智东西与 国内RSI领域的一线研究者、面壁智能智能进化首席科学家李宇轩 进行了一场深度对话。…</description>
-<pubDate>Wed, 30 Dec 2026 14:22:09 +0800</pubDate>
-</item>
-<item>
-<title>B站「AI无限竞技场」年度测评趋势：00后创作者占比超五成、生活兴趣测评更受青睐</title>
-<link>https://www.qbitai.com/2026/12/520088.html</link>
-<guid isPermaLink="true">https://www.qbitai.com/2026/12/520088.html</guid>
-<description>12月30日，B站「AI无限竞技场」发布2026 AI测评趋势观察，同步升级模型测评榜单</description>
-<pubDate>Wed, 30 Dec 2026 14:13:28 +0800</pubDate>
-</item>
-<item>
-<title>阿里发布新一代语音模型Qwen-Audio-4，语音合成登顶全球第一</title>
-<link>https://www.qbitai.com/2026/12/520085.html</link>
-<guid isPermaLink="true">https://www.qbitai.com/2026/12/520085.html</guid>
-<description>12月30日，阿里发布全新一代语音模型Qwen-Audio-4系列</description>
-<pubDate>Wed, 30 Dec 2026 14:06:28 +0800</pubDate>
 </item>
 </channel>
 </rss>

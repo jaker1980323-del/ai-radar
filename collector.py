@@ -203,6 +203,24 @@ def http_get(url: str, timeout: int = 18, proxy: str | None = None,
     raise last_error  # type: ignore[misc]
 
 
+def fetch_install_guide(url):
+    """One bounded retry after a short CANN guide cooldown. Never bypass host limits."""
+    try:
+        return http_get(url, timeout=14, retries=0)
+    except HTTPError as exc:
+        if exc.code not in (429, 503):
+            raise
+        deadline = limits.active().get(urlsplit(url).hostname)
+        if deadline is None:
+            raise
+        delay = deadline - time.time()
+        if not 0 < delay <= 90:
+            raise
+        log("CANN 配套文档限流，等待 %.1f 秒后重试一次" % (delay + 1))
+        time.sleep(delay + 1)
+    return http_get(url, timeout=14, retries=0)
+
+
 def decode_bytes(raw: bytes, content_type: str = "") -> str:
     candidates: list[str] = []
     match = re.search(r"charset=([\w\-]+)", content_type or "", re.I)
@@ -3538,13 +3556,16 @@ def main() -> int:
 
     if not args.dry_run:
         from scripts import evidence_checks, signals as notices
-        from scripts.knowledge import collect as collect_knowledge
+        from scripts.knowledge import GUIDE, collect as collect_knowledge
         from scripts.upstream import collect as track
         from scripts.field_health import check, records
 
         def fetch_signal(url):
-            raw, final, mime = http_get(url, timeout=14, retries=1 if urlsplit(url).hostname=="ggzyfw.beijing.gov.cn" else 0,
-                max_bytes=12_000_000 if '/git/trees/' in url else 4_000_000)
+            if url == GUIDE:
+                raw, final, mime = fetch_install_guide(url)
+            else:
+                raw, final, mime = http_get(url, timeout=14, retries=1 if urlsplit(url).hostname=="ggzyfw.beijing.gov.cn" else 0,
+                    max_bytes=12_000_000 if '/git/trees/' in url else 4_000_000)
             if final.split("/")[:3] != url.split("/")[:3]:
                 raise ValueError("Unexpected source")
             if urlsplit(url).path.lower().endswith(".pdf"):

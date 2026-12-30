@@ -87,6 +87,31 @@ class CadenceTests(unittest.TestCase):
             self.assertEqual(call.call_count,1)
             self.assertIsNone(call.call_args.args[0].get_header("Authorization"))
 
+    def test_guide_respects_short_limit_and_retries_once(self):
+        url = knowledge.GUIDE
+        for cooldown, second_error in [(60, False), (60, True), (3600, False)]:
+            with self.subTest(cooldown=cooldown, second_error=second_error), \
+                    patch.object(collector, "limits", cadence.Limits()), \
+                    patch.object(collector, "build_opener") as op, \
+                    patch("time.time", return_value=100) as clock, \
+                    patch("time.sleep") as sleep:
+                sleep.side_effect = lambda seconds: setattr(clock, "return_value", 100 + seconds)
+                error = HTTPError(url, 429, "rate", {"Retry-After":str(cooldown)}, None)
+                response = MagicMock()
+                response.__enter__.return_value.read.return_value = b"guide"
+                call = op.return_value.open
+                call.side_effect = [error, error if second_error else response]
+                if second_error or cooldown > 90:
+                    self.assertRaises(HTTPError, collector.fetch_install_guide, url)
+                    self.assertIn("docs.vllm.ai", collector.limits.active())
+                else:
+                    self.assertEqual(collector.fetch_install_guide(url)[0], b"guide")
+                self.assertEqual(call.call_count, 1 if cooldown > 90 else 2)
+                if cooldown > 90:
+                    sleep.assert_not_called()
+                else:
+                    sleep.assert_called_once_with(61)
+
     def test_hourly_does_not_download_templates(self):
         before={k:{"date":"prior"} for k in ("library","sg","motor","stack")}
         fetch=MagicMock(side_effect=OSError())

@@ -1188,12 +1188,18 @@ def dedupe(items: list[dict]) -> list[dict]:
                     if not other_published or abs((published - other_published).days) > 3:
                         continue
                     other_key = title_key(other["title"])
+                    if "openrouter" in {other.get("sourceId"), item.get("sourceId")}:
+                        continue
+                    if product_event(other["title"]) != product_event(item["title"]):
+                        continue
                     if (other.get("official") and not item.get("official")
                             and title_versions(other["title"]) == title_versions(item["title"])
                             and common_phrase_len(other_key, t_key) >= 14):
                         existing = other
                         break
                     ratio = SequenceMatcher(None, t_key, other_key).ratio()
+                    if title_versions(other["title"]) != title_versions(item["title"]):
+                        continue
                     if ratio >= 0.92:
                         existing = other
                         break
@@ -1214,7 +1220,7 @@ def dedupe(items: list[dict]) -> list[dict]:
                 also = existing.setdefault("also", [])
                 names = [entry["source"] if isinstance(entry, dict) else entry for entry in also]
                 if item["source"] not in names:
-                    also.append({"source": item["source"], "title": item["title"], "url": item["url"]})
+                    also.append({"source": item["source"], "title": item["title"], "url": item["url"], "publishedAt": item["publishedAt"]})
                 continue
 
         if existing:
@@ -1225,7 +1231,7 @@ def dedupe(items: list[dict]) -> list[dict]:
                 names = [entry["source"] if isinstance(entry, dict) else entry for entry in also]
                 if item["source"] not in names:
                     also.append(
-                        {"source": item["source"], "title": item["title"], "url": item["url"]}
+                        {"source": item["source"], "title": item["title"], "url": item["url"], "publishedAt": item["publishedAt"]}
                     )
             continue
 
@@ -2385,7 +2391,7 @@ def title_tokens(title: str) -> set[str]:
 # Require a named product, a version/model code and the same kind of event.
 _PRODUCT = re.compile(
     r"(?P<brand>Moore Threads|摩尔线程|NVIDIA|英伟达|AMD|昇腾|Ascend|DeepSeek|千问|Qwen|"
-    r"GPT|Gemini|Claude|GLM|Kimi|MiniMax|SGLang|vLLM)\s*[-：:]?\s*"
+    r"GPT|Gemini|Claude|GLM|Kimi|MiniMax|HY|SGLang|vLLM[- ]Ascend|vLLM|torch[_-]npu|PyTorch)\s*[-：:]?\s*"
     r"(?:(?:发布|推出|开源|上线|unveils|releases|launches|introduces)\s*)?(?:MTT\s*)?(?P<code>[a-z]{0,4}\d+(?:[.]\d+)*(?:[a-z]+\d*)?)", re.I)
 _BRAND = {"摩尔线程": "moorethreads", "英伟达": "nvidia", "昇腾": "ascend", "千问": "qwen"}
 _ACTIONS = {
@@ -2398,18 +2404,33 @@ _ACTIONS = {
 def product_event(title):
     if UNCONFIRMED.search(title) or re.search(r"预告|将发布|即将|即将推出|planned|expected|to launch", title, re.I):
         return None
+    title = re.sub(r"(?i)\b(vllm[- ]ascend|vllm|sglang|torch[_-]npu|pytorch)\s*(?:版本更新|更新至|升级至|更新|发布)\s*[:：]?\s*v?(?=\d)", r"\1 发布 ", title)
+    title = re.sub(r"(?i)\b(vllm(?:[- ]ascend)?|sglang|pytorch|torch[_-]npu)\s*(?:版本|更新至|升级至|更新)?\s*v?(?=\d)", r"\1 ", title)
+    title = re.sub(r"千问\s*Qwen", "Qwen", title, flags=re.I)
     hits = list(_PRODUCT.finditer(title))
     actions = [k for k, pattern in _ACTIONS.items() if re.search(pattern, title, re.I)]
+    if len(hits) == 1 and not actions and re.fullmatch(r"(?:vllm(?:[- ]ascend)?|sglang|pytorch|torch[_-]npu)\s+\d+(?:\.\d+)+(?:\s*版本)?", title.strip(), re.I):
+        actions = ["release"]
     if len(hits) != 1 or len(actions) != 1:
         return None
     match = hits[0]
     brand = match["brand"].lower().replace(" ", "")
     code = match["code"].lower()
-    if len(code) < 3 or re.fullmatch(r"20\d\d", code):
+    if brand in {"vllm", "vllmascend", "vllm-ascend", "sglang", "pytorch"}:
+        code = code.removeprefix("v")
+        patch = re.match(r"\.(post\d+|dev\d+)", title[match.end():], re.I)
+        if patch:
+            code += "." + patch[1].lower()
+    if (len(code) < 3 and brand not in {"hy","qwen","glm","kimi","minimax"}) or re.fullmatch(r"20\d\d", code):
         return None
-    variant = re.match(r"[\s-]*(pro|max|ultra|flash|lite|mini|turbo|plus|air|instruct|[0-9]+b)\b",
+    variant = re.match(r"[\s-]*(astra pro|sol pro|astra|sol|pro|max|ultra|flash|lite|mini|turbo|plus|air|instruct|[0-9]+b)\b",
                        title[match.end():], re.I | re.ASCII)
-    return (_BRAND.get(brand, brand), code, variant[1].lower() if variant else "", actions[0])
+    suffix = title[match.end() + (variant.end() if variant else 0):]
+    revision = re.match(r"[\s-]*(\d{4,8}|fp8|w4a8|w8a8|rc\d+|a\d+b|thinking|preview|instruct)(?![a-z0-9])", suffix, re.I)
+    edition = (variant[1].lower() if variant else "") + ("-" + revision[1].lower() if revision else "")
+    if re.search(r"\bTEE\b", title, re.I):
+        edition += "-tee"
+    return (_BRAND.get(brand, brand).replace("-", ""), code, edition, actions[0])
 
 
 def _cluster_items(
@@ -2455,14 +2476,10 @@ def _cluster_items(
         for company in company_entities:
             if alias_in_title(company, item["title"]):
                 item["_entities"].add(company)
-        item["_event_key"] = product_event(item["title"])
+        # A hosted endpoint going live is distinct from an upstream weight release.
+        item["_event_key"] = (("endpoint", canon_url(item["url"])) if item.get("sourceId") == "openrouter" and item.get("url")
+                              else product_event(item["title"]))
         item["_tokens"] = title_tokens(item["title"])
-        item["_summary_tokens"] = title_tokens(clip(item.get("summary") or "", 180))
-        item["_models"] = {
-            entry["name"]
-            for entry in entries
-            if any(alias_in_title(alias, item["title"]) for alias in entry["aliases"])
-        }
         item["_urls"] = set()
         own_url = canon_url(item.get("url") or "")
         if own_url:
@@ -2483,23 +2500,22 @@ def _cluster_items(
             if abs((moment - cluster["_last"]).total_seconds()) > 72 * 3600:
                 continue
             shared = item["_entities"] & cluster["_entities"]
-            shared_models = item["_models"] & cluster["_models"]
-            union = item["_tokens"] | cluster["_tokens"]
             overlap_tokens = item["_tokens"] & cluster["_tokens"]
-            similarity = len(overlap_tokens) / max(1, len(union))
-            summary_overlap = item["_summary_tokens"] & cluster["_summary_tokens"]
-            summary_similarity = len(summary_overlap) / max(1, min(len(item["_summary_tokens"]), len(cluster["_summary_tokens"])))
-            strong_tokens = {token for token in overlap_tokens if re.search(r"\d", token) and len(token) >= 3}
             url_overlap = bool(item["_urls"] & cluster["_urls"])
-            same_topic = (
-                (bool(shared_models) and (similarity >= 0.12 or url_overlap))
-                or (bool(strong_tokens) and (bool(shared) or len(strong_tokens) >= 2) and similarity >= 0.1)
-                or (bool(shared_models) and summary_similarity >= 0.2)
-                or (url_overlap and (bool(shared) or similarity >= 0.2))
-                or similarity >= 0.45
-            )
-            if item["_event_key"] and cluster["_keys"] and not url_overlap:
-                same_topic = item["_event_key"] in cluster["_keys"]
+            same_topic = url_overlap
+            similarity = 1.0
+            # Never infer a shared event just from a product, date, or generic PR text.
+            if not url_overlap:
+                first = cluster["items"][0]
+                first_tokens = first["_tokens"]
+                similarity = len(item["_tokens"] & first_tokens) / max(1, len(item["_tokens"] | first_tokens))
+                same_topic = (similarity >= 0.72 and len(overlap_tokens) >= 3
+                              and set(re.findall(r"\d+(?:\.\d+)*", item["title"])) ==
+                                  set(re.findall(r"\d+(?:\.\d+)*", first["title"])))
+                if item.get("dateUnknown") or first.get("dateUnknown") or abs((moment - (parse_datetime(first["publishedAt"]) or moment)).total_seconds()) > 72 * 3600:
+                    continue
+            if (item["_event_key"] or cluster["_keys"]) and not url_overlap:
+                same_topic = bool(item["_event_key"] and item["_event_key"] in cluster["_keys"])
             if same_topic:
                 score = len(shared) * 2 + similarity + (3 if url_overlap else 0) + (4 if item["_event_key"] in cluster["_keys"] else 0)
                 if score > best_score:
@@ -2511,9 +2527,7 @@ def _cluster_items(
                     "_last": moment,
                     "_keys": {item["_event_key"]} if item["_event_key"] else set(),
                     "_entities": set(item["_entities"]),
-                    "_models": set(item["_models"]),
                     "_tokens": set(item["_tokens"]),
-                    "_summary_tokens": set(item["_summary_tokens"]),
                     "_urls": set(item["_urls"]),
                     "items": [item],
                 }
@@ -2524,17 +2538,13 @@ def _cluster_items(
                 best["_keys"].add(item["_event_key"])
             best["_last"] = moment
             best["_entities"] |= item["_entities"]
-            best["_models"] |= item["_models"]
             best["_tokens"] |= item["_tokens"]
-            best["_summary_tokens"] |= item["_summary_tokens"]
             best["_urls"] |= item["_urls"]
 
     for item in pool:
         item.pop("_event_key", None)
         item.pop("_entities", None)
-        item.pop("_models", None)
         item.pop("_tokens", None)
-        item.pop("_summary_tokens", None)
         item.pop("_urls", None)
     return clusters
 
@@ -2549,6 +2559,7 @@ def build_events(items: list[dict], catalog: dict, overrides: dict | None = None
         if not members:
             continue
         members.sort(key=lambda entry: (
+            0 if entry.get("official") else 1,
             0 if entry.get("officialPriority") else 1,
             -float(entry.get("score") or 0),
             entry["publishedAt"],

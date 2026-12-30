@@ -157,6 +157,44 @@ class FocusTests(unittest.TestCase):
         self.assertIn("ascend", C.focus_for("DeepSeek 代码更新", "Update Ascend inference paths", True))
 
 
+class EventIdentityTests(unittest.TestCase):
+    def pair(self, a, b):
+        return [make_item("a", a, "A", "a"), make_item("b", b, "B", "b", minutes=10)]
+
+    def test_framework_update(self):
+        pair = self.pair("vLLM Ascend 版本更新：v0.35.0", "vLLM-Ascend 0.35.0 released")
+        self.assertEqual(len(C.build_events(pair, {})), 1)
+
+    def test_revision_and_product_boundaries(self):
+        for left, right in [
+            ("DeepSeek-V4.1-Flash-1214 发布", "DeepSeek-V4.1-Flash-1017 发布"),
+            ("vLLM Ascend 版本更新：v0.30.0.post1", "vLLM Ascend 版本更新：v0.30.0.post2"),
+            ("vLLM Ascend 0.35.0 发布", "vLLM 0.35.0 发布"),
+            ("DeepSeek V4.1 Flash 发布", "DeepSeek V4.1 Flash 实测"),
+            ("DeepSeek V4.1 Flash 价格调整", "DeepSeek V4.1 Flash 部署教程"),
+        ]:
+            with self.subTest(title=left):
+                pair = self.pair(left, right)
+                self.assertEqual(len(C.build_events(C.dedupe(pair), {})), 2)
+
+    def test_hosted_endpoints_are_not_weight_announcements(self):
+        rows = self.pair("Qwen4-35B-A3B 开源", "Qwen4 35B A3B 上线 OpenRouter")
+        rows[1]["sourceId"] = "openrouter"
+        rows.append(dict(rows[1], id="tee", title="Qwen4 35B A3B (TEE) 上线 OpenRouter", url="https://example.com/tee"))
+        self.assertEqual(len(C.build_events(C.dedupe(rows), {})), 3)
+
+    def test_model_reports_share_one_release(self):
+        rows = self.pair("Qwen4-35B-A3B，开源！", "千问Qwen4-35B-A3B正式开源")
+        self.assertEqual(len(C.build_events(rows, {})), 1)
+
+    def test_original_and_reprint_metadata(self):
+        pair = self.pair("同一模型正式发布", "同一模型正式发布")
+        pair[1]["official"] = True
+        kept = C.dedupe(pair)[0]
+        self.assertEqual(kept["source"], "B")
+        self.assertEqual(kept["also"][0]["publishedAt"], pair[0]["publishedAt"])
+
+
 class DedupeTests(unittest.TestCase):
     def test_official_wins_same_title(self):
         media = make_item("m", "DeepSeek 开源昇腾推理代码", "媒体", "media")

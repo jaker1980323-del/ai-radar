@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01",
+  "generatedAt": "2026-12-30",
   "items": [
     {
       "id": "nvidia-h100",
@@ -389,6 +389,58 @@
       "note": "华为未公开完整规格，参数以官方为准",
       "sources": [
         "https://www.hiascend.com/"
+      ]
+    },
+    {
+      "id": "huawei-ascend-950pr",
+      "name": "昇腾 950PR",
+      "aliases": [
+        "Ascend 950PR",
+        "950PR",
+        "昇腾950PR",
+        "昇腾 950PR"
+      ],
+      "vendor": "Huawei",
+      "type": "NPU",
+      "segment": "预填充（Prefill）与推荐系统",
+      "process": "?",
+      "memory": "HiBL 1.0 · 容量待确认",
+      "bandwidth": "?",
+      "compute": "FP8 / MXFP8 / HiF8 1 PFLOPS · MXFP4 2 PFLOPS",
+      "tdp": "?",
+      "interconnect": "2 TB/s（总互联）",
+      "price": "?",
+      "release": "2026 Q1（原计划）",
+      "status": "官方路线图",
+      "note": "华为 2025 年 9 月披露的单芯片规划指标。供货及整机规格请按具体产品核对。",
+      "sources": [
+        "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"
+      ]
+    },
+    {
+      "id": "huawei-ascend-950dt",
+      "name": "昇腾 950DT",
+      "aliases": [
+        "Ascend 950DT",
+        "950DT",
+        "昇腾950DT",
+        "昇腾 950DT"
+      ],
+      "vendor": "Huawei",
+      "type": "NPU",
+      "segment": "解码（Decode）与训练",
+      "process": "?",
+      "memory": "144 GB · HiZQ 2.0",
+      "bandwidth": "4 TB/s（访存）",
+      "compute": "FP8 / MXFP8 / HiF8 1 PFLOPS · MXFP4 2 PFLOPS",
+      "tdp": "?",
+      "interconnect": "2 TB/s（总互联）",
+      "price": "?",
+      "release": "2026 Q4（原计划）",
+      "status": "官方路线图",
+      "note": "华为 2025 年 9 月披露的单芯片规划指标。供货及整机规格请按具体产品核对。",
+      "sources": [
+        "https://www.huawei.com/en/news/2025/9/hc-xu-keynote-speech"
       ]
     }
   ]

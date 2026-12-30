@@ -3477,12 +3477,13 @@ def main() -> int:
             log("基准接口暂不可用，保留上一份榜单")
         log("基准：%s 周，前 %d 个模型" % (benchmarks.get("week") or "?", len(benchmarks.get("items") or [])))
 
+    knowledge = (previous_snapshot or {}).get("knowledge") or {}
     signals = (previous_snapshot or {}).get("signals") or {}
     if not args.dry_run:
         from scripts.signals import collect
 
         def fetch_signal(url):
-            raw, final, mime = http_get(url, timeout=8, retries=0)
+            raw, final, mime = http_get(url, timeout=10, retries=0, max_bytes=12_000_000 if '/git/trees/' in url else 4_000_000)
             if final.split("/")[:3] != url.split("/")[:3]:
                 raise ValueError("Unexpected source")
             return decode_bytes(raw, mime)
@@ -3493,10 +3494,18 @@ def main() -> int:
         except Exception as err:
             log("公告及适配表更新失败：" + str(err))
             signals = dict(signals, stale=True)
+        try:
+            from scripts.knowledge import collect as collect_knowledge
+            knowledge = collect_knowledge(fetch_signal, knowledge, now_tz())
+            log("FDE 官方资料 %d 篇" % len(knowledge["library"].get("docs", [])))
+        except Exception as err:
+            log("官方资料刷新失败：" + str(err))
+            knowledge = dict(knowledge, stale=True)
 
     payload = {
         "schema": 1,
         "signals": signals,
+        "knowledge": knowledge,
         "generatedAt": now_tz().isoformat(timespec="seconds"),
         "items": items,
         "weeks": weeks,

@@ -14,11 +14,32 @@
 <pubDate>Wed, 30 Dec 2026 22:00:00 +0800</pubDate>
 </item>
 <item>
+<title>国芯训国模！摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训</title>
+<link>https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</guid>
+<description>随着新一代 GPU 陆续推出，AI Coding 究竟能在多大程度上缩短软件生态的建设周期，也将成为检验 MUSA 6 实际价值的一个重要指标。</description>
+<pubDate>Wed, 30 Dec 2026 21:27:14 +0800</pubDate>
+</item>
+<item>
+<title>微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现、明年有超 10 万台人形机器人出货，大多数在中国制造</title>
+<link>https://www.ithome.com/1/050/027.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/027.htm</guid>
+<description>IT之家 12 月 30 日消息，微软 AI 负责人穆斯塔法 · 苏莱曼（Mustafa Suleyman）今日发文，阐述了他对于 2027 年人工智能发展的 15 项预测。 他认为未来一年 AI 领域可能迎来重大变化。苏莱曼预计，递归自我改进（RSI）有望推动 AI 智能水平快速跃升，超级智能很有可能在 2027 年底前达到远超人类的水平。 苏莱曼表示，AI 研究人员正面临越来越大的压力，需要将人类从 AI 自我改进的研发循环中移除。…</description>
+<pubDate>Wed, 30 Dec 2026 21:14:12 +0800</pubDate>
+</item>
+<item>
 <title>Copilot Fusion 优化智能体编码任务的每一轮交互以降低成本</title>
 <link>https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&amp;utm_medium=article</guid>
 <description>Copilot Fusion 将多模型编排、基于轮次的自适应推理强度、智能路由和提示词缓存优化结合在一起，能够在大幅降低成本的同时提升代码智能体的表现。</description>
 <pubDate>Wed, 30 Dec 2026 21:00:00 +0800</pubDate>
+</item>
+<item>
+<title>联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元</title>
+<link>https://www.ithome.com/1/050/011.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/011.htm</guid>
+<description>IT之家 12 月 30 日消息，联想 AI 主机 P7（正式版）现已开售，搭载 80GB 内存 + 1TB SSD， 售价 19999 元 。 联想 AI 主机 P7 采用此芯 P1 SoC（12 核 Arm v9.2 CPU、45TOPS）+ 后摩 M50 dNPU（160 TOPS INT8）的异构 AI 计算架构，实现 INT4/INT8 混合精度量化推理，基准测试精度达到 BF16 全精度的 98.3%，…</description>
+<pubDate>Wed, 30 Dec 2026 20:20:23 +0800</pubDate>
 </item>
 <item>
 <title>周鸿祎：未来网络攻击数量或增十倍以上，支付行业须从“人看告警”转向智能体自主作战</title>
@@ -403,27 +424,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD219/hyundai-autonomous-driving-nvidia-development-silicon-valley.html</guid>
 <description>Hyundai Motor Group is accelerating its push into advanced autonomous driving, with plans to consolidate research and development (R&amp;D) resources across Hyundai Motor, Kia,…</description>
 <pubDate>Wed, 30 Dec 2026 11:35:46 +0800</pubDate>
-</item>
-<item>
-<title>中国支付清算协会回应“黑客借 AI 攻击银企直连账户”：仅企业端财务系统遭零星攻击</title>
-<link>https://www.ithome.com/1/049/579.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/579.htm</guid>
-<description>IT之家 12 月 30 日消息，据央视新闻今天（30 日）上午报道，近日“黑客借助 AI 攻击多家银企直连账户”引发关注，对此，中国支付清算协会表示， 初步核实，目前主要是与银行机构和支付机构直连的企业端的财务系统遭到零星攻击。支付机构未接入企业与银行机构间的直连付款通道。…</description>
-<pubDate>Wed, 30 Dec 2026 11:34:12 +0800</pubDate>
-</item>
-<item>
-<title>LPKF plans glass substrate hub in South Korea as AI demand grows</title>
-<link>https://www.digitimes.com/news/a20261230VL208/equipment-glass-substrate-laser-production-packaging.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL208/equipment-glass-substrate-laser-production-packaging.html</guid>
-<description>German laser equipment maker LPKF plans to open its first overseas glass substrate application center in South Korea in 2027 as Asian chip packaging companies prepare to commercialize next-generation substrates for artif…</description>
-<pubDate>Wed, 30 Dec 2026 11:30:00 +0800</pubDate>
-</item>
-<item>
-<title>实验室排错能力反超 Claude Opus 5.5：月之暗面发布 Kimi 生命科学套件，用 AI 帮科学家破局研发</title>
-<link>https://www.ithome.com/1/049/575.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/575.htm</guid>
-<description>IT之家 12 月 30 日消息，月之暗面今天（12 月 30 日）发布“Kimi 生命科学”套件，已在 Kimi Work 和 Kimi.com 同步上线。 该套件集成约 20 个专业科研技能，并连接 10 余个生物医学数据库，涵盖 PubMed、Open Targets、ChEMBL、UniProt 等。它可由 Kimi 按研究任务自动调用，支持靶点评估、组学分析、蛋白质设计、科研绘图与论文撰写。…</description>
-<pubDate>Wed, 30 Dec 2026 11:28:49 +0800</pubDate>
 </item>
 </channel>
 </rss>

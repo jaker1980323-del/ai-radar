@@ -218,7 +218,7 @@ window.RADAR_FIELD = {
       "mode": "多机混部",
       "note": "8 台，每台 8 NPU。文档列出混部示例，未据此判为矩阵支持。",
       "url": "https://github.com/vllm-project/vllm-ascend/blob/edbb788f328ebf61a8f23df537281883e3b341d9/docs/source/tutorials/models/Kimi-K3.md#L560",
-      "weight": "",
+      "weight": "https://www.modelscope.cn/models/Eco-Tech/Kimi-K3-w4a8",
       "status": "官方教程",
       "version": "原文未固定，按提交核对"
     },
@@ -231,7 +231,7 @@ window.RADAR_FIELD = {
       "mode": "多机混部",
       "note": "4 台，每台 16 NPU，PD 示例则需 8 台。",
       "url": "https://github.com/vllm-project/vllm-ascend/blob/edbb788f328ebf61a8f23df537281883e3b341d9/docs/source/tutorials/models/Kimi-K3.md#L369",
-      "weight": "",
+      "weight": "https://www.modelscope.cn/models/Eco-Tech/Kimi-K3-w4a8",
       "status": "官方教程",
       "version": "原文未固定，按提交核对"
     },
@@ -244,7 +244,7 @@ window.RADAR_FIELD = {
       "mode": "多机混部",
       "note": "4 台混部，注意目标权重与 DSpark 草稿模型分开下载。",
       "url": "https://github.com/vllm-project/vllm-ascend/blob/edbb788f328ebf61a8f23df537281883e3b341d9/docs/source/tutorials/models/Kimi-K3.md#L178",
-      "weight": "",
+      "weight": "https://www.modelscope.cn/models/Eco-Tech/Kimi-K3-w4a8-mxfp-QuaRot",
       "status": "官方教程",
       "version": "原文未固定，按提交核对"
     },
@@ -253,11 +253,11 @@ window.RADAR_FIELD = {
       "model": "Kimi-K3.1-Pro",
       "device": "A3",
       "engine": "vLLM Ascend",
-      "precision": "W4A8C8",
+      "precision": "W4A8",
       "mode": "PD 分离 / 1M / KV Cache 池化",
       "note": "基础 PD、1M 和池化方案均为 P、D 各 4 台，总计 8 台。教程明确不支持 A2、950PR。",
       "url": "https://github.com/vllm-project/vllm-ascend/blob/edbb788f328ebf61a8f23df537281883e3b341d9/docs/source/tutorials/models/Kimi-K3.1-Pro.md#L171",
-      "weight": "",
+      "weight": "https://www.modelscope.cn/models/Eco-Tech/Kimi-K3.1-Pro-w4a8",
       "status": "官方教程",
       "version": "0.30.0 起支持，0.34.0 支持 PD 与 W4A8C8"
     },
@@ -266,11 +266,11 @@ window.RADAR_FIELD = {
       "model": "Kimi-K3.1-Pro",
       "device": "950DT",
       "engine": "vLLM Ascend",
-      "precision": "W4A8C8",
+      "precision": "W4A8 MXFP",
       "mode": "PD 分离 / 1M / KV Cache 池化",
       "note": "基础 PD、1M 和池化方案均为 P、D 各 4 台，总计 8 台。教程明确不支持 A2、950PR。",
       "url": "https://github.com/vllm-project/vllm-ascend/blob/edbb788f328ebf61a8f23df537281883e3b341d9/docs/source/tutorials/models/Kimi-K3.1-Pro.md#L448",
-      "weight": "",
+      "weight": "https://www.modelscope.cn/models/Eco-Tech/Kimi-K3.1-Pro-w4a8-mxfp",
       "status": "官方教程",
       "version": "0.30.0 起支持，0.34.0 支持 PD 与 W4A8C8"
     },
@@ -286,6 +286,71 @@ window.RADAR_FIELD = {
       "weight": "",
       "status": "官方教程",
       "version": "原文未固定，按提交核对"
+    },
+    {
+      "id": "cook-q4-950dt",
+      "model": "Qwen4-35B-A3B",
+      "device": "950DT",
+      "engine": "SGLang",
+      "precision": "FP8",
+      "mode": "混部",
+      "note": "单机 TP1 + MTP。需合入 SGLang #55182、#54155 及 sgl-kernel-npu #1134。另有 BF16 TP2 示例，勿共用权重。",
+      "url": "https://github.com/sgl-project/sglang/blob/1fb798a7116e6d2941bd506aac3106e2945525fe/docs/src/snippets/configs/Qwen/qwen4.jsx#L2203",
+      "weight": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "status": "官方配置 · 开发分支",
+      "version": "Python 源码构建 · 无首发镜像"
+    },
+    {
+      "id": "cook-k3-950dt",
+      "model": "Kimi-K3",
+      "device": "950DT",
+      "engine": "SGLang",
+      "precision": "MXFP4",
+      "mode": "混部",
+      "note": "4 台 × 8 卡，TP32。权重自动识别量化，核对 DSpark 与 DeepEP 调度配置。",
+      "url": "https://github.com/sgl-project/sglang/blob/1fb798a7116e6d2941bd506aac3106e2945525fe/docs/src/snippets/configs/moonshotai/kimi-k3.jsx#L2643",
+      "weight": "https://modelscope.cn/models/moonshotai/Kimi-K3",
+      "status": "官方配置 · 开发分支",
+      "version": "nightly main-cann9.2.0-950"
+    },
+    {
+      "id": "cook-q4-950pr",
+      "model": "Qwen4-35B-A3B",
+      "device": "950PR",
+      "engine": "SGLang",
+      "precision": "FP8",
+      "mode": "混部",
+      "note": "单机 TP1 + MTP。需合入 SGLang #55182、#54155 及 sgl-kernel-npu #1134。另有 BF16 TP2 示例，勿共用权重。",
+      "url": "https://github.com/sgl-project/sglang/blob/1fb798a7116e6d2941bd506aac3106e2945525fe/docs/src/snippets/configs/Qwen/qwen4.jsx#L2203",
+      "weight": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8",
+      "status": "官方配置 · 开发分支",
+      "version": "Python 源码构建 · 无首发镜像"
+    },
+    {
+      "id": "cook-k3-950pr",
+      "model": "Kimi-K3",
+      "device": "950PR",
+      "engine": "SGLang",
+      "precision": "MXFP4",
+      "mode": "混部",
+      "note": "4 台 × 8 卡，TP32。权重自动识别量化，核对 DSpark 与 DeepEP 调度配置。",
+      "url": "https://github.com/sgl-project/sglang/blob/1fb798a7116e6d2941bd506aac3106e2945525fe/docs/src/snippets/configs/moonshotai/kimi-k3.jsx#L2643",
+      "weight": "https://modelscope.cn/models/moonshotai/Kimi-K3",
+      "status": "官方配置 · 开发分支",
+      "version": "nightly main-cann9.2.0-950"
+    },
+    {
+      "id": "cook-k31-a3",
+      "model": "Kimi-K3.1-Pro",
+      "device": "A3",
+      "engine": "SGLang",
+      "precision": "W4A8",
+      "mode": "混部",
+      "note": "4 台 × 8 卡共 64 die，TP16/EP16/PP4。仅混部，关闭投机解码和 HiCache。",
+      "url": "https://github.com/sgl-project/sglang/blob/1fb798a7116e6d2941bd506aac3106e2945525fe/docs/src/snippets/configs/moonshotai/kimi-k3.1-pro.jsx#L1448",
+      "weight": "https://www.modelscope.cn/models/Eco-Tech/Kimi-K3.1-Pro-w4a8",
+      "status": "官方配置 · 开发分支",
+      "version": "CANN 9.2.0 · B050，核对框架是否含 K3.1 Pro 支持"
     }
   ],
   "refs": [
@@ -440,6 +505,14 @@ window.RADAR_FIELD = {
       "date": "固定提交",
       "url": "https://github.com/sgl-project/sglang/blob/5da14ce723b7c3ac6b996e5ebdb27ebdaaa38546/docs/docs/hardware-platforms/ascend-npus/development/operator_performance_optimizing.mdx",
       "note": "上游技术说明，版本以链接内提交为准。"
+    },
+    {
+      "id": "cook-q4-a3",
+      "title": "Qwen4-35B-A3B A3 · SGLang 实验性线索",
+      "org": "SGLang Cookbook",
+      "date": "2026-12-30",
+      "url": "https://github.com/sgl-project/sglang/blob/1fb798a7116e6d2941bd506aac3106e2945525fe/docs/src/snippets/configs/Qwen/qwen4.jsx#L2340",
+      "note": "上游 A3 标签下的 BF16 示例标为 in-progress，实际设备写的是 910B3。依赖未合入改动，暂不列为 A3 可选配置。"
     }
   ],
   "topics": [

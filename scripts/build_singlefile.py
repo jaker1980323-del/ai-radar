@@ -70,6 +70,11 @@ def main():
     with open(os.path.join(ROOT, "catalog", "field.js"), encoding="utf-8") as handle:
         field = handle.read()
     html = html.replace('<script src="catalog/field.js"></script>', "<script>" + field.replace("</", "<\\/") + "</script>")
+    for asset in ("performance", "operations"):
+        tag = f'<script src="catalog/{asset}.js"></script>'
+        with open(os.path.join(ROOT,"catalog",asset+".js"),encoding="utf-8") as file:
+            content = file.read()
+        html = html.replace(tag, "<script>" + content.replace("</", "<\\/") + "</script>")
     html = html.replace(needle, "<script>window.NEWS_DATA = " + script + ";</script>")
     html = html.replace(
         "<title>AI 雷达 · 昇腾决策与 FDE 交付</title>",

@@ -3918,7 +3918,18 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 
 <noscript><p style="padding:40px;text-align:center">需要启用 JavaScript 才能查看资讯。</p></noscript>
 
+<style>
+.radar-tool{overflow-wrap:anywhere;min-width:0}
+.radar-tool .tool-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:16px 0}
+.radar-tool label{display:grid;gap:5px;min-width:0;font-size:13px}
+.radar-tool input,.radar-tool select{width:100%;box-sizing:border-box;min-width:0;min-height:42px;background:var(--paper,#fff);color:inherit;border:1px solid var(--line,#ccc);border-radius:8px;padding:8px;font:inherit}
+.radar-tool .kb-card{margin:10px 0;line-height:1.6}
+.radar-tool summary{cursor:pointer;font-weight:600}
+.radar-tool [hidden]{display:none}
+</style>
 <script src="catalog/field.js"></script>
+<script src="catalog/performance.js"></script>
+<script src="catalog/operations.js"></script>
 <script src="data.js"></script>
 <script>
 (function () {
@@ -4175,7 +4186,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       return `<span>${device}　${found.map(d=>goRef(d.id,(d.engine==="SGLang"?"S":"V")+(d.status==="实验性"?"*":""))).join(" ")}${motor?goRef("motor/"+motor.path,"M"):""}${!motor&&!found.length?"未知":""}</span>`;
     }).join("　")}</p>`).join("");
     return `<details class="rad-plan"><summary>部署资料覆盖 · ${count} / ${keys.length*12} 个组合 · 点击查证据</summary>
-    <p>抽查 6 个型号 × 4 种硬件 × 3 个栈，按精确名称和硬件统计已定位的配置或模板。V 为 vLLM Ascend，S 为 SGLang，M 为 Motor，* 表示实验性。未列出的栈未核实。A5 目录不折算为 950DT 或 950PR。</p>${rows}<p>${field.checked} 核对固定提交，支持状态以对应版本为准。</p></details>`;
+    <p>抽查 6 个型号 × 4 种硬件 × 3 个栈，按精确名称和硬件统计已定位的配置或模板。V 为 vLLM Ascend，S 为 SGLang，M 为 Motor，* 表示实验性。未列出的栈未核实。A5 目录不折算为 950DT 或 950PR。${goRef("cook-q4-a3","Qwen4 A3 · SGLang 实验线索不计入")}</p>${rows}<p>${field.checked} 核对固定提交，支持状态以对应版本为准。</p></details>`;
   }
   document.addEventListener("click",e=>{
     const b=e.target.closest("[data-locate]");
@@ -4203,6 +4214,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     for(const rev of ["1214","1017"])add("plan","ds"+rev,"DS"+rev+" · DeepSeek V4.1 Flash "+rev,rev==="1214"?"950DT 1P1D / Wide EP · A2 / A3 / 950PR":"1017 · SGLang PD 分离 / vLLM Ascend",rev==="1214"?"PD 分离 混部 vLLM Ascend W4A8 MXFP":"FP4 W4A8 950DT 950PR A3");
     for(const d of curatedPlans)add("plan",d.id,d.model+" · "+d.device,d.engine+" · "+d.precision,d.note+" "+d.mode,d);
     for(const t of fieldGuides)add("topic",t.id,t.title,t.scope,[t.tags,t.knobs,t.models].join(" "),t);
+    for(const d of tools7.faults)add("doc",d.id,d.title,"故障排查 · "+d.scope,d.steps,d);
     for(const d of extraRefs)add("doc",d.id,d.title,d.date+" · "+d.org,d.note,d);
     for(const [source,group] of [["vLLM Ascend",DATA.knowledge?.library],["SGLang",DATA.knowledge?.sg]]){
       for(const d of group?.docs||[]){
@@ -4251,11 +4263,12 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     const d=r.target;
     let body="";
     if(!d)body=deployPicker("DeepSeek-V4.1-Flash-"+id.slice(2),true);
+    else if(d.fault)body=tools7.faultBody(d);
     else if(r.kind==="topic")body=topicBody(d);
     else if(d.roles)body=deployPicker(d.name,true,d.device)+refLink(d.url,"Motor 原始配置");
     else if(r.kind==="plan")body=planBody(d);
     else body=`<p>${esc(d.note||d.tip||d.event||"请按原文核对版本和适用范围。")}</p>${resourceLink(d.url,"官方原文")}　${d.source?refLink(d.source,"固定提交"):""}${d.kind==="模型"?deployPicker(d.name):""}`;
-    return `<section class="intel-box rad-hit"><small>${esc(r.kind==="topic"?"技术专题 · "+field.checked:r.meta)}</small><h2>${esc(r.name)}</h2>${body}<div class="ds-actions"><button data-job="learn" data-value="${r.kind==="plan"?"models":"tech"}">返回技术库</button><button data-share-hit="${esc(r.id)}">复制直达链接</button></div></section>`;
+    return `<section class="intel-box rad-hit"><small>${esc(r.kind==="topic"?"技术专题 · "+field.checked:r.meta)}</small><h2>${esc(r.name)}</h2>${body}<div class="ds-actions">${r.kind==="plan"&&(!d||d.id)?`<button data-job="preset" data-value="${esc(id)}">带入部署选型</button>`:""}<button data-job="learn" data-value="${r.kind==="plan"?"models":"tech"}">返回技术库</button><button data-share-hit="${esc(r.id)}">复制直达链接</button></div></section>`;
   }
   function renderCmdk(query,expand=false){
     if(!expand)expandedSearch.clear();
@@ -5297,6 +5310,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   const sg41Code="https://github.com/sgl-project/sglang/blob/60a088a3603a48600f3e48961ab4182fe9b5d9c7/docs/docs/hardware-platforms/ascend-npus/model-deployment/best-practices/deepseek_v4_1_flash.mdx";
   const hf41="https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-";
   const refLink=(url,label)=>`<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${esc(label)} ↗</a>`;
+  const tools7=window.radarTools({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,benchmarks:window.RADAR_BENCH});
   const dsVersion=s=>String(s||"").match(/^(?:deepseek[-_ ]?v4[._]1[-_ ]?flash|ds|deepseek)[-_ ]?(1214|1017)$/i)?.[1]||"";
   const revision=e=>dsVersion(e.id?.split("/").pop())||dsVersion(e.name);
   function plan41(device,rev){
@@ -5313,13 +5327,13 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     return `<p><b>DeepSeek-V4.1-Flash-1214 · ${device}</b>　${refLink(v41Guide,"vLLM Ascend 官方教程")}　${refLink(hf41+rev,"权重 / MIT")}</p>
     <p>${refLink(hf41+rev+"/blob/main/config.json","DeepseekV41ForCausalLM · MoE")} · HF 权重页 763B 参数 · ${nine?"原版 MXFP":"W4A8 量化权重"}。官方文档方案，本站未实测。核对于 2026-12-30。</p>
     <h4>PD 分离 · 普通 1P1D · 2 节点 / ${cards*2} NPU</h4>
-    <p>Prefill　1 台 × ${cards} 卡 · ${pp}　${src(p,"P 启动命令")}<br>Decode　1 台 × ${cards} 卡 · ${dp}　${src(d,"D 启动命令")}</p>
+    <p>Prefill　1 台 × ${a3?"8 双 die 卡（16 逻辑 NPU）":"8 卡"} · ${pp}　${src(p,"P 启动命令")}<br>Decode　1 台 × ${a3?"8 双 die 卡（16 逻辑 NPU）":"8 卡"} · ${dp}　${src(d,"D 启动命令")}</p>
     ${dt?`<h4>Wide EP · 3 节点 / 24 NPU · 官方扩展方案</h4>
     <p>Prefill　1 台 × 8 卡 · DP8/TP1/EP8<br>Decode　2 台 × 8 卡 · 全局 DP16/TP1/EP16</p>
     <p>两台 Decode 共用首台 DP 主地址，每台本地 DP8，起始 rank 分别为 0 和 8。${src(1260,"Wide EP 原文与命令")}</p>`:""}
-    <h4>混部 · ${a2?"2 节点 × 8 卡 · DP4/TP1/PCP4":a3?"1 节点 × 16 卡 · DP4/TP4":"1 节点 × 8 卡 · DP8/TP1/EP8"}</h4>
+    <h4>混部 · ${a2?"2 节点 × 8 卡 · DP4/TP1/PCP4":a3?"1 节点 × 8 双 die 卡（16 逻辑 NPU） · DP4/TP4":"1 节点 × 8 卡 · DP8/TP1/EP8"}</h4>
     <p>${a2?refLink(v41Guide,"A2 配置概览 · 未提取混部命令"):src(a3?385:334,"混部命令")}　${src(a2?216:a3?180:127,"容器与依赖")}　${src(453,"PD 脚本与代理")}</p>
-    <details><summary>查看启动参数与版本边界</summary><p>核对时教程示例镜像 v0.35.0rc1${nine?"-a5":a3?"-a3":""}。执行前按原文核验镜像是否含所需算子，准备模型目录、网络、代理与各角色脚本。以下只展示关键参数。</p>
+    <details><summary>查看启动参数与版本边界</summary><p>核对时教程示例镜像 v0.35.0rc2${nine?"-a5":a3?"-a3":""}。执行前按原文核验镜像是否含所需算子，准备模型目录、网络、代理与各角色脚本。以下只展示关键参数。</p>
     <code>P　--dp-size ${nine?8:4} --tp-size 1 --pcp-size ${a2?2:a3?4:1}<br>D　--dp-size ${a3?16:8} --tp-size 1${dt?"<br>Wide EP D　--dp-size 16 --tp-size 1 --dp-size-local 8 --dp-rank-start 0 或 8":""}</code></details>
     <p>SGLang · ${sg(26,"官方示例")} 使用 1017，不能据此确认 1214。MindIE Motor · 暂无精确到 1214 的配置证据。</p>`;
   }
@@ -7042,7 +7056,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         </article>`;
       }).join("");
       const sorting=`<div class="rank-tools lead-sort"><strong>${panel==="risk"?"新闻排序":"事件排序"}</strong>${[["smart","综合"],["hot","热度"],["score","重要度"],["time","最新"]].map(([k,v])=>`<button data-job="order" data-value="${k}" aria-pressed="${leadMode===k}">${v}</button>`).join("")}</div>`;
-      return `${nav}${panel==="risk"?supportWatch():""}${watchPanel(data.hidden)}${sorting}${filters}${panel==="brief"?`<div class="r-topic" aria-label="筛选议题">${["",...topics].map(k=>`<button data-job="topic" data-value="${k}" aria-pressed="${k===activeTopic}" class="${k===activeTopic?"on":""}">${k||(watching?"关注全部":"重点研判")}<span>${k?all.filter(g=>g.k===k).length:watching?all.length:Math.min(3,picks.length)}</span></button>`).join("")}</div>
+      return `${nav}${panel==="rivals"?tools7.profiles():""}${panel==="risk"?supportWatch():""}${watchPanel(data.hidden)}${sorting}${filters}${panel==="brief"?`<div class="r-topic" aria-label="筛选议题">${["",...topics].map(k=>`<button data-job="topic" data-value="${k}" aria-pressed="${k===activeTopic}" class="${k===activeTopic?"on":""}">${k||(watching?"关注全部":"重点研判")}<span>${k?all.filter(g=>g.k===k).length:watching?all.length:Math.min(3,picks.length)}</span></button>`).join("")}</div>
         `:""}<div class="ds-layout"><div>
         <div class="intel-title"><h2>${(panel==="risk"?"新闻风险信号":panels[panel])} · ${shown.length}</h2><small>${panel==="risk"?"标题命中风险词，待核实影响":"按事件归并 · 规则研判"}</small></div>
 
@@ -7090,7 +7104,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 
     const kb=DATA.knowledge||{},lib=kb.library||{},config=kb.stack||{},versions=config.versions||{};
     const releases=Object.values(kb.releases||{}),sg=kb.sg||{},docs=[...(lib.docs||[]),...(kb.sg?.docs||[])],images=config.images||[];
-    const sections={stack:"环境配置",models:"模型部署",tech:"推理技术",ops:"算子精选",updates:"上游动态"};
+    const sections={stack:"环境配置",models:"模型部署",fit:"部署选型",bench:"推理性能",tech:"推理技术",ops:"算子精选",faults:"故障排查",updates:"上游动态"};
     const kinds={models:"模型",tech:"技术",ops:"算子"};
     let section=Object.hasOwn(sections,params.get("section"))?params.get("section"):"stack";
     let framework="",searchDoc=params.get("model")||"",imageDevice=images[0]?.device||"",imageOS=images[0]?.os||"";
@@ -7267,7 +7281,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function updatesView(){
       const news=techRows.filter(i=>i.official&&recent(i,span)).slice(0,18);
-      return `<div class="kb-layout"><div>${linkSummary()}<section class="intel-box"><h2>已核对的版本差异与配置影响</h2>${extraRefs.filter(x=>x.org.startsWith("GitHub")).map(x=>`<p>${x.date} · ${resourceLink(x.url,x.title)}<br>${esc(x.note)}</p>`).join("")}</section>${changeView()}<section class="intel-box">${heading("官方技术动态","近 "+span+" 天")}
+      return `<div class="kb-layout"><div>${tools7.upstream()}${linkSummary()}<section class="intel-box"><h2>已核对的版本差异与配置影响</h2>${extraRefs.filter(x=>x.org.startsWith("GitHub")).map(x=>`<p>${x.date} · ${resourceLink(x.url,x.title)}<br>${esc(x.note)}</p>`).join("")}</section>${changeView()}<section class="intel-box">${heading("官方技术动态","近 "+span+" 天")}
       ${news.map(i=>`<div class="kb-news"><small>${origin(i)} · ${preview(i)?"预发布":topic(i)}</small><h3>${link(i,i.title+" ↗")}</h3></div>`).join("")||"<p>本期未收录符合条件的发布。</p>"}</section></div><aside>${releaseView()}</aside></div>`;
     }
     let located=params.get("ref")||"";
@@ -7278,7 +7292,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function engineering(){
       return `<nav class="intel-tabs kb-nav" aria-label="FDE 知识分类">${Object.entries(sections).map(([k,t])=>`<button data-job="learn" data-value="${k}" aria-pressed="${section===k}">${t}${kinds[k]?" · "+docs.filter(r=>r.kind===kinds[k]).length:""}</button>`).join("")}</nav>
-       ${located?searchDetail(located):section==="stack"?stackView():section==="updates"?updatesView():(section==="tech"||section==="ops"?guidePanel():"")+libraryView()}`;
+       ${located?searchDetail(located):section==="fit"?tools7.fit():section==="bench"?tools7.bench():section==="faults"?tools7.troubleshoot():section==="stack"?stackView():section==="updates"?updatesView():(section==="tech"||section==="ops"?guidePanel():"")+libraryView()}`;
     }
     function techBrief(){
       const systems=combo.filter(r=>/950/.test(r.device)),supported=systems.filter(r=>r.status==="上游支持");
@@ -7361,6 +7375,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       const b=e.target.closest("[data-job]");
       if(!b)return;
       const {job,value}=b.dataset;
+      if(job==="preset"){
+        tools7.preset(value);located="";section="fit";show();syncUrl();
+        $("#fitFields")?.scrollIntoView({block:"center"});return;
+      }
       if(["role","learn","matrix"].includes(job))located="";
       if(job==="order"){
         leadMode=value;chartDay="";show();
@@ -8385,6 +8403,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       const key=identity||url;
       if(!map.has(key))map.set(key,{type,date,title,url,source,kind,meta,key});
     }
+    for(const x of DATA.upstream?.rows||[])add(x.kind.includes("发布")&&!x.kind.startsWith("PR")||x.kind==="RC"?1:3,dayKey(x.time),x.org+" · "+x.title,x.url,x.org,x.kind,x.note||"",x.key);
     for(const r of Object.values(DATA.knowledge?.releases||{})){
       if(r.published&&r.tag)add(1,r.published,r.name+" "+r.tag,r.url,r.name,"官方版本");
     }

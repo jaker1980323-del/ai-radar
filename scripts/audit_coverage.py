@@ -27,6 +27,8 @@ def audit(data):
         name=cohort.get(key(row["name"]))
         if name and row["device"] in hardware and row.get("url"):
             before.add((name,row["device"],"MindIE Motor"))
+    # Round six fixed baseline includes the 22 reviewed plans, plus direct templates.
+    before |= {(p["model"],p["device"],p["engine"]) for p in plans if not p["id"].startswith("cook-")}
     after=before | {(p["model"],p["device"],p["engine"]) for p in plans}
     print("model | before | after | total")
     for name in cohort.values():

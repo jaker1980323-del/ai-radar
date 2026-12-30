@@ -6,7 +6,7 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-HOSTS = {"www.hiascend.com", "huggingface.co", "www.modelscope.cn", "github.com"}
+HOSTS = {"modelscope.cn", "www.hiascend.com", "huggingface.co", "www.modelscope.cn", "github.com"}
 
 
 def records():

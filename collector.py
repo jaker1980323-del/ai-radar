@@ -3497,6 +3497,7 @@ def main() -> int:
             log("基准接口暂不可用，保留上一份榜单")
         log("基准：%s 周，前 %d 个模型" % (benchmarks.get("week") or "?", len(benchmarks.get("items") or [])))
 
+    upstream = (previous_snapshot or {}).get("upstream") or {}
     link_health = (previous_snapshot or {}).get("linkHealth") or {}
     knowledge = (previous_snapshot or {}).get("knowledge") or {}
     signals = (previous_snapshot or {}).get("signals") or {}
@@ -3524,6 +3525,13 @@ def main() -> int:
             knowledge = dict(knowledge, stale=True)
 
         try:
+            from scripts.upstream import collect as track
+            upstream = track(fetch_signal, upstream, (previous_snapshot or {}).get("knowledge") or {}, knowledge, now_tz())
+            log("上游变更 %d，未刷新 %s" % (len(upstream["rows"]), upstream["errors"]))
+        except Exception as err:
+            log("上游变更刷新失败：" + str(err))
+
+        try:
             from scripts.field_health import check, records
             link_health = check(http_get, records(), now_tz().date().isoformat(), link_health)
         except Exception as err:
@@ -3534,6 +3542,7 @@ def main() -> int:
         "linkHealth": link_health,
         "signals": signals,
         "knowledge": knowledge,
+        "upstream": upstream,
         "generatedAt": now_tz().isoformat(timespec="seconds"),
         "items": items,
         "weeks": weeks,

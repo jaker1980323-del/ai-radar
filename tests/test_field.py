@@ -11,7 +11,7 @@ class FieldTests(unittest.TestCase):
         plans = data["plans"]
         keys = {(r["model"], r["device"], r["engine"]) for r in plans}
         self.assertEqual(len(keys), len(plans))
-        self.assertEqual(len(keys), 22)
+        self.assertEqual(len(keys), 27)
         self.assertEqual(len(data["topics"]), 8)
         ids = {r["id"] for r in plans + data["refs"]} | {"ds1214"}
         for topic in data["topics"]:

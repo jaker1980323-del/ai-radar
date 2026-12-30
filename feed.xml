@@ -5,7 +5,34 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Wed, 30 Dec 2026 22:00:00 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 01:16:40 +0800</lastBuildDate>
+<item>
+<title>AI 说“做完了”，客户凭什么付钱？</title>
+<link>https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</guid>
+<pubDate>Thu, 31 Dec 2026 01:16:40 +0800</pubDate>
+</item>
+<item>
+<title>Old Input Keypads &amp; Mid-2000s Skype/VoIP Headset Drivers Retired In Linux 7.5</title>
+<link>https://www.phoronix.com/news/Linux-7.5-Input</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Input</guid>
+<description>Linux 7.5 input subsystem updates include the removals of some old device drivers...</description>
+<pubDate>Wed, 30 Dec 2026 23:53:04 +0800</pubDate>
+</item>
+<item>
+<title>玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布</title>
+<link>https://www.ithome.com/1/050/053.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/053.htm</guid>
+<description>IT之家 12 月 30 日消息，据中央广播电视总台新媒体新闻专栏“玉渊潭天”报道，智谱等国产大模型企业正在推进国产芯片适配工作，并在实际模型开发中取得成效。 近期，就会有好消息发布 。 中国国产 AI 芯片的市场格局正在发生显著变化。上海财经大学特聘教授胡延平分享了一组行业内部的数据： 去年国产 AI 芯片整体市场份额约六成，今年预计将升至 80% 以上 。 目前，中国首个全国产十万卡 AI 超集群已经正式落成，并接入国家超算互联网。…</description>
+<pubDate>Wed, 30 Dec 2026 23:05:16 +0800</pubDate>
+</item>
+<item>
+<title>字节 TRAE Agent Team 官宣支持本地运行：直接访问本地文件、工具，可连接多台电脑</title>
+<link>https://www.ithome.com/1/050/050.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/050.htm</guid>
+<description>IT之家 12 月 30 日消息，字节 TRAE 昨日（29 日）宣布， TRAE Agent Team 现已支持本地运行。 可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同。 TRAE 此前上线了 Agent Team，支持用户根据具体工作场景创建多角色 AI 团队。在该协作模式下，用户保留目标设定与决策判断的职责，而团队助理则承担拆解任务并协调多个 Agent 共同执行的工作。…</description>
+<pubDate>Wed, 30 Dec 2026 22:41:59 +0800</pubDate>
+</item>
 <item>
 <title>AI 时代，我们该如何守住人类的主体性</title>
 <link>https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8?utm_source=rss&amp;utm_medium=article</link>
@@ -144,12 +171,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/049/979.htm</guid>
 <description>IT之家 12 月 30 日消息，据博主 @小白测评 分享，在 AI 的辅助下， 他成功让华为 Mate 40 Pro 手机用上了鸿蒙 HarmonyOS 7 系统 。 从博主分享的照片来看，他手中的华为 Mate 40 Pro 用上的是鸿蒙 HarmonyOS 7.0.0.107 SP8 版本，设备型号能正常显示为 HUAWEI Mate 40 Pro。同时画面还显示，沉浸光感等特性也可以正常触发。…</description>
 <pubDate>Wed, 30 Dec 2026 18:13:19 +0800</pubDate>
-</item>
-<item>
-<title>AI 说“做完了”，客户凭什么付钱？</title>
-<link>https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</guid>
-<pubDate>Wed, 30 Dec 2026 17:32:54 +0800</pubDate>
 </item>
 <item>
 <title>AI 挑战“数学大统一理论”：约 1800 万行代码、近 100GB 的“神级证明”空降开源社区</title>
@@ -402,27 +423,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD226/wafer-testing-capacity-demand-tokyo-electron.html</guid>
 <description>Artificial intelligence (AI) is driving semiconductor chips toward greater sophistication and increasing testing requirements,…</description>
 <pubDate>Wed, 30 Dec 2026 12:12:11 +0800</pubDate>
-</item>
-<item>
-<title>IDMs move to fill InP gap ahead of silicon photonics showdown; Taiwanese companies race to stake their claims</title>
-<link>https://www.digitimes.com/news/a20261230PD227/tsmc-inp-photonics-silicon-vpec.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD227/tsmc-inp-photonics-silicon-vpec.html</guid>
-<description>TSMC&#x27;s Compact Universal Photonic Engine (COUPE) and CoWoS have become the leading high-end advanced packaging technologies.…</description>
-<pubDate>Wed, 30 Dec 2026 12:05:25 +0800</pubDate>
-</item>
-<item>
-<title>China&#x27;s AI data center energy storage firms face long payback periods at home, ecosystem barriers abroad</title>
-<link>https://www.digitimes.com/news/a20261230PD224/data-center-aidc-electricity-price.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD224/data-center-aidc-electricity-price.html</guid>
-<description>China&#x27;s AI data center (AIDC) energy storage industry is facing mounting challenges at home and abroad.</description>
-<pubDate>Wed, 30 Dec 2026 11:42:50 +0800</pubDate>
-</item>
-<item>
-<title>Counterpoint：2035 年全球物理 AI 设备出货量将超 3500 万台</title>
-<link>https://www.ithome.com/1/049/598.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/598.htm</guid>
-<description>IT之家 12 月 30 日消息，CES 2027 即将开幕，物理 AI 预计将成为本届展会的核心焦点。随着人形机器人与自动驾驶技术逐步从概念演示走向商业落地，相关产业链也在持续扩张。 据 Counterpoint Research 物理 AI 研究数据，全球物理 AI 设备出货量预计将从 2025 年的 280 万台 增长至 2035 年的 3500 万台以上 ，年复合增长率达 29% 。…</description>
-<pubDate>Wed, 30 Dec 2026 11:42:49 +0800</pubDate>
 </item>
 </channel>
 </rss>

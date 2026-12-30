@@ -52,7 +52,7 @@ def parse_config(raw, path):
                 variant="长上下文" if "/long_context/" in path else "标准目录")
 
 
-def collect(fetch, previous, now):
+def collect(fetch, previous, now, *, force=False):
     tree = json.loads(fetch(TREE))
     sha = tree["sha"]
     if tree.get("truncated") or not re.fullmatch("[a-f0-9]{40}", sha):
@@ -65,13 +65,15 @@ def collect(fetch, previous, now):
     def template(path):
         prev = old.get(path)
         try:
-            if prev and prev["blob"] == nodes[path]:
+            if not force and prev and prev["blob"] == nodes[path]:
                 row = {k: prev[k] for k in ("mode", "roles", "device", "hardware", "engine", "name", "variant")}
                 observed = prev.get("observed", "")
             else:
                 row = parse_config(fetch(f"https://raw.githubusercontent.com/{REPO}/{sha}/{path}"), path)
-                observed = day if old else ""
+                observed = prev.get("observed","") if prev and prev.get("blob")==nodes[path] else day if old else ""
             env = path.rsplit("/", 1)[0] + "/env.json"
+            if prev and prev.get("blob")==nodes[path] and bool(prev.get("env"))==(env in nodes):
+                return dict(row,url=prev["url"],path=path,env=prev.get("env",""),blob=nodes[path],observed=observed)
             return dict(row, url=base+path, path=path, env=base+env if env in nodes else "",
                         blob=nodes[path], observed=observed)
         except (KeyError, ValueError, TypeError, AttributeError, OSError, RuntimeError):

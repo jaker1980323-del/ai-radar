@@ -170,24 +170,36 @@ def title_key(title: str) -> str:
 # ---------------------------------------------------------------------------
 
 
+from scripts.cadence import Clock, limits, checkpoint, restore, site_hash
+
+
 def http_get(url: str, timeout: int = 18, proxy: str | None = None,
              retries: int = 1, max_bytes: int = 4_000_000) -> tuple[bytes, str, str]:
+    host=urlsplit(url).hostname or ""
     handlers = [ProxyHandler({"http": proxy, "https": proxy} if proxy else {})]
     opener = build_opener(*handlers)
     last_error: Exception | None = None
     for attempt in range(retries + 1):
         try:
+            limits.allow(host)
             headers = dict(HEADERS)
             github_token = os.environ.get("GITHUB_TOKEN", "").strip()
-            if github_token and "api.github.com" in url:
-                headers["Authorization"] = "Bearer " + github_token
             request = Request(url, headers=headers)
+            if github_token and urlsplit(url).scheme=="https" and host=="api.github.com":
+                request.add_unredirected_header("Authorization", "Bearer " + github_token)
             with opener.open(request, timeout=timeout) as response:
                 return response.read(max_bytes), response.geturl(), response.headers.get("content-type", "")
         except (HTTPError, URLError, TimeoutError, OSError) as exc:
             last_error = exc
+            if isinstance(exc,HTTPError):
+                meta=exc.headers or {}
+                if exc.code==429 or meta.get("Retry-After") or meta.get("X-RateLimit-Remaining")=="0":
+                    limits.defer(host,meta,attempt)
+                    break
+                if exc.code<500:
+                    break
             if attempt < retries:
-                time.sleep(0.8)
+                time.sleep(min(8,0.8*2**attempt))
     raise last_error  # type: ignore[misc]
 
 
@@ -2288,7 +2300,7 @@ def merge_curated_models(models: list[dict], items: list[dict]) -> list[dict]:
     return models[:40]
 
 
-def build_catalog(items: list[dict], timeout: int = 15, fallback_models: list[dict] | None = None) -> dict:
+def build_catalog(items: list[dict], timeout: int = 15, fallback_models: list[dict] | None = None, *, include_hardware=True) -> dict:
     listings = []
     models = build_model_catalog(items, timeout, listings)
     if not models and fallback_models:
@@ -2300,7 +2312,7 @@ def build_catalog(items: list[dict], timeout: int = 15, fallback_models: list[di
         review = reviews.get(model["id"])
         if review:
             model["review"] = review
-    hardware = load_hardware_catalog()
+    hardware = load_hardware_catalog() if include_hardware else []
     for entry in hardware:
         entry["news"] = match_catalog_news(entry, items)
     return {
@@ -3371,7 +3383,8 @@ def collect_all(config: dict, timeout: int, verbose: bool, prev_versions: dict):
                 flag = "OK " if error is None else "ERR"
                 log("%s %-16s %3d 条 %5dms %s" % (flag, source["name"], len(items), elapsed * 1000, error or warning))
 
-    health.sort(key=lambda entry: (not entry["ok"], -entry["count"]))
+    health.sort(key=lambda entry: (not entry["ok"], -entry["count"], entry["id"]))
+    all_items.sort(key=lambda item:(item["id"],item.get("sourceId","")))
     return all_items, health
 
 
@@ -3381,6 +3394,8 @@ def main() -> int:
     parser.add_argument("--verbose", "-v", action="store_true", help="打印每个源的明细")
     parser.add_argument("--fresh", action="store_true", help="忽略历史数据，重新生成")
     parser.add_argument("--timeout", type=int, default=18, help="单次请求超时秒数")
+    parser.add_argument("--force-full",action="store_true",help="强制检查全量来源，仍合并历史并遵守限流")
+    parser.add_argument("--checkpoint",help="独立检查记录 JSON")
     args = parser.parse_args()
 
     try:
@@ -3391,6 +3406,13 @@ def main() -> int:
     started = time.time()
     config = load_config()
     previous_snapshot = load_previous()
+    import copy
+    from pathlib import Path
+    prior=previous_snapshot or {}
+    previous_snapshot=copy.deepcopy(prior)
+    clock=Clock(now_tz(),restore(prior,args.checkpoint),args.force_full or args.fresh)
+    due=set(clock.work)
+    log("本次到期 "+(", ".join(sorted(due)) or "无"))
     previous = None if args.fresh else previous_snapshot
     prev_versions: dict[str, str] = {}
     if previous:
@@ -3399,8 +3421,24 @@ def main() -> int:
             if extra.get("package") and extra.get("version"):
                 prev_versions[extra["package"]] = extra["version"]
 
+    if not due and prior.get("siteRevision")==site_hash(Path(ROOT)) and not args.dry_run:
+        payload=dict(prior,generatedAt=clock.stamp)
+        # A skipped trigger must not move any successful check forward.
+        payload["refresh"]=restore(prior,args.checkpoint)
+        checkpoint(prior,payload,args.checkpoint)
+        if os.environ.get("GITHUB_OUTPUT"):
+            with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf8") as output:
+                output.write("publish=false\n")
+        write_outputs(payload)
+        return 0
+
     log("开始采集，共 %d 个源" % len(config["sources"]))
-    raw_items, health = collect_all(config, args.timeout, args.verbose, prev_versions)
+    if "news" in due:
+        raw_items, health = collect_all(config,args.timeout,args.verbose,prev_versions)
+        clock.group("news",{h["id"]:h["ok"] for h in health})
+    else:
+        raw_items, health = [], prior.get("health",[])
+
     log("原始条目 %d 条" % len(raw_items))
 
     items = dedupe(raw_items)
@@ -3428,12 +3466,12 @@ def main() -> int:
     items = items[: int(config.get("maxItems", 900))]
     log("去重后 %d 条（含历史合并）" % len(items))
 
-    filled = fill_missing_summaries(items, max(6, args.timeout - 8))
+    filled = fill_missing_summaries(items, max(6, args.timeout - 8)) if raw_items else 0
     if filled:
         log("补全摘要 %d 条" % filled)
 
     today = now_tz().date()
-    enriched = enrich_impacts(items, config, log)
+    enriched = enrich_impacts(items, config, log) if "models" in due else 0
     if enriched:
         log("补充社区讨论 %d 条" % enriched)
     refresh_items(items, config)  # Recheck after summary enrichment.
@@ -3470,75 +3508,126 @@ def main() -> int:
     week_ago = now_tz() - timedelta(days=7)
     last_7 = sum(1 for item in items if (parse_datetime(item["publishedAt"]) or now_tz()) >= week_ago)
 
-    catalog = {"generatedAt": None, "models": [], "hardware": []}
-    events = []
-    stories = []
+    catalog = copy.deepcopy(prior.get("catalog") or {"models":[],"hardware":[]})
+    events, stories = [], []
     editorial = load_editorial()
     event_overrides = load_event_overrides()
-    benchmarks = {}
-    if not args.dry_run:
-        fallback_models = ((previous_snapshot or {}).get("catalog") or {}).get("models") or []
-        catalog = build_catalog(items, max(8, args.timeout - 6), fallback_models=fallback_models)
-        if not catalog["listings"]:
-            catalog["listings"] = ((previous_snapshot or {}).get("catalog") or {}).get("listings", [])
-            catalog["listingsCached"] = True
-        log("资料库：模型 %d 个，硬件 %d 个" % (len(catalog["models"]), len(catalog["hardware"])))
-        events = build_events(items, catalog, event_overrides)
-        stories = build_stories(items, catalog)
-        log(
-            "事件聚类：%d 个事件（%d 个多源；%d 个单源）"
-            % (len(events), sum(1 for e in events if e["sourceCount"] >= 2), sum(1 for e in events if e["sourceCount"] < 2))
-        )
-        benchmarks = build_benchmarks(catalog, max(8, args.timeout - 6))
-        if not benchmarks.get("items") and (previous_snapshot or {}).get("benchmarks", {}).get("items"):
-            old_benchmarks = (previous_snapshot or {}).get("benchmarks") or {}
-            benchmarks = dict(old_benchmarks)
-            benchmarks["note"] = "本轮榜单接口暂不可用，保留上一份榜单；下一次采集会自动重试。"
-            log("基准接口暂不可用，保留上一份榜单")
-        log("基准：%s 周，前 %d 个模型" % (benchmarks.get("week") or "?", len(benchmarks.get("items") or [])))
+    benchmarks = prior.get("benchmarks",{})
+    upstream = prior.get("upstream",{})
+    link_health = prior.get("linkHealth",{})
+    knowledge = prior.get("knowledge",{})
+    signals = prior.get("signals",{})
+    evidence = dict(prior.get("evidence",{}))
 
-    upstream = (previous_snapshot or {}).get("upstream") or {}
-    link_health = (previous_snapshot or {}).get("linkHealth") or {}
-    knowledge = (previous_snapshot or {}).get("knowledge") or {}
-    signals = (previous_snapshot or {}).get("signals") or {}
     if not args.dry_run:
-        from scripts.signals import collect
+        from scripts import evidence_checks, signals as notices
+        from scripts.knowledge import collect as collect_knowledge
+        from scripts.upstream import collect as track
+        from scripts.field_health import check, records
 
         def fetch_signal(url):
-            raw, final, mime = http_get(url, timeout=10, retries=0, max_bytes=12_000_000 if '/git/trees/' in url else 4_000_000)
+            raw, final, mime = http_get(url, timeout=10, retries=0,
+                max_bytes=12_000_000 if '/git/trees/' in url else 4_000_000)
             if final.split("/")[:3] != url.split("/")[:3]:
                 raise ValueError("Unexpected source")
             return decode_bytes(raw, mime)
 
-        try:
-            signals = collect(fetch_signal, strip_html, signals, now_tz())
-            log("公告 %d 条，模型支持组合 %d 项" % (len(signals["notices"]), len(signals["matrix"]["rows"])))
-        except Exception as err:
-            log("公告及适配表更新失败：" + str(err))
-            signals = dict(signals, stale=True)
-        try:
-            from scripts.knowledge import collect as collect_knowledge
-            knowledge = collect_knowledge(fetch_signal, knowledge, now_tz())
-            log("FDE 官方资料 %d 篇" % len(knowledge["library"].get("docs", [])))
-        except Exception as err:
-            log("官方资料刷新失败：" + str(err))
-            knowledge = dict(knowledge, stale=True)
+        def failed(key, error):
+            log("%s 刷新失败，保留旧记录（%s）" % (key,type(error).__name__))
+            clock.mark(key,False)
 
-        try:
-            from scripts.upstream import collect as track
-            upstream = track(fetch_signal, upstream, (previous_snapshot or {}).get("knowledge") or {}, knowledge, now_tz())
-            log("上游变更 %d，未刷新 %s" % (len(upstream["rows"]), upstream["errors"]))
-        except Exception as err:
-            log("上游变更刷新失败：" + str(err))
+        if "models" in due:
+            try:
+                model_data=build_catalog(items,max(8,args.timeout-6),fallback_models=catalog.get("models"), include_hardware=False)
+                if not model_data["listings"] or not model_data["models"]:
+                    raise ValueError("Empty model listing")
+                catalog.update({k:model_data[k] for k in ("listings","models","generatedAt")})
+                catalog.pop("listingsCached",None)
+                clock.mark("models",True)
+            except Exception as err:
+                failed("models",err)
+        if "usage" in due:
+            try:
+                ranking=build_benchmarks(catalog,max(8,args.timeout-6))
+                if not ranking.get("items"):
+                    raise ValueError("Empty ranking")
+                benchmarks=ranking
+                clock.mark("usage",True)
+            except Exception as err:
+                failed("usage",err)
 
-        try:
-            from scripts.field_health import check, records
-            link_health = check(http_get, records(), now_tz().date().isoformat(), link_health)
-        except Exception as err:
-            log("技术资料链接复核失败：" + str(err))
+        if "hardware" in due:
+            try:
+                devices=load_hardware_catalog()
+                evidence["hardware"]=evidence_checks.hardware(devices,evidence.get("hardware",{}),fetch_signal,strip_html,clock)
+                if clock.rows["hardware"]["status"]!="failed":
+                    catalog["hardware"]=devices
+            except Exception as err:
+                failed("hardware",err)
+        for device in catalog.get("hardware",[]):
+            device["news"]=match_catalog_news(device,items)
+
+        events = build_events(items,catalog,event_overrides)
+        stories = build_stories(items,catalog)
+        if "signals" in due:
+            try:
+                signals=notices.collect(fetch_signal,strip_html,copy.deepcopy(signals),now_tz())
+                clock.group("signals", {**{x["name"]:x["ok"] and not x["missed"] for x in signals["health"]},
+                                        "适配矩阵":not signals["matrix"].get("cached",False)})
+            except Exception as err:
+                failed("signals",err)
+
+        docs = "docs" in due or "performance" in due
+        poll = "upstream" in due
+        if docs or poll or "releases" in due:
+            try:
+                knowledge=collect_knowledge(fetch_signal, knowledge, now_tz(), documents=docs,
+                                            releases="releases" in due, stack_check=poll, force=args.force_full)
+                if docs:
+                    clock.group("docs",{k:not knowledge[k].get("cached") for k in ("library","motor","sg")})
+                if "releases" in due:
+                    clock.group("releases",{k:not v.get("cached") for k,v in knowledge["releases"].items()})
+            except Exception as err:
+                for key in ("docs","releases"):
+                    if key in due:
+                        failed(key,err)
+                knowledge=dict(knowledge,stale=True)
+        if docs or poll:
+            try:
+                upstream=track(fetch_signal,upstream,prior.get("knowledge",{}),knowledge,now_tz(),poll=poll)
+                if poll:
+                    clock.group("upstream",{**dict.fromkeys(upstream["stats"],True),
+                                            **dict.fromkeys(upstream["errors"],False),
+                                            "CANN 配套":not (knowledge.get("stale") or knowledge.get("stack",{}).get("cached"))})
+            except Exception as err:
+                failed("upstream",err)
+
+        if "performance" in due:
+            try:
+                if knowledge.get("stale"):
+                    raise ValueError("Stale document index")
+                evidence["performance"]=evidence_checks.performance(knowledge["sg"],evidence.get("performance",{}),fetch_signal,clock)
+            except Exception as err:
+                failed("performance",err)
+
+        if "links" in due:
+            try:
+                checked=check(http_get,records(),now_tz().date().isoformat(),{})
+                fresh=checked["results"]
+                clock.group("links",{url:value!="unknown" for url,value in fresh.items()})
+                for url,value in fresh.items():
+                    if value=="unknown":
+                        fresh[url]=link_health.get("results",{}).get(url,"unknown")
+                link_health=checked
+            except Exception as err:
+                failed("links",err)
 
     payload = {
         "schema": 1,
+        "refresh": clock.snapshot(),
+        "calendar": today.isoformat(),
+        "siteRevision": site_hash(Path(ROOT)),
+        "evidence": evidence,
         "linkHealth": link_health,
         "signals": signals,
         "knowledge": knowledge,
@@ -3573,6 +3662,11 @@ def main() -> int:
             log("  [%s] %.2f %s" % (item["category"], item["score"], item["title"][:70]))
         return 0
 
+    changed=checkpoint(prior,payload,args.checkpoint)
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"],"a",encoding="utf8") as output:
+            output.write("publish="+str(changed).lower()+"\n")
+    log("内容或状态变化，将构建发布" if changed else "无实质变化，只保存检查记录")
     write_outputs(payload)
     try:
         catalog_dir = os.path.join(ROOT, "catalog")

@@ -128,13 +128,13 @@ def enrich(rows, fetch):
             continue
 
 
-def collect(fetch, previous, old, new, now):
+def collect(fetch, previous, old, new, now, *, poll=True):
     stamp = now.isoformat(timespec="seconds")
     rows = {i["key"]:i for i in previous.get("rows",[])}
-    errors, stats = [], {}
+    errors, stats = ([], {}) if poll else (previous.get('errors',[]), previous.get('stats',{}))
     with ThreadPoolExecutor(max_workers=4) as pool:
         jobs = {pool.submit(stream,fetch,org,api):org+" "+api.split("?")[0]
-                for org in REPOS for api in (["releases?per_page=15","pulls?state=closed&sort=updated&direction=desc&per_page=50"]
+                for org in REPOS if poll for api in (["releases?per_page=15","pulls?state=closed&sort=updated&direction=desc&per_page=50"]
                 + (["commits?per_page=4"] if org.startswith("CANN") or org=="MindIE Motor" else []))}
         for job,label in jobs.items():
             try:
@@ -148,5 +148,6 @@ def collect(fetch, previous, old, new, now):
     for item in changes(old,new,stamp):
         rows.setdefault(item["key"],item)
     current = sorted(rows.values(),key=lambda i:datetime.fromisoformat(i["time"].replace("Z","+00:00")).timestamp(),reverse=True)[:180]
-    enrich(current, fetch)
-    return dict(rows=current, checked=stamp, errors=errors, stats=stats)
+    if poll or old!=new:
+        enrich(current, fetch)
+    return dict(rows=current, checked=stamp if poll else previous.get('checked'), errors=errors, stats=stats)

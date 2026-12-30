@@ -3622,6 +3622,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       <button type="button" class="dr-close" data-data-close aria-label="关闭">×</button>
     </div>
     <div class="data-rows" id="dataInfo"></div>
+    <button class="health-toggle" id="openRefresh" hidden>查看各类数据最近成功时间 ↓</button>
     <h3>来源健康度</h3>
     <div class="health" id="healthList"></div>
     <button class="mini-btn" id="jsonBtn">导出数据 JSON</button>
@@ -3815,6 +3816,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 
 </div>
 
+<details class="shell" id="refreshPanel" hidden style="padding-block:14px;font-size:13px;line-height:1.75;overflow-wrap:anywhere">
+  <summary style="cursor:pointer">数据更新状态 · 每小时第 17 分钟计划检查</summary>
+  <div id="refreshInfo"></div>
+</details>
 <footer class="shell foot">
   <span>AI 雷达 · 本地资讯快照</span>
   <span class="sep">·</span>
@@ -8654,6 +8659,49 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       }).join("");
   }
 
+  function drawRefresh(snapshot){
+    if(!snapshot?.rows)return;
+    const names={news:"AI 资讯与热点",signals:"公告与适配矩阵",upstream:"官方 PR、提交与依赖",releases:"稳定版 Release",models:"模型目录与热度",usage:"OpenRouter 用量榜",docs:"部署文档与模板",performance:"推理基准原文",hardware:"硬件资料",links:"部署资料链接"};
+    const date=x=>x&&Number.isFinite(Date.parse(x))?new Date(Date.parse(x)+28800000).toISOString().slice(0,16).replace("T"," "):"尚无成功记录";
+    const line=(row,hours)=>{
+      const flag=({ok:"成功",review:"待核实",partial:"部分成功",failed:"失败，沿用旧数据"})[row.status]||"未核实";
+      const late=row.success&&Date.now()-Date.parse(row.success)>hours*3600000+1800000;
+      return esc(date(row.success)+" · "+flag+(late?" · 已过期":"")+(row.detail?" · "+row.detail:""));
+    };
+    const labels=new Map(health.map(h=>[h.id,h.name]));
+    $("#refreshPanel").hidden=false;
+    $("#refreshInfo").innerHTML=`<p>北京时间 · 最近检查 ${esc(date(snapshot.checked))}。以下为最近成功检查时间，部分成功可展开查看单源。超出周期 30 分钟标记过期。无内容变化时保留原发布版本。</p>`+
+      Object.entries(names).map(([k,title])=>{
+        const r=snapshot.rows[k]||{},h=Number(snapshot.intervals[k]);
+        const list=Object.entries(snapshot.rows).filter(([n])=>n.startsWith(k+"/"));
+        const summary=`<b>${title} · ${h}h</b>　${line(r,h)}`;
+        if(!list.length)return `<div>${summary}</div>`;
+        return `<details><summary style="cursor:pointer">${summary}</summary>${list.map(([n,row])=>{
+          const id=n.slice(k.length+1),target=k==="performance"?DATA.evidence?.performance?.[id]?.source:k==="hardware"?catalog.hardware?.find(x=>x.id===id)?.sources?.[0]:k==="links"?id:"";
+          return `<div>${target?refLink(target,id):esc(labels.get(id)||id)}　${line(row,h)}</div>`;
+        }).join("")}</details>`;
+      }).join("")+"<p>硬件与性能检测到变动后保留已审核配置，待人工复核。资讯和关联事件同步重算。GitHub 排队可能延迟。</p>";
+  }
+  let statusStarted=false;
+  function refreshStatus(){
+    if(statusStarted)return;
+    statusStarted=true;
+    drawRefresh(DATA.refresh);
+    if(DATA.refresh){
+      const b=$("#openRefresh");b.hidden=false;
+      b.onclick=()=>{
+        $("[data-data-close]").click();
+        $("#refreshPanel").open=true;
+        $("#refreshPanel").scrollIntoView({block:"center"});
+        $("#refreshPanel summary").focus({preventScroll:true});
+      };
+    }
+    if(location.hostname!=="jaker1980323-del.github.io"||!DATA.runState)return;
+    fetch("https://raw.githubusercontent.com/jaker1980323-del/ai-radar/radar-state/checkpoint.json",{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-cache"})
+      .then(r=>r.ok?r.json():null).then(state=>{
+        if(state?.signature===DATA.runState&&state.refresh?.checked>DATA.refresh.checked)drawRefresh(state.refresh);
+      }).catch(()=>{});
+  }
   function renderHealth() {
     var orderedHealth = health.slice().sort(function(a,b){return Number(a.ok) - Number(b.ok);});
     var visible = state.healthOpen ? orderedHealth : orderedHealth.slice(0, 8);
@@ -8697,6 +8745,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     $("#statCount").textContent = items.length + " 条";
     $("#statWeeks").textContent = weeks.length + " 周";
+    refreshStatus();
     $("#footStamp").textContent = "数据时间 " + (DATA.generatedAt ? DATA.generatedAt.slice(0, 16).replace("T", " ") : "—");
   }
 

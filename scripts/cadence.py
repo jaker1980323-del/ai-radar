@@ -1,0 +1,151 @@
+"""Per-source checkpoints. Wall time never doubles as evidence of changed content."""
+from datetime import datetime
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+import hashlib
+import json
+import threading
+import time
+
+INTERVALS = dict(news=1, signals=1, upstream=1, releases=1, models=3, usage=3,
+                 docs=6, performance=6, hardware=6, links=6)
+
+
+def elapsed(stamp, now):
+    try:
+        return (now - datetime.fromisoformat(stamp)).total_seconds()
+    except (TypeError, ValueError):
+        return float("inf")
+
+
+class Clock:
+    def __init__(self, now, prior=None, force=False):
+        self.now = now
+        self.stamp = now.isoformat(timespec="seconds")
+        self.force = force
+        self.rows = dict((prior or {}).get("rows", {}))
+        self.work = [k for k in INTERVALS if self.due(k)]
+
+    def due(self, key):
+        row = self.rows.get(key, {})
+        age = elapsed(row.get("success"), self.now)
+        return (self.force or row.get("status") == "failed"
+                or age < 0 or age >= INTERVALS[key]*3600)
+
+    def mark(self, key, status, detail=""):
+        old = self.rows.get(key, {})
+        if isinstance(status, bool):
+            status = "ok" if status else "failed"
+        self.rows[key] = dict(attempt=self.stamp, status=status, detail=detail,
+                              success=self.stamp if status in ("ok","review","partial") else old.get("success"))
+
+    def group(self, key, checks):
+        for name, ok in checks.items():
+            self.mark(key+"/"+name, ok)
+        good = sum(bool(v) for v in checks.values())
+        self.mark(key, "failed" if not good else "ok" if good == len(checks) else "partial",
+                  f"{good}/{len(checks)}")
+
+    def snapshot(self):
+        return dict(rows=self.rows, intervals=INTERVALS, checked=self.stamp)
+
+
+class Limits:
+    def __init__(self):
+        self.until = {}
+        self.lock = threading.Lock()
+
+    def allow(self, host):
+        with self.lock:
+            if self.until.get(host, 0) > time.time():
+                raise TimeoutError("Source cooling down")
+
+    def defer(self, host, headers, attempt=0):
+        now = time.time()
+        raw = headers.get("Retry-After", "")
+        try:
+            deadline = now + max(1, int(raw))
+        except ValueError:
+            try:
+                deadline = parsedate_to_datetime(raw).timestamp()
+            except (TypeError,ValueError,OverflowError):
+                deadline = now + 60*2**min(attempt, 6)
+        reset = headers.get("X-RateLimit-Reset","")
+        if headers.get("X-RateLimit-Remaining")=="0" and reset.isdigit():
+            deadline = max(deadline, int(reset))
+        with self.lock:
+            self.until[host] = max(deadline, self.until.get(host,0))
+
+    def active(self):
+        return {h: t for h,t in self.until.items() if t > time.time()}
+
+
+limits = Limits()
+
+
+def digest(obj):
+    return hashlib.sha256(json.dumps(obj,ensure_ascii=False,sort_keys=True,
+                                     separators=(",",":")).encode()).hexdigest()
+
+
+def fingerprint(data):
+    # Compare news and derived output as well as evidence/status transitions.
+    # Successful polling, request latency and unchanged observations are not updates.
+    def stable(obj, path=()):
+        if isinstance(obj,list):
+            values=[stable(x,path) for x in obj]
+            if path in (("items",),("catalog","models"),("health",)):
+                values.sort(key=lambda r:r["id"])
+            return values
+        if not isinstance(obj,dict):
+            return obj
+        out={}
+        for k,v in obj.items():
+            # These are projections of the same articles. Age-based scoring alone
+            # must not trigger a publication. The calendar day is tracked separately.
+            if not path and k in ("days","weeks","events","stories","stats"):
+                continue
+            if path==("items",) and k in ("score","eventId"):
+                continue
+            if path and path[0]=="catalog" and k in ("news","newsCount"):
+                continue
+            if path==("knowledge","motor") and k=="base":
+                continue
+            if k in ("generatedAt","enrichedAt","elapsedMs","checked","ms","runState"):
+                continue
+            if k=="date" and path and path[0] in ("knowledge","signals","linkHealth") and "changes" not in path:
+                continue
+            if k in ("error","count","latest") and path==("health",):
+                continue
+            if k=="refresh":
+                out[k]={name:(r["status"],r.get("detail","")) for name,r in v["rows"].items()}
+                continue
+            out[k]=stable(v,path+(k,))
+        return out
+    return digest(stable(data))
+
+
+def site_hash(root):
+    names=["index.html","catalog/operations.js","catalog/performance.js","catalog/field.js",
+           "scripts/build_singlefile.py"]
+    return digest([(p,(root/p).read_text(encoding="utf8")) for p in names])
+
+
+def checkpoint(previous, data, statefile):
+    current = fingerprint(data)
+    changed = not previous or current != fingerprint(previous)
+    data["runState"]=current
+    result = dict(refresh=data["refresh"], backoff=limits.active(), signature=current)
+    if statefile:
+        Path(statefile).write_text(json.dumps(result,ensure_ascii=False,sort_keys=True),encoding="utf8")
+    return changed
+
+
+def restore(previous, statefile):
+    prior = previous.get("refresh",{})
+    if statefile and Path(statefile).exists():
+        state=json.loads(Path(statefile).read_text(encoding="utf8"))
+        limits.until.update(state.get("backoff",{}))
+        if state.get("signature")==fingerprint(previous):
+            prior=state["refresh"]
+    return prior

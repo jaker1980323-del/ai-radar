@@ -2,16 +2,14 @@ name: Update AI Radar
 
 on:
   schedule:
-    # GitHub Actions 使用 UTC；名义上是北京时间：
-    # 06:40（上班前准备好）/ 10:30 / 12:10 / 15:10 / 16:50（下班前）/ 21:10
-    # GitHub 排队通常会晚 50–70 分钟，所以名义时间特意提前。
-    - cron: "40 22 * * *"
-    - cron: "30 2 * * *"
-    - cron: "10 4 * * *"
-    - cron: "10 7 * * *"
-    - cron: "50 8 * * *"
-    - cron: "10 13 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
+    inputs:
+      force_full:
+        description: "强制完整检查全部来源，保留历史并遵守限流"
+        type: boolean
+        required: false
+        default: false
   push:
     branches: [main]
     paths:
@@ -35,11 +33,14 @@ concurrency:
 
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -52,46 +53,68 @@ jobs:
       - name: Run tests
         run: python -m unittest discover -s tests
 
-      - name: Restore previous published data
+      - name: Restore last release and independent polling checkpoint
         run: |
-          if git ls-remote --exit-code origin refs/heads/gh-pages > /dev/null; then
-            git fetch --depth=1 origin refs/heads/gh-pages
-            git show FETCH_HEAD:index.html > "$RUNNER_TEMP/last.html"
-            python scripts/restore_snapshot.py "$RUNNER_TEMP/last.html"
-          else
-            status=$?
-            if [ "$status" -ne 2 ]; then exit "$status"; fi
-          fi
+          set -euo pipefail
+          git ls-remote origin refs/heads/gh-pages refs/heads/radar-state > "$RUNNER_TEMP/heads"
+          for branch in gh-pages radar-state; do
+            if grep -q "refs/heads/$branch$" "$RUNNER_TEMP/heads"; then
+              git fetch --no-tags --depth=1 origin "refs/heads/$branch"
+              git rev-parse FETCH_HEAD > "$RUNNER_TEMP/$branch.base"
+              if [ "$branch" = gh-pages ]; then
+                git show FETCH_HEAD:index.html > "$RUNNER_TEMP/last.html"
+                python scripts/restore_snapshot.py "$RUNNER_TEMP/last.html"
+              else
+                git show FETCH_HEAD:checkpoint.json > "$RUNNER_TEMP/checkpoint.json"
+              fi
+            fi
+          done
 
-      - name: Collect latest news
-        # 合并上次快照：保留历史，只追加/更新本次抓到的条目。
-        # 不能用 --fresh，否则每次只统计本次窗口，容易触发“数据量下降”保护后长期不更新。
+      - name: Collect due sources
+        id: collect
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python collector.py
+          FORCE_FULL: ${{ inputs.force_full }}
+        run: |
+          args=(--checkpoint "$RUNNER_TEMP/checkpoint.json")
+          if [ "$FORCE_FULL" = "true" ]; then args+=(--force-full); fi
+          python collector.py "${args[@]}"
 
       - name: Validate snapshot
-        # 超过 12 小时未生成就失败，避免 Actions 绿着但页面一直停在旧数据。
         run: python scripts/validate_snapshot.py --min-items 40 --max-age-hours 12
 
-      - name: Build single-file snapshot
-        run: python scripts/build_singlefile.py
-
-      - name: Check built artifact
-        run: python scripts/check_build.py
-
-      - name: Publish to gh-pages
+      - name: Build and check changed site
+        if: steps.collect.outputs.publish == 'true'
         run: |
-          set -e
-          mkdir -p /tmp/airadar-site
-          cp dist/index.html /tmp/airadar-site/index.html
-          cp dist/feed.xml /tmp/airadar-site/feed.xml
+          python scripts/build_singlefile.py
+          python scripts/check_build.py
+
+      - name: Publish validated changes and save successful checkpoint
+        env:
+          PUBLISH: ${{ steps.collect.outputs.publish }}
+        run: |
+          set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout --orphan gh-pages
-          git rm -rf .
-          cp /tmp/airadar-site/index.html index.html
-          cp /tmp/airadar-site/feed.xml feed.xml
-          git add index.html feed.xml
-          git commit --allow-empty -m "Update $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push --force origin gh-pages
+          write_branch() {
+            local branch="$1" folder="$2" tree commit base
+            shift 2
+            local parents=()
+            if [ -f "$RUNNER_TEMP/$branch.base" ]; then
+              base=$(cat "$RUNNER_TEMP/$branch.base")
+              parents=(-p "$base")
+            fi
+            tree=$(for file in "$@"; do
+              blob=$(git hash-object -w "$folder/$file")
+              printf '100644 blob %s\t%s\n' "$blob" "$file"
+            done | git mktree)
+            if [ -n "${base:-}" ] && [ "$(git rev-parse "$base^{tree}")" = "$tree" ]; then return; fi
+            commit=$(git commit-tree "$tree" "${parents[@]}" -m "Radar $branch $GITHUB_RUN_ID")
+            git push origin "$commit:refs/heads/$branch"
+          }
+          if [ "$PUBLISH" = true ]; then
+            write_branch gh-pages dist index.html feed.xml
+          else
+            echo "No material changes, keeping published site"
+          fi
+          write_branch radar-state "$RUNNER_TEMP" checkpoint.json

@@ -115,7 +115,7 @@ def index(tree, previous, day):
         observed = (day if old else "") if modified else prior.get("observed", "")
         docs.append(dict(path=path, kind=kind, title=title, name=name, tip=tip, blob=obj["sha"],
                          observed=observed, event=("更新" if prior else "新增") if modified else prior.get("event", ""),
-                         url=f"https://github.com/{REPO}/blob/{sha}/{path}"))
+                         url=(prior.get("url") if not modified else None) or f"https://github.com/{REPO}/blob/{sha}/{path}"))
     if not any(r["kind"] == "模型" for r in docs):
         raise ValueError("Missing model guides")
     return docs
@@ -152,7 +152,7 @@ def sglang_index(tree, previous, day):
         docs.append(dict(path=path, kind=kind, title=title, name=name, framework="SGLang", blob=obj["sha"],
                          observed=observed, event=("更新" if prior else "新增") if modified else prior.get("event", ""),
                          url="https://docs.sglang.io/docs/hardware-platforms/ascend-npus/" + slug,
-                         source=f"https://github.com/sgl-project/sglang/blob/{sha}/{path}"))
+                         source=(prior.get("source") if not modified else None) or f"https://github.com/sgl-project/sglang/blob/{sha}/{path}"))
     if not docs:
         raise ValueError("Missing SGLang docs")
     return dict(docs=docs, date=day)
@@ -167,7 +167,7 @@ def release_changes(old, tag, url, day):
     return history[:16]
 
 
-def collect(fetch, previous, now):
+def collect(fetch, previous, now, *, documents=True, releases=True, stack_check=True, force=False):
     day = now.date().isoformat()
     def guarded(job, fallback):
         try:
@@ -192,7 +192,7 @@ def collect(fetch, previous, now):
         def read(row):
             if row["name"] not in EXAMPLES:
                 return
-            if row["blob"] in existing:
+            if not force and row["blob"] in existing:
                 row["examples"] = existing[row["blob"]]["examples"]
                 row["weights"] = existing[row["blob"]].get("weights", [])
                 return
@@ -205,6 +205,8 @@ def collect(fetch, previous, now):
                 row["unavailable"] = True
         with ThreadPoolExecutor(max_workers=4) as pool:
             list(pool.map(read, docs))
+        if not docs or any(d.get("unavailable") for d in docs):
+            raise ValueError("Incomplete vLLM index")
         return dict(docs=docs, date=day)
 
     def stack():
@@ -225,10 +227,20 @@ def collect(fetch, previous, now):
 
     from scripts.motor import collect as motor
     with ThreadPoolExecutor(max_workers=8) as pool:
-        templates = pool.submit(guarded, lambda: motor(fetch, previous.get("motor", {}), now), previous.get("motor", {}))
-        second = pool.submit(guarded, sg, previous.get("sg", {}))
-        docs = pool.submit(guarded, library, previous.get("library", {}))
-        config = pool.submit(guarded, stack, previous.get("stack", {}))
+        def templates():
+            result=motor(fetch,previous.get("motor",{}),now,force=force)
+            if result.get("skipped"):
+                raise ValueError("Incomplete Motor configs")
+            return result
+
+        def schedule(key, job, enabled):
+            if enabled:
+                return pool.submit(guarded,job,previous.get(key,{}))
+            return pool.submit(previous.get,key,{})
+        motor_job = schedule("motor", templates, documents)
+        second = schedule("sg", sg, documents)
+        docs = schedule("library", library, documents)
+        config = schedule("stack", stack, stack_check)
         jobs = {k: pool.submit(guarded, lambda k=k, repo=repo: release(k, repo),
-                               previous.get("releases", {}).get(k, {"name": k})) for k, repo in PROJECTS.items()}
-        return dict(motor=templates.result(), stack=config.result(), library=docs.result(), sg=second.result(), releases={k: v.result() for k, v in jobs.items()})
+                               previous.get("releases", {}).get(k, {"name": k})) for k, repo in PROJECTS.items() if releases}
+        return dict(motor=motor_job.result(), stack=config.result(), library=docs.result(), sg=second.result(), releases={k: v.result() for k, v in jobs.items()} if releases else previous.get("releases",{}))

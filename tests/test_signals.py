@@ -1,7 +1,7 @@
 import unittest
 from datetime import datetime
 
-from scripts.signals import PORTALS, collect, listing, matrix, notice
+from scripts.signals import PORTALS, collect, compare_support, listing, matrix, notice
 
 
 class PublicSignals(unittest.TestCase):
@@ -33,6 +33,20 @@ class PublicSignals(unittest.TestCase):
         self.assertTrue(data["matrix"]["cached"])
         self.assertFalse(any(h["ok"] for h in data["health"]))
         self.assertTrue(all(r["deadline"][:10] < "2026-12-30" for r in data["notices"]))
+
+    def test_matrix_change_history(self):
+        now = datetime(2026, 12, 30)
+        row = dict(model="Example", device="A", status="上游支持", line=1)
+        old = dict(url="a", rows=[row])
+        new = dict(url="b", rows=[dict(row, status="停止维护", line=3)])
+        data = compare_support(old, new, now)
+        self.assertEqual(data["changes"][0]["oldUrl"], "a#L1")
+        self.assertEqual(data["changes"][0]["url"], "b#L3")
+        self.assertEqual(len(compare_support(data, new, now)["changes"]), 1)
+        self.assertFalse(compare_support(data, new, datetime(2027, 2, 1))["changes"])
+        self.assertFalse(compare_support({}, new, now)["changes"])
+        self.assertFalse(compare_support(dict(old, rows=[dict(row, device="B")]), new, now)["changes"])
+        self.assertFalse(compare_support(dict(old, rows=[row, row]), new, now)["changes"])
 
     def test_support_column(self):
         text = "| Model | Support | Hardware |\n| [Qwen3](doc) | 🔴 | A2/A3 | ✅ |\n| Model | Support | Note |\n| GLM | ✅ | Other |"

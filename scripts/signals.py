@@ -92,6 +92,37 @@ def notice(text, url, portal):
                 budget=amount, deadline=deadline, terms=list(dict.fromkeys(terms))[:6])
 
 
+def compare_support(old, current, now):
+    """Only compare exact model/device pairs observed in two successful snapshots."""
+    cutoff = (now.date() - timedelta(days=29)).isoformat()
+    changes = [c for c in old.get("changes", []) if c["seen"] >= cutoff]
+    def mapping(table):
+        result = {}
+        for row in table.get("rows", []):
+            key = (row["model"], row["device"])
+            if key in result:
+                result[key] = None
+            else:
+                result[key] = row
+        return result
+
+    before = mapping(old)
+    for key, row in mapping(current).items():
+        prior = before.get(key)
+        if not prior or not row:
+            continue
+        if prior["status"] == row["status"]:
+            if prior.get("revision"):
+                row["revision"] = prior["revision"]
+            continue
+        row["revision"] = current["url"].split("/blob/")[-1].split("/")[0]
+        changes.insert(0, dict(model=row["model"], device=row["device"],
+                               seen=now.date().isoformat(), prior=prior["status"], status=row["status"],
+                               oldUrl=old["url"] + "#L" + str(prior["line"]),
+                               url=current["url"] + "#L" + str(row["line"])))
+    return dict(current, changes=changes[:200], cached=False)
+
+
 def collect(fetch, strip, previous, now):
     seed = json.loads(Path(__file__).with_name("signals_seed.json").read_text(encoding="utf8"))
     rows = {r["url"]: r for r in seed["notices"] + previous.get("notices", [])}
@@ -129,7 +160,7 @@ def collect(fetch, strip, previous, now):
             if not re.fullmatch("[0-9a-f]{40}", sha):
                 raise ValueError
             raw = fetch(f"https://raw.githubusercontent.com/{REPO}/{sha}/{DOC}")
-            return dict(matrix(raw, sha, day), cached=False)
+            return compare_support(support, matrix(raw, sha, day), now)
         except Exception:
             return dict(support, cached=True)
 

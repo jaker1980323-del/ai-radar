@@ -3126,6 +3126,39 @@ body.view-desk .layout{padding-top:0!important}
 #deskView .intel-title h2{font-size:16px}
 }
 </style>
+<style>
+.support-watch{margin-bottom:18px}
+.support-watch .intel-title small{display:block}
+.risk-counters,.risk-entry{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+#deskView .risk-counters button{display:flex;align-items:center;justify-content:space-between;background:var(--bg-soft);border:1px solid var(--line);padding:10px 16px;font-size:14px;color:var(--muted)}
+.risk-counters b{font:700 22px var(--font-display);color:var(--accent)}
+.risk-counters button:first-child b{color:#bb5821}
+html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
+.risk-tools{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap;padding-bottom:10px}
+#deskView .support-watch select{padding:7px 9px;background:var(--panel);color:var(--text);border:1px solid var(--line-strong);border-radius:8px;font:inherit;max-width:100%}
+.risk-rows{max-height:345px;overflow:auto;scrollbar-width:thin;border-block:1px solid var(--line)}
+.risk-entry{grid-template-columns:2fr 1fr 110px 140px;align-items:center;border-bottom:1px solid var(--line);padding:10px 6px;font-size:14px}
+.risk-entry small{display:block}
+.risk-entry:nth-child(even){background:var(--bg-soft)}
+.risk-history{margin-top:12px}#deskView .risk-explain{margin-bottom:14px}#deskView .risk-rows+p{margin-top:12px}
+.ds-check.incident{margin:0 0 16px;font-size:14px}
+.incident p{margin:10px 0}
+@media(max-width:700px){
+.risk-counters,.risk-entry{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.risk-entry a{text-align:right}
+#deskView .risk-counters button{padding:9px;font-size:13px}
+.risk-tools{font-size:13px;gap:6px}
+.risk-tools label{width:100%;display:flex;align-items:center;gap:8px}
+.risk-tools select{flex:1}
+}
+</style>
+<style>
+.period-note,.mute-list{font-size:13px;line-height:1.7;padding:9px 12px;color:var(--muted);background:var(--bg-soft);border-radius:9px;margin:10px 0}
+.period-note summary,.mute-list summary{color:var(--accent);cursor:pointer}
+.period-note div{display:grid;grid-template-columns:1fr 1fr 32px}
+.mute-list{background:var(--panel);overflow-wrap:anywhere}
+.mute-list button{margin-top:10px}
+</style>
 </head>
 <body>
 
@@ -5901,6 +5934,13 @@ body.view-desk .layout{padding-top:0!important}
       "推理效率":["推理优化可能改变所需卡数，实际收益取决于上下文长度与请求并发。","在典型负载下复测首字时延和吞吐，确认收益能否覆盖迁移成本。"],
       "模型合作":["新模型可能带来适配需求，需确认权重、授权范围与客户场景。","核查权重及算子依赖，优先安排已有明确需求的模型试跑。"]
     };
+    const muteKey="airadar:mute-v1";
+    const savedMute=storeGet(muteKey,[]);
+    let muted=Array.isArray(savedMute)?savedMute.filter(w=>typeof w==="string"&&w.trim()).slice(0,12):[];
+    function mutedBy(i){
+      const line=[i.title,i.titleZh,i.source].join(" ").toLowerCase();
+      return !alertRe.test(line)&&muted.some(w=>line.includes(w.toLowerCase()));
+    }
     const watchKey="airadar:watch-v1";
     let words=storeGet(watchKey,[]);
     if(!Array.isArray(words))words=[];
@@ -5912,18 +5952,20 @@ body.view-desk .layout{padding-top:0!important}
       const text=[i.title,i.titleZh,i.summary,i.source].join(" ").toLowerCase();
       return words.filter(w=>[w,...(Object.hasOwn(names,w)?names[w]:[])].some(t=>text.includes(t.toLowerCase())));
     }
-    function watchPanel(){
+    function watchPanel(hidden){
       return `<div class="w-strip">${btn("watch-toggle",watching?"✓ 只看关注":"只看关注","",watching?"on":"")}<div>${words.length?words.map(esc).join(" · "):"按厂商或关键词筛选"}</div>${btn("watch-edit",words.length?"编辑关注":"设置关注")}</div>
       <form id="watchEdit" hidden>
         <label for="watchWords">关注关键词</label><input id="watchWords" maxlength="300" value="${esc(words.join("，"))}" placeholder="例如 昇腾，Qwen，推理加速">
         <div>${presets.map(w=>btn("preset",w,w)).join("")}</div>
-        <small>最多 12 个词，以逗号分隔。匹配任一关键词，保留原有质量筛选。偏好仅存本机。</small>
+        <label for="muteWords">静音词或来源</label><input id="muteWords" value="${esc(muted.join("，"))}" maxlength="300" placeholder="例如 融资，访谈">
+        <small>每栏最多 12 个词，以逗号分隔。静音匹配标题或来源，不隐藏命中风险词的报道。仅作用于本机管理简报，原始资讯保留。</small>
         <div><button type="submit" class="ds-primary">保存并筛选</button>${btn("watch-edit","取消")}</div>
-      </form>`;
+      </form>
+      ${muted.length?`<details class="mute-list"><summary>静音中 · ${muted.map(esc).join(" / ")} · 本期隐藏 ${hidden.length} 条</summary>${btn("unmute","取消全部静音")}${hidden.map(i=>`<p>${origin(i)}　${link(i,i.title)}</p>`).join("")}</details>`:""}`;
     }
-    function readWords(){
+    function readWords(selector="#watchWords"){
       const found=new Map();
-      for(const s of $("#watchWords").value.split(/[,，、;；\n]/)){
+      for(const s of $(selector).value.split(/[,，、;；\n]/)){
         const word=s.trim();
         if(word)found.set(word.toLowerCase(),word);
       }
@@ -5940,14 +5982,18 @@ body.view-desk .layout{padding-top:0!important}
       e.preventDefault();
       const next=readWords();
       if(next.length>12||next.some(w=>w.length>40))return toast("最多 12 个关键词，每个不超过 40 个字符");
+      const mute=readWords("#muteWords");
+      if(mute.length>12||mute.some(w=>w.length>40))return toast("最多 12 个静音词，每个不超过 40 个字符");
+      muted=mute;storeSet(muteKey,muted);
       words=next;activeTopic="";setWatch(true);
     });
-    function briefing(){
-      const groups=new Map(),pending=[],covered=new Set();
+    function briefing(offset=0){
+      const groups=new Map(),hidden=[],pending=[],covered=new Set();
       for(const i of items){
-        if(!recent(i,span)||isPaper(i)||i.channel==="archive"||(watching&&!hits(i).length))continue;
+        if(!recent(i,span+offset)||(offset&&recent(i,offset))||isPaper(i)||i.channel==="archive"||(watching&&!hits(i).length))continue;
         const k=tag(i);
         if(!k)continue;
+        if(muted.length&&mutedBy(i)){hidden.push(i);continue;}
         const flags=i.cautions||[];
         if(i.rumor||flags.length&&!(i.official&&i.codeUpdate&&flags.every(c=>c==="缺摘要"))){
           if((i.rumor||flags.some(c=>/转述|预测/.test(c)))&&!flags.includes("夸张措辞"))pending.push(i);
@@ -5976,7 +6022,7 @@ body.view-desk .layout{padding-top:0!important}
       });
       pending.sort((a,b)=>Number(tag(b)==="昇腾生态")-Number(tag(a)==="昇腾生态"));
       const scoped=all.filter(g=>!activeTopic||g.k===activeTopic);
-      return {picks,pending:pending.filter(i=>!activeTopic||tag(i)===activeTopic).slice(0,3),all,scoped};
+      return {hidden,picks,pending:pending.filter(i=>!activeTopic||tag(i)===activeTopic).slice(0,3),all,scoped};
     }
     function watchText(i){
       if(/产能|出货|开工率/.test(i.title))return "核对统计周期、产能口径与实际出货，等待厂商披露。";
@@ -6034,7 +6080,7 @@ body.view-desk .layout{padding-top:0!important}
     compare.addEventListener("change",comparison);
     let activeTopic="", chartDay="", filterText="";
     const topics=Object.keys(advice);
-    function trend(all){
+    function trend(all,data=briefing()){
       const active=all.filter(g=>!activeTopic||g.k===activeTopic);
       const days=Array.from({length:span},(_,j)=>new Date(Date.parse(anchor)-(span-j-1)*86400000).toISOString().slice(0,10));
       const groups=days.map(d=>active.filter(g=>g.rows.some(i=>dayKey(i.publishedAt)===d)));
@@ -6049,7 +6095,7 @@ body.view-desk .layout{padding-top:0!important}
       return `<section class="ds-panel">
         <div class="r-title"><h2>议题趋势</h2><small>近 ${span} 天</small></div>
         <div class="r-numbers"><strong>${active.length}</strong> 个事件 <span>含官方来源 ${active.filter(g=>g.rows[0].official).length} 个</span></div>
-        <div class="r-chart">${bars}</div>
+        ${periodComparison(data)}<div class="r-chart">${bars}</div>
         <div class="r-axis">${days.filter((d,j)=>span===7||j%7===0&&j<28||j===29).map(d=>`<span>${d.slice(5).replace("-","/")}</span>`).join("")}</div>
         <div class="r-plotlist"><b>${days[index].slice(5)} · ${activeTopic||"全部议题"}</b>
         ${groups[index].map(g=>btn("read",g.title,g.rows[0].id)).join("")||"<small>没有收录符合条件的事件</small>"}</div>
@@ -6078,6 +6124,49 @@ body.view-desk .layout{padding-top:0!important}
       return [...advice[g.k],({"模型合作":"是否进入首批模型适配队列？","推理效率":"是否安排小规模性能验证？","昇腾生态":"现有项目是否需要同步调整交付计划？","竞争格局":"哪些在谈项目需要补充竞品对照？"})[g.k]];
     }
     const openDeals=()=> (signals.notices||[]).filter(r=>!r.change&&Date.parse(r.deadline)>Date.now()).sort((a,b)=>Date.parse(a.deadline)-Date.parse(b.deadline));
+    const supportKey=r=>"matrix-"+r.model+"-"+r.device;
+    const flagged=combo.filter(r=>r.status!=="上游支持");
+    const reviewKey="airadar:review-v1";
+    const reviews=new Map(Object.entries(storeGet(reviewKey,{})||{}));
+    const reviewId=r=>supportKey(r)+"|"+r.status+"|"+(r.revision||"");
+    const reviewState=r=>reviews.get(reviewId(r))||"待核对";
+    let riskFilter="全部",riskDevice="";
+    const changesInSpan=()=>(table.changes||[]).filter(x=>recent({publishedAt:x.seen+"T12:00:00+08:00"},span));
+    function supportWatch(){
+      const changes=changesInSpan(),linked=r=>!!records[supportKey(r)];
+      const group=flagged.filter(r=>!riskDevice||r.device===riskDevice);
+      const subset=k=>group.filter(r=>k==="全部"||(k==="已关联"?linked(r):k===r.status||k===reviewState(r)));
+      const filters=["全部","待核对","跟进中","已核对","已关联",...new Set(flagged.map(r=>r.status))];
+      const rows=subset(riskFilter).sort((a,b)=>Number(linked(b))-Number(linked(a))||Number(a.status!=="停止维护")-Number(b.status!=="停止维护"));
+      return `<section class="intel-box support-watch">
+        <div class="intel-title"><h2>模型维护风险</h2><small>${table.url?link(table,"vLLM Ascend ↗")+" · "+esc(table.date)+(table.cached||signals.stale?" · 缓存":""):"暂无数据"}</small></div>
+        <p class="risk-explain">以下为上游当前标记，独立于新闻和关注筛选。已关联指该组合有本机验证单，无法据此确认生产环境受影响。</p>
+        <div class="risk-counters">${[["停止维护",flagged.filter(r=>r.status==="停止维护").length],["实验性",flagged.filter(r=>r.status==="实验性").length],["已关联",flagged.filter(linked).length],["待核对",flagged.filter(r=>reviewState(r)==="待核对").length]].map(([k,n])=>`<button data-job="risk-count" data-value="${k}">${k} <b>${n}</b></button>`).join("")}</div>
+        <details class="risk-history" ${changes.length?"open":""}><summary>近 ${span} 天观测到的状态变化 · ${changes.length}</summary>
+        <p>仅对比连续成功采集到的同型号、同硬件组合。日期是首次观测日，未记录变化不代表期间没有变化。</p>
+        ${changes.map(x=>`<p>${esc(x.seen)}　${esc(x.model)} · ${esc(x.device)}　${link({url:x.oldUrl},x.prior)} → ${link(x,x.status+" ↗")}</p>`).join("")}</details>
+        <div class="risk-tools"><label>硬件 <select id="riskDevice">${["",...new Set(flagged.map(r=>r.device))].map(d=>`<option value="${esc(d)}" ${d===riskDevice?"selected":""}>${esc(d||"全部硬件")}</option>`).join("")}</select></label>
+        <label>查看 <select id="riskFilter">${filters.map(k=>`<option value="${esc(k)}" ${k===riskFilter?"selected":""}>${esc(k)} (${subset(k).length})</option>`).join("")}</select></label>
+        <small>核对进度仅保存在本机，状态变化后重新核对。</small></div>
+        <div class="risk-rows" tabindex="0" aria-label="待评估的模型与硬件组合">${rows.map(r=>{
+          const local=records[supportKey(r)];
+          return `<div class="risk-entry"><div><b>${esc(r.model)}</b><small>${esc(r.device)}</small></div>
+           ${link({url:table.url+"#L"+r.line},r.status+" ↗")}
+           <select data-review="${combo.indexOf(r)}" aria-label="${esc(r.model+" "+r.device)} 核对进度">${["待核对","跟进中","已核对"].map(k=>`<option ${reviewState(r)===k?"selected":""}>${k}</option>`).join("")}</select>
+           ${btn("verify",local?"本机 · "+status(local):"发起验证",String(combo.indexOf(r)))}</div>`;
+        }).join("")||`<p>${combo.length?"该条件下没有匹配的组合。":"尚未取得适配矩阵，请稍后查看。"}</p>`}</div>
+        <p>建议先核实在用框架版本，再决定固定版本、迁移或回归。停止维护不代表已部署版本立即不可用。</p>
+      </section>`;
+    }
+    function refreshWatch(id){
+      const box=root.querySelector(".support-watch");
+      const top=box.querySelector(".risk-rows").scrollTop;
+      const expanded=box.querySelector(".risk-history").open;
+      box.outerHTML=supportWatch();
+      root.querySelector(".risk-history").open=expanded;
+      root.querySelector(".risk-rows").scrollTop=top;
+      (root.querySelector(id)||$("#riskFilter")).focus({preventScroll:true});
+    }
     function indicators(data){
       const risks=data.all.filter(g=>alertRe.test(g.title+" "+g.rows[0].title));
       const rivals=data.all.filter(g=>g.brands.length);
@@ -6085,10 +6174,27 @@ body.view-desk .layout{padding-top:0!important}
       const blocked=listFor("已记录").filter(i=>status(records[i.id])==="有阻塞");
       return {risks,rivals,live,blocked};
     }
+    function periodComparison(data){
+      const baseline=new Date(Date.parse(anchor)-(span*2-1)*86400000).toISOString().slice(0,10);
+      if(!items.some(i=>!i.dateUnknown&&dayKey(i.publishedAt)&&dayKey(i.publishedAt)<=baseline))
+        return `<p class="period-note">快照未覆盖前 ${span} 天完整对比期，暂不展示差值。</p>`;
+      const prior=briefing(span);
+      const scoped=d=>panel==="brief"?d.scoped:focusGroups(d);
+      const current=scoped(data),previous=scoped(prior);
+      const delta=current.length-previous.length;
+      const format=n=>n>0?"+"+n:String(n);
+      const end=new Date(Date.parse(anchor)-span*86400000).toISOString().slice(0,10);
+      return `<details class="period-note"><summary>较前 ${span} 天　<b>${format(delta)} 个事件</b></summary>
+      <p>对比期 ${baseline} 至 ${end}，沿用当前筛选条件。差值仅反映快照内收录量，受来源覆盖与采集频率影响。</p>
+      ${topics.map(k=>{
+        const a=current.filter(g=>g.k===k).length,b=previous.filter(g=>g.k===k).length;
+        return a||b?`<div><span>${k}</span><span>${b} → ${a}</span><b>${format(a-b)}</b></div>`:"";
+      }).join("")}</details>`;
+    }
     function navigation(data){
       const {risks,rivals,live,blocked}=indicators(data);
       const cells=[
-        ["risk",risks.length,"公开风险信号","周期内 · 待核实"],
+        ["risk",risks.length,"新闻风险信号",table.url?"另有 "+flagged.length+" 组维护提示":"适配表未获取"],
         ["deals",live.length,"未截止商机",live.filter(r=>Date.parse(r.deadline)-Date.now()<=72*36e5).length+" 项在 72 小时内截止"],
         ["rivals",rivals.length,"竞争与平台动态","周期内 · "+new Set(rivals.flatMap(g=>g.brands)).size+" 个观察对象"],
         ["models",data.all.filter(g=>g.k==="昇腾生态").length,"昇腾生态动态","周期内 · 查看适配证据"]
@@ -6173,14 +6279,16 @@ body.view-desk .layout{padding-top:0!important}
           ${g.rows.length>1?`<details><summary>全部原文 · ${g.rows.length}</summary>${g.rows.map(r=>link(r,g.release?version(r):r.source)).join("")}</details>`:""}</div>
         </article>`;
       }).join("");
-      return `${nav}${watchPanel()}${filters}${panel==="brief"?`<div class="r-topic" aria-label="筛选议题">${["",...topics].map(k=>`<button data-job="topic" data-value="${k}" aria-pressed="${k===activeTopic}" class="${k===activeTopic?"on":""}">${k||(watching?"关注全部":"重点研判")}<span>${k?all.filter(g=>g.k===k).length:watching?all.length:Math.min(3,picks.length)}</span></button>`).join("")}</div>
+      return `${nav}${panel==="risk"?supportWatch():""}${watchPanel(data.hidden)}${filters}${panel==="brief"?`<div class="r-topic" aria-label="筛选议题">${["",...topics].map(k=>`<button data-job="topic" data-value="${k}" aria-pressed="${k===activeTopic}" class="${k===activeTopic?"on":""}">${k||(watching?"关注全部":"重点研判")}<span>${k?all.filter(g=>g.k===k).length:watching?all.length:Math.min(3,picks.length)}</span></button>`).join("")}</div>
         `:""}<div class="ds-layout"><div>
-        <div class="intel-title"><h2>${panels[panel]} · ${shown.length}</h2><small>${panel==="risk"?"标题命中风险词，待核实影响":"按事件归并 · 规则研判"}</small></div>
+        <div class="intel-title"><h2>${(panel==="risk"?"新闻风险信号":panels[panel])} · ${shown.length}</h2><small>${panel==="risk"?"标题命中风险词，待核实影响":"按事件归并 · 规则研判"}</small></div>
 
         ${entries||'<p>所选时段没有符合条件的重点。可切换到近 30 天，或查看资讯。</p>'}
         <details class="ds-all"><summary>本页事件索引 · ${index.length}</summary>${index.map(g=>`<p>${g.k} · ${origin(g.rows[0])}<br>${link(g.rows[0],g.title)}</p>`).join("")}</details>
         </div><aside>
-        ${trend(panel==="brief"?all:shown)}${legend}
+        ${panel==="risk"?`<section class="ds-check incident"><h2>服务状态核查</h2><p>服务是否恢复请查厂商实时公告。快讯仅作线索，不计入新闻风险数。</p>${link({url:"https://status.deepseek.com/"},"DeepSeek 官方服务状态 ↗")}
+        ${items.filter(i=>recent(i,span)&&!i.rumor&&channelOf(i)==="media"&&domestic.test(i.title)&&/故障|中断|服务恢复|宕机/.test(i.title)&&(!watching||hits(i).length)).slice(0,3).map(i=>`<p>${origin(i)} · 待核实<br>${link(i,i.title)}</p>`).join("")}</section>`:""}
+        ${trend(panel==="brief"?all:shown,data)}${legend}
         ${panel==="brief"?`<section class="ds-check"><h2>待核实线索</h2>
         ${pending.map(i=>`<article><small>${origin(i)} · ${esc((i.cautions||[]).join(" / ")||"待核实")}</small><h4>${link(i,i.title)}</h4><p>${watchText(i)}</p></article>`).join("")||'<p>暂无需要跟进的线索。</p>'}</section>`:""}
         <section class="ds-check"><h2>硬件资料</h2>${btn("compare","硬件对比 →")} ${["910b","910c"].map(k=>btn("chip","昇腾 "+k.toUpperCase()+" ↗","huawei-ascend-"+k)).join(" ")}</section>
@@ -6196,8 +6304,12 @@ body.view-desk .layout{padding-top:0!important}
       if(panel==="feedback")return;
       const selected=focusGroups(data);
       const lines=["# 昇腾决策简报",`截至 ${anchor} · 近 ${span} 天 · 基于公开资料，研判与建议供讨论`];
+      if(muted.length)lines.push("已应用本机静音筛选。");
       if(panel!=="brief")lines.push("",panels[panel]+" · "+(vendor||"全部")+" · "+selected.length+" 个事件"+(watching?" · 已按本机关注筛选":""));
       else lines.push("",(activeTopic||"全部议题")+(watching?" · 已按本机关注筛选":""),agenda(scoped),"","## 议题统计",...(activeTopic?[activeTopic]:topics).map(k=>"- "+k+"　"+scoped.filter(g=>g.k===k).length+" 个事件"));
+      if(panel==="risk"){
+        lines.push("","## 上游维护状态 · 全部硬件 · "+(table.date||"暂无数据"),"仅含公开文档。未附本机核对与测试结果。",...flagged.map(r=>"- "+r.model+" · "+r.device+" · ["+r.status+"]("+table.url+"#L"+r.line+")"),"","## 观测到的状态变化 · "+changesInSpan().length,...changesInSpan().map(c=>"- "+c.seen+" · "+c.model+" · "+c.device+" · ["+c.prior+"]("+c.oldUrl+") → ["+c.status+"]("+c.url+")"),"","## 新闻风险信号");
+      }
       for(const g of selected)lines.push("","## "+g.k+" · "+g.title,g.note,"","决策问题　"+g.next[2],"影响判断　"+g.next[0],"建议动作　"+g.next[1],"",
         ...g.rows.map(i=>"- "+dayKey(i.publishedAt)+" ["+i.source+" · "+(g.release?version(i):i.title)+"]("+i.url+")"));
       if(panel==="brief"&&pending.length)lines.push("","## 待核实线索（不能作为已确认事实引用）",...pending.map(i=>"- ["+i.title+"]("+i.url+")　"+watchText(i)));
@@ -6370,7 +6482,7 @@ body.view-desk .layout{padding-top:0!important}
       if(role==="lead"&&panel!=="brief")p.set("panel",panel);
       if(span===30)p.set("period","30");
     }
-    const panelIntro={risk:"风险预警 · 先确认受影响的版本和交付范围，再决定是否升级处理。",deals:"商业机会 · 核对预算、技术门槛和截止日期，关注近期采购窗口。",rivals:"竞争情报 · 跟踪芯片、推理框架和云平台的选型变化。",models:"适配矩阵 · 对照上游文档，按型号和硬件组合发起验证。",feedback:"交付反馈 · 查看本机验证进展，优先跟进阻塞步骤。"};
+    const panelIntro={risk:"风险预警 · 对照上游维护状态和本机验证单，优先排查在用版本。",deals:"商业机会 · 核对预算、技术门槛和截止日期，关注近期采购窗口。",rivals:"竞争情报 · 跟踪芯片、推理框架和云平台的选型变化。",models:"适配矩阵 · 对照上游文档，按型号和硬件组合发起验证。",feedback:"交付反馈 · 查看本机验证进展，优先跟进阻塞步骤。"};
     function show(){
       const lead=role==="lead", data=lead?briefing():null;
       root.dataset.role=role;
@@ -6392,6 +6504,18 @@ body.view-desk .layout{padding-top:0!important}
       if($("#rNone"))$("#rNone").hidden=!rows.length||rows.some(b=>!b.hidden);
     }
     root.addEventListener("change",e=>{
+      if(e.target.id==="riskDevice"||e.target.id==="riskFilter"){
+        if(e.target.id==="riskDevice")riskDevice=e.target.value;
+        else riskFilter=e.target.value;
+        refreshWatch("#"+e.target.id);return;
+      }
+      if(e.target.matches("[data-review]")){
+        const idx=e.target.dataset.review;
+        reviews.set(reviewId(combo[+idx]),e.target.value);
+        storeSet(reviewKey,Object.fromEntries(reviews));
+        if(storeGet(reviewKey,{})?.[reviewId(combo[+idx])]!==e.target.value)toast("未能写入本机，核对进度仅本次有效");
+        refreshWatch('[data-review="'+idx+'"]');return;
+      }
       if(e.target.id==="recordFile"){
         const file=e.target.files[0];e.target.value="";restoreLocal(file);
       }
@@ -6408,6 +6532,10 @@ body.view-desk .layout{padding-top:0!important}
       const b=e.target.closest("[data-job]");
       if(!b)return;
       const {job,value}=b.dataset;
+      if(job==="risk-count"){
+        riskDevice="";riskFilter=value;
+        refreshWatch("#riskFilter");root.querySelector(".risk-rows").scrollTop=0;return;
+      }
       if(["panel","vendor","device"].includes(job)){
         if(job==="panel"){panel=value;activeTopic="";chartDay="";vendor="";}
         if(job==="vendor"){vendor=value;chartDay="";}
@@ -6431,10 +6559,11 @@ body.view-desk .layout{padding-top:0!important}
         }
         window.scrollTo(0,0);
       }
+      if(job==="unmute"){muted=[];storeSet(muteKey,[]);setWatch(watching);return;}
       if(job==="watch-toggle"&&words.length)return setWatch(!watching);
       if(job==="watch-edit"||job==="watch-toggle"){
         const edit=$("#watchEdit");edit.hidden=!edit.hidden;
-        if(!edit.hidden){$("#watchWords").value=words.join("，");$("#watchWords").focus();}
+        if(!edit.hidden){$("#muteWords").value=muted.join("，");$("#watchWords").value=words.join("，");$("#watchWords").focus();}
         return;
       }
       if(job==="preset"){

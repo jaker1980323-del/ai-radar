@@ -3418,6 +3418,17 @@ def main() -> int:
                      Path(ROOT,"scripts","hardware_sources.py").read_text(encoding="utf8")])
     if prior.get("hardwareRevision")!=revision:
         due.add("hardware")
+    target=os.getenv("RADAR_RECOVERY_SLOT","")
+    if target:
+        from scripts.cadence import recovery_work, fingerprint
+        if args.fresh or args.force_full or not prior.get("items") or not args.checkpoint:
+            raise ValueError("Recovery requires a prior snapshot and incremental mode")
+        saved=json.loads(Path(args.checkpoint).read_text(encoding="utf8"))
+        if saved["signature"] != prior.get("runState") or fingerprint(prior)!=saved["signature"]:
+            raise ValueError("Checkpoint does not match the deployed snapshot")
+        due=recovery_work(target,clock.now,clock.rows)
+        if prior.get("hardwareRevision")!=revision or prior.get("siteRevision")!=site_hash(Path(ROOT)):
+            raise ValueError("Wait for the main build before attempting recovery")
     log("本次到期 "+(", ".join(sorted(due)) or "无"))
     previous = None if args.fresh else previous_snapshot
     prev_versions: dict[str, str] = {}
@@ -3636,7 +3647,7 @@ def main() -> int:
         "schema": 1,
         "refresh": clock.snapshot(),
         "calendar": today.isoformat(),
-        "hardwareRevision": revision,
+        "hardwareRevision": revision if "hardware" in due else prior.get("hardwareRevision"),
         "siteRevision": site_hash(Path(ROOT)),
         "evidence": evidence,
         "linkHealth": link_health,

@@ -1,5 +1,5 @@
 """Per-source checkpoints. Wall time never doubles as evidence of changed content."""
-from datetime import datetime
+from datetime import datetime, timedelta
 from email.utils import parsedate_to_datetime
 from pathlib import Path
 import hashlib
@@ -8,6 +8,7 @@ import json
 import threading
 import time
 
+RECOVERY_GRACE = 45
 INTERVALS = dict(news=1, signals=1, upstream=1, releases=1, models=3, usage=3,
                  docs=6, performance=6, hardware=6, links=6)
 
@@ -17,6 +18,26 @@ def elapsed(stamp, now):
         return (now - datetime.fromisoformat(stamp)).total_seconds()
     except (TypeError, ValueError):
         return float("inf")
+
+
+def slot(dt):
+    return int(dt.timestamp()-17*60)//3600
+
+
+def missing(rows, target):
+    """Only completely overdue tiers. Partial checks keep individual failure flags."""
+    due=[]
+    for key,hours in INTERVALS.items():
+        stamp=rows.get(key,{}).get("success")
+        if not stamp or target-slot(datetime.fromisoformat(stamp))>=hours:
+            due.append(key)
+    return due
+
+
+def recovery_work(target, now, rows):
+    if not target.isdecimal() or not slot(now)-2 <= int(target) <= slot(now-timedelta(minutes=RECOVERY_GRACE)):
+        raise ValueError("Recovery slot expired or invalid")
+    return set(missing(rows,int(target)))
 
 
 class Clock:
@@ -35,7 +56,6 @@ class Clock:
         # Only schedule events may advance on a slot boundary. Other triggers
         # keep the elapsed-time gate unless explicitly forced.
         if self.scheduled and 0 <= age < INTERVALS[key]*3600:
-            slot=lambda dt:int(dt.timestamp()-17*60)//3600
             if slot(self.now)-slot(datetime.fromisoformat(row["success"]))>=INTERVALS[key]:
                 return True
         return (self.force or row.get("status") == "failed"
@@ -150,7 +170,7 @@ def checkpoint(previous, data, statefile, work=(), started=None):
         history=json.loads(path.read_text(encoding="utf8")).get("runs",[]) if path.is_file() else []
         if started and os.getenv("GITHUB_RUN_ID"):
             run={"id":os.environ["GITHUB_RUN_ID"],"attempt":os.getenv("GITHUB_RUN_ATTEMPT","1"),
-                 "event":os.getenv("GITHUB_EVENT_NAME"),"start":started,"tasks":sorted(work),
+                 "event":"recovery" if os.getenv("RADAR_RECOVERY_SLOT") else os.getenv("GITHUB_EVENT_NAME"),"start":started,"tasks":sorted(work),
                  "status":{k:data["refresh"]["rows"][k]["status"] for k in work},
                  "changed":changed,"signature":current}
             history=[x for x in history if (x["id"],x["attempt"])!=(run["id"],run["attempt"])]

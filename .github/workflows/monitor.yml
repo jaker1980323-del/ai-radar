@@ -1,0 +1,66 @@
+name: Radar Watchdog
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Update AI Radar"]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/monitor.yml"
+      - "scripts/watchdog.py"
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: radar-watchdog
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    outputs:
+      target: ${{ steps.inspect.outputs.target }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - id: inspect
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python -m scripts.watchdog
+
+  recover:
+    needs: check
+    if: needs.check.outputs.target != ''
+    uses: ./.github/workflows/pages.yml
+    with:
+      recovery_slot: ${{ needs.check.outputs.target }}
+
+  verify:
+    needs: [check, recover]
+    if: always() && needs.check.result == 'success' && needs.check.outputs.target != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RECOVERY_OUTCOME: ${{ needs.recover.result }}
+        run: python -m scripts.watchdog

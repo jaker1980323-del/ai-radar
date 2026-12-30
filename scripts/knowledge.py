@@ -212,10 +212,12 @@ def collect(fetch, previous, now):
         tree = json.loads(fetch("https://api.github.com/repos/sgl-project/sglang/git/trees/main?recursive=1"))
         return sglang_index(tree, previous.get("sg", {}), day)
 
-    with ThreadPoolExecutor(max_workers=7) as pool:
+    from scripts.motor import collect as motor
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        templates = pool.submit(guarded, lambda: motor(fetch, previous.get("motor", {}), now), previous.get("motor", {}))
         second = pool.submit(guarded, sg, previous.get("sg", {}))
         docs = pool.submit(guarded, library, previous.get("library", {}))
         config = pool.submit(guarded, stack, previous.get("stack", {}))
         jobs = {k: pool.submit(guarded, lambda k=k, repo=repo: release(k, repo),
                                previous.get("releases", {}).get(k, {"name": k})) for k, repo in PROJECTS.items()}
-        return dict(stack=config.result(), library=docs.result(), sg=second.result(), releases={k: v.result() for k, v in jobs.items()})
+        return dict(motor=templates.result(), stack=config.result(), library=docs.result(), sg=second.result(), releases={k: v.result() for k, v in jobs.items()})

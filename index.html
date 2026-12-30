@@ -3216,6 +3216,51 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 .kb-code{align-items:start;flex-direction:column}
 }
 </style>
+<style>
+.rank-tools,.rank-labels,.motor-controls,.model-position{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.rank-tools{margin:12px 0;color:var(--muted);font-size:13px}
+.rank-tools strong{margin-right:6px}
+.rank-tools button,#deskView .rank-tools button,.motor-controls select{padding:7px 12px;border:1px solid var(--line);color:var(--muted);font:600 13px var(--font);border-radius:9px;background:var(--panel);cursor:pointer}
+.rank-tools button[aria-pressed=true],#deskView .rank-tools button[aria-pressed=true]{background:var(--ds,var(--accent));border-color:transparent;color:var(--panel)}
+.rank-tools details{padding:0;border:0;max-width:100%}
+.rank-tools summary{cursor:pointer;color:var(--accent)}
+.rank-tools p{line-height:1.7}
+.rank-labels{margin:6px 0}
+.rank-labels span{display:inline-block;background:var(--panel-2);color:var(--accent);padding:3px 7px;border-radius:6px;font-size:12px;line-height:1.55;white-space:normal}
+.rank-labels:empty{display:none}
+.rank-top{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 20px;margin-bottom:16px}
+.rank-top>b{font-size:16px;display:block;margin-bottom:10px}
+.rank-top button{display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:6px;text-align:left;width:100%;font-size:15px;font-weight:600;padding:7px 0;line-height:1.55;color:var(--text);border:0;border-top:1px solid var(--line);background:none;cursor:pointer}
+.rank-top button:hover{color:var(--accent)}
+.rank-top em,.model-position b{font:700 16px var(--font-mono);color:var(--accent)}
+#deskView .ds-story:first-of-type{border-top:3px solid var(--accent)}
+#deskView .ds-story:first-of-type .ds-kicker b,.model-group:nth-child(-n+3) .model-position b{color:var(--panel);background:var(--ds)}
+.model-position b{padding:3px 7px;border-radius:6px}
+.model-position{margin-bottom:7px}
+.model-position strong{font-size:17px}
+.model-group,.motor-guide{min-width:0;background:var(--bg-soft);border:1px solid var(--line);border-radius:14px;padding:16px;align-self:start}
+.model-group:has(details[open]){grid-column:1/-1}
+.model-group .kb-card{background:var(--panel);margin-top:9px;padding:12px}
+.model-group .kb-card h3{font-size:14px!important}
+.motor-guide{margin:14px 0;scroll-margin-top:130px}
+.motor-guide ol{padding-left:22px;font-size:14px;line-height:1.8;margin:10px 0}
+.motor-flow{padding:12px 16px;background:#0f3541;color:#baf9ec;border-radius:10px;font-size:14px;font-weight:600}
+.motor-role{margin:10px 0;padding:11px;background:var(--panel);border-radius:10px;display:grid;gap:4px;font-size:13px}
+.motor-role code{color:var(--tech)}
+.motor-controls{margin:12px 0 4px}
+#kbFramework[hidden]{display:none}
+#catalogGrid .rank-labels span{font-size:11px}
+@media(max-width:760px){
+.rank-top button{grid-template-columns:26px 1fr;font-size:14px}
+.rank-top button .rank-labels{grid-column:2;margin:0}
+.rank-top{padding:14px}
+.rank-tools button,#deskView .rank-tools button{padding:7px 9px;font-size:12px}
+.rank-tools strong{font-size:12px;margin-right:0}
+.motor-guide,.model-group{padding:12px}
+.motor-modes strong{display:none}
+.rank-tools{gap:5px}
+}
+</style>
 </head>
 <body>
 
@@ -3364,6 +3409,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       <div id="staleBar" class="stale-bar" hidden></div>
       <div id="newBar" class="new-bar" hidden></div>
       <div id="activeFilters" class="active-filters" hidden></div>
+      <div id="feedRanks"></div>
       <div class="brief-bar" id="briefBar" hidden>
         <div class="brief-tabs">
           <button class="brief-tab active" data-brief="today">今日</button>
@@ -3885,9 +3931,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     briefTab: "today",
     healthOpen: false,
     q: "",
-    sort: "time"
+    sort: "smart"
   };
-  var catState = { view: "models", q: "", sort: "news", dir: "desc", selectedId: "", org: "all", price: "all", rows: [] };
+  var catState = { view: "models", q: "", sort: "smart", dir: "desc", selectedId: "", org: "all", price: "all", rows: [] };
   var entityRef = null;
   var entityReturn = null;
   var toastTimer = null;
@@ -4044,6 +4090,101 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }).join("");
   }
 
+  // Use the snapshot date so the offline copy and the live dashboard agree.
+  const rankDate=dayKey(DATA.generatedAt)||todayKey();
+  const dayAge=d=>{const n=(Date.parse(rankDate)-Date.parse(dayKey(d)))/86400000;return Number.isFinite(n)&&n>=0?n:9999;};
+  const topicLexicon=[
+    ["昇腾 950",/(?:昇腾|ascend)\s*950|950(?:pr|dt)/i],["MindIE",/MindIE/i],
+    ["昇腾",/昇腾|Ascend\b|torch[_-]?npu|\bCANN\b/i],["vLLM",/vllm/i],["SGLang",/sglang/i],
+    ["DeepSeek",/deepseek|深度求索/i],["Qwen",/qwen|千问/i],["GLM",/GLM[-\d ]|智谱/i],
+    ["混元",/混元|\bhy\d/i],["Kimi",/kimi|月之暗面/i],["MiniMax",/MiniMax/i],
+    ["摩尔线程",/摩尔线程|Moore Threads/i],["寒武纪",/寒武纪|Cambricon/i],
+    ["英伟达",/NVIDIA|英伟达/i],["AMD",/\bAMD\b/i],["豆包",/豆包|Seedance/i],
+    ["Claude",/Claude|Anthropic/i],["OpenAI",/OpenAI|ChatGPT|\bGPT[- ]/i],["Gemini",/Gemini/i]
+  ];
+  const topicReach=new Map(topicLexicon.map(([t])=>[t,new Map()]));
+  for(const i of items){
+    if(i.dateUnknown||dayAge(i.publishedAt)>=7||isPaper(i)||i.rumor||i.channel==="archive"||!["S","B"].includes(evidence(i)))continue;
+    for(const [t,re] of topicLexicon)if(re.test(i.title)){
+      const map=topicReach.get(t),key=i.sourceId||i.source;
+      map.set(key,Math.max(map.get(key)||0,2**(-dayAge(i.publishedAt)/3)));
+    }
+  }
+  const itemRankCache=new WeakMap();
+  function itemRank(i){
+    if(itemRankCache.has(i))return itemRankCache.get(i);
+    const ev=eventFor(i),sources=Math.max(1,ev?.sourceCount||0,new Set([i.source,...(i.also||[]).map(x=>x.source||x)]).size);
+    const age=i.dateUnknown?9999:dayAge(i.publishedAt),fresh=2**(-age/4);
+    const caution=i.rumor||(i.cautions||[]).some(c=>/夸张|转述|预测|未证实/.test(c));
+    const own=/昇腾|Ascend\b|MindIE|\bCANN\b|torch[_-]?npu/i.test(i.title+" "+i.source);
+    const release=/发布|开源|上市|适配|上线|停服|停售|涨价|降价|停止维护|供货|量产|release|launch|deprecat/i.test(i.title)||i.kind==="release"||/\/releases\/tag\//.test(i.url);
+    const demand=/算力|芯片|推理|部署|招标|中标|量化|GPU|NPU|vLLM|SGLang|MoE|[Pp]refill/i.test(i.title);
+    const points=Math.max(0,Number(i.impact?.hn?.points)||0);
+    const theme=topicLexicon.find(([,re])=>re.test(i.title))?.[0];
+    const reach=topicReach.get(theme),coverage=reach?.size||0;
+    const buzz=coverage>1?Math.min(15,Math.log2(1+[...reach.values()].reduce((a,b)=>a+b,0))*5):0;
+    const exposure=buzz+Math.min(40,Math.log2(sources)*17)+Math.min(12,Math.log2(1+points)*1.5);
+    const importance=(i.score||0)*30+(own?32:demand?10:0)+(release?16:0)+(i.official?16:channelOf(i)==="specialist"?7:0);
+    const factor=caution ? .12 : i.channel==="archive" ? .25 : 1;
+    const heat=factor*(exposure+8*fresh)*(.15+.85*fresh);
+    const key=factor*(importance+exposure*.4)*(.36+.64*fresh);
+    const reasons=[own?"昇腾相关":demand?"算力与部署":"",release?"发布或变动":"",sources>1?"同题 "+sources+" 源":"",coverage>1?theme+" 话题 "+coverage+" 源":"",points?"HN "+points:"",age<=1?"近两日":""].filter(Boolean);
+    const result={sources,age,heat,key,smart:key+heat*.75,reasons:caution?["待核实"]:reasons,points};
+    itemRankCache.set(i,result);return result;
+  }
+  function byPriority(mode){
+    return (a,b)=>{
+      const x=itemRank(a),y=itemRank(b);
+      return (mode==="hot"?y.heat-x.heat:mode==="score"?y.key-x.key:y.smart-x.smart)||y.key-x.key||Date.parse(b.publishedAt)-Date.parse(a.publishedAt);
+    };
+  }
+  function rankLabels(i){
+    return `<div class="rank-labels">${itemRank(i).reasons.map(v=>`<span>${esc(v)}</span>`).join("")}</div>`;
+  }
+  const modelKey=s=>String(s||"").toLowerCase().replace(/[-_.\s/]/g,"");
+  const modelSignals=new Map(),modelTitles=items.filter(i=>!i.rumor&&!i.dateUnknown&&dayAge(i.publishedAt)<30&&i.channel!=="archive"&&!(i.cautions||[]).some(c=>/夸张|转述|预测/.test(c))).map(i=>[modelKey(i.title),i]);
+  const chart=DATA.benchmarks||{};
+  const market=new Map();
+  function marketEntry(label){
+    const k=modelKey(label);
+    if(!market.has(k))market.set(k,{date:"",tokens:0,ids:new Set()});
+    return market.get(k);
+  }
+  for(const m of [...(catalog.listings||[]),...(catalog.models||[])]){
+    if(!m.created||dayAge(m.created)===9999)continue;
+    for(const name of [m.name,(m.id||"").split("/").pop().replace(/-(?:20\d{6}|\d{4})$/,"")]){
+      const e=marketEntry(name);
+      if(e.date<m.created)e.date=m.created;
+    }
+  }
+  for(const m of chart.items||[]){
+    const e=marketEntry(m.name);
+    if(m.id&&!e.ids.has(m.id)){e.ids.add(m.id);e.tokens+=Number(m.tokens)||0;}
+  }
+  function modelSignal(name){
+    const k=modelKey(name);
+    if(modelSignals.has(k))return modelSignals.get(k);
+    const entry=market.get(k)||{},date=entry.date||"",tokens=entry.tokens||0;
+    const mentions=new Set(),sources=new Set();
+    let latest="";
+    if(k.length>=5)for(const [title,i] of modelTitles){
+      const j=title.indexOf(k);
+      if(j<0||/[a-z0-9]/.test(title[j+k.length]||"")&&/\d$/.test(k))continue;
+      mentions.add(i.eventId||i.id);sources.add(i.sourceId||i.source);
+      const d=dayKey(i.publishedAt);
+      if(d>latest)latest=d;
+    }
+    const fresh=date?2**(-dayAge(date)/45):0;
+    const usage=tokens?Math.min(1,Math.log10(tokens+1)/14)*Math.min(1,2**(-Math.max(0,dayAge(chart.week)-14)/14)):0;
+    const heat=usage*60+Math.min(24,sources.size*5)+Math.min(16,mentions.size*3);
+    const info={date,tokens,count:mentions.size,sources:sources.size,latest,heat,smart:heat*.6+fresh*40};
+    modelSignals.set(k,info);
+    return info;
+  }
+  function modelBadges(m){
+    const volume=m.tokens>=1e12?(m.tokens/1e12).toFixed(1)+"T":(m.tokens/1e9).toFixed(1)+"B";
+    return `<div class="rank-labels">${m.date?`<span>上架 ${esc(m.date)}</span>`:""}${m.tokens?`<span>周用量 ${volume} tokens</span>`:""}${m.count?`<span>30 天 ${m.count} 个事件 · ${m.sources} 个来源</span>`:""}</div>`;
+  }
   function filteredItems() {
     var q = state.q.trim().toLowerCase();
     var cutoff = rangeCutoff();
@@ -4073,13 +4214,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       return true;
     });
 
-    list.sort(state.sort === "score"
-      ? function (a, b) {
-          if ((b.score || 0) !== (a.score || 0)) return (b.score || 0) - (a.score || 0);
-          if (!!b.officialPriority !== !!a.officialPriority) return b.officialPriority ? 1 : -1;
-          return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
-        }
-      : function (a, b) { return Date.parse(b.publishedAt) - Date.parse(a.publishedAt); });
+    list.sort(state.sort==="time"||state.sort==="smart"?(a,b)=>Date.parse(b.publishedAt)-Date.parse(a.publishedAt):byPriority(state.sort));
     return list;
   }
 
@@ -4138,7 +4273,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         '<h3 class="card-title"><a class="title" href="' + esc(safeUrl(item.url)) + '" target="_blank" rel="noopener noreferrer">' + highlight(headline(item), state.q) + "</a></h3>" +
         '<button class="star-btn" data-act="star" title="收藏">' + (star ? "★" : "☆") + "</button>" +
       "</div>" +
-      summary +
+      (state.sort==="score"||state.sort==="hot"?rankLabels(item):"")+summary +
       '<div class="card-meta">' +
         '<span class="src">' + esc(item.source) + "</span>" +
         '<span class="sep">·</span>' +
@@ -4704,6 +4839,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   }
 
   function catSortValue(entry, kind, key) {
+    if(key==="smart")return modelSignal(entry.name).smart;
+    if(key==="hot")return modelSignal(entry.name).heat;
+    if(key==="created")return dayAge(entry.created)===9999?0:Date.parse(entry.created);
     if (key === "name") return String(entry.name || "");
     if (key === "org") return String(entry.org || entry.vendor || "");
     if (key === "type") return String(entry.type || "");
@@ -4719,6 +4857,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     return 0;
   }
 
+  $("#catalogGrid").addEventListener("click",e=>{
+    const b=e.target.closest("[data-model-sort]");if(!b)return;
+    catState.sort=b.dataset.modelSort;catState.dir="desc";renderCatalog();
+  });
   function sortCatalog(list, kind) {
     var dir = catState.dir === "asc" ? 1 : -1;
     return list.slice().sort(function (a, b) {
@@ -4765,6 +4907,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       var row = '<tr class="cat-row' + (selected ? " is-selected" : "") + '" data-cat-kind="' +
         kind + '" data-cat-id="' + esc(entry.id) + '" tabindex="0" aria-label="' + esc(entry.name) + '">' +
         '<td class="ct-name"><strong>' + esc(entry.name) + "</strong>" +
+          (isModel?modelBadges(modelSignal(entry.name)):"") +
           (entry.note ? '<span class="ct-note">' + esc(entry.note) + "</span>" : "") + "</td>" +
         '<td class="ct-org">' + esc(entry.org || entry.vendor || "—") + "</td>";
       if (isModel) {
@@ -4994,7 +5137,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         (list.length ? "这些条目还没有相关资讯，已归入下方规格库。" : "没有匹配的模型或硬件。试试换个关键词。") +
         "</div>";
     } else {
-      grid.innerHTML = catalogTable(kind, withNews);
+      grid.innerHTML = (kind==="models"?`<div class="rank-tools">${[["smart","新热综合"],["created","最新上架"],["hot","使用与关注"]].map(([k,t])=>`<button data-model-sort="${k}" aria-pressed="${k===catState.sort}">${t}</button>`).join("")}</div>`:"")+catalogTable(kind, withNews);
     }
 
     var specLib = $("#hwSpecLib");
@@ -5930,7 +6073,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     state.packs = Array.isArray(view.packs) ? view.packs.slice() : [];
     storeSet("airadar:packs", state.packs);
     state.q = view.q || "";
-    state.sort = view.sort || "time";
+    state.sort = view.sort || "smart";
     state.view = "feed";
     $("#unreadOnly").checked = state.unread;
     $("#starOnly").checked = state.star;
@@ -6043,8 +6186,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       muted=mute;storeSet(muteKey,muted);
       words=next;activeTopic="";setWatch(true);
     });
+    let leadMode="smart";
     function briefing(offset=0){
-      const groups=new Map(),hidden=[],pending=[],covered=new Set();
+      const groups=new Map(),hidden=[],pending=[];
       for(const i of items){
         if(!recent(i,span+offset)||(offset&&recent(i,offset))||isPaper(i)||i.channel==="archive"||(watching&&!hits(i).length))continue;
         const k=tag(i);
@@ -6064,18 +6208,21 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       }
       const all=Array.from(groups.values());
       for(const g of all){
-        g.rows.sort((a,b)=>Number(b.official)-Number(a.official));
+        g.rows.sort((a,b)=>Number(b.official)-Number(a.official)||byPriority(leadMode)(a,b));
         const i=g.rows[0];
         g.title=g.release?i.source+(g.rows.length>1?" 同步更新 "+g.rows.length+" 个版本":" 发布 "+version(i)):headline(i);
         g.note=g.release?g.rows.map(version).join("  /  "):shortSummary(i.summary,135);
-        g.rank=(g.k==="昇腾生态"?8:0)+(i.official?2:0)+(i.score||0)+(recent(i,3)?1:0);
+        const signals=itemRank(i);
+        const risk=alertRe.test(g.title+" "+i.title);
+        const milestone=g.release||/开放权重|开源|商用|量产|中标|涨价|降价|供货|正式发布|适配|general availability/i.test(g.title);
+        const priority=(risk?25:0)+(milestone?12:0)+(direct(i)&&i.official?10:0);
+        g.rank=leadMode==="time"?Date.parse(i.publishedAt):leadMode==="hot"?signals.heat:(leadMode==="score"?signals.key:signals.smart)+priority;
+        g.reason=[risk?"风险词命中":"",milestone?"关键变动":"",...signals.reasons].filter(Boolean).join(" · ")||(i.official?"官方来源":"专业媒体");
         g.brands=[...new Set(g.rows.flatMap(vendorNames))];
         g.next=judgement(g);
       }
-      const picks=all.sort((a,b)=>b.rank-a.rank).filter(g=>{
-        if(covered.has(g.k))return false;
-        covered.add(g.k);return true;
-      });
+      all.sort((a,b)=>b.rank-a.rank||byPriority("smart")(a.rows[0],b.rows[0]));
+      const picks=all.slice(0,3);
       pending.sort((a,b)=>Number(tag(b)==="昇腾生态")-Number(tag(a)==="昇腾生态"));
       const scoped=all.filter(g=>!activeTopic||g.k===activeTopic);
       return {hidden,picks,pending:pending.filter(i=>!activeTopic||tag(i)===activeTopic).slice(0,3),all,scoped};
@@ -6087,12 +6234,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function agenda(groups){
       if(!groups.length)return "当前条件下未收录符合质量要求的事件。可扩大时间范围或调整筛选条件。";
-      if(activeTopic&&activeTopic!=="昇腾生态")return activeTopic+" · "+groups.length+" 个事件，"+groups.filter(g=>g.rows.some(i=>i.official)).length+" 个有官方来源。"+advice[activeTopic][1];
-      const own=groups.filter(g=>g.k==="昇腾生态");
-      const rel=own.filter(g=>g.release);
-      if(rel.length)return "升级评审 · "+Array.from(new Set(rel.map(g=>g.rows[0].source))).join("、")+" 有版本变化，建议先核对在用项目，再决定回归范围。";
-      if(own.length)return "生态跟进 · 本期有 "+own.length+" 项昇腾相关动态，建议先确认涉及的模型、客户场景与支持范围。";
-      return "本期未收录符合筛选条件的昇腾直接动态。外围动态供选型参考，不能据此推断适配状态。";
+
+      const lead=groups[0];
+      return lead.k+" · "+shortSummary(lead.title,65)+"　"+lead.next[2];
     }
     function silicon(){
       const traces=Array.from({length:14},(_,j)=>{
@@ -6176,7 +6320,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       if(g.release)return ["不同发布标签对应不同软件组合，升级可能改变依赖。","FDE 对照现网版本，先测一条核心推理链路并保留回退包。","哪些在用版本需要优先回归？"];
       if(/降价|价格|降本|成本|报价|计费/.test(t))return ["客户可能重新评估预算，折扣、缓存和利用率会改变有效成本。","方案团队按相同精度、并发、输入输出比例重算每百万输出 token 成本。","现有报价是否需要复核？"];
       if(/供货|量产|产能|出货|交付|订单|中标/.test(t))return ["供给节奏可能改变客户的采购窗口，订单规模不能代表实际可供数量。","销售核对可交付日期、供货范围与客户采购节点。","是否提前安排样机或适配资源？"];
-      if(/吞吐|跑分|性能|效率|加速|显存|带宽/.test(t))return ["峰值指标难以直接预测客户负载下的卡数和时延。","FDE 固定模型版本、精度和并发，复测 P95 首字时延、吞吐和显存峰值。","是否安排同口径对测？"];
+      if(/吞吐|跑分|性能|效率|加速|显存|带宽|speedups?|performance|throughput|latency/i.test(t))return ["峰值指标难以直接预测客户负载下的卡数和时延。","FDE 固定模型版本、精度和并发，复测 P95 首字时延、吞吐和显存峰值。","是否安排同口径对测？"];
       return [...advice[g.k],({"模型合作":"是否进入首批模型适配队列？","推理效率":"是否安排小规模性能验证？","昇腾生态":"现有项目是否需要同步调整交付计划？","竞争格局":"哪些在谈项目需要补充竞品对照？"})[g.k]];
     }
     const openDeals=()=> (signals.notices||[]).filter(r=>!r.change&&Date.parse(r.deadline)>Date.now()).sort((a,b)=>Date.parse(a.deadline)-Date.parse(b.deadline));
@@ -6297,7 +6441,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       if(panel==="rivals")return rivals.filter(g=>!vendor||g.brands.includes(vendor));
       return activeTopic||watching?data.scoped:data.picks.slice(0,3);
     }
-    const legend=`<details class="intel-legend"><summary>证据分级与研判规则</summary><p>S · 官方公告、代码发布或采购原文，仅证实发布方的陈述。A · 论文原稿，需另查同行评审与复现。B · 专业媒体，关键数字需回查。C · 其他报道、转述或预测。D · 传闻，隔离展示。</p><p>主简报仅纳入通过质量筛选的 S / B 事件。按昇腾相关性、来源、时效与内容评分排序，默认每个议题最多一条。风险由标题关键词提示，竞争对象按标题或发布机构识别。影响和行动建议均为规则推断。</p></details>`;
+    const legend=`<details class="intel-legend"><summary>证据分级与研判规则</summary><p>S · 官方公告、代码发布或采购原文，仅证实发布方的陈述。A · 论文原稿，需另查同行评审与复现。B · 专业媒体，关键数字需回查。C · 其他报道、转述或预测。D · 传闻，隔离展示。</p><p>主简报仅纳入通过质量筛选的 S / B 事件。默认按昇腾相关性、来源质量、风险、时效和报道热度选前三。热度参考同题来源数、近 7 天话题覆盖、HN 讨论积分和时间衰减；重要度更强调业务影响。风险由标题关键词提示，竞争对象按标题或发布机构识别。影响和行动建议均为规则推断。</p></details>`;
     function management(data){
       const {picks,pending,all,scoped}=data;
       const nav=navigation(data);
@@ -6311,7 +6455,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         const i=g.rows[0];
         return `<article class="ds-story">
           <div class="ds-kicker"><b>${pad(j+1)}</b>${panel==="rivals"?esc(g.brands.join(" / ")):g.k}<span>${i.official?"官方发布":"专业媒体报道"}</span></div>
-          <h3>${esc(g.title)}</h3>${source(i)}
+          <h3>${esc(g.title)}</h3><div class="rank-labels"><span>${esc(g.reason)}</span></div>${source(i)}
           ${watching?`<small>匹配关注 · ${hits(i).map(esc).join(" / ")}</small>`:""}
           ${g.release?`<div class="r-tags">${g.rows.map(r=>link(r,version(r))).join("")}</div>`:`<p class="ds-summary">${esc(g.note)}</p>`}
           <div class="ds-move"><b>决策问题</b><strong>${g.next[2]}</strong><b>影响判断</b><span>${g.next[0]}</span><b>建议动作</b><span>${g.next[1]}</span></div>
@@ -6319,7 +6463,8 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
           ${g.rows.length>1?`<details><summary>全部原文 · ${g.rows.length}</summary>${g.rows.map(r=>link(r,g.release?version(r):r.source)).join("")}</details>`:""}</div>
         </article>`;
       }).join("");
-      return `${nav}${panel==="risk"?supportWatch():""}${watchPanel(data.hidden)}${filters}${panel==="brief"?`<div class="r-topic" aria-label="筛选议题">${["",...topics].map(k=>`<button data-job="topic" data-value="${k}" aria-pressed="${k===activeTopic}" class="${k===activeTopic?"on":""}">${k||(watching?"关注全部":"重点研判")}<span>${k?all.filter(g=>g.k===k).length:watching?all.length:Math.min(3,picks.length)}</span></button>`).join("")}</div>
+      const sorting=`<div class="rank-tools lead-sort"><strong>${panel==="risk"?"新闻排序":"事件排序"}</strong>${[["smart","综合"],["hot","热度"],["score","重要度"],["time","最新"]].map(([k,v])=>`<button data-job="order" data-value="${k}" aria-pressed="${leadMode===k}">${v}</button>`).join("")}</div>`;
+      return `${nav}${panel==="risk"?supportWatch():""}${watchPanel(data.hidden)}${sorting}${filters}${panel==="brief"?`<div class="r-topic" aria-label="筛选议题">${["",...topics].map(k=>`<button data-job="topic" data-value="${k}" aria-pressed="${k===activeTopic}" class="${k===activeTopic?"on":""}">${k||(watching?"关注全部":"重点研判")}<span>${k?all.filter(g=>g.k===k).length:watching?all.length:Math.min(3,picks.length)}</span></button>`).join("")}</div>
         `:""}<div class="ds-layout"><div>
         <div class="intel-title"><h2>${(panel==="risk"?"新闻风险信号":panels[panel])} · ${shown.length}</h2><small>${panel==="risk"?"标题命中风险词，待核实影响":"按事件归并 · 规则研判"}</small></div>
 
@@ -6350,7 +6495,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       if(panel==="risk"){
         lines.push("","## 上游维护状态 · 全部硬件 · "+(table.date||"暂无数据"),"仅含公开文档。未附本机核对与测试结果。",...flagged.map(r=>"- "+r.model+" · "+r.device+" · ["+r.status+"]("+table.url+"#L"+r.line+")"),"","## 观测到的状态变化 · "+changesInSpan().length,...changesInSpan().map(c=>"- "+c.seen+" · "+c.model+" · "+c.device+" · ["+c.prior+"]("+c.oldUrl+") → ["+c.status+"]("+c.url+")"),"","## 新闻风险信号");
       }
-      for(const g of selected)lines.push("","## "+g.k+" · "+g.title,g.note,"","决策问题　"+g.next[2],"影响判断　"+g.next[0],"建议动作　"+g.next[1],"",
+      for(const g of selected)lines.push("","## "+g.k+" · "+g.title,"排序线索　"+g.reason,g.note,"","决策问题　"+g.next[2],"影响判断　"+g.next[0],"建议动作　"+g.next[1],"",
         ...g.rows.map(i=>"- "+dayKey(i.publishedAt)+" ["+i.source+" · "+(g.release?version(i):i.title)+"]("+i.url+")"));
       if(panel==="brief"&&pending.length)lines.push("","## 待核实线索（不能作为已确认事实引用）",...pending.map(i=>"- ["+i.title+"]("+i.url+")　"+watchText(i)));
       exportMarkdown("昇腾简报-"+anchor+"-"+span+"天.md",lines);
@@ -6423,25 +6568,94 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         ${r.weights?.length?`<details class="kb-ex"><summary>教程列出的模型权重 · ${r.weights.length}</summary>${r.weights.map(u=>`<p>${link({url:u},u.split("/").pop()+" ↗")}</p>`).join("")}</details>`:""}
         ${r.unavailable?"<small>本轮未取得参数，查看原文</small>":exampleView(r)}</article>`;
     }
+    const motor=kb.motor||{},templates=motor.rows||[];
+    let modelOrder=["new","hot"].includes(params.get("order"))?params.get("order"):"smart",deployment=["mixed","split"].includes(params.get("pd"))?params.get("pd"):"all",motorDevice="",motorEngine="";
+    const modeName={all:"全部资料",mixed:"PD 混部",split:"PD 分离"};
+    function signalFor(r){
+      const key=r.name.replace(/_0731$/,"");
+      return modelSignal(key);
+    }
+    function orderModels(a,b){
+      const x=signalFor(a),y=signalFor(b);
+      const primary=modelOrder==="new"?(y.date||"").localeCompare(x.date||""):modelOrder==="hot"?y.heat-x.heat:y.smart-x.smart;
+      return primary||y.heat-x.heat||(y.date||"").localeCompare(x.date||"")||(b.observed||"").localeCompare(a.observed||"")||Number(!!b.examples?.length)-Number(!!a.examples?.length)||a.name.localeCompare(b.name,"en",{numeric:true});
+    }
+    function motorGuide(){
+      const mixed=deployment==="mixed";
+      const base=motor.base||"https://github.com/Ascend/MindIE-Motor/blob/master/";
+      const guide="docs/zh/user_guide/deployment/";
+      const file=mixed?"pd_aggregation_deployment.md":"pd_disaggregation_deployment.md";
+      const g=(path,label)=>link({url:base+path},label+" ↗");
+      const choices=(id,options,current,label)=>`<select id="${id}" aria-label="${label}">${["",...new Set(options)].map(x=>`<option value="${esc(x)}" ${current===x?"selected":""}>${esc(x||label)}</option>`).join("")}</select>`;
+      return `<section class="motor-guide">
+        <div class="kb-heading"><h3>MindIE Motor · ${modeName[deployment]}</h3><small>GitHub master · ${stamp(motor)}</small></div>
+        <div class="motor-flow">${mixed?"请求　→　Coordinator　→　Union（Prefill + Decode）":"请求　→　Coordinator　→　Prefill　→　KV 传输　→　Decode"}</div>
+        <p>${mixed?"适合先建立基线、资源较少或负载波动的场景。同一实例完成两个阶段，长输入可能影响输出间隔。":"适合长输入、持续并发或首字与输出时延需要分别优化的场景。Coordinator 负责编排，KV 数据由实例间的传输机制搬运。"}</p>
+        <ol><li>按硬件、引擎选择模板。核对容器、驱动、CANN、权重及网络要求，使用同一提交的配置和部署工具。</li>
+        <li>${mixed?"配置 hybrid_instances_num、single_hybrid_instance_pod_num 和 hybrid_pod_npu_num。在 motor_engine_union_config 中核对并行度，并检查 Coordinator 的 single_node 调度设置。":"分别检查 motor_engine_prefill_config 与 motor_engine_decode_config。按 P/D 实例数和每实例 Pod 数规划资源，确认角色间 KV 传输配置、通信链路及权重一致性。"}</li>
+        <li>替换镜像、权重路径和作业标识，按对应环境指南启动。先检查实例注册和请求响应，再在相同输入输出分布下比较 TTFT、TPOT、吞吐${mixed?"及长提示词干扰":"和 KV 传输时延"}。</li></ol>
+        <div class="kb-tags">${g(guide+"k8s/"+file,"Kubernetes 指南")}${g(guide+"docker/container/"+file,"容器部署")}${g(guide+"docker/host/"+file,"宿主机部署")}${g("model_configs/vllm/models/README.md","vLLM 配置转换")}${link({url:"https://mindie-motor.readthedocs.io/zh-cn/latest/user_guide/features/inference_scheduling/pd_disaggregation/"},"调度原理 ↗")}</div>
+        <div class="motor-controls">${choices("motorEngine",templates.map(r=>r.engine),motorEngine,"全部引擎")}${choices("motorDevice",templates.map(r=>r.device),motorDevice,"全部硬件")}</div>
+        <small>只展示可识别角色的官方模板。数量为示例，NPU 数按配置字段显示，不折算物理卡数。${motor.skipped?motor.skipped+" 份配置本轮未能解析。":""}</small>
+      </section>`;
+    }
+    function templateCard(r){
+      const show=v=>v??"未指定";
+      return `<article class="kb-card"><small>MindIE Motor · ${esc(r.engine)} · ${modeName[r.mode]}</small>
+      <h3>${esc(r.name)} · ${esc(r.device)}</h3><small>${esc(r.hardware)}　${esc(r.variant)}</small>
+      ${modelBadges(signalFor(r))}
+      ${r.roles.map(a=>`<div class="motor-role"><b>${esc(a.role)}</b><span>实例 ${show(a.instances)}　Pod / 实例 ${show(a.pods)}　NPU / Pod ${show(a.npu)}</span><code>${esc(Object.entries(a.parallel).map(([k,v])=>k+" "+v).join(" · ")||"并行参数见原文")}</code></div>`).join("")}
+      <div class="kb-tags">${link(r,"user_config.json ↗")}${r.env?link({url:r.env},"env.json ↗"):""}</div></article>`;
+    }
+    function orderControls(){
+      return `<div class="rank-tools motor-modes"><strong>部署方式</strong>${Object.entries(modeName).map(([k,v])=>`<button data-job="pd" data-value="${k}" aria-pressed="${deployment===k}">${k==="all"?v:"Motor · "+v}</button>`).join("")}</div>
+      <div class="rank-tools"><strong>模型排序</strong>${[["smart","新热综合"],["new","最新上架"],["hot","热度优先"]].map(([k,v])=>`<button data-job="model-order" data-value="${k}" aria-pressed="${modelOrder===k}">${v}</button>`).join("")}
+      <details><summary>数据口径</summary><p>新热综合按热度 60% 与上架新近度 40% 排序。热度参考 ${link({url:chart.url||"https://openrouter.ai/rankings"},"OpenRouter 周榜 ↗")}（${esc(chart.week||"暂无数据")}）同名版本公开 token 用量之和，以及近 30 天相关标题的事件与来源数。仅为本站覆盖范围内的信号，不代表全市场份额。上架日为已匹配的 OpenRouter 条目日期，非模型首发日。无数据不补值。${catalog.listingsCached?"上架信息来自缓存。":""}</p></details></div>`;
+    }
     function filterDocs(){
       const q=normalized(searchDoc),kind=kinds[section];
+      if(kind==="模型"&&deployment!=="all"){
+        const rows=templates.filter(r=>r.mode===deployment&&(!motorEngine||r.engine===motorEngine)&&(!motorDevice||r.device===motorDevice)&&normalized([r.name,r.hardware,r.device,r.engine].join(" ")).includes(q)).sort(orderModels);
+        return `<p>匹配 ${rows.length} 份官方模板</p><div class="kb-cards">${rows.map(templateCard).join("")||"<p>当前组合没有已核实模板。可切换引擎、硬件或清空搜索条件。</p>"}</div>`;
+      }
       const rank=r=>Number(!!r.examples?.length)*2+Number(!!r.observed);
       const list=docs.filter(r=>r.kind===kind&&(!framework||framework===(r.framework||"vLLM Ascend"))&&normalized([r.name,r.title,r.tip,...(r.examples||[]).map(x=>x.tab+" "+Object.keys(x.flags).join(" "))].join(" ")).includes(q)).sort((a,b)=>rank(b)-rank(a)||(b.observed||"").localeCompare(a.observed||""));
-      return `<p>${list.length} 篇 · ${section==="models"?"教程收录与硬件支持分开判断，优先展示有参数示例的教程。":"中文提示为阅读建议，接口、精度与限制以对应提交为准。"}</p>
+      if(section==="models"){
+        list.sort(orderModels);
+        const groups=new Map();
+        for(const r of list){
+          const key=modelKey(r.name);
+          if(!groups.has(key))groups.set(key,[]);
+          groups.get(key).push(r);
+        }
+        return `<p>${groups.size} 个教程主题 · ${list.length} 篇资料 · 支持范围以各框架原文为准</p>
+          <div class="kb-cards">${[...groups.values()].map((rows,n)=>{
+            const r=rows[0],m=signalFor(r);
+            const modes=[...new Set(templates.filter(t=>modelKey(t.name)===modelKey(r.name)).map(t=>t.mode))];
+            return `<section class="model-group"><div class="model-position"><b>${pad(n+1)}</b><strong>${esc(r.name)}</strong></div>
+            ${modelBadges(m)||""}${!m.date&&!m.tokens&&!m.count?"<small>暂无匹配的上架与热度数据</small>":""}
+            ${modes.map(k=>btn("motor-model","Motor · "+modeName[k],k+":"+r.name)).join("")}
+            ${rows.map(docCard).join("")}</section>`;
+          }).join("")||"<p>没有匹配的教程，请调整关键词。</p>"}</div>`;
+      }
+      return `<p>${list.length} 篇 · ${section==="models"?"教程收录与硬件支持分开判断。":"中文提示为阅读建议，接口、精度与限制以对应提交为准。"}</p>
       <div class="kb-cards">${list.map(docCard).join("")||"<p>没有匹配的文档，请调整关键词。</p>"}</div>`;
     }
     function libraryView(){
-      const chips=section==="models"?["DeepSeek","Qwen","GLM","Kimi","MiniMax","混元","950DT"]:section==="ops"?["量化","注意力","Triton","MoE","KV"]:["量化","并行","解码","缓存"];
+      const chips=section==="models"?deployment!=="all"?[...new Set(templates.filter(t=>t.mode===deployment).map(t=>modelNames.find(([,re])=>re.test(t.name.replace(/_/g,"-")))?.[0]).filter(Boolean))]:["DeepSeek","Qwen","GLM","Kimi","MiniMax","混元","950DT"]:section==="ops"?["量化","注意力","Triton","MoE","KV"]:["量化","并行","解码","缓存"];
       return `<section class="intel-box kb-library">${heading(sections[section],"vLLM Ascend · "+stamp(lib)+"　/　SGLang · "+stamp(sg))}
-      <div class="kb-search"><select id="kbFramework" aria-label="按框架筛选">${["","vLLM Ascend","SGLang"].map(f=>`<option value="${f}" ${framework===f?"selected":""}>${f||"全部框架"}</option>`).join("")}</select><input type="search" id="kbSearch" placeholder="搜索模型、技术或参数名" value="${esc(searchDoc)}" aria-label="搜索官方资料">
+      ${section==="models"?orderControls()+(deployment!=="all"?motorGuide():""):""}
+      <div class="kb-search"><select id="kbFramework" ${section==="models"&&deployment!=="all"?"hidden":""} aria-label="按框架筛选">${["","vLLM Ascend","SGLang"].map(f=>`<option value="${f}" ${framework===f?"selected":""}>${f||"全部框架"}</option>`).join("")}</select><input type="search" id="kbSearch" placeholder="搜索模型、技术或参数名" value="${esc(searchDoc)}" aria-label="搜索官方资料">
       ${["",...chips].map(q=>btn("kb-search",q||"全部",q,q===searchDoc?"on":"")).join("")}</div>
       <div id="kbResults">${filterDocs()}</div>
       ${section==="ops"?`<p>扩展阅读　${link({url:"https://gitcode.com/cann/ops-transformer"},"CANN Transformer 算子库 ↗")}　${link({url:"https://gitcode.com/cann/ops-transformer/tree/5c38f9c599abc8a2d816b238860739ff1891cc4c/attention/flash_attention_score"},"FlashAttentionScore 训练算子 ↗")}</p>`:""}</section>`;
     }
     function changeView(){
       const delta=(config.changes||[]).filter(r=>onWindow(r.date));
+      const changedTemplates=templates.filter(r=>onWindow(r.observed));
       return `<section class="intel-box">${heading("技术变更","近 "+span+" 天 · 采集观测")}
-        <p>环境配套变化 ${delta.length} 项　·　教程与算子变更 ${recentDocs().length} 篇　·　模型支持变化 ${changesInSpan().length} 项</p>
+        <p>环境配套变化 ${delta.length} 项　·　教程与算子变更 ${recentDocs().length} 篇　·　模型支持变化 ${changesInSpan().length} 项　·　Motor 模板变更 ${changedTemplates.length} 份</p>
+        ${changedTemplates.map(r=>`<p>${esc(r.observed)}　${link(r,r.engine+" · "+r.name+" / "+r.device+" · "+modeName[r.mode]+" ↗")}</p>`).join("")}
         <p>首次收录建立基线。文档修改可能只涉及文字，未记录变化不代表上游没有更新。</p>
         ${delta.map(c=>`<p>${esc(c.date)}　${esc(c.name)}　${esc(c.before)} → ${esc(c.after)}</p>`).join("")}
         ${recentDocs().map(r=>`<p>${esc(r.observed+" · "+(r.framework||"vLLM Ascend")+" · "+r.kind+r.event)}　${link(r,r.title+" ↗")}</p>`).join("")}
@@ -6469,6 +6683,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       <p>长输入优先看预填充吞吐和首字时延，解码优先看访存、并发与每 token 时延。分阶段测量后再确定两类资源的配比。</p>
       <p>支持表中明确标注 950 的组合共 ${systems.length} 组，其中 ${supported.length} 组标为上游支持。不能将 950DT 的适配结论外推至 950PR。</p>
       <div class="ds-actions">${btn("compare","比较硬件")}${btn("panel","查支持矩阵","models")}</div></section>
+      <section class="intel-box">${heading("MindIE Motor 部署","官方模板 · "+stamp(motor))}
+        <p>混部 ${templates.filter(r=>r.mode==="mixed").length} 份 · PD 分离 ${templates.filter(r=>r.mode==="split").length} 份。模板数不代表支持的模型数。</p>
+        <p>资源较少时先用混部建立时延基线。长输入影响连续输出时，再评估分离后的 KV 传输成本和独立扩容收益。</p>
+        ${btn("open-motor","查看混部","mixed")} ${btn("open-motor","查看 PD 分离","split")}</section>
       ${changeView()}</div><aside><section class="intel-box">${heading("软件配套基线","main · "+stamp(config))}
       ${technical.map(k=>`<div class="kb-pair"><span>${k}</span><code>${versionOf(k)}</code></div>`).join("")}
       <p>含 RC 或开发版本时，生产升级需另核对稳定版本和驱动兼容性。</p>${kbButton("stack","查看官方配置 →")}</section>${releaseView()}</aside></div>`;
@@ -6476,6 +6694,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     function url(p){
       p.set("role",role);
       if(role==="fde")p.set("section",section);
+      if(role==="fde"&&section==="models"){
+        if(deployment!=="all")p.set("pd",deployment);
+        if(modelOrder!=="smart")p.set("order",modelOrder);
+      }
       if(role==="lead"&&panel!=="brief")p.set("panel",panel);
       if(span===30)p.set("period","30");
     }
@@ -6487,7 +6709,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         <div class="ds-roles" role="group" aria-label="角色切换">${btn("role","管理简报","lead",lead?"on":"")}${btn("role","FDE 技术库","fde",lead?"":"on")}</div>
         <div class="ds-caption">公开信息 · 截至 ${esc(anchor)} ${anchor!==todayKey()?" · 历史快照":""}</div></header>
         <div class="r-hero">${silicon()}<div class="r-content"><h1>${lead?"昇腾决策简报":"昇腾技术知识库"}</h1>
-        <p>${lead?esc(panel==="brief"?agenda(data.scoped):panelIntro[panel]):`vLLM Ascend 与 SGLang　·　${docs.length} 篇官方资料${lib.cached||sg.cached||kb.stale?" · 部分来源未刷新":""}`}</p>
+        <p>${lead?esc(panel==="brief"?agenda(data.scoped):panelIntro[panel]):`${docs.length} 篇技术资料　·　${templates.length} 份 MindIE Motor 模板${lib.cached||sg.cached||kb.stale?" · 部分来源未刷新":""}`}</p>
         <div class="ds-actions">${lead?panel==="models"||panel==="deals"?btn("export",panel==="models"?"导出适配矩阵 ↓":"导出未截止公告 ↓","","ds-primary"):btn("period","近 7 天","7",span===7?"on":"")+btn("period","近 30 天","30",span===30?"on":"")+btn("export","导出简报 ↓","","ds-primary"):btn("compare","硬件对比")+btn("matrix","模型适配矩阵 →","","ds-primary")+(section==="updates"?btn("period",span===7?"查看 30 天":"查看 7 天",span===7?"30":"7"):"")}</div></div></div>
         ${lead?management(data):engineering()}`;
       root.querySelectorAll('[data-job="role"],[data-job="family"],[data-job="period"]').forEach(b=>b.setAttribute("aria-pressed",String(b.classList.contains("on"))));
@@ -6504,6 +6726,11 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         storeSet(reviewKey,Object.fromEntries(reviews));
         if(storeGet(reviewKey,{})?.[reviewId(combo[+idx])]!==e.target.value)toast("未能写入本机，核对进度仅本次有效");
         refreshWatch('[data-review="'+idx+'"]');return;
+      }
+      if(e.target.id==="motorDevice"||e.target.id==="motorEngine"){
+        if(e.target.id==="motorDevice")motorDevice=e.target.value;
+        else motorEngine=e.target.value;
+        $("#kbResults").innerHTML=filterDocs();return;
       }
       if(e.target.id==="kbFramework"){framework=e.target.value;$("#kbResults").innerHTML=filterDocs();return;}
       if(e.target.id==="kbDevice"||e.target.id==="kbOS"){
@@ -6522,6 +6749,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       const b=e.target.closest("[data-job]");
       if(!b)return;
       const {job,value}=b.dataset;
+      if(job==="order"){
+        leadMode=value;chartDay="";show();
+        root.querySelector('.lead-sort [aria-pressed=true]')?.focus({preventScroll:true});return;
+      }
       if(job==="risk-count"){
         riskDevice="";riskFilter=value;
         refreshWatch("#riskFilter");root.querySelector(".risk-rows").scrollTop=0;return;
@@ -6542,12 +6773,25 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         if(!navigator.clipboard){window.getSelection().selectAllChildren(node);toast("已选中镜像名，可手动复制");}
         return;
       }
+      if(["model-order","pd","motor-model"].includes(job)){
+        if(job==="model-order")modelOrder=value;
+        if(job==="pd"||job==="motor-model"){
+          deployment=value.split(":")[0];motorDevice="";motorEngine="";framework="";
+          searchDoc=job==="motor-model"?value.split(":")[1]:"";
+        }
+        show();syncUrl();
+        if(job==="motor-model")root.querySelector(".motor-guide").scrollIntoView({block:"start"});
+        return;
+      }
       if(job==="kb-search"){
         $("#kbSearch").value=value;$("#kbSearch").dispatchEvent(new Event("input",{bubbles:true}));return;
       }
+      if(job==="open-motor"){
+        role="fde";section="models";deployment=value;framework=searchDoc=motorDevice=motorEngine="";window.scrollTo(0,0);
+      }
       if(job==="matrix"){role="lead";panel="models";device="";window.scrollTo(0,0);}
       if(job==="learn"||job==="model-doc"){
-        role="fde";framework="";section=job==="learn"?value:"models";searchDoc="";
+        role="fde";framework="";deployment="all";section=job==="learn"?value:"models";searchDoc="";
         if(job==="model-doc"){
           const exact=docs.find(r=>!r.framework&&r.kind==="模型"&&normalized(r.name)===normalized(value));
           searchDoc=exact?.name||modelNames.find(([,re])=>re.test(value))?.[0]||value;
@@ -6607,7 +6851,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       if (state.star) params.set("star", "1");
       if (state.follow) params.set("follow", "1");
       if (state.packs.length) params.set("packs", state.packs.join(","));
-      if (state.sort !== "time") params.set("sort", state.sort);
+      if (state.sort !== "smart") params.set("sort", state.sort);
       if (drawerItemId) params.set("item", drawerItemId);
       var query = params.toString();
       var target = location.pathname + (query ? "?" + query : "") + (location.hash || (state.view==="desk"?"#desk":"#feed"));
@@ -6630,7 +6874,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       state.star = params.get("star") === "1";
       state.follow = params.get("follow") === "1";
       if (params.get("packs")) state.packs = params.get("packs").split(",").filter(Boolean);
-      if (params.get("sort") === "score") state.sort = "score";
+      if (["smart","score","time","hot"].includes(params.get("sort"))) state.sort = params.get("sort");
       $("#search").value = state.q;
       $("#unreadOnly").checked = state.unread;
       $("#starOnly").checked = state.star;
@@ -7075,22 +7319,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     return names.slice(0, 4);
   }
 
-  function leadWeight(item) {
-    var factors = { model: 1, hardware: .97, tech: .93, practice: .82, framework: .86 };
-    var weight = (item.score || 0) * (factors[item.category] || .9);
-    if (item.officialPriority) weight += .12;
-    if (channelOf(item) === "specialist" && /benchmark|hands-on|interview/.test(item.kind)) weight += .06;
-    if (!eligible(item)) weight -= .55;
-    if (item.kind === "release") weight += .008;
-    if (item.kind === "benchmark") weight += .005;
-    if (item.kind === "opinion" || item.kind === "tutorial" || item.kind === "hands-on") weight -= .008;
-    weight += Math.min(relatedCount(item), 5) * .003;
-    if ((item.focus || []).length) weight += .006;
-    if (item.lang === "en") weight -= .045;
-    var titleLength = String(item.title || "").length;
-    if (titleLength > 30) weight -= Math.min((titleLength - 30) * .001, .012);
-    return weight;
-  }
+  function leadWeight(item) { return itemRank(item).smart; }
 
   function pickFrontPage(list, frontDay) {
     var candidates = list.filter(eligible);
@@ -7102,7 +7331,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     if (editorial && editorial.lead) {
       overrideItem = list.filter(function (item) { return item.id === editorial.lead; })[0] || null;
     }
-    var hero = overrideItem || sorted[0];
+    var hero = overrideItem&&eligible(overrideItem)?overrideItem:sorted[0];
     var features = [];
     var used = {};
     var usedEvents = {};
@@ -7133,7 +7362,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }).sort(function (a, b) {
       return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
     });
-    return { hero: hero, features: features, rest: rest, override: overrideItem ? editorial : null };
+    return { hero: hero, features: features, rest: rest, override: overrideItem===hero ? editorial : null };
   }
 
   function heroTitleParts(title) {
@@ -7370,8 +7599,27 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     return html;
   }
 
+  function feedRankBar(list){
+    const seen=new Set();
+    const mode=state.sort;
+    const top=list.filter(i=>eligible(i)&&itemRank(i).age<7).sort(byPriority(mode)).filter(i=>{
+      const k=i.eventId||i.id;
+      if(seen.has(k))return false;
+      seen.add(k);return true;
+    }).slice(0,3);
+    const tabs=[["smart","综合推荐"],["hot","热度"],["score","重要度"],["time","最新"]];
+    return `<div class="rank-tools">${tabs.map(([k,t])=>`<button data-mode="${k}" aria-pressed="${k===mode}">${t}</button>`).join("")}
+      <details><summary>排序依据</summary><p>热度参考同一事件的来源数、近 7 天相关话题的官方与专业媒体来源数、可用的 Hacker News 讨论积分与时效。重要度侧重昇腾相关性、产品变动、来源质量及原始评分。综合推荐兼顾两者，待核实与归档内容降权。来源数量不能代表独立核实或阅读量。</p></details></div>
+      ${mode==="time"||!top.length||state.briefTab==="yesterday"&&mode==="smart"?"":`<div class="rank-top"><b>近 7 天 · ${mode==="smart"?"综合重点":mode==="hot"?"话题热度":"重要事件"}</b>${top.map((i,n)=>`<button data-rank-id="${esc(i.id)}"><em>0${n+1}</em><span>${esc(headline(i))}</span>${rankLabels(i)}</button>`).join("")}</div>`}`;
+  }
+  $("#feedRanks").addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.dataset.rankId)return openDrawer(b.dataset.rankId);
+    if(b.dataset.mode){state.sort=b.dataset.mode;state.briefTab="today";renderFilters();renderFeed();}
+  });
   function renderFeed() {
     var list = filteredItems();
+    $("#feedRanks").innerHTML=feedRankBar(list);
     renderChannels();
     renderActiveFilters();
     updateUnreadHint();
@@ -7388,9 +7636,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     var latestKey = list.length ? dayKey(list[0].publishedAt) : today;
     var frontDay = todayList.length >= 5 ? today : latestKey;
     var frontList = list.filter(function (item) { return dayKey(item.publishedAt) === frontDay; });
-    var showDigest = state.range === "all" && state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
+    var showDigest = state.sort==="smart" && state.range === "all" && state.q === "" && state.cat === "all" && state.focus === "all" && state.source === "all" &&
       !state.unread && !state.star && !state.follow && state.packs.length === 0;
-    var showFront = showDigest && state.sort === "time" && state.briefTab === "today" && frontList.length >= 5 && frontList.some(eligible);
+    var showFront = showDigest && state.sort === "smart" && state.briefTab === "today" && frontList.length >= 5 && frontList.some(eligible);
     var uniqueCount = uniqueEventCount(list);
     $("#feedScope").textContent = (showDigest ? "全部 " : "当前筛选 ") + list.length + " 条" +
       (uniqueCount < list.length ? " · 合并为 " + uniqueCount + " 个事件" : "");
@@ -7463,9 +7711,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       return;
     }
 
-    if (state.sort === "score") {
+    if (["score","hot","time"].includes(state.sort)) {
       front.innerHTML = "";
-      var scoreLead = leadFor(list);
+      var scoreLead = state.sort==="time"?null:list.find(eligible);
       var seenScoreEvents = {};
       var scoreList = list.filter(function (item) {
         var event = eventFor(item);
@@ -7717,7 +7965,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       return '<button class="f-item' + (state.range === row[0] ? " active" : "") + '" data-range="' + row[0] + '">' + row[1] + "</button>";
     }).join("");
 
-    var sorts = [["time", "最新优先"], ["score", "重要度优先"]];
+    var sorts = [["smart","综合推荐"],["hot","热度优先"],["score","重要度优先"],["time","最新优先"]];
     $("#sortFilters").innerHTML = sorts.map(function (row) {
       return '<button class="f-item' + (state.sort === row[0] ? " active" : "") + '" data-sort="' + row[0] + '">' + row[1] + "</button>";
     }).join("");
@@ -8164,7 +8412,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     state.packs = [];
     storeSet("airadar:packs", []);
     state.q = "";
-    state.sort = "time";
+    state.sort = "smart";
     $("#search").value = "";
     syncSearchClear();
     $("#unreadOnly").checked = false;
@@ -8897,7 +9145,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         catState.selectedId = "";
         catState.org = "all";
         catState.price = "all";
-        catState.sort = catState.view === "models" ? "news" : "name";
+        catState.sort = catState.view === "models" ? "smart" : "name";
         catState.dir = catState.view === "models" ? "desc" : "asc";
         closeCatalogDetail();
         if (catState.view !== "models") compareMode = false;
@@ -9184,7 +9432,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
 
     renderFilters();
-    setRailAdvanced(state.range !== "all" || state.source !== "all" || state.sort !== "time");
+    setRailAdvanced(state.range !== "all" || state.source !== "all" || state.sort !== "smart");
     renderPackFilters();
     renderSavedViews();
 

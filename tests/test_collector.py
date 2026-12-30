@@ -87,6 +87,13 @@ class EventTests(unittest.TestCase):
         self.assertEqual(events[0]["sourceCount"], 1)
         self.assertEqual(events[0]["itemIds"], ["a"])
 
+    def test_related_story_is_not_an_event_source(self):
+        first = make_item("a", "AMD GPU 内核索引性能调优", "Source A", "a")
+        second = make_item("b", "AMD 推出新款游戏显卡", "Source B", "b")
+        first["impact"] = {"related": [{"url": second["url"]}]}
+        events = C.build_events([first, second], {"models": [], "hardware": []})
+        self.assertEqual(len(events), 2)
+
     def test_same_event_merges_sources(self):
         items = [
             make_item("a", "NVIDIA H200 供货紧张，云厂商加价采购", "Source A", "a"),

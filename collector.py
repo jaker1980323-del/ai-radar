@@ -2168,7 +2168,7 @@ def load_hardware_catalog() -> list[dict]:
         return []
 
 
-def build_model_catalog(items: list[dict], timeout: int = 15) -> list[dict]:
+def build_model_catalog(items: list[dict], timeout: int = 15, listings=None) -> list[dict]:
     try:
         payload = safe_json("https://openrouter.ai/api/v1/models", timeout)
     except Exception:  # noqa: BLE001
@@ -2180,6 +2180,10 @@ def build_model_catalog(items: list[dict], timeout: int = 15) -> list[dict]:
         name = raw_name.split(":")[-1].strip()
         if len(name) < 3 or "(batch)" in name.lower():
             continue
+        if listings is not None:
+            date = parse_datetime(model.get("created"))
+            if date and model.get("id"):
+                listings.append({"id": model["id"], "name": name, "created": date.date().isoformat()})
         if not any(name.lower() in item["title"].lower() for item in items):
             continue
         pricing = model.get("pricing") or {}
@@ -2279,7 +2283,8 @@ def merge_curated_models(models: list[dict], items: list[dict]) -> list[dict]:
 
 
 def build_catalog(items: list[dict], timeout: int = 15, fallback_models: list[dict] | None = None) -> dict:
-    models = build_model_catalog(items, timeout)
+    listings = []
+    models = build_model_catalog(items, timeout, listings)
     if not models and fallback_models:
         # OpenRouter 的模型接口偶尔超时；保留上一份目录，不要让资料库突然变空。
         models = [dict(model) for model in fallback_models]
@@ -2295,6 +2300,7 @@ def build_catalog(items: list[dict], timeout: int = 15, fallback_models: list[di
     return {
         "generatedAt": now_tz().isoformat(timespec="seconds"),
         "models": models,
+        "listings": listings,
         "hardware": hardware,
     }
 
@@ -2461,11 +2467,7 @@ def _cluster_items(
         own_url = canon_url(item.get("url") or "")
         if own_url:
             item["_urls"].add(own_url)
-        for related in (item.get("impact") or {}).get("related") or []:
-            if related.get("url"):
-                related_url = canon_url(related["url"])
-                if related_url:
-                    item["_urls"].add(related_url)
+        # Recommendations are directional, not duplicate publication URLs.
         for also in item.get("also") or []:
             if isinstance(also, dict) and also.get("url"):
                 also_url = canon_url(also["url"])
@@ -3462,6 +3464,9 @@ def main() -> int:
     if not args.dry_run:
         fallback_models = ((previous_snapshot or {}).get("catalog") or {}).get("models") or []
         catalog = build_catalog(items, max(8, args.timeout - 6), fallback_models=fallback_models)
+        if not catalog["listings"]:
+            catalog["listings"] = ((previous_snapshot or {}).get("catalog") or {}).get("listings", [])
+            catalog["listingsCached"] = True
         log("资料库：模型 %d 个，硬件 %d 个" % (len(catalog["models"]), len(catalog["hardware"])))
         events = build_events(items, catalog, event_overrides)
         stories = build_stories(items, catalog)

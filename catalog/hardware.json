@@ -268,10 +268,11 @@
       "price": "?",
       "release": "2024-09",
       "status": "已上市",
-      "note": "Lunar Lake 系列代表型号。仅指 Intel AI Boost NPU 峰值，整机峰值另计。",
+      "note": "Lunar Lake 系列代表型号。仅指 Intel AI Boost NPU 峰值，整机峰值另计。 Intel 产品页不可达时对照戴尔、联想整机规格表。",
       "sources": [
         "https://www.intel.com/content/www/us/en/products/sku/240961/intel-core-ultra-9-processor-288v-12m-cache-up-to-5-10-ghz/specifications.html",
-        "https://www.intel.co.uk/content/www/uk/en/products/sku/240961/intel-core-ultra-9-processor-288v-12m-cache-up-to-5-10-ghz/specifications.html"
+        "https://www.dell.com/en-au/shop/cty/spd/dellplus16laptopdb16250",
+        "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X9_15_Gen_1_Aura_Edition/ThinkPad_X9_15_Gen_1_Aura_Edition_Spec.PDF"
       ]
     },
     {

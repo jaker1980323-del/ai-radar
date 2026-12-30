@@ -9,6 +9,8 @@
       "pack": "media",
       "type": "rss",
       "url": "https://www.qbitai.com/feed",
+      "timeout": 15,
+      "retries": 1,
       "weight": 0.76,
       "requireAi": true,
       "maxItems": 7,

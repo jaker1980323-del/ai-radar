@@ -3532,7 +3532,7 @@ def main() -> int:
         from scripts.field_health import check, records
 
         def fetch_signal(url):
-            raw, final, mime = http_get(url, timeout=14, retries=0,
+            raw, final, mime = http_get(url, timeout=14, retries=1 if urlsplit(url).hostname=="ggzyfw.beijing.gov.cn" else 0,
                 max_bytes=12_000_000 if '/git/trees/' in url else 4_000_000)
             if final.split("/")[:3] != url.split("/")[:3]:
                 raise ValueError("Unexpected source")

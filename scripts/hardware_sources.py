@@ -17,9 +17,13 @@ RULES = {
     "alibaba-zhenwu-810e": [
         [r"真武 ?810E [^。]{1,35}?96 ?GB 700 ?GB/s 已商业化开服"],
         [r"810E 与 M890 分别提供 700 GB/s",r"810E.{1,450}?96 GB",r"片间互联带宽 700 GB/s"]],
-    "qualcomm-x2-elite": [[r"Hexagon.{0,18}NPU.{0,220}TOPS",r"X2E-84-100 .{0,110}?X2-85 1\.70 GHz 85\b",
-                            r"X2E-80-100 .{0,110}?X2-85 1\.70 GHz 80\b"]],
-    "intel-lunar-lake": [[r"Ultra 9 Processor 288V",r"NPU Peak TOPS \(Int8\) 48\b"]]*2,
+    # Column headers and the INT8 row are in the same four-SKU table.
+    "qualcomm-x2-elite": [[r"X2E-88-100 X2E-84-100 X2E-80-100 X2E-78-100.{0,1500}?TOPS \(INT8\) 80 85 80 80\b",
+                            r"Hexagon.{0,12}NPU"]],
+    "intel-lunar-lake": [
+        [r"Ultra 9 Processor 288V",r"NPU Peak TOPS \(Int8\) 48\b"],
+        [r"Ultra 9 288V \([^)]{1,60}\) 48 TOPS NPU"],
+        [r"288V.{0,120}?48\b",r"Integrated Intel.{0,4} AI Boost, up to 48 TOPS"]],
     "amd-ryzen-ai-300": [[r"AI 9 HX 370 .{0,130}?Yes \(50 TOPS\)"],
                          [r"Ryzen.{0,6}AI 9 HX 370",r"NPU.{0,75}?Up to 50 TOPS"]],
     "huawei-ascend-910b": [[r"硬件环境 910B、910C 软件版本 MindIE 2\.3\.0",r"MindIE Motor"]],

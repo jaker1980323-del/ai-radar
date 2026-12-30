@@ -34,6 +34,15 @@ class HardwareTest(unittest.TestCase):
         self.assertFalse(verify_text("intel-gaudi3","Gaudi 3 AI Accelerator HL-338 PCIe 128GB of HBM2e HBM Peak BW 3.7 TB/s TDP 600W (air cooling)"))
         self.assertTrue(verify_text("qualcomm-x2-elite","Hexagon NPU TOPS X2E-84-100 X2-85 1.70 GHz 80 X2E-80-100 X2-85 1.70 GHz 80"))
 
+    def test_pdf_columns_and_oem(self):
+        text="X2E-88-100 X2E-84-100 X2E-80-100 X2E-78-100 GPU TOPS (INT8) 80 85 80 80 Hexagon NPU"
+        for report,changed in [(text,False),(text.replace("80 85","85 80"),True)]:
+            self.assertEqual(verify("qualcomm-x2-elite",["pdf"],lambda _:report)["review"],changed)
+        row=verify("intel-lunar-lake",["intel","dell"],lambda url:
+                   "Ultra 9 288V (8 Cores, up to 5.1 GHz) 48 TOPS NPU" if url=="dell" else "empty")
+        self.assertEqual(row["source"],"dell")
+        self.assertFalse(row["review"])
+
     def test_access_error_and_fallback(self):
         def read(url):
             if url=="primary":

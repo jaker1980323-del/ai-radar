@@ -5498,7 +5498,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         return "<div><span>" + esc(row[0]) + "</span><b>" + esc(row[1]) + "</b></div>";
       }).join("") + "</div>" +
       (entry.note ? '<p class="cat-note">' + esc(catalogNote(entry)) + "</p>" : "") +
-      (isModel?evidenceHtml(entry):"") +
+      (isModel?evidenceHtml(entry):`<p class="cat-note">${(entry.sources||[]).map((url,i)=>refLink(url,(url===DATA.evidence?.hardware?.[entry.id]?.source?"核验来源 · ":"")+new URL(url).hostname.replace(/^www\./,""))).join("　")}</p>`) +
       '<div class="cd-news"><h3>相关资讯</h3>' + newsHtml + "</div>" +
       '<div class="cd-actions"><button type="button" class="btn primary" data-detail-open>打开完整页</button>' +
         (isModel ? '<button type="button" class="btn" data-detail-compare>' + (compared ? "移出对比" : "加入对比") + "</button>" : "") +

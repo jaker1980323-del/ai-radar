@@ -1,12 +1,17 @@
 // Fetch only selected monthly shards, never block the main workspace.
 window.openRadarHistory=async function(root,esc,refLink){
  const local=window.RADAR_MONTHS,cache=new Map();
- async function read(file){
-   const response=await fetch(file,{credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(15000)});
+ async function read(file,revision,retry=false){
+   const response=await fetch(file,{cache:retry?"reload":"default",credentials:"omit",referrerPolicy:"no-referrer",signal:AbortSignal.timeout(15000)});
    if(!response.ok)throw Error("archive");
-   return response.json();
+   if(!revision)return response.json();
+   const bytes=await response.arrayBuffer();
+   const hash=await crypto.subtle.digest("SHA-256",bytes);
+   const actual=Array.from(new Uint8Array(hash,0,12),v=>v.toString(16).padStart(2,"0")).join("");
+   if(actual!==revision)throw Error("revision");
+   return JSON.parse(new TextDecoder().decode(bytes));
  }
- const index=local?local.index:await read("history-index.json");
+ const index=local?local.index:await read("history-index.json",null,true);
  const months=Object.keys(index).filter(k=>/^\d{4}-\d{2}$/.test(k)).sort().reverse();
  const quarter=m=>m.slice(0,4)+" Q"+Math.ceil(Number(m.slice(5))/3);
  const quarters=[...new Set(months.map(quarter))];
@@ -22,12 +27,25 @@ window.openRadarHistory=async function(root,esc,refLink){
  <div id="histStats" aria-live="polite"></div><div id="histRows"></div>`;
  const el=id=>root.querySelector("#hist"+id);
  let rows=[],request=0,selected=[],missing=[],limit=40;
+ const stale=new Set(),pending=new Map();
  function render(){
    const text=el("Query").value.trim().toLowerCase();
    const found=rows.filter(x=>(!el("Org").value||el("Org").value===x.entity)&&[x.title,x.org,x.kind,x.url,x.note].join(" ").toLowerCase().includes(text));
-   el("Stats").innerHTML=`<p>${selected.map(m=>m+" · "+(!index[m]?"缺档":missing.includes(m)?"读取失败":found.filter(r=>r.date.startsWith(m)).length+" 条")).join("　")} · 所选范围 ${found.length} 条</p>`+
+   el("Stats").innerHTML=`<p>${selected.map(m=>m+" · "+(!index[m]?"缺档":missing.includes(m)?(stale.has(m)?"版本不一致，未计入":"读取失败"):found.filter(r=>r.date.startsWith(m)).length+" 条")).join("　")} · 所选范围 ${found.length} 条</p>`+
    (missing.length?'<button class="health-toggle" id="histRetry">重新读取</button>':"");
    el("Rows").innerHTML=found.slice(0,limit).map(r=>`<p>${esc(r.date+" · "+r.org+" · "+r.kind)}<br>${refLink(r.url,r.title)} ${r.compare?refLink(r.compare,"版本差异"):""}${r.note?"<br>"+esc(r.note):""}</p>`).join("")+(found.length>limit?'<button id="histMore" class="health-toggle">再看 40 条</button>':"");
+ }
+ async function shard(m){
+   if(pending.has(m))return pending.get(m);
+   const task=(async()=>{
+     try{
+       const r=local?local.shards[m]:await read("history-"+m+".json?v="+encodeURIComponent(index[m].rev),index[m].rev,missing.includes(m)||stale.has(m));
+       if(!Array.isArray(r)||r.length!==index[m].count||!r.every(x=>x.date.startsWith(m)&&/^https:\/\//.test(x.url))||new Set(r.map(x=>x.id)).size!==r.length)throw Error("archive");
+       cache.set(m,r);stale.delete(m);
+     }catch(err){if(err.message==="revision")stale.add(m)}
+   })();
+   pending.set(m,task);
+   try{await task}finally{pending.delete(m)}
  }
  async function load(){
    const seq=++request,value=el("Period").value;
@@ -35,12 +53,7 @@ window.openRadarHistory=async function(root,esc,refLink){
    const list=parts.length===1?[value]:[1,2,3].map(i=>parts[0]+"-"+String((Number(parts[1])-1)*3+i).padStart(2,"0"));
    el("Stats").textContent="正在读取所选月份…"; el("Rows").textContent="";
    el("Query").disabled=el("Org").disabled=true;
-   await Promise.all(list.filter(m=>index[m]&&!cache.has(m)).map(async m=>{
-     try{
-       const r=local?local.shards[m]:await read("history-"+m+".json?v="+encodeURIComponent(index[m].rev));
-       if(Array.isArray(r)&&r.length===index[m].count&&r.every(x=>x.date.startsWith(m)&&/^https:\/\//.test(x.url)))cache.set(m,r);
-     }catch{}
-   }));
+   await Promise.all(list.filter(m=>index[m]&&!cache.has(m)).map(shard));
    if(seq!==request)return;
    selected=list;missing=list.filter(m=>index[m]&&!cache.has(m));
    rows=Array.from(new Map(list.flatMap(m=>cache.get(m)||[]).map(r=>[r.id,r])).values()).sort((a,b)=>b.date.localeCompare(a.date));

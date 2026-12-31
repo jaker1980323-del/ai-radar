@@ -14,11 +14,18 @@ with sync_playwright() as pw:
         hits=[]
         errors=[]
         p.on("pageerror",lambda e:errors.append(str(e)))
+        latest_key=sorted(json.loads((folder/"history-index.json").read_text(encoding="utf8")))[-1]
+        broken="history-"+latest_key+".json"
         def serve(route):
             name=Path(urlsplit(route.request.url).path).name
             if name.startswith("history-") or name=="index.html":
                 hits.append(name)
-                route.fulfill(path=folder/name)
+                if name==broken and hits.count(name)==1:
+                    rows=json.loads((folder/name).read_text(encoding="utf8"))
+                    rows[0]["title"]="SIMULATED_OLD_REV"
+                    route.fulfill(json=rows)
+                else:
+                    route.fulfill(path=folder/name)
             else:route.abort()
         p.route("https://**/*",serve)
         p.goto("https://example.org/index.html" if online else (folder.parent/"AI雷达-单文件.html").as_uri())
@@ -26,6 +33,12 @@ with sync_playwright() as pw:
         p.locator("button:visible[data-view=board]").first.click()
         p.locator("#historyPanel summary").click()
         p.wait_for_function("document.querySelector('#histStats')?.textContent.includes('所选范围')")
+        if online:
+            assert "版本不一致" in p.locator("#histStats").inner_text()
+            assert "SIMULATED_OLD_REV" not in p.locator("#histRows").inner_text()
+            p.locator("#histRetry").click()
+            p.wait_for_function("document.querySelector('#histStats').textContent.includes('所选范围')")
+            assert "版本不一致" not in p.locator("#histStats").inner_text()
         assert p.locator("#histRows a").count()
         period=p.locator("#histPeriod")
         month=period.locator("option").all_text_contents()
@@ -35,7 +48,7 @@ with sync_playwright() as pw:
             p.wait_for_function("document.querySelector('#histStats').textContent.includes('所选范围')")
         p.locator("#histQuery").fill("not-a-real-version-xxxx")
         assert "所选范围 0 条" in p.locator("#histStats").inner_text()
-        assert hits.count("history-"+latest+".json")==int(online)
+        assert hits.count("history-"+latest+".json")==2*int(online)
         assert not errors,errors
         assert p.evaluate("document.documentElement.scrollWidth")<=390
         print("PASS archive",online,hits)

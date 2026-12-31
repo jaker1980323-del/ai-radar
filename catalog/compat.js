@@ -2,11 +2,23 @@
 window.radarCompat=({extend,choices,recipe,benchmarks,DATA,esc,refLink,pick,weight})=>{
  const v="vLLM Ascend",sg="SGLang",mx="混部",pd="PD 分离",ds="DeepSeek-V4.1-Flash-1017";
  const root="https://github.com/vllm-project/vllm-ascend/blob/1700fbb300ca2e224fdfbac06c8557c4590e9a3b/",docs=root+"docs/source/tutorials/models/";
- const q=docs+"Qwen4-35B-A3B.md",source=docs+"DeepSeek-V4.1-Flash.md";
+ const current="https://github.com/vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/";
+ const q=current+"docs/source/tutorials/models/Qwen4-35B-A3B.md",source=docs+"DeepSeek-V4.1-Flash.md";
  const sgdoc="https://github.com/sgl-project/sglang/blob/907eab4df0cf1507d11df214226b3f63f91b4439/docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials/";
  for(const d of choices){
    if(d.id?.startsWith("q4-")){
-     d.note+=" MTP 草稿 3。LBHNC 需统一 QSA 分配器，早期 RC1 保持 BLHNC。";d.constraint=q+"#L54";
+     const dt=d.device==="950DT",split=d.mode===pd;
+     d.note+=" MTP 草稿 "+(dt&&split?"P、D 各 2":"3")+"。LBHNC 需统一 QSA 分配器，早期 RC1 保持 BLHNC。";
+     d.constraint=q+"#L54";
+     if(dt){
+       d.url=q+"#L"+(split?694:294);
+       d.version="指南基线 0.35.0rc1 · LBHNC 示例要求兼容的 nightly-main 或后续镜像";
+       d.tag="";
+       if(split){
+         d.note+=" 两端 MXFP8 KV、LBHNC、MooncakeConnectorV2。P eager，D FULL_DECODE_ONLY。上游测试阈值不代表实测。";
+         d.testCase=current+"tests/SIT/cases/models/configs/Qwen/Qwen4-35B-A3B-W4A8C8-A5-PD.yaml#L1";
+       }
+     }
    }
    if(d.mode===pd&&d.engine===v){
      const h=d.device;

@@ -53,6 +53,7 @@ def check(browser,w):
     run("log","HIXL timeout error 507046","PFC")
     run("log","vllm:external_prefix_cache_hits_total 0","待核实","PYTHONHASHSEED")
     run("log","MMC_LOCAL_CONFIG_PATH is not set","mmc-local.conf")
+    run("log","HIXL No endpoint edges generated","/etc/hixlep","950DT")
     run("log",attack,"未知")
     assert not p.evaluate("window.injection")
     assert marker not in str(outgoing)+p.url+p.content()+p.evaluate("JSON.stringify([localStorage,sessionStorage])")

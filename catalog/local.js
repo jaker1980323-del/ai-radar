@@ -1,8 +1,8 @@
 // Bounded data-only parser. No shell, YAML object construction, DOM echo, storage or network.
 window.radarLocal=(()=>{
  const norm=x=>String(x).replace(/^--?/,"").replaceAll("-","_").toLowerCase();
- const aliases={cann_version:'cann',torch_version:'torch',torch_npu_version:'torch_npu',tensor_parallel_size:"tp",tp_size:"tp",data_parallel_size:"dp",dp_size:"dp",expert_parallel_size:"ep",ep_size:"ep",pipeline_parallel_size:"pp",pp_size:"pp",prefill_context_parallel_size:"pcp",enable_expert_parallel:"expert",num_speculative_tokens:"draft",thinking_token_budget:"budget",model_path:"model",hardware_type:"device",vllm_ascend_version:"version",engine_type:"engine",kv_role:"role",disaggregation_mode:"role",gpu_memory_utilization:"util",num_instances:"instances",ascend_rt_visible_devices:"devices"};
- const keys="cann torch torch_npu tp dp ep pp pcp role model device engine version draft budget expert quantization mode mtp method block_size instances pods npu cards nodes devices util max_model_len max_num_seqs dtype".split(" ");
+ const aliases={vllm_kv_cache_layout:"layout",kv_cache_dtype:"kvtype",cann_version:'cann',torch_version:'torch',torch_npu_version:'torch_npu',tensor_parallel_size:"tp",tp_size:"tp",data_parallel_size:"dp",dp_size:"dp",expert_parallel_size:"ep",ep_size:"ep",pipeline_parallel_size:"pp",pp_size:"pp",prefill_context_parallel_size:"pcp",enable_expert_parallel:"expert",num_speculative_tokens:"draft",thinking_token_budget:"budget",model_path:"model",hardware_type:"device",vllm_ascend_version:"version",engine_type:"engine",kv_role:"role",disaggregation_mode:"role",gpu_memory_utilization:"util",num_instances:"instances",ascend_rt_visible_devices:"devices"};
+ const keys="layout kvtype cann torch torch_npu tp dp ep pp pcp role model device engine version draft budget expert quantization mode mtp method block_size instances pods npu cards nodes devices util max_model_len max_num_seqs dtype".split(" ");
  const role=x=>/^(p|prefill|kv_producer)$/i.test(x)?"P":/^(d|decode|kv_consumer)$/i.test(x)?"D":"";
  const container=/^(?:motor_(?:deploy|engine_\w+)_config|engine_config|speculative_config|kv_transfer_config|config|p|d|prefill|decode|roles|deployments|sampling_params|extra_body|vllm)$/i;
  function parse(raw){
@@ -92,12 +92,17 @@ window.radarLocal=(()=>{
        if(m[4])add(o,m[3],m[4].replace(/\s+#.*$/,""));else stack.push([depth+(m[2]?1:0),child(m[3],o)]);
      }
    }else{
+     const env=Object.create(null);
      for(const line of text.replace(/\\\r?\n/g," ").split(/\r?\n/)){
        if(!line.trim()||line.trim().startsWith("#"))continue;
        if(/[\x60;|&]|\$\(/.test(line)){unknown++;uncertain=true;continue}
        const tokens=line.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g)||[];
        if(tokens.length>2000||line.length>12000)throw Error();
+       if(tokens[0]==="export"&&tokens[1]?.startsWith("VLLM_KV_CACHE_LAYOUT=")&&tokens.length===2){
+         delete env.layout;add(env,"layout",tokens[1].split("=")[1]);continue
+       }
        const o=group();
+       if(env.layout&&tokens.includes("serve"))o.layout=env.layout;
        for(let j=0;j<tokens.length;j++){
          let tok=tokens[j];
          if(tok.startsWith("#"))break;
@@ -139,7 +144,8 @@ window.radarLocal=(()=>{
      const x={...meta,...row},name=(x.role==="P"?"Prefill":x.role==="D"?"Decode":"段 "+(j+1))+" · ";
      const out=(l,t,ref)=>put(l,name+t,ref);
      const checkpoint=String(x.model||"").split("/").pop().toLowerCase();
-     const mismatch=checkpoint&&checkpoint!==pick.model.toLowerCase()&&checkpoint!==pick.weight?.split("/").pop().toLowerCase();
+     const explicitQwen=pick.model==="Qwen4-35B-A3B"&&pick.device==="950DT"&&checkpoint==="qwen4-35b-a3b-w4a8c8-mxfp"&&pick.weight==="不限";
+     const mismatch=!explicitQwen&&checkpoint&&checkpoint!==pick.model.toLowerCase()&&checkpoint!==pick.weight?.split("/").pop().toLowerCase();
      if(mismatch)out("未知","模型标识与选型未对齐，不套用模型约束。");
      if(x.device&&!String(x.device).toLowerCase().includes(pick.device.toLowerCase()))out("风险","配置硬件与选型不同，先确认物理卡与逻辑设备口径。");
      if(x.role&&!role(x.role))out("未知","角色未识别，仅识别 P、D、prefill 和 decode。");
@@ -168,6 +174,15 @@ window.radarLocal=(()=>{
      const pods=+x.pods*(+x.npu);
      const allocation=pods*+(x.instances||1);
      const aligned=!mismatch&&(!x.device||String(x.device).toLowerCase()===pick.device.toLowerCase())&&vllm;
+     const qdt=aligned&&pick.model==="Qwen4-35B-A3B"&&pick.device==="950DT"&&pick.engine==="vLLM Ascend"&&
+       (checkpoint==="qwen4-35b-a3b-w4a8c8-mxfp"||pick.weight?.startsWith("W4A8C8-MXFP"));
+     if(qdt){
+       const kind=split?"qdt":"qmx";
+       if((x.method==="mtp"||enabled(x.mtp))&&pos(x.draft)&&+x.draft!==(split?2:3)&&(split||pick.mode==="混部"))
+         out("风险","与 950DT W4A8C8-MXFP 示例的 MTP 草稿数不同。混部 3，普通和池化 PD 两侧各 2。仅限该示例。",kind);
+       if(x.kvtype&&String(x.kvtype).toLowerCase()!=="mxfp8")out("风险","示例使用 MXFP8 KV。请分别核对权重格式与 KV 类型。",kind);
+       if(x.layout&&String(x.layout).toUpperCase()!=="LBHNC")out("风险","新版示例使用 LBHNC，早期 RC1 需核实 BLHNC 与镜像限制。",kind);
+     }
      const ds=aligned&&pick.model==="DeepSeek-V4.1-Flash-1214"&&pick.device==="950DT"&&pick.engine==="vLLM Ascend";
      if(x.ep>1&&String(x.expert)==="false")out("风险","EP 大于 1 但显式关闭专家并行，检查实际后端。");
      if(ds&&split&&role(x.role)){
@@ -197,6 +212,13 @@ window.radarLocal=(()=>{
      if(x.device&&!String(x.device).toLowerCase().includes(pick.device.toLowerCase()))complete=false;
      physical+=Math.ceil(used/(pick.device==="A3"?2:1));
      total+=used;
+   }
+   if(split&&active.length===2&&roles.has("P")&&roles.has("D")){
+     const [a,b]=active;
+     for(const [key,label] of [["layout","KV 布局"],["kvtype","KV 数据类型"]]){
+       if(a[key]&&b[key]&&String(a[key]).toLowerCase()!==String(b[key]).toLowerCase())put("风险","P/D 两端"+label+"声明不同，需核对连接器与转换能力。");
+       if(Boolean(a[key])!==Boolean(b[key]))put("未知","仅单侧声明"+label+"，无法确认两端一致。");
+     }
    }
    if(split&&roles.size!==active.length||!split&&active.length>1){complete=false;put("未知","多个进程的资源是否重叠不明，不合计。")}
    if(total&&complete&&Number.isSafeInteger(total)&&pos(pick.cards)){

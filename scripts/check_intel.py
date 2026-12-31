@@ -26,6 +26,10 @@ def check(b, width):
     for query in ("DS1214 A2 950DT","DS1214 框架 0.35.0","Qwen4 A3 BF16","Qwen4 torch 2.10.0.post7"):
         loc("#edgeQuery").fill(query)
         assert not loc("#edgeRows article").count(),query
+    loc("#edgeQuery").fill("Qwen4 950DT vLLM Ascend PD 分离")
+    assert "MTP 草稿 P、D 各 2" in body() and "MTP 草稿 3" not in body()
+    loc("#edgeQuery").fill("Qwen4 950DT vLLM Ascend 混部")
+    assert "MTP 草稿 3" in body()
     select("device","950DT")
     loc("#edgeQuery").fill("DS1214")
     assert "Wide EP" in body()

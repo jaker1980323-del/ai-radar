@@ -51,6 +51,12 @@ const p={model:"GLM-5.3-Flash",device:"950PR",engine:"vLLM Ascend",weight:"原�
 const test=(s,key,opts={})=>a(radarLocal.check(s,{...p,...opts}).flat().join(" ").includes(key),key);
 test("vllm serve GLM-5.3-Flash --tp 8 --block-size 128","预设冲突");
 test("vllm serve Qwen4-35B-A3B --quantization ascend --tp 2","BF16",{device:"A2",model:"Qwen4-35B-A3B",weight:"BF16"});
+const qdt={model:"Qwen4-35B-A3B",device:"950DT",weight:"W4A8C8-MXFP",mode:"PD 分离"};
+const roles="prefill:\n  tp: 1\n  mtp: true\n  num_speculative_tokens: 3\n  kv_cache_dtype: mxfp8\ndecode:\n  tp: 1\n  kv_cache_dtype: fp8";
+test(roles,"PD 两侧各 2",qdt);
+test(roles,"KV 数据类型声明不同",qdt);
+test('export VLLM_KV_CACHE_LAYOUT=LBHNC\nvllm serve Qwen4-35B-A3B --role prefill --tp 1\nexport VLLM_KV_CACHE_LAYOUT=BLHNC\nvllm serve Qwen4-35B-A3B --role decode --tp 1',"KV 布局声明不同",qdt);
+a(!radarLocal.check(roles.replace("tokens: 3","tokens: 2").replace("dtype: fp8","dtype: mxfp8"),{...p,...qdt}).flat().includes("qdt"));
 test("version: 0.35.0rc1","声明版本不同");
 test("torch_npu_version: 2.14.0\ntorch: 2.14.0\ncann: 9.2.0","命中配套表");
 test("torch_npu: 2.14.0\ntorch: 2.14.0\ncann: 9.3.0","配套不同");

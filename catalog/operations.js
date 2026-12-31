@@ -88,6 +88,7 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
     <article class="kb-card"><strong>${esc(d.engine+" · "+d.device+" · "+d.mode+" "+(d.label||""))}</strong>
     <p><b>${esc(lack.join(" ／ ")||"资源符合示例")}</b> · ${d.cards||"未知"} 卡 / ${d.nodes||"未知"} 台 · ${esc(d.status)}</p>
     <p>${esc(d.topology)}<br>${esc(weight(d))} · ${esc(d.version)}<br>${esc(d.note)}</p>
+    ${d.testCase?refLink(d.testCase,"官方双卡测试配置 · 未提供跑分"):""}
     ${d.pool?`<p>${refLink(d.pool,"PD + KV Cache 池化变体")} · ${esc(d.poolRule)}</p>`:""}
     ${refLink(d.url,d.specOnly?"资源规格原表":d.engine==="MindIE Motor"?"配置 JSON":"原始配置与命令")}　${d.constraint?refLink(d.constraint,"配套限制"):""} ${d.weight?refLink(d.weight,d.decode?"P 权重":"权重资料")+(d.decode?"　"+refLink(d.decode,"D 权重"):""):""}${d.model===ds?"　"+refLink(v41Guide,"教程与镜像"):""}${d.model===ds&&d.mode===pd?"　"+refLink(v41Code+"#L"+(d.device==="A3"?1540:d.device==="A2"?1947:1116),"P 模板")+"　"+refLink(v41Code+"#L"+(d.device==="A3"?1634:d.device==="A2"?2045:1013),"D 基础模板"):""}</article>`).join("")+
     (!count?`<p>${!rows.length?"所选硬件、框架、权重和模式组合暂无对应证据。":""}未知不代表不支持。可调整条件查同模型原例，不能直接替换设备或权重。</p>`+uniq(docs.map(d=>refLink(d.url,d.device+" "+d.engine+" "+d.mode+" "+d.precision))).join(" · "):"");
@@ -117,7 +118,7 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  ["w16","W8A16 · _detect_quant_type · NotImplementedError","compressed-tensors 仅权重量化","Issue 开放","核查 quantization_config 的格式和激活量化字段，区分 weight-only 与 W8A8。保留检测分支与栈帧后复现。","issues/21112"]
  ].map(([id,title,scope,state,steps,path,extra])=>({id:"fix-"+id,title,scope,state,steps,url:repo+path,extra,fault:true}));
  const engineering=window.radarEngineering({weight,esc,refLink,choices,recipe,pick,faults,DATA});
- faults.push(engineering.thinking,...engineering.pool);
+ faults.push(engineering.thinking,engineering.endpoint,...engineering.pool);
  const compat=window.radarCompat({extend:engineering.extend,choices,recipe,benchmarks,DATA,esc,refLink,pick,weight});
  const estimate=window.radarEstimate(benchmarks,compat.source,esc,refLink);
  const scores=window.RADAR_ACCURACY;

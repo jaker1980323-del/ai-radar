@@ -1,7 +1,9 @@
 window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>{
  const gh="https://github.com/",v=gh+"vllm-project/vllm-ascend/",src=v+"blob/27658d855e52396f106c635c2347bd3b51dafa8a/",sg=gh+"sgl-project/sglang/blob/1a2aede72951529063e3f5aff4540892108dbd1b/",motor=gh+"Ascend/MindIE-Motor/",mb="e0ec2b038e0b226836d53ff092229d320507716c";
  const model=src+"docs/source/tutorials/models/",release=src+"docs/source/user_guide/release_notes.md";
- const refs={matrix:gh+'Ascend/pytorch/blob/f9958b21aa1c31383be44f345330658e2ecd2ee8/COMPATIBILITY.md#L29',thinking:v+"pull/13146",motor:motor+"blob/"+mb+"/model_configs/vllm/models/glm_5.3_flash/A2/user_config.json",ds:model+"DeepSeek-V4.1-Flash.md#L56",wide:model+"DeepSeek-V4.1-Flash.md#L1260",glm:src+"recipes/overlays/zai-org/GLM-5.3-Flash.yaml#L21",qwen:src+"recipes/overlays/Qwen/Qwen4-35B-A3B.yaml#L973"};
+ const qdt="https://github.com/vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/docs/source/tutorials/models/Qwen4-35B-A3B.md";
+ const endpoint={id:"fix-endpoint",fault:true,title:"HIXL · No endpoint edges generated",scope:"Qwen4-35B-A3B · 950DT 单机 1P1D · 单设备进程隔离",state:"官方教程 c2a3e11，适用镜像需另核",steps:"先确认 HIXL 自动发现是否受进程隔离影响，再核对主机端点文件、容器 /etc/hixlep 挂载与 kv_connector_extra_config 中 ascend_local_comm_res_path。不要直接套用其他机器的端点文件。",url:qdt+"#L706"};
+ const refs={qdt:qdt+"#L694",qmx:qdt+"#L294",matrix:gh+'Ascend/pytorch/blob/f9958b21aa1c31383be44f345330658e2ecd2ee8/COMPATIBILITY.md#L29',thinking:v+"pull/13146",motor:motor+"blob/"+mb+"/model_configs/vllm/models/glm_5.3_flash/A2/user_config.json",ds:model+"DeepSeek-V4.1-Flash.md#L56",wide:model+"DeepSeek-V4.1-Flash.md#L1260",glm:src+"recipes/overlays/zai-org/GLM-5.3-Flash.yaml#L21",qwen:src+"recipes/overlays/Qwen/Qwen4-35B-A3B.yaml#L973"};
  function extend(){
    const add=(model,device,precision,weight,url,version,topology,cards,note,tag="")=>recipe({model,device,engine:"vLLM Ascend",precision,weight,url,status:"官方配置 · 固定提交",version,note}, "混部",cards,1,topology,0,tag);
    add("Qwen4-35B-A3B","A2","BF16","https://huggingface.co/Qwen/Qwen4-35B-A3B",refs.qwen,"nightly-main · 未锁定","TP2 · MTP 3",2,"使用原始权重；不继承 W4A8 的量化与 Engram 配置。","nightly-main");
@@ -65,6 +67,7 @@ window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>
      list.push({exact,html:`<article class="kb-card"><b>${exact?"特征命中":"待核实"} · ${signal}</b>
        <p>可能原因　${reason}</p><p>核查　${esc(d.steps)}</p><p>来源限定　${esc(d.scope)} · ${esc(d.state)} · 修复发行版本未知</p>${refLink(d.url,"上游记录")} ${id==="thinking"?thinkLinks():""}</article>`});
    }
+   if(/No endpoint edges generated/i.test(s))hit("endpoint","HIXL · No endpoint edges generated","端点自动发现可能受进程隔离影响。",/HIXL/i.test(s));
    for(const d of pool)if(d.pattern.test(s))hit(d.id.slice(4),d.title,d.reason,true);
    if(/external_prefix_cache_hits_total/i.test(s)&&!/external_prefix_cache_hits_total[^\n]*\s[1-9]\d*(?:\.\d+)?\s*$/im.test(s))
      list.push({exact:false,html:'<article class="kb-card"><b>待核实 · 外部前缀缓存命中</b><p>单次读数无法确定命中率。确认池中已写入同前缀的键，排除本地 HBM 命中。对照重复请求前后计数增量，再查 PYTHONHASHSEED、lcm_block_size 与 KV 事件。</p>'+refLink(kvGuide+103,"官方排查步骤")+'</article>'});
@@ -102,5 +105,5 @@ window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>
    if(e.target.id==="logText")document.querySelector("#logReport")?.replaceChildren();
  });
  window.addEventListener("pagehide",()=>document.querySelectorAll(".local-engine textarea").forEach(t=>t.value=""));
- return {extend,box,audit,pool,thinking,thinkLinks,stack:window.radarStack({DATA,esc,refLink,src,v,release})};
+ return {extend,box,audit,pool,endpoint,thinking,thinkLinks,stack:window.radarStack({DATA,esc,refLink,src,v,release})};
 };

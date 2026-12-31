@@ -5,7 +5,35 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 11:57:08 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 12:25:13 +0800</lastBuildDate>
+<item>
+<title>8192 张昇腾芯片练出 285B AI 大模型：中国电信开源 Xing4.1-Flash，智能指数超 DeepSeek-V4.1-Flash-1017</title>
+<link>https://www.ithome.com/1/050/221.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/221.htm</guid>
+<description>IT之家 12 月 31 日消息，中国电信人工智能科技（北京）有限公司星辰 AGI 实验室昨日（12 月 30 日）开源星辰语义大模型 Xing4.1-Flash， 在国产算力与框架上训练，主打智能体与编程场景。 根据官方介绍，Xing4.1-Flash 采用稀疏混合专家（MoE）架构，使用 8,192 张昇腾 910C 芯片和国产训练框架 MindSpore 训练，总参数 2,850 亿，单次激活 170 亿，…</description>
+<pubDate>Thu, 31 Dec 2026 12:25:13 +0800</pubDate>
+</item>
+<item>
+<title>US chip curbs threaten to disrupt China&#x27;s fab operations</title>
+<link>https://www.digitimes.com/news/a20261231VL217/chipmakers-equipment-production-expansion-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL217/chipmakers-equipment-production-expansion-2026.html</guid>
+<description>Chinese chipmakers could face higher production costs, lower yields, and delays to expansion plans as the US moves to restrict access to spare parts and technical support for equipment already installed in their factorie…</description>
+<pubDate>Thu, 31 Dec 2026 11:59:42 +0800</pubDate>
+</item>
+<item>
+<title>What our most-read chip stories of 2026 say about 2027</title>
+<link>https://www.digitimes.com/news/a20261231VL218/2026-2027-chips-nvidia.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL218/2026-2027-chips-nvidia.html</guid>
+<description>For most of 2026, DIGITIMES readers wanted to know who could build enough AI chips. The year&#x27;s final weeks raised a harder question for 2027: who will be allowed to buy them, and who will pay?</description>
+<pubDate>Thu, 31 Dec 2026 11:58:30 +0800</pubDate>
+</item>
+<item>
+<title>曾与梁文锋共创多篇论文：前 DeepSeek 核心老将阮翀挂帅，曝元戎启行合并两大核心 AI 研发线</title>
+<link>https://www.ithome.com/1/050/217.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/217.htm</guid>
+<description>IT之家 12 月 31 日消息，蓝鲸科技今天（12 月 31 日）发布博文，报道称智能驾驶企业元戎启行近日发出内部信，宣布启动新一轮组织架构调整。 原 Superfluid Lab（超流体实验室）与纯视觉预训练主线合并 ，统一推进下一代预训练基座与多平台交付演进。 合并后的组织由公司首席科学家阮翀负责。 内部信称，随着模型逐步走向统一，业务对数据和算力的需求越来越大。…</description>
+<pubDate>Thu, 31 Dec 2026 11:57:32 +0800</pubDate>
+</item>
 <item>
 <title>Storybook 11 正式发布：新增智能体能力、CSF 4 Factory API 与无界面 CLI</title>
 <link>https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article</link>
@@ -19,6 +47,39 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</guid>
 <description>转转是一家循环经济企业，核心业务是二手交易、回收与验机服务。</description>
 <pubDate>Thu, 31 Dec 2026 11:57:08 +0800</pubDate>
+</item>
+<item>
+<title>200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了</title>
+<link>https://www.qbitai.com/2026/12/520277.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520277.html</guid>
+<pubDate>Thu, 31 Dec 2026 11:41:23 +0800</pubDate>
+</item>
+<item>
+<title>腾讯 WorkBuddy 推出 DeepSeek-V4.1-Flash、GLM-5.3-Flash 大模型限免活动</title>
+<link>https://www.ithome.com/1/050/193.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/193.htm</guid>
+<description>IT之家 12 月 31 日消息，腾讯 WorkBuddy 今日宣布，除 Hy4.1 flash 限时免费至 2027 年 1 月 31 日外，DeepSeek-V4.1-Flash、GLM-5.3-Flash 也同步开启两周限时免费 至 2027 年 1 月 14 日 。 WorkBuddy 个人版、企业旗舰版已全量开放限免，企业专享版也将稍后上线。12 月 31 日一 1 月 14 日，每日赠送免费额度，订阅用户享更高配额。…</description>
+<pubDate>Thu, 31 Dec 2026 11:40:39 +0800</pubDate>
+</item>
+<item>
+<title>AI&#x27;s push into personal computing risks pricing out the mass market</title>
+<link>https://www.digitimes.com/news/a20261231VL211/2026-market-demand-data-pc.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL211/2026-market-demand-data-pc.html</guid>
+<description>Throughout 2026, the semiconductor industry has increasingly confronted the economic repercussions of its accelerating pursuit of AI innovation.…</description>
+<pubDate>Thu, 31 Dec 2026 11:38:55 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI won&#x27;t rule out building its own chip fab</title>
+<link>https://www.digitimes.com/news/a20261231VL214/openai-plant-2026-cost-broadcom.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL214/openai-plant-2026-cost-broadcom.html</guid>
+<description>OpenAI has not ruled out building its own semiconductor fabrication plant as the ChatGPT maker expands its custom artificial intelligence (AI) chip program and seeks greater control over the supply and cost of computing…</description>
+<pubDate>Thu, 31 Dec 2026 11:29:16 +0800</pubDate>
+</item>
+<item>
+<title>威云创达Day 0支持Sand.ai新一代模型MAGI-2本地部署，加速AI视频创作技术落地</title>
+<link>https://www.qbitai.com/2026/12/520260.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520260.html</guid>
+<pubDate>Thu, 31 Dec 2026 11:16:53 +0800</pubDate>
 </item>
 <item>
 <title>AI 数据中心用电激增，美国下令多座老旧燃煤电厂做好“延迟退休”准备</title>
@@ -301,10 +362,52 @@
 <pubDate>Thu, 31 Dec 2026 02:07:40 +0800</pubDate>
 </item>
 <item>
+<title>Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts</title>
+<link>https://arxiv.org/abs/2612.48925v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48925v1</guid>
+<description>Long-horizon LLM agents continually accumulate interaction history, but active context is finite: to continue operating, agents must decide what information to retain as context is compacted,…</description>
+<pubDate>Thu, 31 Dec 2026 01:30:08 +0800</pubDate>
+</item>
+<item>
+<title>SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala</title>
+<link>https://arxiv.org/abs/2612.48917v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48917v1</guid>
+<description>Safety alignment of large language models (LLMs) is evaluated mainly in English, and its transfer to low-resource languages remains poorly measured.…</description>
+<pubDate>Thu, 31 Dec 2026 01:26:34 +0800</pubDate>
+</item>
+<item>
+<title>EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses</title>
+<link>https://arxiv.org/abs/2612.48915v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48915v1</guid>
+<description>When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed.…</description>
+<pubDate>Thu, 31 Dec 2026 01:25:50 +0800</pubDate>
+</item>
+<item>
 <title>AI 说“做完了”，客户凭什么付钱？</title>
 <link>https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</guid>
 <pubDate>Thu, 31 Dec 2026 01:16:40 +0800</pubDate>
+</item>
+<item>
+<title>PAMPA: Photos And Multilingual Polygon Annotations</title>
+<link>https://arxiv.org/abs/2612.48898v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48898v1</guid>
+<description>Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS).…</description>
+<pubDate>Thu, 31 Dec 2026 01:15:18 +0800</pubDate>
+</item>
+<item>
+<title>PaperGlass: Separating Adjudication from Serialization in Agentic Scientific Document Reconstruction</title>
+<link>https://arxiv.org/abs/2612.48894v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48894v1</guid>
+<description>Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source.…</description>
+<pubDate>Thu, 31 Dec 2026 01:14:03 +0800</pubDate>
+</item>
+<item>
+<title>What Must an Agent Remember to Undo Its Work?</title>
+<link>https://arxiv.org/abs/2612.48887v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48887v1</guid>
+<description>An agent can execute every edit correctly and still lack the information to undo one. A formula and a fixed number can display the same value until an earlier change is reversed.…</description>
+<pubDate>Thu, 31 Dec 2026 01:10:46 +0800</pubDate>
 </item>
 <item>
 <title>Faster Muse Spark Open decoding on AMD MI350X with TLX kernels</title>
@@ -314,115 +417,11 @@
 <pubDate>Thu, 31 Dec 2026 01:00:07 +0800</pubDate>
 </item>
 <item>
-<title>Column: Why Taiwan&#x27;s new PFAS rules could put chipmaking trade secrets at risk</title>
-<link>https://www.digitimes.com/news/a20261229PD207/taiwan-materials-data.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261229PD207/taiwan-materials-data.html</guid>
-<description>Taiwan plans to place 169 per- and polyfluoroalkyl substances (PFAS) under new reporting rules from January 1, 2027, a move that will test how far the semiconductor supply chain can open its chemical data to regulators w…</description>
-<pubDate>Thu, 31 Dec 2026 00:05:00 +0800</pubDate>
-</item>
-<item>
-<title>Old Input Keypads &amp; Mid-2000s Skype/VoIP Headset Drivers Retired In Linux 7.5</title>
-<link>https://www.phoronix.com/news/Linux-7.5-Input</link>
-<guid isPermaLink="true">https://www.phoronix.com/news/Linux-7.5-Input</guid>
-<description>Linux 7.5 input subsystem updates include the removals of some old device drivers...</description>
-<pubDate>Wed, 30 Dec 2026 23:53:04 +0800</pubDate>
-</item>
-<item>
-<title>AI 用 4 分钟破解马航 MH370 坠毁之谜？真相令人失望，模拟扫描被包装成真实发现</title>
-<link>https://www.ithome.com/1/050/058.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/058.htm</guid>
-<description>IT之家 12 月 30 日消息，X 用户 @ayro0x 昨日发帖称，OpenAI 最新 GPT-6.3 Astra 模型仅用 3 分钟 51 秒就找到了 MH370。相比之下，人类耗时 12 年，花费约 2 亿美元 （IT之家注：现汇率约合 13.36 亿元人民币） ，扫描超过 12 万平方公里海域，仍未找到飞机主体残骸。 这一消息很快在各大平台传播开来，仅 X 平台原文目前浏览量就已经超过 56 万次。…</description>
-<pubDate>Wed, 30 Dec 2026 23:39:26 +0800</pubDate>
-</item>
-<item>
-<title>Notebooks built Taiwan battery maker Celxpert, but its comeback rides on drones and AI servers</title>
-<link>https://www.digitimes.com/news/a20261230PD222/celxpert-2026-shipments-taiwan-revenue.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD222/celxpert-2026-shipments-taiwan-revenue.html</guid>
-<description>A sharp fall in notebook shipments in the second half of 2026, with little momentum in sight, is driving component suppliers to look elsewhere for growth.…</description>
-<pubDate>Wed, 30 Dec 2026 23:28:00 +0800</pubDate>
-</item>
-<item>
-<title>玉渊潭天：智谱等国产大模型企业正推进国产芯片适配工作，近期会有好消息发布</title>
-<link>https://www.ithome.com/1/050/053.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/053.htm</guid>
-<description>IT之家 12 月 30 日消息，据中央广播电视总台新媒体新闻专栏“玉渊潭天”报道，智谱等国产大模型企业正在推进国产芯片适配工作，并在实际模型开发中取得成效。 近期，就会有好消息发布 。 中国国产 AI 芯片的市场格局正在发生显著变化。上海财经大学特聘教授胡延平分享了一组行业内部的数据： 去年国产 AI 芯片整体市场份额约六成，今年预计将升至 80% 以上 。 目前，中国首个全国产十万卡 AI 超集群已经正式落成，并接入国家超算互联网。…</description>
-<pubDate>Wed, 30 Dec 2026 23:05:16 +0800</pubDate>
-</item>
-<item>
-<title>字节 TRAE Agent Team 官宣支持本地运行：直接访问本地文件、工具，可连接多台电脑</title>
-<link>https://www.ithome.com/1/050/050.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/050.htm</guid>
-<description>IT之家 12 月 30 日消息，字节 TRAE 昨日（29 日）宣布， TRAE Agent Team 现已支持本地运行。 可直接访问本地文件与工具，支持连接多台设备，云端与本地按需协同。 TRAE 此前上线了 Agent Team，支持用户根据具体工作场景创建多角色 AI 团队。在该协作模式下，用户保留目标设定与决策判断的职责，而团队助理则承担拆解任务并协调多个 Agent 共同执行的工作。…</description>
-<pubDate>Wed, 30 Dec 2026 22:41:59 +0800</pubDate>
-</item>
-<item>
-<title>AI 时代，我们该如何守住人类的主体性</title>
-<link>https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/LJ8pa7o89F4YcSil6Yh8?utm_source=rss&amp;utm_medium=article</guid>
-<description>在 AI 时代，数据叙事者必须始终掌控 AI 智能体，而领导者应当描绘 AI 的未来图景，并采用自下而上的方式扩大成功实践。</description>
-<pubDate>Wed, 30 Dec 2026 22:00:00 +0800</pubDate>
-</item>
-<item>
-<title>最高法：人工智能系统不能作为专利法意义上的发明人</title>
-<link>https://www.ithome.com/1/050/031.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/031.htm</guid>
-<description>IT之家 12 月 30 日消息，最高人民法院知识产权法庭今日发文，称人工智能系统不能作为专利法意义上的发明人。 据介绍，史蒂芬 ·L· 泰勒（Stephen·Lee·Thaler，以下简称泰勒）向包括我国在内的全球 18 个主要法域提出同族专利申请，并要求将其人工智能系统“达布斯（DABUS）”登记为发明人。…</description>
-<pubDate>Wed, 30 Dec 2026 21:34:09 +0800</pubDate>
-</item>
-<item>
-<title>微软 AI 掌舵者苏莱曼预测超级智能有望在 2027 年底前出现、明年有超 10 万台人形机器人出货，大多数在中国制造</title>
-<link>https://www.ithome.com/1/050/027.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/027.htm</guid>
-<description>IT之家 12 月 30 日消息，微软 AI 负责人穆斯塔法 · 苏莱曼（Mustafa Suleyman）今日发文，阐述了他对于 2027 年人工智能发展的 15 项预测。 他认为未来一年 AI 领域可能迎来重大变化。苏莱曼预计，递归自我改进（RSI）有望推动 AI 智能水平快速跃升，超级智能很有可能在 2027 年底前达到远超人类的水平。 苏莱曼表示，AI 研究人员正面临越来越大的压力，需要将人类从 AI 自我改进的研发循环中移除。…</description>
-<pubDate>Wed, 30 Dec 2026 21:14:12 +0800</pubDate>
-</item>
-<item>
-<title>Copilot Fusion 优化智能体编码任务的每一轮交互以降低成本</title>
-<link>https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/8xlyYhoZUpMfGU5ZyjFh?utm_source=rss&amp;utm_medium=article</guid>
-<description>Copilot Fusion 将多模型编排、基于轮次的自适应推理强度、智能路由和提示词缓存优化结合在一起，能够在大幅降低成本的同时提升代码智能体的表现。</description>
-<pubDate>Wed, 30 Dec 2026 21:00:00 +0800</pubDate>
-</item>
-<item>
-<title>联想 AI 主机 P7 正式版开售：80GB 内存、至高可运行 125B MoE 大模型，19999 元</title>
-<link>https://www.ithome.com/1/050/011.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/011.htm</guid>
-<description>IT之家 12 月 30 日消息，联想 AI 主机 P7（正式版）现已开售，搭载 80GB 内存 + 1TB SSD， 售价 19999 元 。 联想 AI 主机 P7 采用此芯 P1 SoC（12 核 Arm v9.2 CPU、45TOPS）+ 后摩 M50 dNPU（160 TOPS INT8）的异构 AI 计算架构，实现 INT4/INT8 混合精度量化推理，基准测试精度达到 BF16 全精度的 98.3%，…</description>
-<pubDate>Wed, 30 Dec 2026 20:20:23 +0800</pubDate>
-</item>
-<item>
-<title>国产GPU高光时刻：这片晶圆，纯国产的！</title>
-<link>https://www.qbitai.com/2026/12/520127.html</link>
-<guid isPermaLink="true">https://www.qbitai.com/2026/12/520127.html</guid>
-<pubDate>Wed, 30 Dec 2026 19:51:56 +0800</pubDate>
-</item>
-<item>
-<title>美国车商遇上“AI 砍价王”：大批智能体代客询价，经销商拟开发“反机器人”工具应对</title>
-<link>https://www.ithome.com/1/050/004.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/004.htm</guid>
-<description>IT之家 12 月 30 日消息，美国消费者开始用 AI 智能体代替自己与汽车经销商谈判，通过同时联系多家门店、反复追问落地价等方式压低购车成本。 相对的，这一趋势也让部分经销商开始寻求应对方案，开发能够识别 AI 询价的“反机器人”识别工具。 据《华尔街日报》今日报道，已退休的机器人行业高管尼尔 · 杜韦克（Neil Dueweke）由于不愿浪费半天时间去与汽车经销商反复谈价，…</description>
-<pubDate>Wed, 30 Dec 2026 19:48:20 +0800</pubDate>
-</item>
-<item>
-<title>Per-Relation Reliability of LLM-Based Knowledge Graph Extraction: A Verification-First Study on Scientific Abstracts</title>
-<link>https://arxiv.org/abs/2612.48295v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48295v1</guid>
-<description>LLMs can extract triples for knowledge graphs, but some relation types may be less reliable than others. We extracted six relation types from 200 arXiv computer-science abstracts.…</description>
-<pubDate>Wed, 30 Dec 2026 19:47:18 +0800</pubDate>
-</item>
-<item>
-<title>Teaching Video Agents When and Where to Look with Counterfactual Information Gain</title>
-<link>https://arxiv.org/abs/2612.48290v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48290v1</guid>
-<description>Video agents that actively retrieve fine-grained visual evidence during reasoning have shown strong potential for long video understanding.…</description>
-<pubDate>Wed, 30 Dec 2026 19:44:56 +0800</pubDate>
-</item>
-<item>
-<title>ShotAlign: Improving Prompt Format Robustness with Activation Steering</title>
-<link>https://arxiv.org/abs/2612.48282v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48282v1</guid>
-<description>Changing only the format of a prompt, such as its casing, separators or option layout, can change the accuracy of a large language model (LLM) by tens of points, even when the instruction itself stays the same.…</description>
-<pubDate>Wed, 30 Dec 2026 19:38:38 +0800</pubDate>
+<title>ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language</title>
+<link>https://arxiv.org/abs/2612.48866v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48866v1</guid>
+<description>Vision-language systems for emotion are typically built and evaluated on the assumption that an image evokes the same feelings in every culture.…</description>
+<pubDate>Thu, 31 Dec 2026 00:59:19 +0800</pubDate>
 </item>
 </channel>
 </rss>

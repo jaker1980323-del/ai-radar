@@ -5,13 +5,34 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 09:46:46 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 10:56:49 +0800</lastBuildDate>
+<item>
+<title>谷歌两款 Gemini 4 模型代码被盗，FBI 介入调查！</title>
+<link>https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</guid>
+<description>被攻击者盯上的两款模型中，有一款正是谷歌不久前推出、以网络安全能力见长的 Gemini 4 Carbon。</description>
+<pubDate>Thu, 31 Dec 2026 10:56:49 +0800</pubDate>
+</item>
+<item>
+<title>埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型</title>
+<link>https://www.ithome.com/1/050/104.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/104.htm</guid>
+<description>IT之家 12 月 31 日消息，埃隆 · 马斯克不到一小时前在 X 平台表示， 其旗下 SpaceXSI 的新一代模型将被命名为 Grok 5 。 在部分基于特斯拉和 SpaceX 真实工程的基准测试中， Grok 5 的表现已超越所有公开发布前沿模型 ，且仍在提升之中。 SpaceXSI 已向部分特定客户开放 Grok 5 测试版的使用权限， 以获取客户反馈，了解仍需改进的不足之处。…</description>
+<pubDate>Thu, 31 Dec 2026 09:57:31 +0800</pubDate>
+</item>
 <item>
 <title>Intel Graphics, NVIDIA Vera &amp; Ryzen 9 9950X3D2 Topped 2026 For Linux Fans</title>
 <link>https://www.phoronix.com/news/Top-Phoronix-Articles-2026</link>
 <guid isPermaLink="true">https://www.phoronix.com/news/Top-Phoronix-Articles-2026</guid>
 <description>So far this year on Phoronix were 229 original Linux hardware reviews / multi-page featured benchmark articles (a 230th still should be out tomorrow...) with a wide range of CPU, GPU,…</description>
 <pubDate>Thu, 31 Dec 2026 09:46:46 +0800</pubDate>
+</item>
+<item>
+<title>OpenAI 硬件副总裁：模型正推动算力基础设施进化，不排除自建晶圆厂可能</title>
+<link>https://www.ithome.com/1/050/101.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/101.htm</guid>
+<description>IT之家 12 月 31 日消息，据外媒 Semafor 当地时间昨日报道，OpenAI 硬件副总裁 Richard Ho 在近日接受其采访时表示， 人工智能模型正推动该企业的算力物理基础设施的进化 。 这位副总裁表示， AI 优化芯片设计的时代刚刚开始 ： OpenAI 模型已在自有 ASIC 和 AMD 处理器的改进上展现实力 。Richard Ho 称该企业不排除与英伟达、谷歌达成类似合作。…</description>
+<pubDate>Thu, 31 Dec 2026 09:40:26 +0800</pubDate>
 </item>
 <item>
 <title>Commentary: Taiwan&#x27;s IC design industry slips to third globally; can ASICs win back second place by 2030?</title>
@@ -402,27 +423,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD214/taiwan-growth-expansion-development.html</guid>
 <description>Taiwan&#x27;s small and medium-sized enterprises (SMEs) account for 80% of the country&#x27;s employment, or about 9.224 million people, and 98.85% of all businesses, or approximately 1.739 million firms,…</description>
 <pubDate>Wed, 30 Dec 2026 16:44:00 +0800</pubDate>
-</item>
-<item>
-<title>上海：到 2030 年智能算力规模力争突破 500EFlops、互联网国际出口带宽力争突破 15Tbps</title>
-<link>https://www.ithome.com/1/049/849.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/849.htm</guid>
-<description>IT之家 12 月 30 日消息，上海市经济和信息化委员会 12 月 29 日印发《上海市新型信息基础设施高质量发展行动方案（2027-2030 年）》。其中提出，到 2030 年形成“万兆接入、千星互联、百 E 计算、十 T 出口”的基础设施服务能力。 《方案》明确，上海到 2030 年要实现 L4 级自智网络（IT之家注：L4 级自智网络指网络在限定范围内具备自动感知、决策与闭环优化能力），并持续扩大量子城域网覆盖范围。…</description>
-<pubDate>Wed, 30 Dec 2026 16:42:00 +0800</pubDate>
-</item>
-<item>
-<title>单图编辑国模第一！Qwen-Image-3.5来了</title>
-<link>https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&amp;mid=2247563075&amp;idx=1&amp;sn=03e55829b747b8a360a78b99ff8b2043</link>
-<guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&amp;mid=2247563075&amp;idx=1&amp;sn=03e55829b747b8a360a78b99ff8b2043</guid>
-<description>阿里云 2026-12-30 16:22 浙江 欢迎体验！ 今日，阿里发布新一代图像模型Qwen-Image-3.5，斩获Arena三大图像榜单国产模型最高分。 相较上一代，新模型在推理速度、指令理解和一致性保持方面显著提升，支持最多10张参考图同时输入，可在连续编辑上百轮后，仍保持未编辑区域像素级一致。目前，新模型API已上架千问AI平台，单张图片生成价格低至0.08元，约为同等性能海外模型的三分之一。…</description>
-<pubDate>Wed, 30 Dec 2026 16:22:00 +0800</pubDate>
-</item>
-<item>
-<title>全球首个原生全双工全模态智能体模型，面壁智能 MiniCPM-o 5.5 正式开源</title>
-<link>https://www.ithome.com/1/049/823.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/823.htm</guid>
-<description>IT之家 12 月 30 日消息，面壁智能官方今日宣布，MiniCPM-o 5.5 正式开源。据介绍， 这也是全球首个原生全双工全模态智能体模型（35B-A3B MoE） ，支持“边听边看边说，边思考边行动”。 支持实时语音回应、静默操作与智能 UI 呈现。 边聊边在后台推进任务，随时打断、随时调整。 根据看到的实时画面，触发 IoT 设备与机器人。…</description>
-<pubDate>Wed, 30 Dec 2026 16:19:22 +0800</pubDate>
 </item>
 </channel>
 </rss>

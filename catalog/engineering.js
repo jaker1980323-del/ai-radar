@@ -44,6 +44,19 @@ window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>
  }
  const thinking={id:"fix-thinking",title:"MTP · thinking_token_budget 未生效",fault:true,scope:"vLLM 0.19.0-cu130 的 B300 报告，不直接证明 NPU 存在同一问题",state:"vLLM #34668 与 vLLM Ascend #13146 已合并",url:refs.thinking,steps:"确认请求实际传入预算、思考模板与起止 token 一致。固定输入、采样种子、推理解析器与最大生成长度，分别开关 MTP，比对推理段 token 数，检查 Runner 分支和安装包是否含改动。"};
  const thinkLinks=()=>[["issues/39573","原始个案"],["pull/34668","核心 PR"],["pull/46727","Runner V2 PR"],["issues/54906","另一环境报告"]].map(([p,t])=>refLink(gh+"vllm-project/vllm/"+p,t)).join(" · ");
+ const kvGuide=gh+"vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/docs/source/developer_guide/performance_and_debug/kv_cache_pool_troubleshooting.md#L";
+ const pool=[
+   ["mmc",90,"MMC_LOCAL_CONFIG_PATH is not set · rc=-3000","MemCache · LocalService","本地配置未加载","核对实际 worker 环境中的 MMC_LOCAL_CONFIG_PATH 和 mmc-local.conf 字段，确认配置与容器挂载一致。",/MMC_LOCAL_CONFIG_PATH is not set|Invalid key <ock\.mmc\.log_path>/i],
+   ["qos",91,"kv_connector_extra_config.qos_priority must be an integer in [0, 7]","KV Connector · 参数解析","优先级类型或取值异常","检查 kv_connector_extra_config 中的 qos_priority 是否为 0–7 的整数。不要把字符串当成整数。",/qos_priority must be an integer in \[0,\s*7\]/i],
+   ["protocol",96,"protocol_desc conflicts with InterconType · 503900","Mooncake / HIXL · CANN plog","传输协议声明和互联类型冲突","检查两端 ASCEND_GLOBAL_RESOURCE_CONFIG 与实际互联类型，先确认冲突所在 rank。",/protocol_desc=.*conflicts with InterconType=/i],
+   ["handshake",97,"SocketHandShakePlugin · Connection refused [111]","Mooncake TransferEngine · RPC","对端拒绝连接","核对对端 RPC 地址、监听端口、HCCL_IF_IP 和网络访问规则。区分连接拒绝与等待超时。",/SocketHandShakePlugin.*Connection refused/i],
+   ["engine",99,"TransferEngine initialization previously failed","Mooncake · 初始化","可能是先前失败的连带症状","向前定位首次初始化异常，保留首次错误和时间戳。修正根因后再评估重启。",/TransferEngine initialization previously failed/i],
+   ["capacity",100,"MMC_NOT_ENOUGH_MEMORY (-3016) · insufficient space rc=-200","KV 池 · 元数据与存储容量","外部池容量不足，不能直接归因于 NPU 显存","核对 Master 的 /metrics/summary 或 MetaService 的 /metrics，区分池可用空间和设备 HBM。",/MMC_NOT_ENOUGH_MEMORY|insufficient space.*rc\s*=\s*-200\b/i],
+   ["buffer",101,"FileStorage::AllocateBatch · BUFFER_OVERFLOW (-10)","Mooncake · Offload","本地卸载缓冲区可能不足","在客户端日志核对分配批次和 MOONCAKE_OFFLOAD_LOCAL_BUFFER_SIZE_BYTES，检查是否有足够主机内存。",/FileStorage::AllocateBatch.*BUFFER_OVERFLOW|BUFFER_OVERFLOW.*FileStorage::AllocateBatch/i],
+   ["heartbeat",102,"OffloadObjectHeartbeat failed · SEGMENT_NOT_FOUND (-101)","Mooncake · 客户端心跳","分段注册可能过期","查 mooncake_master 的 client_ttl 与 enable_cpu_binding，对齐服务端和客户端心跳时间。",/OffloadObjectHeartbeat failed.*SEGMENT_NOT_FOUND/i],
+   ["hybm",104,"507018 HybmBatchWrite · 107020 HYBM NOTIFY_WAIT","MemFabric · CANN plog","写入或通知等待异常","对照主机 plog 和 device_fw.log 的首次错误，核查 MemFabric 内核与设备状态。",/\b507018\b.*HybmBatchWrite|HybmBatchWrite.*\b507018\b|\b107020\b.*HYBM/i],
+   ["hixl",105,"507046 / 103901 · HIXL NOTIFY_WAIT","HIXL · CANN plog","传输等待超时","对齐两端 plog 和设备日志，核对超时设置及 PFC、DSCP。仅凭数值不能确定故障链路。",/\b(?:507046|103901)\b.*HIXL|HIXL.*\b(?:507046|103901)\b/i]
+ ].map(([id,line,title,scope,reason,steps,pattern])=>({id:"fix-pool-"+id,title,scope,reason,steps,pattern,url:kvGuide+line,state:"官方排障指南 · c2a3e11 · 发行版范围未知",fault:true}));
  function diagnose(s){
    if(!s.trim()||s.length>131072)return "请提供不超过 128 Ki 字符的脱敏日志。";
    const list=[];
@@ -52,6 +65,10 @@ window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>
      list.push({exact,html:`<article class="kb-card"><b>${exact?"特征命中":"待核实"} · ${signal}</b>
        <p>可能原因　${reason}</p><p>核查　${esc(d.steps)}</p><p>来源限定　${esc(d.scope)} · ${esc(d.state)} · 修复发行版本未知</p>${refLink(d.url,"上游记录")} ${id==="thinking"?thinkLinks():""}</article>`});
    }
+   for(const d of pool)if(d.pattern.test(s))hit(d.id.slice(4),d.title,d.reason,true);
+   if(/external_prefix_cache_hits_total/i.test(s)&&!/external_prefix_cache_hits_total[^\n]*\s[1-9]\d*(?:\.\d+)?\s*$/im.test(s))
+     list.push({exact:false,html:'<article class="kb-card"><b>待核实 · 外部前缀缓存命中</b><p>单次读数无法确定命中率。确认池中已写入同前缀的键，排除本地 HBM 命中。对照重复请求前后计数增量，再查 PYTHONHASHSEED、lcm_block_size 与 KV 事件。</p>'+refLink(kvGuide+103,"官方排查步骤")+'</article>'});
+   s=s.replace(/^\s*(?:export\s+)?HCCL_(?:CONNECT|EXEC)_TIMEOUT\s*=\s*["']?\d+["']?\s*(?:#.*)?$/gim,"");
    const sameLine=s.split(/\r?\n/).some(line=>/\bmtp\b/i.test(line)&&/thinking[_ -]token[_ -]budget/i.test(line)&&/exceed|ignored|not enforced|未生效|超过|超出/i.test(line));
    const mtp=/\bmtp\b|num_draft_layers|multi.token.prediction/i.test(s),budget=/thinking[_ -]token[_ -]budget/i.test(s);
    const disabled=/\bmtp\b["'\s:=]+(?:false|off|disabled|0)\b/i.test(s);
@@ -85,5 +102,5 @@ window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>
    if(e.target.id==="logText")document.querySelector("#logReport")?.replaceChildren();
  });
  window.addEventListener("pagehide",()=>document.querySelectorAll(".local-engine textarea").forEach(t=>t.value=""));
- return {extend,box,audit,thinking,thinkLinks,stack:window.radarStack({DATA,esc,refLink,src,v,release})};
+ return {extend,box,audit,pool,thinking,thinkLinks,stack:window.radarStack({DATA,esc,refLink,src,v,release})};
 };

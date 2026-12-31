@@ -117,17 +117,17 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  ["w16","W8A16 · _detect_quant_type · NotImplementedError","compressed-tensors 仅权重量化","Issue 开放","核查 quantization_config 的格式和激活量化字段，区分 weight-only 与 W8A8。保留检测分支与栈帧后复现。","issues/21112"]
  ].map(([id,title,scope,state,steps,path,extra])=>({id:"fix-"+id,title,scope,state,steps,url:repo+path,extra,fault:true}));
  const engineering=window.radarEngineering({weight,esc,refLink,choices,recipe,pick,faults,DATA});
- faults.push(engineering.thinking);
+ faults.push(engineering.thinking,...engineering.pool);
  const compat=window.radarCompat({extend:engineering.extend,choices,recipe,benchmarks,DATA,esc,refLink,pick,weight});
  const estimate=window.radarEstimate(benchmarks,compat.source,esc,refLink);
  const scores=window.RADAR_ACCURACY;
  benchmarks=[...benchmarks,...estimate.trials,...scores];
  function faultBody(d){
    const info=field.refs.find(x=>x.id===d.extra);
-   return `<p>${esc(d.scope)} · ${esc(d.state)} · 修复版本未知</p><p>排查建议　${esc(d.steps)}</p>${refLink(d.url,"上游讨论与当前状态")}　${info?refLink(info.url,info.org):""}${d===engineering.thinking?engineering.thinkLinks():""}`;
+   return `<p>${esc(d.scope)} · ${esc(d.state)} · 修复版本未知</p><p>排查建议　${esc(d.steps)}</p>${refLink(d.url,d.pattern?"官方排障原文":"上游讨论与当前状态")}　${info?refLink(info.url,info.org):""}${d===engineering.thinking?engineering.thinkLinks():""}`;
  }
  function troubleshoot(){
-   return `<section class="intel-box radar-tool"><h2>故障排查 · ${faults.length}</h2><p>状态核对于 2026-12-30。按错误关键字筛选，关闭工单不代表已有发行版修复。</p>
+   return `<section class="intel-box radar-tool"><h2>故障排查 · ${faults.length}</h2><p>工单状态核对于 2026-12-30，KV 池指南核对于 2026-12-31。按错误关键字筛选，关闭工单不代表已有发行版修复。</p>
    ${engineering.box("log")}<input type="search" id="faultFilter" aria-label="报错关键词" placeholder="OOM、HCCL、MTP、KeyError…">
    ${faults.map(d=>`<details class="kb-card"><summary>${esc(d.title)}</summary>${faultBody(d)}<button data-share-hit="${d.id}">复制直达链接</button></details>`).join("")}<p id="faultEmpty" hidden>未找到对应报错，可改用首个异常或算子名。</p></section>`;
  }

@@ -31,3 +31,9 @@
 - 上批 332a522 [构建](https://github.com/jaker1980323-del/ai-radar/actions/runs/52903544783) 与 [部署](https://github.com/jaker1980323-del/ai-radar/actions/runs/52903607657) 成功，正式站展开 2026 Q4 的 3 个分片共 148 条。
 - DS1214 950DT 大 EP、DS1214 950DT PD 分离、Qwen4 A2 BF16、GLM-5.3-Flash 950PR FP8、Qwen4 2.10.0.post7 五组检索从 0/5 改为 5/5 命中。限制硬件、版本和精度边界。103 项自动化与 7 组浏览器回归通过。证据基数不变。
 - 下一步核查 KV 池故障与环境变量假阳性。
+
+## 2026-12-31 · 第 6 批 · KV 池故障定位
+
+- 上批 c5bc4e3 [构建](https://github.com/jaker1980323-del/ai-radar/actions/runs/52903905687) 与 [部署](https://github.com/jaker1980323-del/ai-radar/actions/runs/52903975788) 成功，正式站 5 组检索全部通过。
+- [官方故障分层表](https://github.com/vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/docs/source/developer_guide/performance_and_debug/kv_cache_pool_troubleshooting.md#L84) 新增 10 项故障规则及外部命中计数提示，HCCL 超时环境赋值不判为故障。全部采用合成或公开日志，无集群测试。固定覆盖 29/72。103 项自动化与 7 组浏览器回归通过。
+- 下一步量化首页开销和重复数据，改善在线与离线资源复用。

@@ -3,6 +3,7 @@ from statistics import median
 from pathlib import Path
 import sys
 import gzip
+from history import expand
 import json
 from playwright.sync_api import sync_playwright
 
@@ -11,6 +12,7 @@ results=[[],[]]
 def stamp(path):
     raw=path.read_bytes()
     payload=json.JSONDecoder().raw_decode(raw.decode().split("window.NEWS_DATA = ",1)[1])[0]
+    expand(payload)
     print(path.name,len(raw),len(gzip.compress(raw)),len(payload["items"]))
     return payload["items"],payload.get("runState")
 assert stamp(paths[0])==stamp(paths[1])

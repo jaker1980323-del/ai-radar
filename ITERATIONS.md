@@ -37,3 +37,9 @@
 - 上批 c5bc4e3 [构建](https://github.com/jaker1980323-del/ai-radar/actions/runs/52903905687) 与 [部署](https://github.com/jaker1980323-del/ai-radar/actions/runs/52903975788) 成功，正式站 5 组检索全部通过。
 - [官方故障分层表](https://github.com/vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/docs/source/developer_guide/performance_and_debug/kv_cache_pool_troubleshooting.md#L84) 新增 10 项故障规则及外部命中计数提示，HCCL 超时环境赋值不判为故障。全部采用合成或公开日志，无集群测试。固定覆盖 29/72。103 项自动化与 7 组浏览器回归通过。
 - 下一步量化首页开销和重复数据，改善在线与离线资源复用。
+
+## 2026-12-31 · 第 7 批 · 快照体积
+
+- 上批 786d89d [构建](https://github.com/jaker1980323-del/ai-radar/actions/runs/52904196267) 与 [部署](https://github.com/jaker1980323-del/ai-radar/actions/runs/52904253711) 成功，正式站验证了外部池错误和 HCCL 配置。
+- 900 条相同输入。在线 2090089 → 1901778 字节，gzip 557937 → 549162，离线 2487809 → 1983149。Edge 交替运行各 6 次，去首轮，DCL 中位 278.4 → 275.7 ms，7 词搜索中位 5.7 → 5.9 ms，未确认提速。保留源数据格式，在线及单文件嵌入数据由 scripts.history.expand 还原。两份文件全量还原与指纹相同。104 项自动化和 7 组回归通过。
+- 下一步根据 Pages 提交中的准确采集运行号，分开统计推送、采集、部署耗时。

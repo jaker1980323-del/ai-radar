@@ -9,7 +9,7 @@ def restore(page, target):
     marker = "<script>window.NEWS_DATA = "
     content = page.read_text(encoding="utf-8").split(marker, 1)[1]
     published, _ = json.JSONDecoder().raw_decode(content)
-    if "packedEvents" in published:
+    if "packedEvents" in published or "itemShapes" in published:
         if __package__:
             from .history import expand
         else:

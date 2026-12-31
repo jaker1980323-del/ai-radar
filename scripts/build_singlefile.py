@@ -104,6 +104,7 @@ def main():
     online=html.replace(script,json.dumps(packed,ensure_ascii=False,separators=(",",":")).replace("</","<\\/"),1)
     online=online.replace('js.src="catalog/history.js"', 'js.src="history-app.js?v='+history.digest(archive_js)+'"')
     Path(dist_file).write_bytes(online.encode())
+    html=online
     if not prior:
         shards={m:json.loads(Path(DIST,"history-"+m+".json").read_bytes()) for m in index}
         local=history.encode(dict(index=index,shards=shards)).replace("</","<\\/")

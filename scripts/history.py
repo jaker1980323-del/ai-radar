@@ -82,6 +82,16 @@ def compact(payload):
     """Lossless event representation. Keep nonidentical fields and row order."""
     items={r["id"]:r for r in payload["items"]}
     out=dict(payload)
+    if len(payload["items"]) >= 50:
+        # One ordered field list per shape preserves absent vs null and optional keys.
+        shapes = {}
+        rows = []
+        for item in payload["items"]:
+            shape = tuple(item)
+            rows.append([shapes.setdefault(shape, len(shapes)), *item.values()])
+        if len(shapes) <= 32 and all("__proto__" not in keys for keys in shapes):
+            out["itemShapes"] = [list(keys) for keys in shapes]
+            out["items"] = rows
     packed=[]
     for event in out.pop("events",[]):
         ids=event.get("itemIds",[])
@@ -104,6 +114,17 @@ def single(i):
                 sources=[i["source"]],first=i["publishedAt"],last=i["publishedAt"],itemIds=[i["id"]])
 
 def expand(data):
+    if "itemShapes" in data:
+        shapes = data.pop("itemShapes")
+        rows = []
+        for row in data["items"]:
+            if not row or type(row[0]) is not int or not 0 <= row[0] < len(shapes):
+                raise ValueError("Invalid item shape")
+            keys = shapes[row[0]]
+            if len(keys) != len(row)-1 or len(set(keys)) != len(keys):
+                raise ValueError("Invalid item length")
+            rows.append(dict(zip(keys, row[1:])))
+        data["items"] = rows
     if "packedEvents" in data:
         items={r["id"]:r for r in data["items"]}
         data["events"]=[r if isinstance(r,dict) else single(items[r]) if isinstance(r,str)

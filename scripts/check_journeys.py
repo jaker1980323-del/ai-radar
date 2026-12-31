@@ -5,6 +5,8 @@ Requires Playwright and a local browser. No network or existing profile used.
 """
 from pathlib import Path
 import sys
+import json
+from history import expand
 from time import monotonic
 
 from playwright.sync_api import sync_playwright
@@ -29,6 +31,10 @@ def run(browser, path, width):
 
     start = monotonic()
     page.goto(path.as_uri() + "?role=lead#desk")
+    raw = path.read_text(encoding="utf8").split("window.NEWS_DATA = ",1)[1]
+    payload = expand(json.JSONDecoder().raw_decode(raw)[0])
+    assert page.evaluate("NEWS_DATA.items.map(i=>[i.id,i.title,i.url,i.sourceId,i.publishedAt])")==[
+        [i["id"],i["title"],i["url"],i["sourceId"],i["publishedAt"]] for i in payload["items"]]
     story = loc(".ds-story").first
     if "Qwen-Image-3.5" in story.inner_text():
         assert "分辨率" in story.inner_text()

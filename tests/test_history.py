@@ -11,6 +11,16 @@ class ArchiveTest(unittest.TestCase):
                url="https://github.com/example/releases/tag/v0.1",category="framework",publishedAt="2026-12-31T17:00:00+00:00")
         self.data=dict(items=[i],schema=1,events=[dict(single(i),title="Custom")],generatedAt="2027-01-02T00:00:00+08:00")
 
+    def test_article_shapes(self):
+        items = [dict(id=str(i), extra=None) if i%2 else dict(id=str(i), flag=False) for i in range(75)]
+        base = dict(items=items)
+        packed = compact(base)
+        self.assertEqual(len(packed["itemShapes"]), 2)
+        self.assertEqual(expand(dict(packed)), base)
+        for bad in ([-1, "x", None], [0, "x"], [True, "x", None]):
+            with self.assertRaises(ValueError):
+                expand(dict(packed, items=[bad]))
+
     def test_packing_and_recovery(self):
         packed=compact(self.data)
         self.assertEqual(expand(dict(packed)),self.data)

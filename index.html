@@ -3963,6 +3963,16 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   "use strict";
 
   var DATA = window.NEWS_DATA || {};
+  if(DATA.itemShapes){
+    const shapes=DATA.itemShapes;
+    DATA.items=DATA.items.map(row=>{
+      const keys=shapes[row[0]],obj={};
+      if(!keys||keys.length!==row.length-1)throw Error("资讯字段数量不匹配");
+      for(let i=0;i<keys.length;i++)obj[keys[i]]=row[i+1];
+      return obj;
+    });
+    delete DATA.itemShapes;
+  }
   var items = Array.isArray(DATA.items) ? DATA.items : [];
   const byId=new Map(items.map(i=>[i.id,i]));
   if(DATA.packedEvents){

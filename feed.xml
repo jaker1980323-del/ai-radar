@@ -5,7 +5,28 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 15:07:06 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 16:07:27 +0800</lastBuildDate>
+<item>
+<title>原来，GPU除了训AI，还可以用来种菜、养鱼、烤番茄……</title>
+<link>https://zhidx.com/p/625357.html</link>
+<guid isPermaLink="true">https://zhidx.com/p/625357.html</guid>
+<description>智东西 作者 | 江宇 编辑 | 心缘 一颗价值数万美元的英伟达GPU，除了训练大模型、生成视频、编写代码，还能用来干什么？ 有人还想到，用它去烤番茄干。 智东西12月31日报道，据日本农业媒体Mynavi Agriculture 12月24日报道，日本福井县一座总投资约216亿日元（约合人民币8.8亿元）的AI数据中心近日举行开工仪式，首期计划部署96台服务器，最多搭载768颗英伟达B300 GPU。…</description>
+<pubDate>Thu, 31 Dec 2026 16:07:27 +0800</pubDate>
+</item>
+<item>
+<title>Nvidia employee was &#x27;paid off&#x27;, Supermicro shareholder suit alleges</title>
+<link>https://www.digitimes.com/news/a20261231VL224/nvidia-supermicro-data-sales-region.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL224/nvidia-supermicro-data-sales-region.html</guid>
+<description>An Nvidia employee responsible for inspecting data centers in the Asia-Pacific region was allegedly paid off to ensure that inspections passed,…</description>
+<pubDate>Thu, 31 Dec 2026 15:24:15 +0800</pubDate>
+</item>
+<item>
+<title>LG 将在 CES 2027 推出 LG Onspire，打造原生 AI 整车解决方案</title>
+<link>https://www.ithome.com/1/050/367.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/367.htm</guid>
+<description>IT之家 12 月 31 日消息，LG 电子于美东时间 2026 年 12 月 30 日通过美通社（PR Newswire）发布新闻稿宣布， 将在 CES 2027 上推出旗下 AI 原生出行解决方案（AI Native Mobility Solutions）的全新统一品牌“LG Onspire” ，旨在帮助车企从“在车内叠加 AI 功能”迈向“从头围绕 AI 造车”。…</description>
+<pubDate>Thu, 31 Dec 2026 15:09:42 +0800</pubDate>
+</item>
 <item>
 <title>黑客已经用上Agent，企业还跑着20年前的代码？腾讯云专家谈AI时代的攻防失衡</title>
 <link>https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&amp;utm_medium=article</link>
@@ -402,27 +423,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/070.htm</guid>
 <description>IT之家 12 月 31 日消息，戴维 · 索贝斯基（David Sobeski）于 12 月 29 日在 X 平台发布推文， 认为 C#“扼杀”了 Windows 客户端开发，AI 时代应回归 Win32。 IT之家查询公开资料，索贝斯基是一位美国资深科技与产品高管，职业生涯超过三十年。他曾在微软（1994~2006）、雅虎、迪士尼、Salesforce、阿迪达斯和惠普担任要职，目前常驻西雅图，担任技术顾问。…</description>
 <pubDate>Thu, 31 Dec 2026 07:22:14 +0800</pubDate>
-</item>
-<item>
-<title>How AI Agents are Transforming Healthcare | Dhruv Parthasarathy, Commure</title>
-<link>https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/</link>
-<guid isPermaLink="true">https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure/</guid>
-<description>Open video on YouTube ↗ Commure ’s AI agents now write and send 70% of insurance appeals. And when an agent calls an insurance company, the voice on the other end might be another AI agent.…</description>
-<pubDate>Thu, 31 Dec 2026 06:45:31 +0800</pubDate>
-</item>
-<item>
-<title>国芯训国模！摩尔线程发布旗舰 GPU S6000：DeepSeek 跑出 480 Token/s，万亿科学模型已开训</title>
-<link>https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/RaY62YGCUvPPq8Pa9aUC?utm_source=rss&amp;utm_medium=article</guid>
-<description>随着新一代 GPU 陆续推出，AI Coding 究竟能在多大程度上缩短软件生态的建设周期，也将成为检验 MUSA 6 实际价值的一个重要指标。</description>
-<pubDate>Thu, 31 Dec 2026 04:30:14 +0800</pubDate>
-</item>
-<item>
-<title>Steering and certified editing with nearest prototypes</title>
-<link>https://arxiv.org/abs/2612.49148v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.49148v1</guid>
-<description>Editing a fact in a language model, or steering its hidden states, can disturb answers that should stay the same. We limit this with a few stored points in the model&#x27;s representation space, called prototypes.…</description>
-<pubDate>Thu, 31 Dec 2026 02:58:07 +0800</pubDate>
 </item>
 </channel>
 </rss>

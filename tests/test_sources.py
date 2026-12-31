@@ -110,6 +110,24 @@ class SourceTests(unittest.TestCase):
         self.assertEqual(item["title"], "GPU release v3.5")
         self.assertEqual(item["titleZh"], "发布 GPU v3.5")
 
+    def test_image_release_keeps_versions_and_derivatives_separate(self):
+        items = []
+        for n, title in enumerate(["单图编辑国模第一！Qwen-Image-3.5来了",
+                                   "阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化",
+                                   "Qwen-Image-3.5 正式发布：生图编辑一体化"]):
+            row = self.article(title=title)
+            row.update(id=str(n), url=f"https://example.org/{n}", sourceId=str(n), official=n != 1)
+            items.append(row)
+        events = c.build_events(items, {})
+        self.assertEqual(len(events), 1)
+        self.assertEqual(events[0]["id"], "event-2")
+        self.assertEqual(set(events[0]["itemIds"]), {"0", "1", "2"})
+        key = c.product_event(items[0]["title"])
+        for title in ["Qwen-Image-3.5-Pro 发布", "Qwen 3.5 发布", "Qwen-Image-3.6 发布",
+                      "Qwen-Image-3.5 接入 API", "Qwen-Image-3.5 实测", "Qwen-Image-3.5 LoRA 发布",
+                      "Qwen-Image-3.5 即将发布", "Qwen-Image-3.5 发布后降价"]:
+            self.assertNotEqual(c.product_event(title), key, title)
+
     def test_bilingual_release_clusters(self):
         pair = [self.article(title="摩尔线程发布 S6000 芯片"), self.article(title="Moore Threads unveils S6000 GPU")]
         for j, i in enumerate(pair):

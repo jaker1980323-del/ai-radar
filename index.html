@@ -6986,6 +6986,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function judgement(g){
       const t=g.title+" "+g.rows[0].title;
+      if(/Qwen[- ]Image[- ]\d/i.test(t))return ["图像编辑项目可据此复核多轮一致性。发布稿不能证明昇腾支持或单位成本。","先确认可获取的权重和商用许可，再选客户授权的同一组图片，固定分辨率与编辑轮次，记录主体保留率、每图时延和显存峰值。","哪些图像编辑项目具备可复测样本和本地部署授权？"];
       if(/Moore Threads|摩尔线程/i.test(t)&&/S6000/i.test(t))return ["S6000 发布会让国产集群选型多一个候选。公开的集群设计规模不能当作已投产容量。","让方案团队取得可交付机型和软件清单，用同一客户模型与输入长度对照昇腾方案的有效吞吐和组网成本。","哪些国产替代项目需要加入 S6000 对照？"];
       if(/index_select/i.test(t)&&/AMD/i.test(t))return ["该优化落在 AMD 上的索引反向算子，不能按标题倍数估算昇腾整机收益。","从推荐训练项目的 profiler 中查 index_select 反向耗时占比及重复索引率，再决定是否安排 NPU 算子优化。","现网训练是否存在同类索引热点？"];
       if(/HY4\.1[- ]?Flash/i.test(t))return ["公开的 950DT 示例可用于评估私有化意向，尚无证据将其平移到 A2、A3。","先确认客户目标卡型。950DT 的 P、D 两侧需分别准备 W4A4 与 W4A8 权重。","哪些机会具备两种权重和 950DT 资源？"];
@@ -10206,7 +10207,10 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     if (eventMatch) {
       state.view = "board";
       boardState.pane = "stories";
-      boardState.eventFocus = decodeURIComponent(eventMatch[1]);
+      let requested="";
+      try{requested=decodeURIComponent(eventMatch[1])}catch{}
+      const previous=!eventById.has(requested)&&requested.startsWith("event-")&&eventByItem.get(requested.slice(6));
+      boardState.eventFocus = previous?.id||(eventById.has(requested)?requested:"");
     } else if (initialHash === "#weekly" || initialHash === "#archive") {
       state.view = "board";
       boardState.pane = "weekly";

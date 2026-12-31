@@ -2420,7 +2420,7 @@ def title_tokens(title: str) -> set[str]:
 
 # Require a named product, a version/model code and the same kind of event.
 _PRODUCT = re.compile(
-    r"(?P<brand>Moore Threads|摩尔线程|NVIDIA|英伟达|AMD|昇腾|Ascend|DeepSeek|千问|Qwen|"
+    r"(?P<brand>Moore Threads|摩尔线程|NVIDIA|英伟达|AMD|昇腾|Ascend|DeepSeek|千问|Qwen[- ]Image|Qwen|"
     r"GPT|Gemini|Claude|GLM|Kimi|MiniMax|HY|SGLang|vLLM[- ]Ascend|vLLM|torch[_-]npu|PyTorch)\s*[-：:]?\s*"
     r"(?:(?:发布|推出|开源|上线|unveils|releases|launches|introduces)\s*)?(?:MTT\s*)?(?P<code>[a-z]{0,4}\d+(?:[.]\d+)*(?:[a-z]+\d*)?)", re.I)
 _BRAND = {"摩尔线程": "moorethreads", "英伟达": "nvidia", "昇腾": "ascend", "千问": "qwen"}
@@ -2439,6 +2439,14 @@ def product_event(title):
     title = re.sub(r"千问\s*Qwen", "Qwen", title, flags=re.I)
     hits = list(_PRODUCT.finditer(title))
     actions = [k for k, pattern in _ACTIONS.items() if re.search(pattern, title, re.I)]
+    if len(hits) == 1 and re.fullmatch(r"qwen[- ]image", hits[0]["brand"], re.I):
+        tail = title[hits[0].end():]
+        # Do not merge derivative releases, endpoints, client launches or third-party tutorials.
+        if (re.search(r"适配|教程|接入|评测|实测|试用|微调|公测|API|OpenRouter|LoRA|ComfyUI|GGUF|对比|评审|榜单|benchmark", title, re.I)
+                or re.match(r"[-_ ]+[a-z0-9]", tail, re.I) and not re.match(r"\s+(?:released|launched)\b", tail, re.I)):
+            return None
+        if not actions and re.fullmatch(r"\s*(?:正式)?来了[！!。]?", tail):
+            actions = ["release"]
     if len(hits) == 1 and not actions and re.fullmatch(r"(?:vllm(?:[- ]ascend)?|sglang|pytorch|torch[_-]npu)\s+\d+(?:\.\d+)+(?:\s*版本)?", title.strip(), re.I):
         actions = ["release"]
     if len(hits) != 1 or len(actions) != 1:
@@ -2595,6 +2603,7 @@ def build_events(items: list[dict], catalog: dict, overrides: dict | None = None
         members.sort(key=lambda entry: (
             0 if entry.get("official") else 1,
             0 if entry.get("officialPriority") else 1,
+            1 if re.search(r"国模第一|震撼|炸裂|遥遥领先",entry["title"]) else 0,
             -float(entry.get("score") or 0),
             entry["publishedAt"],
         ))

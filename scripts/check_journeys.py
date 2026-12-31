@@ -30,6 +30,9 @@ def run(browser, path, width):
     start = monotonic()
     page.goto(path.as_uri() + "?role=lead#desk")
     story = loc(".ds-story").first
+    if "Qwen-Image-3.5" in story.inner_text():
+        assert "分辨率" in story.inner_text()
+        assert loc(".ds-story").filter(has_text="Qwen-Image-3.5").count()==1
     assert "下一步关注" in story.inner_text()
     assert "昇腾影响" in story.inner_text()
     assert story.locator('a[href^="https://"]').count()
@@ -108,6 +111,12 @@ def run(browser, path, width):
     loc("#catalogGrid .ct-compare").nth(1).click()
     click("#compareRun")
     assert "TTFT" in loc("#catModalBody").inner_text()
+    if page.evaluate("NEWS_DATA.items.some(x=>x.id==='2758e729c78a' && x.eventId && x.eventId!=='event-2758e729c78a')"):
+        page.goto(path.as_uri()+"?legacy=1#event/event-2758e729c78a")
+        target=loc('#boardStories [data-event-id="event-50f258c05174"]')
+        target.first.wait_for(state="visible")
+    page.goto(path.as_uri()+"?invalid=1#event/%ZZ")
+    loc("#boardStories").wait_for(state="visible")
     assert not errors, errors
     print(width, "PASS", "change simulation", changed)
     page.close()

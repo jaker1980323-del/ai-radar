@@ -120,7 +120,8 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  faults.push(engineering.thinking);
  const compat=window.radarCompat({extend:engineering.extend,choices,recipe,benchmarks,DATA,esc,refLink,pick,weight});
  const estimate=window.radarEstimate(benchmarks,compat.source,esc,refLink);
- benchmarks=[...benchmarks,...estimate.trials];
+ const scores=window.RADAR_ACCURACY;
+ benchmarks=[...benchmarks,...estimate.trials,...scores];
  function faultBody(d){
    const info=field.refs.find(x=>x.id===d.extra);
    return `<p>${esc(d.scope)} · ${esc(d.state)} · 修复版本未知</p><p>排查建议　${esc(d.steps)}</p>${refLink(d.url,"上游讨论与当前状态")}　${info?refLink(info.url,info.org):""}${d===engineering.thinking?engineering.thinkLinks():""}`;
@@ -136,23 +137,29 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
    for(const r of list)r.hidden=!r.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());
    document.querySelector("#faultEmpty").hidden=list.some(r=>!r.hidden);
  });
+ const chipOf=x=>x.hardware.startsWith("A3")?"A3":x.hardware;
  function bench(){
-   return `<section class="intel-box radar-tool"><h2>推理性能 · ${benchmarks.length} 个官方配置场景</h2>
-    <p>SGLang 最佳实践与 vLLM Ascend 验证记录 · 2026-12-31 核对。以下为上游配置页指标，本站未复测。并发指压测命令上限，吞吐为输出 token/s。仅可对照相同测试条件，统计分位、测试日期、精度评测分和实际批大小均未知，暂不排名。</p>
+   return `<section class="intel-box radar-tool"><h2>推理性能 · ${benchmarks.length-scores.length} 个性能场景 · ${scores.length} 条精度结果</h2>
+    <p>SGLang 最佳实践与 vLLM Ascend 验证记录 · 2026-12-31 核对。以下为上游配置页指标，本站未复测。并发指压测命令上限，吞吐为输出 token/s。仅可对照相同测试条件，测试日期、分位及未列条件未知。精度按原表单位显示，不跨配置排名或参与成本计算。</p>
     ${estimate.form("")}<div class="tool-fields"><label>模型<select id="benchModel">${opt([any,...uniq(benchmarks.map(x=>x.model))],any)}</select></label>
-    <label>包含指标<select id="benchMetric">${opt([any,"TTFT","TPOT","Throughput"],any)}</select></label></div>
+    <label>包含指标<select id="benchMetric">${opt([any,"精度","TTFT","TPOT","Throughput"],any)}</select></label>
+    <label>原文硬件<select id="benchChip">${opt([any,...uniq(benchmarks.map(chipOf))],any)}</select></label></div>
     <div id="benchRows">${benchRows(any,any)}</div></section>`;
  }
- function benchRows(model,metric){
-   return benchmarks.filter(x=>(model===any||x.model===model)&&(metric===any||x[metric.toLowerCase()])).map(x=>`
+ function benchRows(model,metric,chip=any){
+   const rows=benchmarks.filter(x=>(model===any||x.model===model)&&(chip===any||chipOf(x)===chip)&&(metric===any||x[metric==="精度"?"accuracy":metric.toLowerCase()]));
+   return rows.map(x=>x.accuracy?`<article class="kb-card"><strong>${esc(x.model)} · ${esc(x.hardware)}</strong>
+   <p>${esc(x.dataset)} · 原表得分 <b>${esc(x.accuracy+x.unit)}</b> · ${esc(x.mode)} · 量化 ${esc(x.precision)}</p>
+   <p>生成参数 ${esc(x.params)} · batch ${x.batch??"未知"}</p>
+   <p>vLLM Ascend · 版本、CANN、卡数和测试日期未知 · ${refLink(x.url,"精度原表 · c2a3e11")}</p></article>`:`
    <article class="kb-card"><strong>${esc(x.weight||x.model)} · ${esc(x.precision)}</strong>
    <p>${esc(x.hardware)} × ${x.cards} 卡 · ${esc(x.mode)} · ${esc(x.framework)} ${esc(x.version||"未知")} / CANN ${esc(x.cann||"未知")}</p>
    <p>最大并发 ${x.concurrency??"未知"} · 输入 / 输出 ${x.input??"未知"} / ${x.output??"未知"} · ${esc(x.dataset)}${x.prefix?" · 共享前缀 "+x.prefix:""}</p>
    <b>TTFT ${esc(x.ttft||"未知")}　TPOT ${esc(x.tpot||"未知")}　输出吞吐 ${esc(x.throughput||"未知")}</b>${x.throughput&&x.cards?" · 单卡平均 "+(parseFloat(x.throughput)/x.cards).toFixed(2)+" 输出 token/s（折算）":""}
-   <p>${refLink(x.url,x.scenario+" · 原始记录")}</p></article>`).join("")||"<p>该模型未披露此项指标。</p>";
+   <p>${refLink(x.url,x.scenario+" · 原始记录")}</p></article>`).join("")||"<p>当前筛选未披露此项指标。</p>";
  }
  document.addEventListener("change",e=>{
-   if(e.target.matches("#benchModel,#benchMetric"))document.querySelector("#benchRows").innerHTML=benchRows(document.querySelector("#benchModel").value,document.querySelector("#benchMetric").value);
+   if(e.target.matches("#benchModel,#benchMetric,#benchChip"))document.querySelector("#benchRows").innerHTML=benchRows(document.querySelector("#benchModel").value,document.querySelector("#benchMetric").value,document.querySelector("#benchChip").value);
    if(e.target.matches("#feedOrg,#feedKind"))document.querySelector("#feedRows").innerHTML=updates(document.querySelector("#feedOrg").value,document.querySelector("#feedKind").value);
  });
  const feed=DATA.upstream||{}, history=feed.rows||[];

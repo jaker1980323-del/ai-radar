@@ -25,9 +25,11 @@ window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>
    const key=s=>s.toLowerCase().replace(/[-_.\s]/g,"");
    const selected=gaps.filter(g=>g.every((x,i)=>{const a=document.getElementById("ga"+i).value;return !a||a===(i===3?causes[x]:x)}));
    const rows=selected.map(([m,h,f,c])=>{
-     const target=links[c]||(f==="SGLang"?sg+"docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials":src+"recipes/overlays");
+     const latest="https://github.com/vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/docs/source/tutorials/models/";
+     const guide=m==="HY4.1-Flash"&&f==="vLLM Ascend"&&["A2","A3"].includes(h);
+     const target=c==="negative"?latest+"Kimi-K3.1-Pro.md#L13":links[c]||(f==="SGLang"?sg+"docs/docs/hardware-platforms/ascend-npus/model-deployment/tutorials":src+"recipes/overlays");
      const recent=(DATA.upstream?.rows||[]).find(x=>key(x.org)===key(f)&&key(x.title+" "+x.note).includes(key(m)));
-     return `<p><b>${esc(m+" · "+h+" · "+f)}</b><br>${c==="negative"?"":"未知 · "}${causes[c]}　${refLink(target,"核查来源")} ${recent?refLink(recent.url,"同模型动态 · 未核硬件"):""}</p>`;
+     return `<p><b>${esc(m+" · "+h+" · "+f)}</b><br>${c==="negative"?"":"未知 · "}${causes[c]}　${refLink(target,"核查来源")} ${guide?refLink(latest+"HY4.1-Flash.md#L8","本版仅验证 950DT，A2/A3 尚未验证"):""} ${recent?refLink(recent.url,"同模型动态 · 未核硬件"):""}</p>`;
    });
    document.querySelector("#gapsFound").innerHTML=`<b>${rows.length} 个基线缺口</b>`+rows.join("");
  }

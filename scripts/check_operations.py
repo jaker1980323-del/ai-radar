@@ -54,6 +54,15 @@ def check(browser, path, width):
     if loc('#fitResult .kb-card').count():
         result("0 项","Pod","人工核对")
     loc('.kb-nav [data-value=bench]').click()
+    loc('#benchMetric').select_option("精度")
+    assert loc("#benchRows article").count()==17
+    loc("#benchModel").select_option("DeepSeek-V4.1-Flash-1214")
+    loc("#benchChip").select_option("950DT")
+    assert "91.92" in loc("#benchRows").inner_text() and loc("#benchRows article").count()==1
+    assert "131072" not in loc("#benchRows").inner_text()
+    size()
+    loc("#benchModel").select_option("不限")
+    loc("#benchChip").select_option("不限")
     loc('#benchMetric').select_option("Throughput")
     assert "4459 tok/s" in loc("#benchRows").inner_text()
     loc('#benchModel').select_option("Kimi-K3")

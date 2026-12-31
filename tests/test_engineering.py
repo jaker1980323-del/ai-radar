@@ -24,6 +24,15 @@ class Engineering(unittest.TestCase):
         self.assertEqual(universe - known, missing)
         self.assertEqual([g[1] for g in gaps if g[3] == "negative"], ["A2", "950PR"])
 
+    def test_accuracy_scope(self):
+        from scripts.accuracy import ROOT as upstream
+        rows = data("accuracy")
+        self.assertEqual(len({x["url"] for x in rows}), 17)
+        self.assertTrue(all(x["url"].startswith(upstream) and "throughput" not in x for x in rows))
+        self.assertEqual(sum(x["unit"] == "%" for x in rows), 9)
+        self.assertEqual(sum(x["batch"] is not None for x in rows), 3)
+        self.assertTrue(all("旧版" in x["mode"] for x in rows if x["model"].startswith("GLM") and x["hardware"] == "A3"))
+
     def test_pairs(self):
         pairs = data("stack")
         self.assertEqual(len(set(tuple(r[:3]) for r in pairs)), 22)

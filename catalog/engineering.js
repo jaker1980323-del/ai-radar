@@ -50,15 +50,17 @@ window.radarEngineering=({weight,esc,refLink,choices,recipe,pick,faults,DATA})=>
      list.push({exact,html:`<article class="kb-card"><b>${exact?"特征命中":"待核实"} · ${signal}</b>
        <p>可能原因　${reason}</p><p>核查　${esc(d.steps)}</p><p>来源限定　${esc(d.scope)} · ${esc(d.state)} · 修复发行版本未知</p>${refLink(d.url,"上游记录")} ${id==="thinking"?thinkLinks():""}</article>`});
    }
+   const sameLine=s.split(/\r?\n/).some(line=>/\bmtp\b/i.test(line)&&/thinking[_ -]token[_ -]budget/i.test(line)&&/exceed|ignored|not enforced|未生效|超过|超出/i.test(line));
    const mtp=/\bmtp\b|num_draft_layers|multi.token.prediction/i.test(s),budget=/thinking[_ -]token[_ -]budget/i.test(s);
    const disabled=/\bmtp\b["'\s:=]+(?:false|off|disabled|0)\b/i.test(s);
    if(budget)hit("thinking","thinking_token_budget"+(mtp?" 与 MTP":""),
-     disabled?"出现关闭 MTP 的标记，先区分不同请求与进程。":"推测解码或 Runner 可能未按预期处理预算；同时出现参数并不能证明冲突。",mtp&&!disabled&&/exceed|ignored|not enforced|未生效|超过|超出/i.test(s));
+     disabled?"出现关闭 MTP 的标记，先区分不同请求与进程。":"推测解码或 Runner 可能未按预期处理预算；同时出现参数并不能证明冲突。",mtp&&!disabled&&sameLine);
    if(/out of memory|\boom\b|allocat(?:e|ion).*failed/i.test(s))hit("oom","显存分配","权重、预留 KV 或捕图空间可能相互挤占，区分主机内存和 NPU。",/npu out of memory|out of memory|\boom\b/i.test(s));
    if(/\bhccl|HCCL_/i.test(s))hit("comm","HCCL 建链或集合通信","可能有 rank 提前退出，也可能是连通性或通信域不一致。",/HCCL_CONNECT_TIMEOUT|HCCL.*(?:error|timeout|failed)/i.test(s));
    if(/kv[ _-]?cache|block[_ ]size/i.test(s))hit("cache","KV Cache","检查容量与块对齐，混合注意力场景另核实填充浪费。",/no available memory for the cache blocks|KV cache.*(?:insufficient|not enough|too small)/i.test(s));
    if(/aclgraph|graph.*(?:captur|compil)|图捕获|图编译|torch\.compile/i.test(s))hit("capture","图编译 / 捕获","先固定 shape 做 eager 对照。仅 LoRA 且堆栈匹配时再看该专项 PR。",/LoRA/i.test(s)&&/wo_a|compressor/i.test(s));
    if(mtp&&(!budget||/num_draft_layers|MooncakeConnector/i.test(s)))hit("draft","MTP 草稿层","模型草稿层配置或 P/D 切分可能不一致。",/num_draft_layers/i.test(s)&&/MooncakeConnector/i.test(s));
+   if(/_detect_quant_type|W8A16/i.test(s))hit("w16","W8A16 量化识别","检查压缩权重的格式与激活配置。仅出现精度名称时无法定位异常。",/_detect_quant_type/i.test(s)&&/NotImplementedError/i.test(s));
    if(/model\.layers\.92\.head\.weight/.test(s))hit("quant","量化层索引","权重索引可能与加载器期望不一致。",/KeyError/.test(s));
    return list.sort((a,b)=>Number(b.exact)-Number(a.exact)).map(r=>r.html).join("")||"未知 · 未命中已有证据。请核实首个异常、设备和完整版本。";
  }

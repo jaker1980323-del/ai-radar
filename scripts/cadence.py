@@ -68,15 +68,29 @@ class Clock:
         self.rows[key] = dict(attempt=self.stamp, status=status, detail=detail,
                               success=self.stamp if status in ("ok","review","partial") else old.get("success"))
 
-    def group(self, key, checks):
+    def group(self, key, checks, reasons=None):
         for name, ok in checks.items():
-            self.mark(key+"/"+name, ok)
+            self.mark(key+"/"+name, ok, "" if ok else (reasons or {}).get(name, ""))
         good = sum(bool(v) for v in checks.values())
         self.mark(key, "failed" if not good else "ok" if good == len(checks) else "partial",
                   f"{good}/{len(checks)}")
 
     def snapshot(self):
         return dict(rows=self.rows, intervals=INTERVALS, checked=self.stamp)
+
+
+def failure_reason(error):
+    """Only expose a fixed classification. Exception messages can contain private URLs."""
+    from urllib.error import HTTPError, URLError
+    if isinstance(error, HTTPError):
+        return "HTTP 429 限流" if error.code == 429 else "HTTP 请求失败 " + str(int(error.code))
+    if isinstance(error, URLError):
+        error = error.reason
+    if isinstance(error, TimeoutError):
+        return "限流冷却中" if str(error) == "Source cooling down" else "请求超时"
+    if isinstance(error, ValueError):
+        return "原文结构或字段校验未通过"
+    return "网络或读取异常"
 
 
 class Limits:

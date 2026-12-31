@@ -167,12 +167,15 @@ def release_changes(old, tag, url, day):
     return history[:16]
 
 
-def collect(fetch, previous, now, *, documents=True, releases=True, stack_check=True, force=False):
+def collect(fetch, previous, now, *, documents=True, releases=True, stack_check=True, force=False, diagnostics=None):
     day = now.date().isoformat()
     def guarded(job, fallback):
         try:
             return job()
-        except Exception:
+        except Exception as error:
+            if job is stack and diagnostics is not None:
+                from scripts.cadence import failure_reason
+                diagnostics["CANN 配套"] = failure_reason(error)
             return dict(fallback, cached=True)
 
     def release(name, repo):

@@ -3615,16 +3615,18 @@ def main() -> int:
             try:
                 signals=notices.collect(fetch_signal,strip_html,copy.deepcopy(signals),now_tz())
                 clock.group("signals", {**{x["name"]:x["ok"] and not x["missed"] for x in signals["health"]},
-                                        "适配矩阵":not signals["matrix"].get("cached",False)})
+                                        "适配矩阵":not signals["matrix"].get("cached",False)},
+                            {x["name"]:x.pop("reason","") for x in signals["health"]})
             except Exception as err:
                 failed("signals",err)
 
         docs = "docs" in due or "performance" in due
         poll = "upstream" in due
+        diagnostics = {}
         if docs or poll or "releases" in due:
             try:
                 knowledge=collect_knowledge(fetch_signal, knowledge, now_tz(), documents=docs,
-                                            releases="releases" in due, stack_check=poll, force=args.force_full)
+                                            releases="releases" in due, stack_check=poll, force=args.force_full, diagnostics=diagnostics)
                 if docs:
                     clock.group("docs",{k:not knowledge[k].get("cached") for k in ("library","motor","sg")})
                 if "releases" in due:
@@ -3640,7 +3642,8 @@ def main() -> int:
                 if poll:
                     clock.group("upstream",{**dict.fromkeys(upstream["stats"],True),
                                             **dict.fromkeys(upstream["errors"],False),
-                                            "CANN 配套":not (knowledge.get("stale") or knowledge.get("stack",{}).get("cached"))})
+                                            "CANN 配套":not (knowledge.get("stale") or knowledge.get("stack",{}).get("cached"))},
+                                {"CANN 配套":"知识库刷新失败"} if knowledge.get("stale") else diagnostics)
             except Exception as err:
                 failed("upstream",err)
 

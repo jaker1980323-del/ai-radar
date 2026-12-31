@@ -4,6 +4,7 @@ import re
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta
 from html import unescape
+from scripts.cadence import failure_reason
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -147,9 +148,13 @@ def collect(fetch, strip, previous, now):
                     continue
                 try:
                     found.append(notice(strip(fetch(url)), url, portal))
-                except Exception:
+                except Exception as error:
                     result["missed"] += 1
-        except Exception:
+                    result["reason"] = "公告详情 · " + failure_reason(error)
+            if result["missed"] and not result.get("reason"):
+                result["reason"] = "本轮详情抓取达到上限"
+        except Exception as error:
+            result["reason"] = "公告列表 · " + failure_reason(error)
             result["ok"] = False
         return result, found, updates
 

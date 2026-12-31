@@ -29,6 +29,10 @@ def check(browser,w):
     run("cfg","vllm serve x --tp 0 --pp 2 --foo foo","错误","未知")
     run("cfg",'''vllm serve x --speculative-config '{"method":"mtp","num_speculative_tokens":3}' --thinking-token-budget 128''',"风险","thinking_token_budget")
     run("cfg",'{"motor_deploy_config":{"p_instances_num":2,"single_p_instance_pod_num":1,"p_pod_npu_num":4},"motor_engine_prefill_config":{"engine_type":"vllm","engine_config":{"tensor_parallel_size":8}}}',"错误","Pod")
+    run("cfg","vllm serve x --tp 8 --dp $N","无法唯一确定拓扑")
+    assert "独占合计" not in loc("#cfgReport").inner_text()
+    run("cfg",'{"tp":8,"tp":1}',"无法唯一确定拓扑")
+    run("cfg","tp: 8\nnodes: 4","超过可用")
     marker="NO_SEND_98ZZ"
     attack='<img src="https://invalid.example/'+marker+'" onerror="window.injection=1">'
     run("cfg",json.dumps({"new_key":attack}),"未知")
@@ -41,6 +45,8 @@ def check(browser,w):
     run("log","NPU out of memory HCCL_CONNECT_TIMEOUT KV Cache graph capture failed "+attack,"图编译","KV Cache","HCCL","显存分配")
     run("log","MTP enabled thinking_token_budget=64 ignored","特征命中","Runner","修复发行版本未知")
     run("log","MTP disabled thinking_token_budget=64","待核实")
+    run("log","MTP enabled\nother request thinking_token_budget ignored","待核实")
+    run("log","NotImplementedError _detect_quant_type W8A16","特征命中","W8A16")
     run("log",attack,"未知")
     assert not p.evaluate("window.injection")
     assert marker not in str(outgoing)+p.url+p.content()+p.evaluate("JSON.stringify([localStorage,sessionStorage])")

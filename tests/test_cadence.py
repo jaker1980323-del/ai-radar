@@ -13,6 +13,33 @@ from scripts import cadence, knowledge, upstream, evidence_checks
 
 
 class CadenceTests(unittest.TestCase):
+    def test_source_diagnostics_and_recovery(self):
+        self.clock.mark("signals/test", True)
+        last = self.clock.rows["signals/test"]["success"]
+        self.clock.group("signals", {"test": False}, {"test": "请求超时"})
+        self.assertEqual(self.clock.rows["signals/test"]["detail"], "请求超时")
+        self.assertEqual(self.clock.rows["signals/test"]["success"], last)
+        self.clock.group("signals", {"test": True}, {"test": "请求超时"})
+        self.assertEqual(self.clock.rows["signals/test"]["detail"], "")
+
+    def test_stack_failure_private(self):
+        def fail(url):
+            raise HTTPError("https://example.org/private", 429, "private", {}, None)
+        diagnostics = {}
+        k = knowledge.collect(fail, {"stack": {"date": "2026-12-27"}}, self.start, diagnostics=diagnostics,
+                              documents=False, releases=False)
+        self.assertEqual(diagnostics["CANN 配套"], "HTTP 429 限流")
+        self.assertEqual(k["stack"]["date"], "2026-12-27")
+        self.assertNotIn("private", str(k))
+
+    def test_notice_diagnostics(self):
+        from scripts import signals
+        def fail(url):
+            raise ValueError("private")
+        s = signals.collect(fail, str, {}, self.start)
+        self.assertIn("结构", s["health"][0]["reason"])
+        self.assertNotIn("private", str(s))
+
     def setUp(self):
         self.start=datetime(2026,12,29,23,17,tzinfo=timezone.utc)
         self.clock=cadence.Clock(self.start)

@@ -48,6 +48,13 @@ test("torch_npu: 2.14.0\ntorch: 2.14.0\ncann: 9.3.0","配套不同");
 test('{"tp":8,"dp":2,"pp":2,"ep":8}',"32 卡");
 test("vllm serve x --tp 2 --tensor-parallel-size 4","不同取值");
 test("vllm serve x --tp $(bad)","未知");
+for(const raw of ["tp: 4\ndp: $N","vllm serve a --tp 8 --tp 1",'{"tp":1,"tp":2}', '{"tp":4,"dp":null}']){
+ const result=radarLocal.check(raw,p).flat().join(" ");
+ a(result.includes("无法唯一确定拓扑")&&!result.includes("独占合计"));
+}
+test("tp: 4\nnodes: 3","超过可用");
+test("prefill:\n  dp: 8\n  nodes: 1\ndecode:\n  dp: 8\n  nodes: 1","共需 2 台");
+test("prefill:\n  tp: 1\ndecode:\n  tp: 1","折合 2 卡",{device:"A3"});
 test("{invalid","未知");
 test("a".repeat(65537),"未知");
 a(!radarLocal.parse("unknown:\n  tp: 99").active.length);

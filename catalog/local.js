@@ -7,7 +7,23 @@ window.radarLocal=(()=>{
  const container=/^(?:motor_(?:deploy|engine_\w+)_config|engine_config|speculative_config|kv_transfer_config|config|p|d|prefill|decode|roles|deployments|sampling_params|extra_body|vllm)$/i;
  function parse(raw){
    const rows=[],issues=[],meta=Object.create(null);
-   let unknown=0,motor=false;
+   let unknown=0,motor=false,uncertain=false;
+   const dimensions=["tp","dp","ep","pp","pcp","instances","pods","npu","nodes","cards","role","engine","device"];
+   function decode(text){
+     // JSON.parse keeps the last duplicate key. Detect ambiguity before resource arithmetic.
+     const stack=[];
+     for(const match of text.matchAll(/"(?:[^"\\]|\\.)*"\s*:?|[{}]/g)){
+       const token=match[0];
+       if(token==="{")stack.push(new Set());
+       else if(token==="}")stack.pop();
+       else if(token.endsWith(":")&&stack.length){
+         const name=JSON.parse(token.slice(0,-1));
+         if(stack.at(-1).has(name))uncertain=true;
+         stack.at(-1).add(name);
+       }
+     }
+     return JSON.parse(text);
+   }
    const warn=(level,msg)=>issues.push([level,msg]);
    function group(r=""){
      const o=Object.create(null);if(r)o.role=r;rows.push(o);return o;
@@ -15,9 +31,12 @@ window.radarLocal=(()=>{
    function add(o,k,v){
      k=norm(k);if(Object.hasOwn(aliases,k))k=aliases[k];
      if(typeof v==="string")v=v.trim().replace(/^(['"])(.*)\1$/,"$2");
-     if(typeof v==="string"&&/[`$<>]/.test(v)){unknown++;return}
+     if((typeof v==="string"&&/[\x60$<>]/.test(v))||v==null){
+       if(dimensions.includes(k)||/_pod_npu_num|_instances_num|_instance_pod_num/.test(k))uncertain=true;
+       unknown++;return
+     }
      if(typeof v==="string"&&v.startsWith("{")&&["speculative_config","kv_transfer_config","config"].includes(k)){
-       try{walk(JSON.parse(v),o,1);return}catch{unknown++;return}
+       try{walk(decode(v),o,1);return}catch{unknown++;return}
      }
      const pair=k.match(/^(?:single_)?([pd])_(instances_num|instance_pod_num|pod_npu_num)$/);
      if(pair){
@@ -28,7 +47,10 @@ window.radarLocal=(()=>{
      if(!keys.includes(k)){unknown++;return}
      if(k==="role")v=role(v)||v;
      if(k==="version"&&motor&&/^v?2\.0$/.test(v))return;
-     if(Object.hasOwn(o,k)&&String(o[k])!==String(v))warn("错误",k+" 在同一段有不同取值，无法唯一解释");
+     if(Object.hasOwn(o,k)&&String(o[k])!==String(v)){
+       warn("错误",k+" 在同一段有不同取值，无法唯一解释");
+       if(dimensions.includes(k))uncertain=true;
+     }
      o[k]=v;
    }
    function child(k,o){
@@ -47,14 +69,14 @@ window.radarLocal=(()=>{
          if(container.test(norm(k)))walk(v,child(k,o),n+1);
          else unknown++;
        }
-       else if(v!=null)add(o,k,v);
+       else add(o,k,v);
      }
    }
    const text=raw.trim();
    if(!text||text.length>65536)throw Error();
    const root=group();
    if(/^[{[]/.test(text)){
-     walk(JSON.parse(text),root,0);
+     walk(decode(text),root,0);
    }else if(/^\s*(?:[\w.-]+\s*:|-\s+\w+\s*:)/m.test(text)&&!/(?:vllm\s+serve|--[\w-]+\s)/.test(text)){
      const stack=[[-1,root]];
      for(const line of text.split(/\r?\n/)){
@@ -72,7 +94,7 @@ window.radarLocal=(()=>{
    }else{
      for(const line of text.replace(/\\\r?\n/g," ").split(/\r?\n/)){
        if(!line.trim()||line.trim().startsWith("#"))continue;
-       if(/[`;|&]|\$\(/.test(line)){unknown++;continue}
+       if(/[\x60;|&]|\$\(/.test(line)){unknown++;uncertain=true;continue}
        const tokens=line.match(/(?:[^\s"']+|"[^"]*"|'[^']*')+/g)||[];
        if(tokens.length>2000||line.length>12000)throw Error();
        const o=group();
@@ -93,7 +115,7 @@ window.radarLocal=(()=>{
    if(active.length>1&&!root.role&&Object.keys(root).every(k=>["model","cann","torch","torch_npu","version","device","mode","engine","budget","quantization"].includes(k))){
      Object.assign(meta,root);if(active.includes(root))active.splice(active.indexOf(root),1);
    }
-   return {active,unknown,issues,meta,motor};
+   return {active,unknown,issues,meta,motor,uncertain};
  }
  function check(raw,pick){
    let parsed;
@@ -101,12 +123,16 @@ window.radarLocal=(()=>{
    const {active,issues,meta,motor,unknown}=parsed;
    const put=(level,msg,ref="")=>issues.push([level,msg,ref]);
    if(unknown||!active.length)put("未知","存在未识别字段、变量、脚本语句或占位符，已跳过。仅对列出的静态字段判断。");
+   if(parsed.uncertain){
+     put("未知","并行或资源字段含动态值、重复键或复杂语句，无法唯一确定拓扑。请展开变量、消除重复后再核算。");
+     return issues;
+   }
    const roles=new Set(active.map(x=>x.role).filter(Boolean));
    const split=roles.has("P")||roles.has("D");
    if(split&&/混部|mixed|colocat/i.test(pick.mode))put("风险","检测到 P/D 角色，与当前混部选型不同。");
    if(split&&(!roles.has("P")||!roles.has("D")))put("未知","只提供了单侧配置，无法校验完整 PD 拓扑。");
    if(!split&&pick.mode==="PD 分离")put("未知","缺少显式 P / D 角色，不会把单段命令推断为完整 PD。");
-   let total=0,complete=true,wide=false;
+   let total=0,complete=true,wide=false,physical=0,declaredNodes=0;
    const enabled=x=>/^(true|1|yes|mtp)$/i.test(String(x));
    const pos=x=>/^[1-9]\d{0,8}$/.test(String(x));
    for(const [j,row] of active.entries()){
@@ -136,6 +162,8 @@ window.radarLocal=(()=>{
      if(invalid.length){out("错误",invalid.join("、")+" 需为正整数，超大数值超出检查范围。");complete=false;continue}
      const tp=+(x.tp||1),dp=+(x.dp||1),pp=+(x.pp||1),pcp=+(x.pcp||1);
      const ranks=tp*dp*pp*pcp;
+     if(x.nodes)declaredNodes+=Number(x.nodes);
+     if(!Number.isSafeInteger(ranks)){out("未知","并行规模超出安全计算范围。");complete=false;continue}
      const vllm=/^vllm(?:[ _-]?ascend)?$/i.test(x.engine||pick.engine);
      const pods=+x.pods*(+x.npu);
      const allocation=pods*+(x.instances||1);
@@ -166,14 +194,20 @@ window.radarLocal=(()=>{
      else if(motor){out("未知","缺实例 Pod 或 NPU 配额。");complete=false}
      const used=allocation||(vllm?ranks*+(x.instances||1):0);
      if(x.cards&&+x.cards*(pick.device==="A3"?2:1)<used)out("风险","本段声明的卡数不足。");
+     if(x.device&&!String(x.device).toLowerCase().includes(pick.device.toLowerCase()))complete=false;
+     physical+=Math.ceil(used/(pick.device==="A3"?2:1));
      total+=used;
    }
    if(split&&roles.size!==active.length||!split&&active.length>1){complete=false;put("未知","多个进程的资源是否重叠不明，不合计。")}
    if(total&&complete&&Number.isSafeInteger(total)&&pos(pick.cards)){
-     const cards=Math.ceil(total/(pick.device==="A3"?2:1));
+     const cards=physical;
      put(cards>+pick.cards?"错误":"核算","独占合计 "+total+" 个逻辑设备，折合 "+cards+" 卡，预算 "+Number(pick.cards)+" 卡。A3 暂按 2 个逻辑设备/卡，需核实映射。");
    }
-   if(wide&&+pick.nodes<3)put("风险","Wide EP 参考需要 3 台节点，当前预算不足。","wide");
+   if(pos(pick.nodes)&&active.some(x=>+x.nodes>+pick.nodes))
+     put("错误","单段声明所需节点数超过可用 "+Number(pick.nodes)+" 台。");
+   else if(split&&roles.size===2&&active.length===2&&pos(pick.nodes)&&declaredNodes>+pick.nodes)
+     put("风险","P/D 分别独占节点时共需 "+declaredNodes+" 台，超过预算 "+Number(pick.nodes)+" 台。核对节点共享及实际放置。");
+   else if(wide&&+pick.nodes<3)put("风险","Wide EP 参考需要 3 台节点，当前预算不足。","wide");
    return issues.length?issues:[["未知","未取得足够约束，不能判断可部署。"]];
  }
  return {check,parse};

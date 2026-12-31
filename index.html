@@ -3947,6 +3947,11 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 </style>
 <script src="catalog/field.js"></script>
 <script src="catalog/performance.js"></script>
+<script src="catalog/stack.js"></script>
+<script src="catalog/subscriptions.js"></script>
+<script src="catalog/local.js"></script>
+<script src="catalog/gaps.js"></script>
+<script src="catalog/engineering.js"></script>
 <script src="catalog/status.js"></script>
 <script src="catalog/compat.js"></script>
 <script src="catalog/estimate.js"></script>
@@ -4247,6 +4252,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     for(const rev of ["1214","1017"])add("plan","ds"+rev,"DS"+rev+" · DeepSeek V4.1 Flash "+rev,rev==="1214"?"950DT 1P1D / Wide EP · A2 / A3 / 950PR":"1017 · SGLang PD 分离 / vLLM Ascend",rev==="1214"?"PD 分离 混部 vLLM Ascend W4A8 MXFP":"FP4 W4A8 950DT 950PR A3");
     for(const d of curatedPlans)add("plan",d.id,d.model+" · "+d.device,d.engine+" · "+d.precision,d.note+" "+d.mode,d);
     for(const t of fieldGuides)add("topic",t.id,t.title,t.scope,[t.tags,t.knobs,t.models].join(" "),t);
+    for(const d of tools7.stack.records)add("doc",d.id,d.title,"算子验证 · "+d.scope,d.condition+" "+d.trial,d);
     for(const d of tools7.faults)add("doc",d.id,d.title,"故障排查 · "+d.scope,d.steps,d);
     for(const d of extraRefs)add("doc",d.id,d.title,d.date+" · "+d.org,d.note,d);
     for(const [source,group] of [["vLLM Ascend",DATA.knowledge?.library],["SGLang",DATA.knowledge?.sg]]){
@@ -4296,6 +4302,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     const d=r.target;
     let body="";
     if(!d)body=deployPicker("DeepSeek-V4.1-Flash-"+id.slice(2),true);
+    else if(d.lab)body=tools7.stack.body(d);
     else if(d.fault)body=tools7.faultBody(d);
     else if(r.kind==="topic")body=topicBody(d);
     else if(d.roles)body=deployPicker(d.name,true,d.device)+refLink(d.url,"Motor 原始配置");
@@ -7205,7 +7212,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       const order=["vLLM Ascend","vLLM","CANN Toolkit + Ops","TorchNPU","PyTorch","Python","Triton Ascend","FLA NPU"];
       const rows=keys=>keys.map(k=>`<div class="kb-pair"><span>${esc(k)}</span><code>${versionOf(k)}</code></div>`).join("");
       return `<div class="kb-layout"><div>
-        <section class="intel-box">${heading("预构建镜像",link({url:config.url||"https://docs.vllm.ai/projects/ascend/en/main/getting_started/installation.html"},"安装指南 ↗"))}${runtime()}</section>
+        ${tools7.stack.panel()}<section class="intel-box">${heading("预构建镜像",link({url:config.url||"https://docs.vllm.ai/projects/ascend/en/main/getting_started/installation.html"},"安装指南 ↗"))}${runtime()}</section>
         <section class="intel-box">${heading("官方文档配套版本","main · "+stamp(config))}
         <p>${Object.values(versions).some(v=>/rc|dev|beta|alpha/i.test(v))?"包含预发布或开发构建。":""}下列配套来自同一张安装表，独立项目的最新版本不能直接替换。</p>
         <div class="kb-versions">${rows(order)}</div>
@@ -7327,7 +7334,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     function libraryView(){
       const chips=section==="models"?deployment!=="all"?[...new Set(templates.filter(t=>t.mode===deployment).map(t=>modelNames.find(([,re])=>re.test(t.name.replace(/_/g,"-")))?.[0]).filter(Boolean))]:["DS1214","DeepSeek","Qwen","GLM","Kimi","MiniMax","混元","950DT"]:section==="ops"?["量化","注意力","Triton","MoE","KV"]:["量化","并行","解码","缓存"];
       return `<section class="intel-box kb-library">${heading(sections[section],"vLLM Ascend · "+stamp(lib)+"　/　SGLang · "+stamp(sg))}
-      ${section==="models"?auditPanel()+linkSummary()+orderControls()+(deployment!=="all"?motorGuide():""):""}
+      ${section==="models"?auditPanel()+tools7.audit()+linkSummary()+orderControls()+(deployment!=="all"?motorGuide():""):""}
       <div class="kb-search"><select id="kbFramework" ${section==="models"&&deployment!=="all"?"hidden":""} aria-label="按框架筛选">${["","vLLM Ascend","SGLang"].map(f=>`<option value="${f}" ${framework===f?"selected":""}>${f||"全部框架"}</option>`).join("")}</select><input type="search" id="kbSearch" placeholder="搜索模型、技术或参数名" value="${esc(searchDoc)}" aria-label="搜索官方资料">
       ${["",...chips].map(q=>btn("kb-search",q||"全部",q,q===searchDoc?"on":"")).join("")}</div>
       <div id="kbResults">${filterDocs()}</div>
@@ -7350,7 +7357,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function updatesView(){
       const news=techRows.filter(i=>i.official&&recent(i,span)).slice(0,18);
-      return `<div class="kb-layout"><div>${tools7.upstream()}${linkSummary()}<section class="intel-box"><h2>已核对的版本差异与配置影响</h2>${extraRefs.filter(x=>x.org.startsWith("GitHub")).map(x=>`<p>${x.date} · ${resourceLink(x.url,x.title)}<br>${esc(x.note)}</p>`).join("")}</section>${changeView()}<section class="intel-box">${heading("官方技术动态","近 "+span+" 天")}
+      return `<div class="kb-layout"><div>${tools7.stack.panel()}${tools7.upstream()}${linkSummary()}<section class="intel-box"><h2>已核对的版本差异与配置影响</h2>${extraRefs.filter(x=>x.org.startsWith("GitHub")).map(x=>`<p>${x.date} · ${resourceLink(x.url,x.title)}<br>${esc(x.note)}</p>`).join("")}</section>${changeView()}<section class="intel-box">${heading("官方技术动态","近 "+span+" 天")}
       ${news.map(i=>`<div class="kb-news"><small>${origin(i)} · ${preview(i)?"预发布":topic(i)}</small><h3>${link(i,i.title+" ↗")}</h3></div>`).join("")||"<p>本期未收录符合条件的发布。</p>"}</section></div><aside>${releaseView()}</aside></div>`;
     }
     let located=params.get("ref")||"";
@@ -7361,7 +7368,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     function engineering(){
       return `<nav class="intel-tabs kb-nav" aria-label="FDE 知识分类">${Object.entries(sections).map(([k,t])=>`<button data-job="learn" data-value="${k}" aria-pressed="${section===k}">${t}${kinds[k]?" · "+docs.filter(r=>r.kind===kinds[k]).length:""}</button>`).join("")}</nav>
-       ${located?searchDetail(located):section==="fit"?tools7.fit():section==="bench"?tools7.bench():section==="faults"?tools7.troubleshoot():section==="stack"?stackView():section==="updates"?updatesView():(section==="tech"||section==="ops"?guidePanel():"")+libraryView()}`;
+       ${located?searchDetail(located):section==="fit"?tools7.fit():section==="bench"?tools7.bench():section==="faults"?tools7.troubleshoot():section==="stack"?stackView():section==="updates"?updatesView():(section==="ops"?tools7.stack.library():"")+(section==="tech"||section==="ops"?guidePanel():"")+libraryView()}`;
     }
     function techBrief(){
       const systems=combo.filter(r=>/950/.test(r.device)),supported=systems.filter(r=>r.status==="上游支持");
@@ -8520,12 +8527,28 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   for(const t of new Set([...Object.keys(vendorWords),...(catalog.models||[]).map(e=>e.org),...(catalog.hardware||[]).map(e=>e.vendor)])){
     if(t&&!["NVIDIA","Huawei"].includes(t))watchOption("vendor:"+t,"厂商",t,[t,...(vendorWords[t]||[])]);
   }
+  const subs=window.radarSubscriptions({watchOption,watchOptions,followSet,storeGet,storeSet,esc,toast});
+  for(const r of changeRows)if(r.type===1){
+    const match=r.title.match(/\bv?\d+\.\d+\.\d+(?:[.a-zA-Z0-9+_-]*\w)?/g);
+    if(match)subs.register(match.at(-1).replace(/^v/,""));
+  }
   function tracked(r){
     if(!followSet.size)return false;
     const s=watchNorm([r.title,r.meta,r.source].join("|"));
     return [...followSet].some(k=>{
       const o=watchOptions.get(k);
       if(!o)return false;
+      if(k.startsWith("tech:")){
+        const text=[r.title,r.meta,r.source].join(" ").toLowerCase();
+        return o.tokens.some(t=>{
+          if(o.kind==="版本"){
+            const v=t.replace(/^v/,"");
+            return (text.match(/\bv?\d+\.\d+(?:\.\d+)*(?:[a-z]+\d*|[.+_-]\w+)*/g)||[]).some(z=>z.replace(/^v/,"")===v);
+          }
+          if(/^(a2|a3|950pr|950dt|mtp|oom|moe)$/.test(t))return text.split(/[^a-z0-9]+/).includes(t);
+          return s.includes(t);
+        });
+      }
       if(k==="stack:vLLM"&&s.includes("vllmascend")&&!s.replaceAll("vllmascend","").includes("vllm"))return false;
       return o.tokens.some(t=>{
         const pos=s.indexOf(t);
@@ -8540,35 +8563,49 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   const priorKeys=new Set(watchState?.known||[]);
   const freshChanges=new Set(watchState?changeRows.filter(r=>!priorKeys.has(r.key)&&tracked(r)).map(r=>r.key):[]);
   const unreadChanges=new Set([...(watchState?.unread||[]),...freshChanges]);
-  const knownChanges=[...new Set([...priorKeys,...changeRows.map(r=>r.key)])].slice(-1800);
+  const acknowledged=new Set(watchState?.ack||[]);
+  function acknowledge(key){unreadChanges.delete(key);freshChanges.delete(key);acknowledged.add(key)}
+  const knownChanges=[...new Set([...changeRows.map(r=>r.key),...priorKeys])].slice(0,3000);
   function renderUpdates(){
     const root=$("#radWatch"),open=root.querySelector("details")?.open;
     const matches=changeRows.filter(tracked);
     const labels=[...followSet].map(k=>watchOptions.get(k)).filter(Boolean);
-    const unseen=matches.filter(r=>unreadChanges.has(r.key));
+    const unseen=matches.filter(r=>unreadChanges.has(r.key)&&subs.accepts(r)).sort(subs.sort);
     const keys=unseen.map(r=>r.key);
-    storeSet(watchKey,{known:knownChanges,unread:keys,date:rankDate});
+    storeSet(watchKey,{known:knownChanges,ack:knownChanges.filter(k=>acknowledged.has(k)),unread:matches.filter(r=>unreadChanges.has(r.key)).map(r=>r.key),date:rankDate});
     const saveOK=storeGet(watchKey,null)?.date===rankDate;
-    const row=r=>`<li><small>${r.date} · ${esc(r.source)} · ${esc(r.kind)}</small><br>${refLink(r.url,r.title)}
+    const row=r=>`<li><small>${subs.classify(r).high?"高影响 · ":""}${r.date} · ${esc(r.source)} · ${esc(r.kind)}</small><br>${refLink(r.url,r.title)}
       ${unreadChanges.has(r.key)?`<button class="btn" data-ack="${changeRows.indexOf(r)}">${freshChanges.has(r.key)?"新变化":"未读"} · 标为已读</button>`:""}</li>`;
-    root.innerHTML=`<details class="rad-box" ${open?"open":""}><summary>我的关注 · ${labels.length} 项　上次访问后新增 ${matches.filter(r=>freshChanges.has(r.key)).length} · 未读 ${keys.length}</summary>
+    root.innerHTML=`<details class="rad-box" ${open?"open":""}><summary>我的关注 · ${labels.length} 项　上次访问后新增 ${unseen.filter(r=>freshChanges.has(r.key)).length} · 未读 ${keys.length}</summary>
       <p>${saveOK?"仅保存在本机浏览器，不发送外部通知。":"浏览器存储不可用，本次变更可能无法保存。"}${watchState?"上次数据版本 "+esc(watchState.date):"首次访问建立基线，历史资料不计为新增。"} · 按变化时间线匹配，观测更新不代表通过测试。</p>
-      <div class="rank-tools"><select id="radObject" aria-label="选择关注对象">${["模型","框架","硬件","厂商"].map(t=>`<optgroup label="${t}">${[...watchOptions.values()].filter(o=>o.kind===t).map(o=>`<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("")}</select><button data-subscribe>添加关注</button>${keys.length?"<button data-ack-all>全部标为已读</button>":""}</div>
+      <div class="rank-tools"><select id="radObject" aria-label="选择关注对象">${["模型","框架","硬件","厂商","版本","故障","技术关键词"].map(t=>`<optgroup label="${t}">${[...watchOptions.values()].filter(o=>o.kind===t).map(o=>`<option value="${esc(o.key)}">${esc(o.label)}</option>`).join("")}</optgroup>`).join("")}</select><button data-subscribe>添加关注</button>${keys.length?"<button data-ack-all>当前提醒标为已读</button>":""}</div>
       <div class="rank-tools">${labels.map(o=>`<button aria-label="取消关注 ${esc(o.label)}" data-unsubscribe="${esc(o.key)}">${esc(o.label)} ×</button>`).join("")}</div>
-      <ol>${unseen.map(row).join("")}</ol>
+      ${subs.controls()}<ol>${unseen.map(row).join("")}</ol>
       ${labels.length?`<details><summary>近期相关变化 · ${matches.length}</summary><ol>${matches.filter(r=>!unreadChanges.has(r.key)).map(row).join("")||"暂时没有其他匹配记录"}</ol></details>`:""}
     </details>`;
     const badge=$("#radBadge");
     if(badge){badge.hidden=!keys.length;badge.textContent="关注更新 "+keys.length;}
   }
+  $("#radWatch").addEventListener("change",async e=>{
+    if(e.target.id==="subMode"){subs.set(e.target.value);renderUpdates()}
+    if(e.target.id==="subFile"&&e.target.files[0]){
+      try{
+        await subs.merge(e.target.files[0],changeRows,unreadChanges,freshChanges,acknowledged);
+        persist();renderUpdates();renderCatalog();renderFeed();toast("订阅已合并");
+      }catch{toast("订阅文件格式无效或过大")}
+    }
+  });
   $("#radWatch").addEventListener("click",e=>{
     const b=e.target.closest("button");
     if(!b)return;
     const selected=$("#radObject").value;
+    if(b.id==="subSave"){downloadJson("ai-radar-follow.json",subs.backup(changeRows.filter(tracked),unreadChanges));return}
+    if(b.id==="subLoad"){$("#subFile").click();return}
+    if(b.id==="subAdd"&&!subs.keyword())return;
     if(b.hasAttribute("data-subscribe"))followSet.add(selected);
     if(b.dataset.unsubscribe)followSet.delete(b.dataset.unsubscribe);
-    if(b.dataset.ack)unreadChanges.delete(changeRows[+b.dataset.ack].key);
-    if(b.hasAttribute("data-ack-all"))unreadChanges.clear();
+    if(b.dataset.ack)acknowledge(changeRows[+b.dataset.ack].key);
+    if(b.hasAttribute("data-ack-all"))changeRows.filter(r=>tracked(r)&&subs.accepts(r)).forEach(r=>acknowledge(r.key));
     persist();renderUpdates();renderCatalog();renderFeed();
     $("#radObject").value=selected;
   });

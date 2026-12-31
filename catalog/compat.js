@@ -1,5 +1,5 @@
 // Explicit evidence edges. Never join a release or generic stack to a model by family.
-window.radarCompat=({choices,recipe,benchmarks,DATA,esc,refLink,pick,weight})=>{
+window.radarCompat=({extend,choices,recipe,benchmarks,DATA,esc,refLink,pick,weight})=>{
  const v="vLLM Ascend",sg="SGLang",mx="混部",pd="PD 分离",ds="DeepSeek-V4.1-Flash-1017";
  const root="https://github.com/vllm-project/vllm-ascend/blob/1700fbb300ca2e224fdfbac06c8557c4590e9a3b/",docs=root+"docs/source/tutorials/models/";
  const q=docs+"Qwen4-35B-A3B.md",source=docs+"DeepSeek-V4.1-Flash.md";
@@ -37,6 +37,7 @@ window.radarCompat=({choices,recipe,benchmarks,DATA,esc,refLink,pick,weight})=>{
    weight:"https://www.modelscope.cn/models/Eco-Tech/Hy4.1-flash-w4a8c8-mxfp",note:"96GB × 8，FP8 KV，不能用 PD 的 P 权重代替。"},mx,8,1,"TP1/DP8 · EP",85);
  recipe({model:"Qwen4-35B-A3B",device:"A2",engine:v,precision:"W4A8 MTP",status:"官方预设 · 实验权重",version:"nightly-main · 未固定",url:root+"recipes/overlays/Qwen/Qwen4-35B-A3B.yaml",
    weight:"https://www.modelscope.cn/models/Eco-Tech/Qwen4-35B-A3B-w4a8-mtp",note:"ModelSlim，MTP 3，Engram CPU 卸载。该预设的共享专家重叠参数与早期方案不同，勿拼接。"},mx,2,1,"TP2/DP1 · EP",985,"nightly-main");
+ extend();
  const edges=choices.map((d,i)=>({...d,i}));
  for(const device of ["A2","950PR"])edges.push({model:"Kimi-K3.1-Pro",device,engine:v,status:"明确不支持",url:docs+"Kimi-K3.1-Pro.md#L13",note:"仅限此提交中的 vLLM Ascend 指南，不外推其他框架。"});
  for(const device of ["A2","A3","950DT"]){

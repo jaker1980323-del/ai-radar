@@ -75,7 +75,7 @@ def main():
     with open(os.path.join(ROOT, "catalog", "field.js"), encoding="utf-8") as handle:
         field = handle.read()
     html = html.replace('<script src="catalog/field.js"></script>', "<script>" + field.replace("</", "<\\/") + "</script>")
-    for asset in ("performance", "status", "compat", "estimate", "operations"):
+    for asset in ("performance", "stack", "subscriptions", "local", "gaps", "engineering", "status", "compat", "estimate", "operations"):
         tag = f'<script src="catalog/{asset}.js"></script>'
         with open(os.path.join(ROOT,"catalog",asset+".js"),encoding="utf-8") as file:
             content = file.read()

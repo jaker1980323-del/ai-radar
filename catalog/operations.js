@@ -54,9 +54,6 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  const opt=(list,value)=>list.map(x=>`<option${x===value?" selected":""}>${esc(x)}</option>`).join("");
  const any="不限",weight=d=>d.precision+(d.weight?" · "+d.weight.split("/").slice(-2).join("/"):"");
  const pick={model:ds,device:"950DT",engine:vl,mode:pd,cards:16,nodes:2,version:"",weight:any};
- const compat=window.radarCompat({choices,recipe,benchmarks,DATA,esc,refLink,pick,weight});
- const estimate=window.radarEstimate(benchmarks,compat.source,esc,refLink);
- benchmarks=[...benchmarks,...estimate.trials];
  function preset(id){
    const row=choices.find(x=>x.id===id||id==="ds1214"&&x.model===ds&&x.mode===pd||id==="ds1017"&&x.model.endsWith("-1017"));
    if(row)Object.assign(pick,{model:row.model,device:row.device,mode:row.mode,engine:row.engine,version:"",weight:any});
@@ -73,7 +70,7 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
    ${select("weight","量化 · 权重仓库",[any,...uniq(docs.map(weight))])}
    <label>框架精确版本<input name="version" placeholder="可留空，如 0.34.0" value="${esc(pick.version)}"></label>
    ${[["cards","可用物理卡"],["nodes","可用节点"]].map(([k,t])=>`<label>${t}<input type="number" name="${k}" min="1" value="${esc(pick[k])}"></label>`).join("")}</div>
-   <div id="fitResult" aria-live="polite">${results()}</div></section>`;
+   ${engineering.box("cfg")}<div id="fitResult" aria-live="polite">${results()}</div></section>`;
  }
  function results(){
    if(![pick.nodes,pick.cards].every(n=>Number.isSafeInteger(+n)&&+n>0))return "卡数和节点数需为正整数";
@@ -119,13 +116,18 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  ["quant","量化 KeyError · model.layers.92.head.weight","GLM-4.7 W8A8","Issue 开放","对照 checkpoint、quant_model_description.json 的层号和 MTP 设置，确认是否仅覆盖 0–91 层。不要手工补空权重。","issues/5794"],
  ["w16","W8A16 · _detect_quant_type · NotImplementedError","compressed-tensors 仅权重量化","Issue 开放","核查 quantization_config 的格式和激活量化字段，区分 weight-only 与 W8A8。保留检测分支与栈帧后复现。","issues/21112"]
  ].map(([id,title,scope,state,steps,path,extra])=>({id:"fix-"+id,title,scope,state,steps,url:repo+path,extra,fault:true}));
+ const engineering=window.radarEngineering({weight,esc,refLink,choices,recipe,pick,faults,DATA});
+ faults.push(engineering.thinking);
+ const compat=window.radarCompat({extend:engineering.extend,choices,recipe,benchmarks,DATA,esc,refLink,pick,weight});
+ const estimate=window.radarEstimate(benchmarks,compat.source,esc,refLink);
+ benchmarks=[...benchmarks,...estimate.trials];
  function faultBody(d){
    const info=field.refs.find(x=>x.id===d.extra);
-   return `<p>${esc(d.scope)} · ${esc(d.state)} · 修复版本未知</p><p>排查建议　${esc(d.steps)}</p>${refLink(d.url,"上游讨论与当前状态")}　${info?refLink(info.url,info.org):""}`;
+   return `<p>${esc(d.scope)} · ${esc(d.state)} · 修复版本未知</p><p>排查建议　${esc(d.steps)}</p>${refLink(d.url,"上游讨论与当前状态")}　${info?refLink(info.url,info.org):""}${d===engineering.thinking?engineering.thinkLinks():""}`;
  }
  function troubleshoot(){
    return `<section class="intel-box radar-tool"><h2>故障排查 · ${faults.length}</h2><p>状态核对于 2026-12-30。按错误关键字筛选，关闭工单不代表已有发行版修复。</p>
-   <input type="search" id="faultFilter" aria-label="报错关键词" placeholder="OOM、HCCL、MTP、KeyError…">
+   ${engineering.box("log")}<input type="search" id="faultFilter" aria-label="报错关键词" placeholder="OOM、HCCL、MTP、KeyError…">
    ${faults.map(d=>`<details class="kb-card"><summary>${esc(d.title)}</summary>${faultBody(d)}<button data-share-hit="${d.id}">复制直达链接</button></details>`).join("")}<p id="faultEmpty" hidden>未找到对应报错，可改用首个异常或算子名。</p></section>`;
  }
  document.addEventListener("input",e=>{
@@ -188,5 +190,5 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
    ${rows.map(([name,stack,fact,action,predict,url,more],i)=>`<details class="kb-card" ${i===0?"open":""}><summary>${name}　${stack}</summary>
    <p>事实　${fact}</p><p>昇腾选型建议　${action}</p><p>条件预测　${predict}</p>${refLink(url,"厂商原文")}　${more?refLink(more,"模型公告"):""}</details>`).join("")}</section>`;
  }
- return {preset,fit,bench,profiles,upstream,troubleshoot,faults,faultBody};
+ return {stack:engineering.stack,audit:engineering.audit,preset,fit,bench,profiles,upstream,troubleshoot,faults,faultBody};
 };

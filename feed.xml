@@ -5,7 +5,42 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 08:21:13 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 09:46:46 +0800</lastBuildDate>
+<item>
+<title>Intel Graphics, NVIDIA Vera &amp; Ryzen 9 9950X3D2 Topped 2026 For Linux Fans</title>
+<link>https://www.phoronix.com/news/Top-Phoronix-Articles-2026</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/Top-Phoronix-Articles-2026</guid>
+<description>So far this year on Phoronix were 229 original Linux hardware reviews / multi-page featured benchmark articles (a 230th still should be out tomorrow...) with a wide range of CPU, GPU,…</description>
+<pubDate>Thu, 31 Dec 2026 09:46:46 +0800</pubDate>
+</item>
+<item>
+<title>Commentary: Taiwan&#x27;s IC design industry slips to third globally; can ASICs win back second place by 2030?</title>
+<link>https://www.digitimes.com/news/a20261231PD216/taiwan-ic-design-2030-asic-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD216/taiwan-ic-design-2030-asic-2026.html</guid>
+<description>Minister of Economic Affairs Ming-hsin Kung acknowledged recently that China has overtaken Taiwan&#x27;s IC design industry, pushing Taiwan from second to third in the global rankings.…</description>
+<pubDate>Thu, 31 Dec 2026 09:39:50 +0800</pubDate>
+</item>
+<item>
+<title>微软 Office 掌门人放狠话：ChatGPT 和 Claude 做的 AI 办公软件只是“玩具”</title>
+<link>https://www.ithome.com/1/050/099.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/099.htm</guid>
+<description>IT之家 12 月 31 日消息，12 月 22 日接受 Geekwire 采访时，微软 Office 负责人苏米特 · 乔汉（Sumit Chauhan）表示， Claude 和 ChatGPT 等 AI 原生办公工具均是“玩具”，Office 应用不会消失。…</description>
+<pubDate>Thu, 31 Dec 2026 09:36:29 +0800</pubDate>
+</item>
+<item>
+<title>一芯一策针对散热：Frore 为博通 3000W AI XPU 开发定制 3D 冷板</title>
+<link>https://www.ithome.com/1/050/094.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/094.htm</guid>
+<description>IT之家 12 月 31 日消息，散热创新企业 Frore Systems 当地时间 28 日宣布，其已与 Broadcom（博通）达成一项合作， 为基于博通 3.5D XDSiP 平台的 AI XPU 提供定制的 LiquidJet 超短回路 3D 冷板 。 博通与 Frore 合作设计了一款面向 3000W 超高功率芯片的 LiquidJet 冷板。…</description>
+<pubDate>Thu, 31 Dec 2026 09:19:33 +0800</pubDate>
+</item>
+<item>
+<title>Dynamic Holding to invest US$1 billion in second-phase PCB Thailand expansion</title>
+<link>https://www.digitimes.com/news/a20261231PD200/pcb-dynamic-expansion-2027-high-end.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD200/pcb-dynamic-expansion-2027-high-end.html</guid>
+<description>Taiwan-based printed circuit board (PCB) manufacturer Dynamic Holding will invest CNY7.04 billion (US$1.06 billion) in a second-phase expansion of its high-end PCB facilities in Thailand,…</description>
+<pubDate>Thu, 31 Dec 2026 09:08:33 +0800</pubDate>
+</item>
 <item>
 <title>用 AI 给 AI 降温：英伟达“智能水枪”专利曝光，专治服务器局部发烧</title>
 <link>https://www.ithome.com/1/050/082.htm</link>
@@ -388,41 +423,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/049/823.htm</guid>
 <description>IT之家 12 月 30 日消息，面壁智能官方今日宣布，MiniCPM-o 5.5 正式开源。据介绍， 这也是全球首个原生全双工全模态智能体模型（35B-A3B MoE） ，支持“边听边看边说，边思考边行动”。 支持实时语音回应、静默操作与智能 UI 呈现。 边聊边在后台推进任务，随时打断、随时调整。 根据看到的实时画面，触发 IoT 设备与机器人。…</description>
 <pubDate>Wed, 30 Dec 2026 16:19:22 +0800</pubDate>
-</item>
-<item>
-<title>Taiwan taps 137 supply chain firms to help 70 startups land global orders at CES 2027</title>
-<link>https://www.digitimes.com/news/a20261230PD225/ces-tta-taiwan-supply-chain-2027.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD225/ces-tta-taiwan-supply-chain-2027.html</guid>
-<description>Taiwan Tech Arena (TTA), established by the National Science and Technology Council (NSTC), will lead 70 Taiwanese startups and 137 domestic supply chain companies to CES 2027,…</description>
-<pubDate>Wed, 30 Dec 2026 16:15:00 +0800</pubDate>
-</item>
-<item>
-<title>安卓版 Skydive？谷歌 Gemini Live 新功能曝光：让 AI 直接操控安卓应用</title>
-<link>https://www.ithome.com/1/049/817.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/817.htm</guid>
-<description>IT之家 12 月 30 日消息，科技媒体 Android Authority 今日发文，报道称其在拆解安卓版 Google App 17.88 版本后，发现谷歌可能在给 Gemini Live 谋划新功能， 让 AI 能够直接操控安卓应用 ，听起来似乎有些像 OpenAI 的 Skydive。…</description>
-<pubDate>Wed, 30 Dec 2026 16:13:32 +0800</pubDate>
-</item>
-<item>
-<title>美国 AI 数据中心与居民争水：100MW 设施日耗水约 200 万升可抵 6500 户家庭用量，微软赞助人工海狸水坝推进生态修复</title>
-<link>https://www.ithome.com/1/049/816.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/816.htm</guid>
-<description>IT之家 12 月 30 日消息，据《金融时报》今日报道，美国 AI 数据中心扩张正在加剧当地水资源竞争。 数据显示，亚马逊、微软、谷歌、Meta 在美国运营的数据中心中，近四分之三位于水资源高度紧张地区及其周边。而四家公司在美国规划中的站点里，约四分之一处于“极高”水资源压力区域。 随着这些科技巨头不断建设大型数据中心，企业开始通过修复河流、建设湿地、改善供水管网等项目抵消用水量，但相关做法也引发争议。…</description>
-<pubDate>Wed, 30 Dec 2026 16:09:50 +0800</pubDate>
-</item>
-<item>
-<title>Google could match Nvidia&#x27;s AI chip output in 2027</title>
-<link>https://www.digitimes.com/news/a20261230VL216/google-nvidia-2027-ai-chip-production.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL216/google-nvidia-2027-ai-chip-production.html</guid>
-<description>Google expects its artificial intelligence (AI) chip production at contract manufacturers, including Taiwan Semiconductor Manufacturing Company (TSMC),…</description>
-<pubDate>Wed, 30 Dec 2026 16:06:08 +0800</pubDate>
-</item>
-<item>
-<title>阿里千问发布 Qwen-Image-3.5 模型：生图编辑一体化，百轮操作稳如初</title>
-<link>https://www.ithome.com/1/049/815.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/815.htm</guid>
-<description>IT之家 12 月 30 日消息，千问大模型官方微信公众今日发布公告，宣布阿里巴巴 Qwen-Image-3.5 新一代图像生成与编辑一体模型正式发布。官方称，Qwen-Image-3.5 支持文生图、图生图和多轮连续编辑。相比上一代，模型生成图像更快，对指令的理解更准确，也更善于保留画面中不需要改动的部分。 据介绍，从电商和品牌广告到影视分镜、社交媒体创作，这次升级主要带来了四项能力。…</description>
-<pubDate>Wed, 30 Dec 2026 16:04:43 +0800</pubDate>
 </item>
 </channel>
 </rss>

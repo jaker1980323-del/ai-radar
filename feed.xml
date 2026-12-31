@@ -5,7 +5,42 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 19:22:11 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 21:00:00 +0800</lastBuildDate>
+<item>
+<title>groundcover 推出面向值班工程师和 AI 代理的 Investigations 功能</title>
+<link>https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</guid>
+<description>groundcover 于 11 月 19 日发布了 Investigations——这是一个供值班工程师和 AI 代理一起处理生产环境故障的协作空间。</description>
+<pubDate>Thu, 31 Dec 2026 21:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Claude Code 之父宣称“软件奇点”已到：Anthropic真能靠改自己代码“左脚踩右脚”起飞？</title>
+<link>https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4?utm_source=rss&amp;utm_medium=article</guid>
+<description>Anthropic 似乎真的要靠 AI“左脚踩右脚”上天了。</description>
+<pubDate>Thu, 31 Dec 2026 19:49:16 +0800</pubDate>
+</item>
+<item>
+<title>微软给 10 亿人推了个用 Claude 一周 vibe 出来的 Win11 内置应用</title>
+<link>https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X?utm_source=rss&amp;utm_medium=article</guid>
+<description>微软首次大规模推送 Claude vibe 出来的代码</description>
+<pubDate>Thu, 31 Dec 2026 19:49:16 +0800</pubDate>
+</item>
+<item>
+<title>Coding Agent 跨界杀疯了：OpenAI 华人研究员用一行代码攻克灵巧手转笔难题</title>
+<link>https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3?utm_source=rss&amp;utm_medium=article</guid>
+<description>Coding Agent 开始把具身智能的难题当编程题来解了。</description>
+<pubDate>Thu, 31 Dec 2026 19:49:16 +0800</pubDate>
+</item>
+<item>
+<title>NVIDIA VA-API Driver &quot;Ultra Direct Edition&quot; Brings Zero-Copy Decoding, No CUDA</title>
+<link>https://www.phoronix.com/news/NVIDIA-VA-API-Ultra-Direct</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/NVIDIA-VA-API-Ultra-Direct</guid>
+<description>While NVIDIA developed an open-source VA-API driver built atop Vulkan Video, coincidentally there is a major update to the open-source/third-party NVIDIA VA-API driver that originally provided VA-API support atop the NVI…</description>
+<pubDate>Thu, 31 Dec 2026 19:30:19 +0800</pubDate>
+</item>
 <item>
 <title>转转 AI 业务大表迁入 OceanBase 的三步调优实战：从 1200GB 到 200GB</title>
 <link>https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</link>
@@ -183,13 +218,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/241.htm</guid>
 <description>IT之家 12 月 31 日消息，花旗分析师 Fatima Boolani 团队昨日（12 月 30 日）发布研报，对 2027 年网络安全行业提出 7 项预测，涵盖漏洞修复、AI 智能体治理、后量子迁移、系统韧性、厂商与 AI 实验室的关系、“AI 税”以及行业并购。 该研报最核心的预测认为，2027 年 AI 在降低攻击门槛的同时，也抬高了防御成本，网络安全正在成为企业无法回避的“AI 税”。…</description>
 <pubDate>Thu, 31 Dec 2026 14:18:13 +0800</pubDate>
-</item>
-<item>
-<title>groundcover 推出面向值班工程师和 AI 代理的 Investigations 功能</title>
-<link>https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</guid>
-<description>groundcover 于 11 月 19 日发布了 Investigations——这是一个供值班工程师和 AI 代理一起处理生产环境故障的协作空间。</description>
-<pubDate>Thu, 31 Dec 2026 13:58:05 +0800</pubDate>
 </item>
 <item>
 <title>腾讯总办新年全员信：所有核心业务站上 AI 革命最前线，开启新一轮创业</title>
@@ -391,34 +419,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/078.htm</guid>
 <description>IT之家 12 月 31 日消息，当地时间 29 日，微软首席开发者布道师伯克 · 霍兰德发表了一篇题为《我对软件彻底失去兴趣了》的博文。在他看来，有 Anthropic 的 Claude Opus 等工具代写代码，做什么软件都不过是一句提示词的事。 “我就不信有什么东西你能做出来，我开口让 AI 做却做不出来。我不需要你开发的工具。真要用到什么工具，我随时可以让 Opus 现做一个。用完这一次，也许我这辈子都不会再碰它了。…</description>
 <pubDate>Thu, 31 Dec 2026 07:54:19 +0800</pubDate>
-</item>
-<item>
-<title>HBM demand for AI server ASICs to reach 35 times 2024 level by 2028, Counterpoint says</title>
-<link>https://www.digitimes.com/news/a20261231PD202/demand-hbm-capacity-2028-ai-inference.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD202/demand-hbm-capacity-2028-ai-inference.html</guid>
-<description>Demand for high-bandwidth memory (HBM) used in application-specific integrated circuits (ASICs) for AI servers is expected to reach about 35 times its 2024 level by 2028, measured in bits,…</description>
-<pubDate>Thu, 31 Dec 2026 07:54:15 +0800</pubDate>
-</item>
-<item>
-<title>Taiwan sees openings as auto supply chain profits split in two</title>
-<link>https://www.digitimes.com/news/a20261231PD207/supply-chain-automotive-supply-chain-technology-software-automotive.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD207/supply-chain-automotive-supply-chain-technology-software-automotive.html</guid>
-<description>Profits in the global auto supply chain are splitting in two. Traditional parts makers are expected to earn an average margin of just 4.5% in 2026, compared with 37.2% for battery, semiconductor, and software suppliers.…</description>
-<pubDate>Thu, 31 Dec 2026 07:51:27 +0800</pubDate>
-</item>
-<item>
-<title>Taiwan heads for fastest growth in 48 years, but only 5.9% of surveyed SMEs are in high-tech supply chains</title>
-<link>https://www.digitimes.com/news/a20261231PD204/taiwan-2026-economic-growth-forecast-gdp.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD204/taiwan-2026-economic-growth-forecast-gdp.html</guid>
-<description>Taiwan&#x27;s economy is forecast to grow 13.28% in 2026, the fastest pace in 48 years, yet few of its smaller companies are part of the high-tech supply chains.…</description>
-<pubDate>Thu, 31 Dec 2026 07:50:38 +0800</pubDate>
-</item>
-<item>
-<title>隔 12 天就“变笨”了：OpenAI GPT-6.3 Astra AI 被曝暗中“降智”</title>
-<link>https://www.ithome.com/1/050/077.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/077.htm</guid>
-<description>IT之家 12 月 31 日消息，开发者 @marcthecreatorr 今天（12 月 31 日）在 X 平台发布推文，分享了一段对比视频， 展示了 2026 年 12 月 18 日和 12 月 30 日（相隔 12 天）完成同一任务时的两组输出，从而质疑 GPT-6.3 Astra 模型被“降智”。 该开发者于 12 月 18 日发布测试视频，对比 GPT-6.3 Astra 和 Claude Fable 5.2 模型。…</description>
-<pubDate>Thu, 31 Dec 2026 07:50:33 +0800</pubDate>
 </item>
 </channel>
 </rss>

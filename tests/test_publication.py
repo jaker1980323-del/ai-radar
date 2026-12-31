@@ -37,6 +37,8 @@ class PublishTest(unittest.TestCase):
             (root/"dist").mkdir()
             file=root/"dist/index.html"
             file.write_text("release one")
+            for name in ("history-app.js","history-index.json","history-keys.json","history-2026-10.json"):
+                (root/"dist"/name).write_text("fixture")
             (root/"dist/feed.xml").write_text("<rss/>")
             (root/"checkpoint.json").write_text("{}")
             env=dict(local_env,RUNNER_TEMP=".",PUBLISH="true",GITHUB_RUN_ID="1")
@@ -47,6 +49,8 @@ class PublishTest(unittest.TestCase):
                 (root/(branch+".base")).write_text(sha.strip())
             run(bash,"writer.sh",env=env)
             self.assertEqual(rev(),first)
+            (root/"dist/history-2026-10.json").rename(root/"unchanged.json")
+            (root/"dist/history-2026-11.json").write_text("new")
             file.write_text("release two")
             run(bash,"writer.sh",env=dict(env,PUBLISH="false"))
             self.assertEqual(rev(),first)
@@ -55,6 +59,8 @@ class PublishTest(unittest.TestCase):
             run(bash,"writer.sh",env=env)
             second=rev()
             self.assertNotEqual(second,first)
+            for month in ("10","11"):
+                run(git,"--git-dir=local.git","show","gh-pages:history-2026-"+month+".json")
             file.write_text("stale competing build")
             self.assertNotEqual(run(bash,"writer.sh",env=env,check=False).returncode,0)
             self.assertEqual(rev(),second)

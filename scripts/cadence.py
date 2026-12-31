@@ -155,8 +155,8 @@ def fingerprint(data):
 
 
 def site_hash(root):
-    names=["index.html","catalog/operations.js","catalog/performance.js","catalog/field.js",
-           "scripts/build_singlefile.py"]
+    names=["index.html","catalog/operations.js","catalog/compat.js","catalog/estimate.js","catalog/performance.js","catalog/field.js",
+           "scripts/build_singlefile.py","catalog/status.js","catalog/history.js","scripts/history.py"]
     return digest([(p,(root/p).read_text(encoding="utf8")) for p in names])
 
 

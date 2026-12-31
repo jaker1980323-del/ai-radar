@@ -3795,6 +3795,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         <button class="board-tab" data-board="research">研究 <b id="researchTabCount">0</b></button>
         <button class="board-tab" data-board="practice">实践</button>
       </div>
+      <details id="historyPanel" class="intel-box radar-tool" style="overflow-wrap:anywhere"><summary style="cursor:pointer"><b>长期技术档案</b> · 季度趋势与版本查询</summary><div id="historyBody"></div></details>
       <div id="boardWeekly" class="board-pane">
         <div class="week-nav"><label for="pickWeek">查看周报</label><select id="pickWeek" aria-label="选择周报"></select><button type="button" data-week-step="1">上一周</button><button type="button" data-week-step="-1">下一周</button></div>
         <section id="radHistory" class="rad-box"></section><details><summary>收录量与来源覆盖</summary><div class="kpi-row" id="weeklyKpi"></div></details>
@@ -3946,6 +3947,9 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 </style>
 <script src="catalog/field.js"></script>
 <script src="catalog/performance.js"></script>
+<script src="catalog/status.js"></script>
+<script src="catalog/compat.js"></script>
+<script src="catalog/estimate.js"></script>
 <script src="catalog/operations.js"></script>
 <script src="data.js"></script>
 <script>
@@ -3954,6 +3958,16 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
 
   var DATA = window.NEWS_DATA || {};
   var items = Array.isArray(DATA.items) ? DATA.items : [];
+  const byId=new Map(items.map(i=>[i.id,i]));
+  if(DATA.packedEvents){
+    const lookup=byId;
+    DATA.events=DATA.packedEvents.map(r=>{
+      if(typeof r==="object"&&!Array.isArray(r))return r;
+      const i=lookup.get(Array.isArray(r)?r[0]:r);
+      return Object.assign({id:"event-"+i.id,title:i.title,summary:i.summary||"",category:i.category,kind:i.kind,count:1,sourceCount:1,sources:[i.source],first:i.publishedAt,last:i.publishedAt,itemIds:[i.id]},Array.isArray(r)?r[1]:{});
+    });
+    delete DATA.packedEvents;
+  }
   var weeks = Array.isArray(DATA.weeks) ? DATA.weeks : [];
   var days = Array.isArray(DATA.days) ? DATA.days : [];
   var catalog = (DATA.catalog && typeof DATA.catalog === "object") ? DATA.catalog : { models: [], hardware: [] };
@@ -3984,6 +3998,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     });
   }
   var eventData = [];
+  let lookupIndex=null,expandedSearch=new Set();
   var eventById = new Map();
   var eventByItem = new Map();
   var baseEventByItem = new Map();
@@ -4008,7 +4023,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   }
 
   function updateEventStats(event, itemIds) {
-    var itemMap = new Map(items.map(function (item) { return [item.id, item]; }));
+    var itemMap = byId;
     var members = itemIds.map(function (id) { return itemMap.get(id); }).filter(Boolean);
     var sources = [];
     members.forEach(function (item) {
@@ -4025,7 +4040,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   }
 
   function rebuildEventIndex() {
-    var itemMap = new Map(items.map(function (item) { return [item.id, item]; }));
+    var itemMap = byId;
     items.forEach(function (item) {
       var base = baseEventByItem.get(item.id);
       item.eventId = base ? base.id : "";
@@ -4096,6 +4111,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       var bm = b.sourceCount >= 2 ? 0 : 1;
       return am - bm || (b.count || 0) - (a.count || 0) || String(b.last || "").localeCompare(String(a.last || ""));
     });
+    lookupIndex=null;
     eventById.clear();
     eventByItem.clear();
     eventData.forEach(function (event) {
@@ -4218,7 +4234,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     .replace(/(\d)_(?=\d)/g,"$1.").replace(/千问|通义/g,"qwen").replace(/智谱/g,"glm")
     .replace(/大\s*ep|宽\s*ep/gi,"wideep").replace(/pd\s*分离|预填充解码分离/gi,"pd")
     .replace(/[\s_-]+/g,"");
-  let lookupIndex=null,expandedSearch=new Set();
+
   const searchGroups={model:"模型",plan:"部署方案",topic:"技术专题",hardware:"硬件",doc:"官方技术资料",item:"原始资讯",event:"事件"};
   function indexRecords(){
     if(lookupIndex)return lookupIndex;
@@ -4251,12 +4267,12 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   function cmdkSearch(query){
     const q=String(query||"").trim().slice(0,140),key=searchKey(q);
     const parts=q.replace(/大\s*EP/ig,"WideEP").replace(/PD\s*分离/ig,"PD").split(/\s+/).map(searchKey).filter(Boolean);
-    const buckets=new Map();
+    const buckets=new Map(),pdOnly=parts.includes("pd"),strictTitle=/^(glm|qwen|mtp|950|pd|wideep)$/.test(key);
     for(const x of indexRecords()){
-      if(parts.includes("pd")&&!/(^|[^a-z])pd(?![a-z])|pd分离|1p1d|disaggregat/i.test([x.name,x.meta,x.target?.mode,x.target?.tags].join(" ")))continue;
+      if(pdOnly&&!(x.pd??=/(^|[^a-z])pd(?![a-z])|pd分离|1p1d|disaggregat/i.test([x.name,x.meta,x.target?.mode,x.target?.tags].join(" "))))continue;
       if(!key&&!["model","topic","plan","item"].includes(x.kind))continue;
-      if(key&&!x.text.includes(key)&&!parts.every(p=>x.text.includes(p)))continue;
-      if(x.kind==="item"&&key&&/^(glm|qwen|mtp|950|pd|wideep)$/.test(key)&&!x.titleKey.includes(key))continue;
+      if(key&&!x.text.includes(key)&&(parts.length===1&&parts[0]===key||!parts.every(p=>x.text.includes(p))))continue;
+      if(x.kind==="item"&&strictTitle&&!x.titleKey.includes(key))continue;
       const score=key?(x.titleKey===key?100:x.titleKey.startsWith(key)?80:x.titleKey.includes(key)?60:parts.every(p=>x.titleKey.includes(p))?45:20):0;
       if(!buckets.has(x.kind))buckets.set(x.kind,[]);
       buckets.get(x.kind).push({x,score});
@@ -4329,7 +4345,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
   var boardState = { pane: "weekly", month: new Date(), selected: null, role: "model", practice: "all", eventFocus: "", eventPicks: [], eventMergeMode: false, storyFilter: "all", storySource: "all", singleLimit: 60, research: { q: "", source: "all", range: "all", limit: 24 } };
   var health = Array.isArray(DATA.health) ? DATA.health : [];
   var stats = DATA.stats || {};
-  var byId = new Map(items.map(function (item) { return [item.id, item]; }));
+
 
   var CATS = { model: "模型", hardware: "硬件", tech: "技术", practice: "实践", framework: "框架" };
   var KIND_LABELS = {
@@ -6098,6 +6114,23 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     { id: "engineering", label: "工程实践", cats: ["framework", "practice", "tech"] }
   ];
 
+  $("#historyPanel").addEventListener("toggle",async function(){
+    if(!this.open||this.dataset.started)return;
+    this.dataset.started="1";
+    const root=$("#historyBody");
+    root.textContent="读取档案目录…";
+    try{
+      if(!window.openRadarHistory)await new Promise((ok,fail)=>{
+        const js=document.createElement("script");
+        js.src="catalog/history.js";
+        js.onload=ok;js.onerror=fail;document.head.append(js);
+      });
+      await window.openRadarHistory(root,esc,refLink);
+    }catch{
+      delete this.dataset.started;
+      root.textContent="档案暂不可用，收起后重新展开可重试。离线请打开构建的单文件。";
+    }
+  });
   function renderBoard() {
     $$(".board-tab").forEach(function (tab) {
       tab.classList.toggle("active", tab.getAttribute("data-board") === boardState.pane);
@@ -6774,12 +6807,20 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         const milestone=g.release||/开放权重|开源|商用|量产|中标|涨价|降价|供货|正式发布|适配|general availability/i.test(g.title);
         const priority=(risk?25:0)+(milestone?12:0)+(direct(i)&&i.official?10:0);
         g.rank=leadMode==="time"?Date.parse(i.publishedAt):leadMode==="hot"?signals.heat:(leadMode==="score"?signals.key:signals.smart)+priority;
+        g.risk=risk;
+        g.importance=Math.round(signals.key+priority);
+        g.heat=Math.round(signals.heat);
         g.reason=[risk?"风险词命中":"",milestone?"关键变动":"",...signals.reasons].filter(Boolean).join(" · ")||(i.official?"官方来源":"专业媒体");
         g.brands=[...new Set(g.rows.flatMap(vendorNames))];
         g.next=judgement(g);
       }
       all.sort((a,b)=>b.rank-a.rank||byPriority("smart")(a.rows[0],b.rows[0]));
-      const picks=all.slice(0,3);
+      const themes=new Set(),picks=[];
+      for(const g of all){
+        const topicKey=g.k+"|"+(g.brands[0]||g.rows[0].sourceId);
+        if(leadMode==="smart"&&themes.has(topicKey)&&!g.risk)continue;
+        themes.add(topicKey);picks.push(g);if(picks.length===3)break;
+      }
       pending.sort((a,b)=>Number(tag(b)==="昇腾生态")-Number(tag(a)==="昇腾生态"));
       const scoped=all.filter(g=>!activeTopic||g.k===activeTopic);
       return {hidden,picks,pending:pending.filter(i=>!activeTopic||tag(i)===activeTopic).slice(0,3),all,scoped};
@@ -6909,6 +6950,17 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       return `<details class="ds-all"><summary>全球与国产竞品 · 近 ${span} 天变化与行动</summary><p>按公开事件统计，本期含今天，来源覆盖可能变化。数字不代表市场份额。</p>
         ${lines.map(([k,n,src,title,url,impact,next])=>`<p><b>${k} · ${n}</b><br>${esc(src)} ${url?refLink(url,title)+"<br>推断　"+esc(impact)+"<br>行动　"+esc(next):""}</p>`).join("")}
         <b>已核对版本变化</b>${changes.map(x=>`<p>${x.date} · ${resourceLink(x.url,x.title)}<br>${esc(x.note)}</p>`).join("")||"<p>本时段未收录经原文核对的版本差异，最新发布见技术动态。</p>"}</details>`;
+    }
+    function decisions(groups){
+      const risks=groups.filter(g=>g.risk), rival=groups.find(g=>dimensions(g).includes("竞品")&&!g.risk);
+      const opportunity=groups.find(g=>g!==rival&&!g.risk&&/模型合作|推理效率|昇腾生态/.test(g.k)&&g.rows[0].official);
+      const rows=[["风险",risks[0]],["竞争差距",rival],["技术机会",opportunity]].filter(([,g])=>g);
+      if(!rows.length)return "";
+      return `<details class="ds-all"><summary>本期行动 · ${rows.length} 项</summary>${rows.map(([label,g])=>{
+        const i=g.rows[0],fresh=dayAge(dayKey(i.publishedAt))<1;
+        const forecast=label==="风险"?"若涉及现网版本，升级窗口可能推迟。":label==="竞争差距"?"若竞品能在客户相同负载兑现指标，选型压力可能上升。缺少同口径实测，差距未定量。":"若权重、许可与算子前提齐备，可缩短首轮验证周期。";
+        return `<p><b>${fresh?"今日新增 · ":""}${label}</b> · ${esc(dayKey(i.publishedAt))} · ${i.official?"官方原文 · 高置信":"媒体报道 · 中置信"}<br>${link(i,g.title)}<br>分析　${esc(g.next[0])}<br>行动　${esc(g.next[1])}<br>条件预测　${forecast}</p>`;
+      }).join("")}</details>`;
     }
     function signalStrip(groups){
       return `<details class="ds-all"><summary>产业观察 · 竞品、供需、成本、机会与风险</summary>${["竞品","供需","成本","机会","风险"].map(k=>{
@@ -7064,7 +7116,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         const i=g.rows[0];
         return `<article class="ds-story">
           <div class="ds-kicker"><b>${pad(j+1)}</b>${panel==="rivals"?esc(g.brands.join(" / ")):g.k}<span>${i.official?"官方发布":"专业媒体报道"}</span></div>
-          <h3>${i.official?"发布事实":"媒体报道"} · ${esc(g.title)}</h3><div class="rank-labels">${dimensions(g).map(k=>`<span>${k}</span>`).join("")}<span>${esc(g.reason)}</span></div>${source(i)}
+          <h3>${i.official?"发布事实":"媒体报道"} · ${esc(g.title)}</h3><div class="rank-labels"><span>重要度 ${g.importance}</span><span>热度 ${g.heat}</span><span>${esc(dayKey(i.publishedAt))} · ${i.official?"原文可信度高":"媒体线索 · 置信度中"}</span>${dimensions(g).map(k=>`<span>${k}</span>`).join("")}<span>${esc(g.reason)}</span></div>${source(i)}
           ${watching?`<small>匹配关注 · ${hits(i).map(esc).join(" / ")}</small>`:""}
           ${g.release?`<div class="r-tags">${g.rows.map(r=>link(r,version(r))).join("")}</div>`:`<p class="ds-summary">${esc(g.note)}</p>`}
           <div class="ds-move"><b>决策问题</b><strong>${g.next[2]}</strong><b>昇腾影响 · 分析</b><span>${esc(g.next[0])}</span><b>下一步关注</b><span>${esc(g.next[1])}</span></div>
@@ -7077,7 +7129,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
         `:""}<div class="ds-layout"><div>
         <div class="intel-title"><h2>${(panel==="risk"?"新闻风险信号":panels[panel])} · ${shown.length}</h2><small>${panel==="risk"?"标题命中风险词，待核实影响":"按事件归并 · 规则研判"}</small></div>
 
-        ${panel==="brief"?executivePulse(data)+signalStrip(scoped):""}
+        ${panel==="brief"?decisions(scoped)+executivePulse(data)+signalStrip(scoped):""}
         ${entries||'<p>所选时段没有符合条件的重点。可切换到近 30 天，或查看资讯。</p>'}
         <details class="ds-all"><summary>本页事件索引 · ${index.length}</summary>${index.map(g=>`<p>${g.k} · ${origin(g.rows[0])}<br>${link(g.rows[0],g.title)}</p>`).join("")}</details>
         </div><aside>
@@ -8671,146 +8723,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
       }).join("");
   }
 
-  let displayedRefresh=null;
-  function drawRefresh(snapshot){
-    if(!snapshot?.rows)return;
-    displayedRefresh=snapshot;
-    const expanded=new Set(Array.from(document.querySelectorAll("#refreshInfo details[open]"),el=>el.dataset.group));
-    const names={news:"AI 资讯与热点",signals:"公告与适配矩阵",upstream:"官方 PR、提交与依赖",releases:"稳定版 Release",models:"模型目录与热度",usage:"OpenRouter 用量榜",docs:"部署文档与模板",performance:"推理基准原文",hardware:"硬件资料",links:"部署资料链接"};
-    const date=x=>x&&Number.isFinite(Date.parse(x))?new Date(Date.parse(x)+28800000).toISOString().slice(0,16).replace("T"," "):"尚无成功记录";
-    const severity=(row,h)=>row.status==="failed"?4:row.status==="review"?3:row.status==="partial"?2:
-      !row.success||Date.now()-Date.parse(row.success)>h*3600000+1800000?1:0;
-    const line=(row,hours)=>{
-      const flag=({ok:"成功",review:"待核实",partial:"部分成功",failed:"失败，沿用旧数据"})[row.status]||"未核实";
-      const late=row.success&&Date.now()-Date.parse(row.success)>hours*3600000+1800000;
-      return esc(date(row.success)+" · "+flag+(row.status==="failed"&&row.attempt?" · 尝试于 "+date(row.attempt):"")+(late?" · 已过期":"")+(row.detail?" · "+row.detail:""));
-    };
-    const labels=new Map(health.map(h=>[h.id,h.name]));
-    for(const card of catalog.hardware||[])labels.set(card.id,card.name);
-    $("#refreshPanel").hidden=false;
-    $("#refreshInfo").innerHTML=`<p>北京时间 · 最近检查 ${esc(date(snapshot.checked))}。以下为最近成功检查时间，部分成功可展开查看单源。超出周期 30 分钟标记过期。无内容变化时保留原发布版本。</p>`+
-      Object.entries(names).sort(([a],[b])=>severity(snapshot.rows[b]||{},snapshot.intervals[b])-severity(snapshot.rows[a]||{},snapshot.intervals[a])).map(([k,title])=>{
-        const r=snapshot.rows[k]||{},h=Number(snapshot.intervals[k]);
-        const list=Object.entries(snapshot.rows).filter(([n])=>n.startsWith(k+"/"));
-        list.sort((a,b)=>severity(b[1],h)-severity(a[1],h));
-        const flags=list.filter(([,v])=>severity(v,h)>0);
-        const summary=`<b>${title} · ${h}h</b>${flags.length?" · 需关注 "+flags.length+" 项":""}　${line(r,h)}`;
-        if(!list.length)return `<div>${summary}</div>`;
-        return `<details data-group="${k}" ${expanded.has(k)?"open":""}><summary style="cursor:pointer">${summary}</summary>${list.map(([n,row])=>{
-          const id=n.slice(k.length+1),target=k==="performance"?DATA.evidence?.performance?.[id]?.source:k==="hardware"?(DATA.evidence?.hardware?.[id]?.source||catalog.hardware?.find(x=>x.id===id)?.sources?.[0]):k==="links"?id:"";
-          return `<div>${target?refLink(target,labels.get(id)||id):esc(labels.get(id)||id)}　${line(row,h)}</div>`;
-        }).join("")}</details>`;
-      }).join("")+"<p>硬件与性能检测到变动后保留已审核配置，待人工复核。资讯和关联事件同步重算。GitHub 排队可能延迟。</p>";
-  }
-  const monitorNames={news:"资讯",signals:"公告与矩阵",upstream:"上游动态",releases:"正式版本",models:"模型",usage:"用量榜",docs:"部署资料",performance:"性能",hardware:"硬件",links:"资料链接"};
-  function showMonitor(s){
-    const brief=$("#monitorBrief"),detail=$("#monitorDetail");
-    const stamp=v=>Number.isFinite(Date.parse(v))?new Date(Date.parse(v)+28800000).toISOString().slice(5,16).replace("T"," "):"暂无记录";
-    const list=keys=>(keys||[]).map(k=>monitorNames[k]||k).join("、");
-    const actions="https://github.com/jaker1980323-del/ai-radar/actions/";
-    const run=(id,title)=>/^\d+$/.test(String(id))?refLink(actions+"runs/"+id,title):esc(title);
-    if(!s?.checked){
-      brief.textContent=detail.textContent=location.protocol==="file:"?"离线快照 · 无实时监控连接":"监控记录暂不可用，以下为站点快照";
-      brief.classList.add("warn");detail.classList.add("warn");return;
-    }
-    const old=Date.now()-Date.parse(s.checked)>90*60000;
-    const hints={busy:"采集任务运行中，等待结果",cooldown:"已请求补采，等待下次复查",remaining:"补采后仍有缺口",mismatch:"发布版本与检查记录不一致，已暂停补采",unavailable:"监控数据不完整，已暂停补采",recovering:"正在请求补采"};
-    const outcomes={success:"补采完成",partial:"部分成功",incomplete:"仍有失败",failure:"补采失败",cancelled:"已取消",pending:"等待补采结果",unconfirmed:"结果待确认",superseded:"常规采集已覆盖",skipped:"跳过"};
-    const issues=[];
-    if(old)issues.push("超过 90 分钟未收到监控记录");
-    if(hints[s.issue])issues.push(hints[s.issue]);
-    if(s.due?.length)issues.push("待补采 · "+list(s.due));
-    if(s.sourceErrors?.length)issues.push("来源异常 "+s.sourceErrors.length+" 项");
-    if(s.failedRuns?.length)issues.push("近 24 小时未成功任务 "+s.failedRuns.length+" 次");
-    if(s.duplicates)issues.push("疑似重复发布 "+s.duplicates+" 次");
-    if(s.gaps?.length)issues.push("历史缺口 "+s.gaps.length+" 个时段");
-    if(s.pageStatus&&!["success","unknown","queued","in_progress"].includes(s.pageStatus))issues.push("最近一次 Pages 发布异常");
-    if(s.attempts?.some(a=>["failure","unconfirmed","incomplete","cancelled"].includes(a.result)))issues.push("存在未完成的补采记录");
-    const headline=issues.join(" · ")||"当前无待补采项";
-    for(const el of [brief,detail])el.classList.toggle("warn",!!issues.length);
-    const head=`<b>24 小时调度监控 · ${stamp(s.checked)}</b><br>${esc(headline)}`;
-    brief.innerHTML=head+`<br>${run(s.run,"GitHub 监控记录")}`;
-    const historyOpen=!!detail.querySelector("details[open]");
-    const events={schedule:"定时",push:"推送",workflow_dispatch:"手动",recovery:"补采"};
-    const history=(s.timeline||[]).map(r=>{
-      const label=stamp(r.start)+" · "+(events[r.event]||"其他");
-      const result=r.changed?"发布更新":r.tasks.length?"采集无变化":"未采集";
-      return `<div>${run(r.id,label)} · ${result}${r.tasks.length?" · "+esc(list(r.tasks)):""}${r.degraded.length?" · 需关注 "+esc(list(r.degraded)):""}</div>`;
-    }).join("");
-    detail.innerHTML=head+`<p>北京时间 · 最近采集 ${stamp(s.timeline?s.lastCollection:s.lastCheck)} · 自然调度 ${+s.scheduled||0} 次 · 发布更新 ${+s.changed||0} 次 · 采集无变化 ${+s.skipped||0} 次${s.timeline?" · 未采集 "+Number(s.idle)+" 次":""} · 补采请求 ${s.attempts?.length||0} 次</p>
-      <p>已观察 ${+s.checkedSlots||0} 个到期时段，宽限 ${+s.grace||45} 分钟。定时采集启动距最近一个 17 分最久 ${s.maxOffset==null?"未知":Number(s.maxOffset)+" 分钟"}，其中 ${+s.late||0} 次达到 30 分钟。跨小时排队时偏移可能低估实际延迟。</p>
-      ${history?`<details ${historyOpen?"open":""}><summary>近 24 小时运行明细 · ${s.timeline.length} 次</summary>${history}</details>`:""}
-      ${(s.gaps||[]).map(g=>`<div>${stamp(g.time)} · 当时缺少 ${esc(list(g.missing))}</div>`).join("")}
-      ${(s.attempts||[]).slice().reverse().map(a=>`<div>${stamp(a.time)} · ${run(a.id,outcomes[a.result]||"结果待核")} · ${esc(list(a.tasks))}</div>`).join("")}
-      ${s.sourceErrors?.length?`<p>异常来源　${esc(s.sourceErrors.join("、"))}</p>`:""}
-      ${(s.failedRuns||[]).map(id=>run(id,"查看未成功任务")).join("　")}
-      <p>补采恢复最新数据，历史缺口保留。${run(s.run,"本次监控")}　${refLink(actions+"workflows/monitor.yml","监控历史")}</p>`;
-  }
-  let monitorCache=null,monitorBusy=false,lastPoll=0;
-  const monitorRoot="https://raw.githubusercontent.com/jaker1980323-del/ai-radar/";
-  async function statusJSON(path){
-    const r=await fetch(monitorRoot+path,{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-cache",signal:AbortSignal.timeout(12000)});
-    if(!r.ok)throw Error();
-    return r.json();
-  }
-  async function pollMonitor(){
-    if(document.hidden||monitorBusy||Date.now()-lastPoll<30000)return;
-    monitorBusy=true;
-    lastPoll=Date.now();
-    let note="";
-    try{
-      const next=await statusJSON("radar-monitor/status.json");
-      if(!Number.isFinite(Date.parse(next.checked))||Date.parse(next.checked)<Date.parse(monitorCache?.checked))throw Error();
-      monitorCache=next;
-      const newer=next.signature&&next.signature!==DATA.runState&&Date.parse(next.lastRun)>Date.parse(DATA.refresh?.checked);
-      const ready=!!newer&&next.pageStatus==="success"&&!["mismatch","unavailable"].includes(next.issue);
-      $("#reloadRadar").hidden=!ready;
-      $("#dataBtn").classList.toggle("has-update",ready);
-      $("#dataBtn").title=ready?"有新版本，打开数据状态刷新":"数据状态与来源健康度";
-      if(newer)note=ready?"有新版本，以下来源详情仍对应当前页面":"发布状态待确认，保留当前页面";
-      else if(Date.parse(next.lastCheck)>Date.parse(displayedRefresh?.checked)){
-        try{
-          const state=await statusJSON("radar-state/checkpoint.json");
-          if(state?.signature===DATA.runState&&Date.parse(state.refresh?.checked)>=Date.parse(next.lastCheck))displayedRefresh=state.refresh;
-          else note="来源明细同步中，保留当前快照";
-        }catch{note="来源明细暂不可用，保留当前快照"}
-      }
-      showMonitor(next);
-    }catch{
-      showMonitor(monitorCache);
-      if(monitorCache)note="监控刷新失败，显示上次结果";
-    }finally{
-      monitorBusy=false;
-      if(note)for(const id of ["#monitorBrief","#monitorDetail"])$(id).append(" · "+note);
-      drawRefresh(displayedRefresh);
-    }
-  }
-  let statusStarted=false;
-  function refreshStatus(){
-    if(statusStarted)return;
-    statusStarted=true;
-    drawRefresh(DATA.refresh);
-    if(DATA.refresh){
-      const b=$("#openRefresh");b.hidden=false;
-      b.onclick=()=>{
-        $("[data-data-close]").click();
-        $("#refreshPanel").open=true;
-        $("#refreshPanel").scrollIntoView({block:"center"});
-        $("#refreshPanel summary").focus({preventScroll:true});
-      };
-    }
-    if(location.hash==="#refreshPanel")$("#refreshPanel").open=true;
-    if(location.hostname!=="jaker1980323-del.github.io"||!DATA.runState){showMonitor(null);return;}
-    pollMonitor();
-    setInterval(pollMonitor,300000);
-    document.addEventListener("visibilitychange",()=>{if(!document.hidden)pollMonitor()});
-    $("#dataBtn").addEventListener("click",pollMonitor);
-    $("#reloadRadar").onclick=()=>{
-      const url=new URL(location.href);
-      url.searchParams.set("rev",monitorCache.signature.slice(0,12));
-      location.replace(url.href);
-    };
-  }
+  const refreshStatus=window.radarStatus({$,DATA,esc,refLink,health,catalog});
   function renderHealth() {
     var orderedHealth = health.slice().sort(function(a,b){return Number(a.ok) - Number(b.ok);});
     var visible = state.healthOpen ? orderedHealth : orderedHealth.slice(0, 8);

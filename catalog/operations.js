@@ -54,6 +54,9 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  const opt=(list,value)=>list.map(x=>`<option${x===value?" selected":""}>${esc(x)}</option>`).join("");
  const any="不限",weight=d=>d.precision+(d.weight?" · "+d.weight.split("/").slice(-2).join("/"):"");
  const pick={model:ds,device:"950DT",engine:vl,mode:pd,cards:16,nodes:2,version:"",weight:any};
+ const compat=window.radarCompat({choices,recipe,benchmarks,DATA,esc,refLink,pick,weight});
+ const estimate=window.radarEstimate(benchmarks,compat.source,esc,refLink);
+ benchmarks=[...benchmarks,...estimate.trials];
  function preset(id){
    const row=choices.find(x=>x.id===id||id==="ds1214"&&x.model===ds&&x.mode===pd||id==="ds1017"&&x.model.endsWith("-1017"));
    if(row)Object.assign(pick,{model:row.model,device:row.device,mode:row.mode,engine:row.engine,version:"",weight:any});
@@ -62,7 +65,7 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
    const docs=choices.filter(x=>x.model===pick.model);
    const select=(key,name,list)=>`<label>${name}<select name="${key}">${opt(list,pick[key])}</select></label>`;
    return `<section class="intel-box radar-tool"><h2>部署选型</h2><p>按上游示例筛选物理资源。A3 双 die 按每卡两个逻辑设备，需逐机检查容量、互联、镜像和权重。本站未实测。</p>
-   <div id="fitFields" class="tool-fields">
+   ${compat.graph()}${estimate.form(pick.cards)}<div id="fitFields" class="tool-fields">
    ${select("model","精确模型 · DS1214 等",uniq(choices.map(x=>x.model)))}
    ${select("device","硬件",["A2","A3","950DT","950PR"])}
    ${select("engine","框架",[any,vl,"SGLang","MindIE Motor"])}
@@ -88,13 +91,18 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
     <article class="kb-card"><strong>${esc(d.engine+" · "+d.device+" · "+d.mode+" "+(d.label||""))}</strong>
     <p><b>${esc(lack.join(" ／ ")||"资源符合示例")}</b> · ${d.cards||"未知"} 卡 / ${d.nodes||"未知"} 台 · ${esc(d.status)}</p>
     <p>${esc(d.topology)}<br>${esc(weight(d))} · ${esc(d.version)}<br>${esc(d.note)}</p>
-    ${refLink(d.url,d.engine==="MindIE Motor"?"配置 JSON":"原始配置与命令")}　${d.weight?refLink(d.weight,d.decode?"P 权重":"权重资料")+(d.decode?"　"+refLink(d.decode,"D 权重"):""):""}${d.model===ds?"　"+refLink(v41Guide,"教程与镜像"):""}${d.model===ds&&d.mode===pd?"　"+refLink(v41Code+"#L"+(d.device==="A3"?1540:d.device==="A2"?1947:1116),"P 模板")+"　"+refLink(v41Code+"#L"+(d.device==="A3"?1634:d.device==="A2"?2045:1013),"D 基础模板"):""}</article>`).join("")+
+    ${d.pool?`<p>${refLink(d.pool,"PD + KV Cache 池化变体")} · ${esc(d.poolRule)}</p>`:""}
+    ${refLink(d.url,d.specOnly?"资源规格原表":d.engine==="MindIE Motor"?"配置 JSON":"原始配置与命令")}　${d.constraint?refLink(d.constraint,"配套限制"):""} ${d.weight?refLink(d.weight,d.decode?"P 权重":"权重资料")+(d.decode?"　"+refLink(d.decode,"D 权重"):""):""}${d.model===ds?"　"+refLink(v41Guide,"教程与镜像"):""}${d.model===ds&&d.mode===pd?"　"+refLink(v41Code+"#L"+(d.device==="A3"?1540:d.device==="A2"?1947:1116),"P 模板")+"　"+refLink(v41Code+"#L"+(d.device==="A3"?1634:d.device==="A2"?2045:1013),"D 基础模板"):""}</article>`).join("")+
     (!count?`<p>${!rows.length?"所选硬件、框架、权重和模式组合暂无对应证据。":""}未知不代表不支持。可调整条件查同模型原例，不能直接替换设备或权重。</p>`+uniq(docs.map(d=>refLink(d.url,d.device+" "+d.engine+" "+d.mode+" "+d.precision))).join(" · "):"");
  }
  document.addEventListener("input",e=>{
    const t=e.target;
    if(!t.closest("#fitFields"))return;
    pick[t.name]=t.value;
+   if(t.name==="cards"&&!document.querySelector("#basis")?.value){
+     const el=document.querySelector("#costPanel [data-val=cards]");
+     if(el){el.value=t.value;el.dispatchEvent(new Event("input",{bubbles:true}))}
+   }
    if(t.name==="model"){
      pick.weight=any;
      document.querySelector("#fitFields [name=weight]").innerHTML=opt([any,...uniq(choices.filter(d=>d.model===pick.model).map(weight))],any);
@@ -128,18 +136,18 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  });
  function bench(){
    return `<section class="intel-box radar-tool"><h2>推理性能 · ${benchmarks.length} 个官方配置场景</h2>
-    <p>SGLang 昇腾最佳实践 · 2026-12-30 收录。以下为上游配置页指标，本站未复测。并发指压测命令上限，吞吐为输出 token/s。仅可对照相同测试条件，统计分位、测试日期、精度评测分和实际批大小均未知，暂不排名。</p>
-    <div class="tool-fields"><label>模型<select id="benchModel">${opt([any,...uniq(benchmarks.map(x=>x.model))],any)}</select></label>
+    <p>SGLang 最佳实践与 vLLM Ascend 验证记录 · 2026-12-31 核对。以下为上游配置页指标，本站未复测。并发指压测命令上限，吞吐为输出 token/s。仅可对照相同测试条件，统计分位、测试日期、精度评测分和实际批大小均未知，暂不排名。</p>
+    ${estimate.form("")}<div class="tool-fields"><label>模型<select id="benchModel">${opt([any,...uniq(benchmarks.map(x=>x.model))],any)}</select></label>
     <label>包含指标<select id="benchMetric">${opt([any,"TTFT","TPOT","Throughput"],any)}</select></label></div>
     <div id="benchRows">${benchRows(any,any)}</div></section>`;
  }
  function benchRows(model,metric){
    return benchmarks.filter(x=>(model===any||x.model===model)&&(metric===any||x[metric.toLowerCase()])).map(x=>`
    <article class="kb-card"><strong>${esc(x.weight||x.model)} · ${esc(x.precision)}</strong>
-   <p>${esc(x.hardware)} × ${x.cards} 卡 · ${esc(x.mode)} · SGLang ${esc(x.version||"未知")} / CANN ${esc(x.cann||"未知")}</p>
+   <p>${esc(x.hardware)} × ${x.cards} 卡 · ${esc(x.mode)} · ${esc(x.framework)} ${esc(x.version||"未知")} / CANN ${esc(x.cann||"未知")}</p>
    <p>最大并发 ${x.concurrency??"未知"} · 输入 / 输出 ${x.input??"未知"} / ${x.output??"未知"} · ${esc(x.dataset)}${x.prefix?" · 共享前缀 "+x.prefix:""}</p>
-   <b>TTFT ${esc(x.ttft||"未知")}　TPOT ${esc(x.tpot||"未知")}　输出吞吐 ${esc(x.throughput||"未知")}</b>
-   <p>${refLink(x.url,x.scenario+" · 测试命令")}</p></article>`).join("")||"<p>该模型未披露此项指标。</p>";
+   <b>TTFT ${esc(x.ttft||"未知")}　TPOT ${esc(x.tpot||"未知")}　输出吞吐 ${esc(x.throughput||"未知")}</b>${x.throughput&&x.cards?" · 单卡平均 "+(parseFloat(x.throughput)/x.cards).toFixed(2)+" 输出 token/s（折算）":""}
+   <p>${refLink(x.url,x.scenario+" · 原始记录")}</p></article>`).join("")||"<p>该模型未披露此项指标。</p>";
  }
  document.addEventListener("change",e=>{
    if(e.target.matches("#benchModel,#benchMetric"))document.querySelector("#benchRows").innerHTML=benchRows(document.querySelector("#benchModel").value,document.querySelector("#benchMetric").value);

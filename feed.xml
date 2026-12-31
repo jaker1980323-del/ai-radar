@@ -5,13 +5,87 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 16:07:27 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 19:22:11 +0800</lastBuildDate>
+<item>
+<title>转转 AI 业务大表迁入 OceanBase 的三步调优实战：从 1200GB 到 200GB</title>
+<link>https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</guid>
+<description>转转是一家循环经济企业，核心业务是二手交易、回收与验机服务。</description>
+<pubDate>Thu, 31 Dec 2026 19:22:11 +0800</pubDate>
+</item>
+<item>
+<title>Storybook 11 正式发布：新增智能体能力、CSF 4 Factory API 与无界面 CLI</title>
+<link>https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article</guid>
+<description>Chromatic 发布 Storybook 11，定位为人类与 AI 编码智能体共用的 UI 工作台，把 AI 智能体作为一等用户。</description>
+<pubDate>Thu, 31 Dec 2026 19:00:00 +0800</pubDate>
+</item>
+<item>
+<title>谷歌两款 Gemini 4 模型代码被盗，FBI 介入调查！</title>
+<link>https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</guid>
+<description>被攻击者盯上的两款模型中，有一款正是谷歌不久前推出、以网络安全能力见长的 Gemini 4 Carbon。</description>
+<pubDate>Thu, 31 Dec 2026 18:40:21 +0800</pubDate>
+</item>
+<item>
+<title>让 Agent 住进操作系统，龙蜥想清楚了两件事</title>
+<link>https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI?utm_source=rss&amp;utm_medium=article</guid>
+<description>让 Agent 既会用系统，也会造系统。</description>
+<pubDate>Thu, 31 Dec 2026 17:55:27 +0800</pubDate>
+</item>
+<item>
+<title>“我爸刷 AI 短剧刷魔怔了”：父亲把亲女儿当“心机女”、把女婿当“抢房贼”</title>
+<link>https://www.ithome.com/1/050/412.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/412.htm</guid>
+<description>IT之家 12 月 31 日消息，广州日报本月报道，AI 短剧正越来越多地占据部分老年人的日常生活。有人每天观看四五个小时，有人刷到凌晨一两点。 还有人把剧中的婆媳矛盾、家产争夺和“逆袭”情节带入现实，与家人产生隔阂。 案例一：68 岁阿姨每天花四五个小时刷短剧 68 岁的徐姨几年前从北方来到南方，帮忙照看孙辈。随着孙辈长大，电视被占用，她转向手机，看短剧的时间从每天一两个小时增至四五个小时。…</description>
+<pubDate>Thu, 31 Dec 2026 16:40:58 +0800</pubDate>
+</item>
+<item>
+<title>《金融时报》：2027 年将成 AI 硬件之年，苹果、OpenAI 等竞逐智能手机替代赛道</title>
+<link>https://www.ithome.com/1/050/405.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/405.htm</guid>
+<description>IT之家 12 月 31 日消息，英国《金融时报》今日发文称，2027 年全球市场将迎来一大批搭载 AI 技术的新设备，各大厂商希望借此让虚拟助手走出智能手机，融入人们日常生活的更多场景。 AI 硬件有望成为明年 1 月在美国拉斯维加斯举行的 CES 国际消费电子展的一大看点。备受期待的苹果智能眼镜和 OpenAI 首款消费电子设备预计也将在明年陆续亮相。…</description>
+<pubDate>Thu, 31 Dec 2026 16:38:14 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic CEO 阿莫迪：2027 年将把安全放在首位，哪怕牺牲 AI 模型研发速度</title>
+<link>https://www.ithome.com/1/050/401.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/401.htm</guid>
+<description>IT之家 12 月 31 日消息，Anthropic 联合创始人兼 CEO 达里奥・阿莫迪（Dario Amodei）于美国东部时间 12 月 30 日 18:32（北京时间 12 月 31 日 7:32）在 X 平台发文，宣布将安全列为公司新一年的首要任务，即使这意味着放缓 AI 模型的研发进度。 阿莫迪透露，过去几个月里，Anthropic 已将部分最优秀的模型能力研发人员调往安全部门，并已取得显著进展。…</description>
+<pubDate>Thu, 31 Dec 2026 16:23:21 +0800</pubDate>
+</item>
+<item>
+<title>这年头具身大模型的就业面，属实有点广了啊…</title>
+<link>https://www.qbitai.com/2026/12/520408.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520408.html</guid>
+<pubDate>Thu, 31 Dec 2026 16:16:03 +0800</pubDate>
+</item>
+<item>
+<title>Thailand seeks US talks as AI chip shipments stall</title>
+<link>https://www.digitimes.com/news/a20261231VL226/shipments-data-center-chips-investment-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL226/shipments-data-center-chips-investment-2026.html</guid>
+<description>Thailand is preparing for talks with Washington after suppliers suspended shipments of advanced artificial intelligence (AI) chips ordered by Thai buyers, putting the country&#x27;s data center investment plans at risk.</description>
+<pubDate>Thu, 31 Dec 2026 16:13:22 +0800</pubDate>
+</item>
+<item>
+<title>亚历山大王因“反人类”热搜了：痛批人类太弱智，AI创业都会被巨头创飞</title>
+<link>https://www.qbitai.com/2026/12/520409.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520409.html</guid>
+<pubDate>Thu, 31 Dec 2026 16:08:17 +0800</pubDate>
+</item>
 <item>
 <title>原来，GPU除了训AI，还可以用来种菜、养鱼、烤番茄……</title>
 <link>https://zhidx.com/p/625357.html</link>
 <guid isPermaLink="true">https://zhidx.com/p/625357.html</guid>
 <description>智东西 作者 | 江宇 编辑 | 心缘 一颗价值数万美元的英伟达GPU，除了训练大模型、生成视频、编写代码，还能用来干什么？ 有人还想到，用它去烤番茄干。 智东西12月31日报道，据日本农业媒体Mynavi Agriculture 12月24日报道，日本福井县一座总投资约216亿日元（约合人民币8.8亿元）的AI数据中心近日举行开工仪式，首期计划部署96台服务器，最多搭载768颗英伟达B300 GPU。…</description>
 <pubDate>Thu, 31 Dec 2026 16:07:27 +0800</pubDate>
+</item>
+<item>
+<title>马未都谈AI短剧：中国人的审美，三千年来一直在由雅到俗</title>
+<link>https://www.qbitai.com/2026/12/520392.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520392.html</guid>
+<pubDate>Thu, 31 Dec 2026 15:51:19 +0800</pubDate>
 </item>
 <item>
 <title>Nvidia employee was &#x27;paid off&#x27;, Supermicro shareholder suit alleges</title>
@@ -70,6 +144,12 @@
 <pubDate>Thu, 31 Dec 2026 14:33:49 +0800</pubDate>
 </item>
 <item>
+<title>全球AI最野考场竟藏在B站，还炸出了顶尖模型厂商？！</title>
+<link>https://www.qbitai.com/2026/12/520322.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520322.html</guid>
+<pubDate>Thu, 31 Dec 2026 14:30:02 +0800</pubDate>
+</item>
+<item>
 <title>AWS hikes Nvidia B200 reservation rates by 10%</title>
 <link>https://www.digitimes.com/news/a20261231VL220/aws-amazon-nvidia-2027-cost.html</link>
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL220/aws-amazon-nvidia-2027-cost.html</guid>
@@ -96,6 +176,13 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/232.htm</guid>
 <description>IT之家 12 月 31 日消息，腾讯总办今日发布全员邮件，由马化腾、刘炽平及全体总办署名，提出让所有核心业务站在 AI 革命的最前线、开启新一轮创业。 邮件称，2026 年 AI 以前所未有的速度和深度重塑世界，腾讯核心业务在消费承压的环境下实现稳步增长，AI 新业务则在艰难的创业中突围而出，在技术与产品上赢得关键性突破。…</description>
 <pubDate>Thu, 31 Dec 2026 13:29:58 +0800</pubDate>
+</item>
+<item>
+<title>国际双榜 SOTA！百曜科技发布 RSI 生命科学研发智能体 Halo</title>
+<link>https://www.qbitai.com/2026/12/520306.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2026/12/520306.html</guid>
+<description>Halo 的内测特别版 CellAura，面向生命科学研究者、科研机构及生物医药研发团队开放邀请制内测</description>
+<pubDate>Thu, 31 Dec 2026 13:21:39 +0800</pubDate>
 </item>
 <item>
 <title>8192 张昇腾芯片练出 285B AI 大模型：中国电信开源 Xing4.1-Flash，智能指数超 DeepSeek-V4.1-Flash-1017</title>
@@ -131,20 +218,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/217.htm</guid>
 <description>IT之家 12 月 31 日消息，蓝鲸科技今天（12 月 31 日）发布博文，报道称智能驾驶企业元戎启行近日发出内部信，宣布启动新一轮组织架构调整。 原 Superfluid Lab（超流体实验室）与纯视觉预训练主线合并 ，统一推进下一代预训练基座与多平台交付演进。 合并后的组织由公司首席科学家阮翀负责。 内部信称，随着模型逐步走向统一，业务对数据和算力的需求越来越大。…</description>
 <pubDate>Thu, 31 Dec 2026 11:57:32 +0800</pubDate>
-</item>
-<item>
-<title>Storybook 11 正式发布：新增智能体能力、CSF 4 Factory API 与无界面 CLI</title>
-<link>https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article</guid>
-<description>Chromatic 发布 Storybook 11，定位为人类与 AI 编码智能体共用的 UI 工作台，把 AI 智能体作为一等用户。</description>
-<pubDate>Thu, 31 Dec 2026 11:57:08 +0800</pubDate>
-</item>
-<item>
-<title>转转 AI 业务大表迁入 OceanBase 的三步调优实战：从 1200GB 到 200GB</title>
-<link>https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</guid>
-<description>转转是一家循环经济企业，核心业务是二手交易、回收与验机服务。</description>
-<pubDate>Thu, 31 Dec 2026 11:57:08 +0800</pubDate>
 </item>
 <item>
 <title>200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了</title>
@@ -185,13 +258,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/154.htm</guid>
 <description>IT之家 12 月 31 日消息，美国明尼苏达州谢尔科燃煤电厂的一台机组原定于当地时间 31 日永久退役，却因美国能源部动用紧急权力，不得不 继续待命至明年 3 月 31 日 ，随时准备发电。 据外媒 The Next Web 报道，AI 数据中心的迅速扩张，是美国能源部作出这一决定的原因之一。 光是在本月，美国共有 5 个州的 6 座燃煤电厂收到类似命令。…</description>
 <pubDate>Thu, 31 Dec 2026 10:57:27 +0800</pubDate>
-</item>
-<item>
-<title>谷歌两款 Gemini 4 模型代码被盗，FBI 介入调查！</title>
-<link>https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</guid>
-<description>被攻击者盯上的两款模型中，有一款正是谷歌不久前推出、以网络安全能力见长的 Gemini 4 Carbon。</description>
-<pubDate>Thu, 31 Dec 2026 10:56:49 +0800</pubDate>
 </item>
 <item>
 <title>Shanghai aims to nearly triple AI computing capacity to 500 EFLOPS by 2030</title>
@@ -353,76 +419,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD205/samsung-security-genai-data-information-security.html</guid>
 <description>Samsung Electronics has begun giving employees its own AI agent for office work, moving its internal AI use beyond content generation and toward workflow automation.…</description>
 <pubDate>Thu, 31 Dec 2026 07:49:30 +0800</pubDate>
-</item>
-<item>
-<title>ChipMOS secures NT$24 billion syndicated loan to accelerate AI memory packaging, testing expansion</title>
-<link>https://www.digitimes.com/news/a20261230PD239/testing-chipmos-loan-packaging-ic-packaging.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD239/testing-chipmos-loan-packaging-ic-packaging.html</guid>
-<description>IC packaging and testing services provider ChipMOS Technologies has announced the signing of a seven-year syndicated loan agreement worth NT$24 billion (about US$727 million) with eight financial institutions,…</description>
-<pubDate>Thu, 31 Dec 2026 07:48:45 +0800</pubDate>
-</item>
-<item>
-<title>Meta 首席 AI 官汪滔贬低人类言论引发争议，《纽约时报》否认“断章取义”</title>
-<link>https://www.ithome.com/1/050/076.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/076.htm</guid>
-<description>IT之家 12 月 31 日消息，据《华尔街日报》报道，《纽约时报》12 月 29 日刊出 Meta 首席 AI 官汪滔（Alexandr Wang）今夏闭门活动的录音片段，其在谈话中称人类“太愚蠢”。汪滔随后在 X 上道歉，《纽约时报》则反驳了相关报道断章取义的说法。 据《纽约时报》报道，录音来自今年夏天在美国硅谷举办的一场面向创业者的闭门活动，时长约 45 分钟。…</description>
-<pubDate>Thu, 31 Dec 2026 07:46:04 +0800</pubDate>
-</item>
-<item>
-<title>Epic CEO 斯威尼：AI 制作的“低质”游戏无法撼动优质游戏的玩家地位</title>
-<link>https://www.ithome.com/1/050/075.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/075.htm</guid>
-<description>IT之家 12 月 31 日消息，尽管借助 AI“氛围编程”制作的低质量游戏正大量涌入市场，Epic Games CEO 蒂姆 · 斯威尼却并不担心。 当地时间 30 日，斯威尼在 X 上发文称，他不认为 AI 会让游戏行业走上重数量、轻质量的道路。 过去，游戏开发者主要靠手写代码制作游戏，现在则有部分开发者选择让 AI 代写代码。这种方式被称为“氛围编程（Vibe Coding）”，既简化了开发流程，也催生了新的游戏互动玩法。…</description>
-<pubDate>Thu, 31 Dec 2026 07:43:07 +0800</pubDate>
-</item>
-<item>
-<title>《纽约时报》曝 Grok 秘密蒸馏 Claude 模型超一年，马斯克怒斥“地球最垃圾报纸”</title>
-<link>https://www.ithome.com/1/050/073.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/073.htm</guid>
-<description>IT之家 12 月 31 日消息，当地时间 30 日，《纽约时报》援引 5 名知情人士消息称，过去一年多来，SpaceX 的工程师和负责 AI 训练的数据标注人员 一直在对比 Grok 与 Anthropic 模型给出的答案 。其中 3 人透露，他们有时甚至会 把 Anthropic 模型的回答直接上传给 Grok 。 知情人士透露，SpaceX 工程师后来专门启动了一个项目，利用 Anthropic 的模型训练 Grok 的编程模型。…</description>
-<pubDate>Thu, 31 Dec 2026 07:34:06 +0800</pubDate>
-</item>
-<item>
-<title>16GB 内存就能跑：Unsloth 量化阿里 Qwen4 AI 大模型，单张 RTX 5090 每秒狂飙 450 词元</title>
-<link>https://www.ithome.com/1/049/661.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/661.htm</guid>
-<description>科技媒体 Wccftech 12 月 29 日发布博文，报道称 Unsloth 发布了新的 Dynamic v3.5（UD3.5）量化算法，并首发应用于 Qwen4-35B-A3B 的 GGUF 本地模型。&gt;&gt;</description>
-<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
-</item>
-<item>
-<title>Anthropic 工程师就 Claude 桌面版“越界”防欺诈测试致歉：大家完全有理由生气</title>
-<link>https://www.ithome.com/1/049/444.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/444.htm</guid>
-<description>Claude Code 团队工程师艾迪 · 奥斯马尼表示，用户发现了这样的代码，公司又没有充分沟通，大家完全有理由生气。&gt;&gt;</description>
-<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
-</item>
-<item>
-<title>AI 出手又圆一梦：华为 Mate 40 Pro 手机成功用上鸿蒙 HarmonyOS 7 系统</title>
-<link>https://www.ithome.com/1/049/979.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/979.htm</guid>
-<description>据博主 @小白测评 分享，在 AI 的辅助下，他成功让华为 Mate 40 Pro 手机用上了鸿蒙 7 系统。从博主分享的图片来看，系统版本号为 7.0.0.107 SP8，设备型号能正确显示，沉浸光感等特性也可正常触发。&gt;&gt;</description>
-<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
-</item>
-<item>
-<title>马斯克被曝利用 Anthropic 模型训练 Grok 遭封禁，SpaceX 相关员工被永久切断访问权限</title>
-<link>https://www.ithome.com/1/050/061.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/061.htm</guid>
-<description>据《纽约时报》报道，SpaceX 工程师曾秘密使用 Anthropic 旗下 Claude 等 AI 模型训练自有聊天机器人 Grok，涉及数百名参与数据标注和模型训练的员工。&gt;&gt;</description>
-<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
-</item>
-<item>
-<title>谷歌承认旗下两款最强 Gemini 4 AI 模型被盗，曝 FBI 介入调查</title>
-<link>https://www.ithome.com/1/049/450.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/450.htm</guid>
-<description>据谷歌介绍，尚未发现黑客篡改 AI 模型或访问客户数据、训练数据的迹象，各项产品和业务运转正常。据彭博社披露，谷歌正配合执法部门调查入侵事件，追查黑客身份，美国联邦调查局（FBI）也参与了调查。&gt;&gt;</description>
-<pubDate>Thu, 31 Dec 2026 07:24:48 +0800</pubDate>
-</item>
-<item>
-<title>前微软高管：C# 扼杀 Win11 客户端开发，AI 时代应回归 Win32</title>
-<link>https://www.ithome.com/1/050/070.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/070.htm</guid>
-<description>IT之家 12 月 31 日消息，戴维 · 索贝斯基（David Sobeski）于 12 月 29 日在 X 平台发布推文， 认为 C#“扼杀”了 Windows 客户端开发，AI 时代应回归 Win32。 IT之家查询公开资料，索贝斯基是一位美国资深科技与产品高管，职业生涯超过三十年。他曾在微软（1994~2006）、雅虎、迪士尼、Salesforce、阿迪达斯和惠普担任要职，目前常驻西雅图，担任技术顾问。…</description>
-<pubDate>Thu, 31 Dec 2026 07:22:14 +0800</pubDate>
 </item>
 </channel>
 </rss>

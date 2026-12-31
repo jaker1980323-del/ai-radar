@@ -5,13 +5,34 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 12:25:13 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 13:58:05 +0800</lastBuildDate>
+<item>
+<title>groundcover 推出面向值班工程师和 AI 代理的 Investigations 功能</title>
+<link>https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</guid>
+<description>groundcover 于 11 月 19 日发布了 Investigations——这是一个供值班工程师和 AI 代理一起处理生产环境故障的协作空间。</description>
+<pubDate>Thu, 31 Dec 2026 13:58:05 +0800</pubDate>
+</item>
+<item>
+<title>腾讯总办新年全员信：所有核心业务站上 AI 革命最前线，开启新一轮创业</title>
+<link>https://www.ithome.com/1/050/232.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/232.htm</guid>
+<description>IT之家 12 月 31 日消息，腾讯总办今日发布全员邮件，由马化腾、刘炽平及全体总办署名，提出让所有核心业务站在 AI 革命的最前线、开启新一轮创业。 邮件称，2026 年 AI 以前所未有的速度和深度重塑世界，腾讯核心业务在消费承压的环境下实现稳步增长，AI 新业务则在艰难的创业中突围而出，在技术与产品上赢得关键性突破。…</description>
+<pubDate>Thu, 31 Dec 2026 13:29:58 +0800</pubDate>
+</item>
 <item>
 <title>8192 张昇腾芯片练出 285B AI 大模型：中国电信开源 Xing4.1-Flash，智能指数超 DeepSeek-V4.1-Flash-1017</title>
 <link>https://www.ithome.com/1/050/221.htm</link>
 <guid isPermaLink="true">https://www.ithome.com/1/050/221.htm</guid>
 <description>IT之家 12 月 31 日消息，中国电信人工智能科技（北京）有限公司星辰 AGI 实验室昨日（12 月 30 日）开源星辰语义大模型 Xing4.1-Flash， 在国产算力与框架上训练，主打智能体与编程场景。 根据官方介绍，Xing4.1-Flash 采用稀疏混合专家（MoE）架构，使用 8,192 张昇腾 910C 芯片和国产训练框架 MindSpore 训练，总参数 2,850 亿，单次激活 170 亿，…</description>
 <pubDate>Thu, 31 Dec 2026 12:25:13 +0800</pubDate>
+</item>
+<item>
+<title>Samsung, SK Hynix could gain an edge in the 3D DRAM race</title>
+<link>https://www.digitimes.com/news/a20261231VL219/dram-samsung-sk-hynix-3d-hbm.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL219/dram-samsung-sk-hynix-3d-hbm.html</guid>
+<description>Samsung Electronics and SK Hynix are ahead in developing oxide transistors that could underpin a new generation of memory chips,…</description>
+<pubDate>Thu, 31 Dec 2026 12:12:30 +0800</pubDate>
 </item>
 <item>
 <title>US chip curbs threaten to disrupt China&#x27;s fab operations</title>
@@ -341,6 +362,27 @@
 <pubDate>Thu, 31 Dec 2026 04:30:14 +0800</pubDate>
 </item>
 <item>
+<title>Steering and certified editing with nearest prototypes</title>
+<link>https://arxiv.org/abs/2612.49148v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49148v1</guid>
+<description>Editing a fact in a language model, or steering its hidden states, can disturb answers that should stay the same. We limit this with a few stored points in the model&#x27;s representation space, called prototypes.…</description>
+<pubDate>Thu, 31 Dec 2026 02:58:07 +0800</pubDate>
+</item>
+<item>
+<title>Shared Weights, Uneven Forgetting: Unlearning in Looped Language Models</title>
+<link>https://arxiv.org/abs/2612.49111v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49111v1</guid>
+<description>Looped language models scale test-time computation by repeatedly applying a block of transformer layers. Despite weight sharing across loops,…</description>
+<pubDate>Thu, 31 Dec 2026 02:50:05 +0800</pubDate>
+</item>
+<item>
+<title>Understanding Hidden-State Structure for Latent Communication in Multi-Agent LLMs</title>
+<link>https://arxiv.org/abs/2612.49102v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49102v1</guid>
+<description>Latent communication methods for multi-agent LLMs often split hidden states into shared and private components, yet how agents&#x27; internal representations differ, how shared context reshapes them,…</description>
+<pubDate>Thu, 31 Dec 2026 02:47:00 +0800</pubDate>
+</item>
+<item>
 <title>Open-Source Nouveau + NVK Around 60% The Performance Of NVIDIA&#x27;s Driver For 2026</title>
 <link>https://www.phoronix.com/review/nvidia-nouveau-eoy2026</link>
 <guid isPermaLink="true">https://www.phoronix.com/review/nvidia-nouveau-eoy2026</guid>
@@ -348,80 +390,39 @@
 <pubDate>Thu, 31 Dec 2026 02:45:55 +0800</pubDate>
 </item>
 <item>
-<title>周鸿祎：未来网络攻击数量或增十倍以上，支付行业须从“人看告警”转向智能体自主作战</title>
-<link>https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/N3zC0SC8Y2pIEOyZytka?utm_source=rss&amp;utm_medium=article</guid>
-<description>网络安全须转向“以模治模、以智能体防御智能体”的新一代安全理念，并构建“先敌发现、实时防护、主动反制三位一体”的AI全自动防御体系。</description>
-<pubDate>Thu, 31 Dec 2026 02:15:58 +0800</pubDate>
+<title>Cooked Data, Clean Report: Language Models Vouch for Fabricated Research Results</title>
+<link>https://arxiv.org/abs/2612.49090v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49090v1</guid>
+<description>Language models are increasingly used to check scientific papers. When a model reports that it has checked a results table and found nothing wrong,…</description>
+<pubDate>Thu, 31 Dec 2026 02:43:50 +0800</pubDate>
 </item>
 <item>
-<title>Anthropic 工程负责人警告：大模型每升级一次，就有一批创业公司消失</title>
-<link>https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/NuCCUO7UDhaJf3vQlovS?utm_source=rss&amp;utm_medium=article</guid>
-<description>靠给大模型补短板的创企，可能模型一次更新就让你的企业消失。</description>
-<pubDate>Thu, 31 Dec 2026 02:07:40 +0800</pubDate>
+<title>Meta-Rubrics: Learning to Discover Rubrics at Deployment for Efficient Task Adaptation</title>
+<link>https://arxiv.org/abs/2612.49083v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49083v1</guid>
+<description>Large language model (LLM) agents are increasingly deployed in open-ended environments where task objectives are under-specified and no task-specific evaluator is available.…</description>
+<pubDate>Thu, 31 Dec 2026 02:41:28 +0800</pubDate>
 </item>
 <item>
-<title>Learning What to Keep: Online Semantic Retention for Long-Horizon LLM Contexts</title>
-<link>https://arxiv.org/abs/2612.48925v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48925v1</guid>
-<description>Long-horizon LLM agents continually accumulate interaction history, but active context is finite: to continue operating, agents must decide what information to retain as context is compacted,…</description>
-<pubDate>Thu, 31 Dec 2026 01:30:08 +0800</pubDate>
+<title>CD-Spec: Lossless Cross-Block Self-Speculative Decoding for Continuous Diffusion Language Models</title>
+<link>https://arxiv.org/abs/2612.49068v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49068v1</guid>
+<description>Continuous diffusion and flow language models (CDLMs) achieve strong reasoning, coding, and instruction-following performance through iterative bidirectional refinement.…</description>
+<pubDate>Thu, 31 Dec 2026 02:37:51 +0800</pubDate>
 </item>
 <item>
-<title>SinhalaSafe: A Human-Verified Benchmark of Language Model Safety in Formal and Romanized Sinhala</title>
-<link>https://arxiv.org/abs/2612.48917v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48917v1</guid>
-<description>Safety alignment of large language models (LLMs) is evaluated mainly in English, and its transfer to low-resource languages remains poorly measured.…</description>
-<pubDate>Thu, 31 Dec 2026 01:26:34 +0800</pubDate>
+<title>Concept Trajectories for Auditing Undesirable Behavior in Long-Form Generation</title>
+<link>https://arxiv.org/abs/2612.49062v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49062v1</guid>
+<description>Large language models (LLMs) can exhibit undesirable behaviors during long-form generation, yet it remains difficult to audit how behavior-associated signals unfold over the response.…</description>
+<pubDate>Thu, 31 Dec 2026 02:36:41 +0800</pubDate>
 </item>
 <item>
-<title>EviMap: Measured Evidence as Memory for Self-Improving LLM Agent Harnesses</title>
-<link>https://arxiv.org/abs/2612.48915v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48915v1</guid>
-<description>When an agent solves a task after an edit to its harness, would it have succeeded anyway? We independently retest 63 apparent fixes on OfficeQA. In 23 cases, all prior attempts had failed.…</description>
-<pubDate>Thu, 31 Dec 2026 01:25:50 +0800</pubDate>
-</item>
-<item>
-<title>AI 说“做完了”，客户凭什么付钱？</title>
-<link>https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/12btA4CoBaoxhuJI9O3j?utm_source=rss&amp;utm_medium=article</guid>
-<pubDate>Thu, 31 Dec 2026 01:16:40 +0800</pubDate>
-</item>
-<item>
-<title>PAMPA: Photos And Multilingual Polygon Annotations</title>
-<link>https://arxiv.org/abs/2612.48898v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48898v1</guid>
-<description>Vision-language models (VLMs) are gaining traction across many computer vision applications, including remote sensing (RS).…</description>
-<pubDate>Thu, 31 Dec 2026 01:15:18 +0800</pubDate>
-</item>
-<item>
-<title>PaperGlass: Separating Adjudication from Serialization in Agentic Scientific Document Reconstruction</title>
-<link>https://arxiv.org/abs/2612.48894v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48894v1</guid>
-<description>Structured reconstruction of born-digital scientific documents requires semantic judgment over reading order, tables, equations, and citations, even though most target content already resides in the source.…</description>
-<pubDate>Thu, 31 Dec 2026 01:14:03 +0800</pubDate>
-</item>
-<item>
-<title>What Must an Agent Remember to Undo Its Work?</title>
-<link>https://arxiv.org/abs/2612.48887v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48887v1</guid>
-<description>An agent can execute every edit correctly and still lack the information to undo one. A formula and a fixed number can display the same value until an earlier change is reversed.…</description>
-<pubDate>Thu, 31 Dec 2026 01:10:46 +0800</pubDate>
-</item>
-<item>
-<title>Faster Muse Spark Open decoding on AMD MI350X with TLX kernels</title>
-<link>https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/</link>
-<guid isPermaLink="true">https://pytorch.org/blog/faster-muse-spark-open-decoding-on-amd-mi350x-with-tlx-kernels/</guid>
-<description>TL;DR TLX kernels improve time per output token (TPOT) of Muse Spark Open (MXFP4) on 8x AMD MI350X (TP8/EP8) by 19–61% at batch size 1–64 compared with stock SGLang 1.0.0 (median of 3 runs): 61% lower at batch size 1,…</description>
-<pubDate>Thu, 31 Dec 2026 01:00:07 +0800</pubDate>
-</item>
-<item>
-<title>ArtEmotion-28: A 28-Language Benchmark for Culture-Dependent Emotion in Vision and Language</title>
-<link>https://arxiv.org/abs/2612.48866v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.48866v1</guid>
-<description>Vision-language systems for emotion are typically built and evaluated on the assumption that an image evokes the same feelings in every culture.…</description>
-<pubDate>Thu, 31 Dec 2026 00:59:19 +0800</pubDate>
+<title>Executable Financial Reasoning in the FinReason Cup: Program Induction and Rule-Based Audit Verification</title>
+<link>https://arxiv.org/abs/2612.49058v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.49058v1</guid>
+<description>Template-generated reasoning benchmarks can state in each question the calculation it expects. We present an executable-reasoning pipeline for such benchmarks that calls no language model at prediction time.…</description>
+<pubDate>Thu, 31 Dec 2026 02:34:34 +0800</pubDate>
 </item>
 </channel>
 </rss>

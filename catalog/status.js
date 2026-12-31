@@ -62,12 +62,16 @@ window.radarStatus=({$,DATA,esc,refLink,health,catalog})=>{
     const events={schedule:"定时",push:"推送",workflow_dispatch:"手动",recovery:"补采"};
     const history=(s.timeline||[]).map(r=>{
       const label=stamp(r.start)+" · "+(events[r.event]||"其他");
-      const result=r.changed?"发布更新":r.tasks.length?"采集无变化":"未采集";
-      return `<div>${run(r.id,label)} · ${result}${r.tasks.length?" · "+esc(list(r.tasks)):""}${r.degraded.length?" · 需关注 "+esc(list(r.degraded)):""}</div>`;
+      const result=r.changed?(r.tasks.length?"采集后发布":"仅发布 · 未采集"):r.tasks.length?"采集无变化":"未采集";
+      const dep=r.deployment;
+      const status=({success:"成功",failure:"失败",cancelled:"取消",queued:"排队",in_progress:"进行中"})[dep?.result]||"状态待核";
+      const trace=!r.changed?"":!dep?" · Pages 未匹配":" · "+run(dep.id,"Pages "+status)+
+        (Number.isFinite(dep.elapsed)?" · 启动至提交 "+dep.toPages+" 秒，Pages "+dep.pages+" 秒，共 "+dep.elapsed+" 秒":"");
+      return `<div>${run(r.id,label)} · ${result}${trace}${r.tasks.length?" · "+esc(list(r.tasks)):""}${r.degraded.length?" · 需关注 "+esc(list(r.degraded)):""}</div>`;
     }).join("");
     detail.innerHTML=head+`<p>北京时间 · 最近采集 ${stamp(s.timeline?s.lastCollection:s.lastCheck)} · 自然调度 ${+s.scheduled||0} 次 · 发布更新 ${+s.changed||0} 次 · 采集无变化 ${+s.skipped||0} 次${s.timeline?" · 未采集 "+Number(s.idle)+" 次":""} · 补采请求 ${s.attempts?.length||0} 次</p>
       <p>已观察 ${+s.checkedSlots||0} 个到期时段，宽限 ${+s.grace||45} 分钟。定时采集启动距最近一个 17 分最久 ${s.maxOffset==null?"未知":Number(s.maxOffset)+" 分钟"}，其中 ${+s.late||0} 次达到 30 分钟。跨小时排队时偏移可能低估实际延迟。</p>
-      ${history?`<details ${historyOpen?"open":""}><summary>近 24 小时运行明细 · ${s.timeline.length} 次</summary>${history}</details>`:""}
+      ${history?`<details ${historyOpen?"open":""}><summary>近 24 小时运行明细 · ${s.timeline.length} 次</summary><p>按发布提交中的运行号关联。耗时从检查启动至 Pages 成功记录更新，不含此前排队及 CDN 缓存。未匹配时不估算。</p>${history}</details>`:""}
       ${(s.gaps||[]).map(g=>`<div>${stamp(g.time)} · 当时缺少 ${esc(list(g.missing))}</div>`).join("")}
       ${(s.attempts||[]).slice().reverse().map(a=>`<div>${stamp(a.time)} · ${run(a.id,outcomes[a.result]||"结果待核")} · ${esc(list(a.tasks))}</div>`).join("")}
       ${s.sourceErrors?.length?`<p>异常来源　${esc(s.sourceErrors.join("、"))}</p>`:""}

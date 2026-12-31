@@ -15,7 +15,7 @@ def check(browser, path):
     monitor = dict(checked=now.isoformat(), signature=data["runState"], lastCheck=later,
                    lastRun=later, lastCollection=base.isoformat(), pageStatus="success", run="123",
                    idle=1, timeline=[dict(id="456", event="push", start=later,
-                                          tasks=[], degraded=[], changed=False)])
+                                          tasks=[], degraded=[], changed=True, deployment=dict(id='789',result='success',toPages=19,pages=47,elapsed=66))])
     snapshot = data["refresh"]
     snapshot["checked"] = later
     snapshot["rows"]["hardware"]["detail"] = "TEST-18/18"
@@ -40,7 +40,9 @@ def check(browser, path):
     loc("#openRefresh").click()
     loc("#monitorDetail summary").click()
     loc("#refreshInfo [data-group=hardware] summary").click()
-    assert "未采集" in loc("#monitorDetail").inner_text()
+    assert "仅发布 · 未采集" in loc("#monitorDetail").inner_text()
+    assert "共 66 秒" in loc("#monitorDetail").inner_text()
+    assert loc('#monitorDetail a[href$="/runs/789"]').count()==1
     for width in (1350,390,320):
         page.set_viewport_size({"width":width,"height":860})
         assert page.evaluate("document.documentElement.scrollWidth") <= width

@@ -85,12 +85,32 @@ def report(now, state, actions, previous, run_id, outcome="", published=None):
             attempts[-1]["result"]="partial"
     # A run can deploy code without contacting any sources. Keep these axes separate.
     actual=[r for r in observed if r["status"]]
+    # GitHub queues and reorders workflows. Match only the explicit publisher run ID.
+    bindings={}
+    for page in pages:
+        message=(page.get("head_commit") or {}).get("message","").strip()
+        key=message.removeprefix("Radar gh-pages ")
+        if (page.get("head_branch")=="gh-pages" and key!=message and key.isdigit()
+                and str(page.get("id","")).isdigit()):
+            bindings.setdefault(key,[]).append(page)
     timeline=[]
     for r in reversed(history):
         tasks=list(r["status"])
         degraded=[k for k in tasks if r["status"][k] in ("partial","failed","review")]
         timeline.append(dict(id=r["id"],event=r["event"],start=r["start"],tasks=tasks,
                              degraded=degraded,changed=bool(r["changed"])))
+        linked=bindings.get(str(r["id"]),[])
+        if r["changed"] and len(linked)==1:
+            page=linked[0]
+            deployment=dict(id=str(page["id"]),result=page.get("conclusion") or page.get("status","unknown"))
+            timeline[-1]["deployment"]=deployment
+            if deployment["result"]=="success" and page.get("updated_at"):
+                try:
+                    start,created,end=map(ts,(r["start"],page["created_at"],page["updated_at"]))
+                    if start<=created<=end:
+                        deployment.update(toPages=int(created-start),pages=int(end-created),elapsed=int(end-start))
+                except (TypeError,ValueError,AttributeError):
+                    pass
     return dict(checked=stamp,issue=issue,grace=GRACE,scheduled=len(scheduled),
                 latestScheduled=scheduled[-1]["start"] if scheduled else None,
                 maxOffset=max(offsets,default=None),late=sum(x>=30 for x in offsets),

@@ -32,6 +32,22 @@ class WatchdogTests(unittest.TestCase):
         self.assertIn("usage",self.check(230)[0]["due"])
         self.assertEqual(set(self.check(500)[0]["due"]),set(INTERVALS))
 
+    def test_pages_link_exact_only(self):
+        job=dict(id=32, name="pages build and deployment", head_branch="gh-pages", status="completed",
+                 conclusion="success", created_at=(self.start+timedelta(seconds=19)).isoformat(),
+                 updated_at=(self.start+timedelta(seconds=66)).isoformat(),head_commit={"message":"Radar gh-pages 1"})
+        other=dict(job,id=33,head_commit={"message":"Radar gh-pages 12"})
+        def linked(*jobs):
+            return self.check(jobs=list(jobs))[0]["timeline"][0].get("deployment")
+        self.assertEqual(linked(other,job),dict(id="32",result="success",toPages=19,pages=47,elapsed=66))
+        self.assertIsNone(linked(other))
+        self.assertIsNone(linked(job,dict(job,id=34)))
+        self.assertIsNone(linked(dict(job,head_branch="main")))
+        self.assertNotIn("elapsed",linked(dict(job,conclusion="failure")))
+        self.assertNotIn("elapsed",linked(dict(job,updated_at="bad")))
+        self.state["runs"][0]["changed"]=False
+        self.assertIsNone(linked(job))
+
     def test_active_job_mismatch_and_deployment_failure(self):
         main=dict(name="Update AI Radar",head_branch="main",status="queued")
         r,target=self.check(jobs=[main])

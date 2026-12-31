@@ -16,6 +16,16 @@ def check(b, width):
         loc(f"[name=g-{name}]").select_option(v)
     def body():
         return loc("#edgeRows").inner_text()
+    for query,expected in [("DS1214 950DT 大 EP","Wide EP"), ("DS1214 950DT PD 分离","DP16"),
+                           ("Qwen4 A2 BF16","BF16"), ("GLM-5.3-Flash 950PR FP8","原生 FP8"),
+                           ("Qwen4 torch-npu 2.10.0.post7","Qwen4"), ("GLM CANN 9.2.0","GLM-5.4")]:
+        loc("#edgeQuery").fill(query)
+        assert expected in body(),(query,body()[:120])
+        if query.endswith(" FP8"):
+            assert "MXFP8" not in body()
+    for query in ("DS1214 A2 950DT","DS1214 框架 0.35.0","Qwen4 A3 BF16","Qwen4 torch 2.10.0.post7"):
+        loc("#edgeQuery").fill(query)
+        assert not loc("#edgeRows article").count(),query
     select("device","950DT")
     loc("#edgeQuery").fill("DS1214")
     assert "Wide EP" in body()

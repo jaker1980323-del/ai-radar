@@ -51,14 +51,39 @@ window.radarCompat=({extend,choices,recipe,benchmarks,DATA,esc,refLink,pick,weig
  const norm=s=>String(s).toLowerCase().replace(/[\s._/-]/g,"");
  function graph(){
    return `<details class="intel-box radar-tool" id="compat"><summary style="cursor:pointer"><b>兼容性检索</b> · 从权重、设备或软件版本反查方案</summary>
-   <p>每行只绑定同一来源明确列出的关系。命中配置不等于生产验证，未列出即未知。核对日期 2026-12-31，动态环境表另标时间。</p>
+   <p>每行只绑定同一来源明确列出的关系。命中配置不等于生产验证，未列出即未知。核对日期 2026-12-31，动态环境表另标时间。空格组合条件，完整版本按字段核对，如 CANN 9.2.0 或 torch-npu 2.10.0.post7。</p>
    <div class="tool-fields">${fields.map(([k,label])=>`<label>${label}<select name="g-${k}"><option value="">全部</option>${[...new Set(edges.map(d=>d[k]).filter(Boolean))].map(x=>`<option>${esc(x)}</option>`).join("")}</select></label>`).join("")}
-   <label>版本 / 仓库 / 技术<input id="edgeQuery" placeholder="DS1214、0.35.0rc2、MTP"></label></div><button class="health-toggle" data-clear-edge>清空条件</button><div id="edgeRows"></div></details>`;
+   <label>版本 / 仓库 / 技术<input id="edgeQuery" maxlength="180" placeholder="DS1214 950DT 大 EP"></label></div><button class="health-toggle" data-clear-edge>清空条件</button><div id="edgeRows"></div></details>`;
+ }
+ const versionPattern=/^v?\d+\.\d+\.\d+(?:(?:rc|a|b|\.post|\.dev)\d+)?$/i;
+ const versionFields={torchnpu:"npu",torch:"torch",cann:"cann",core:"core","框架":"version",vllmascend:"version",sglang:"version",mindie:"version"};
+ const cache=new WeakMap();
+ function matchTerm(d,term){
+   if(/^(?:a2|a3|950pr|950dt|950)$/.test(term))return term==="950"?d.device?.startsWith("950"):norm(d.device)===term;
+   if(term==="pd")return d.mode===pd;
+   if(/^(?:m?x?fp[48]|bf16|fp16|int[48]|w[48]a[48](?:c8)?)$/.test(term))
+     return String(d.precision||"").toLowerCase().split(/[^a-z0-9]+/).includes(term);
+   if(term==="vllmascend"||term==="sglang")return norm(d.engine)===term;
+   const [field,number]=term.split(":");
+   if((number&&Object.hasOwn(versionFields,field))||versionPattern.test(term)){
+     if(number&&["vllmascend","sglang","mindie"].includes(field)&&!norm(d.engine).startsWith(field))return false;
+     const values=number?[versionFields[field]]:["version","core","npu","torch","cann"];
+     return values.some(k=>{
+       const versions=String(d[k]||"").toLowerCase().match(/\bv?\d+\.\d+\.\d+(?:(?:rc|a|b|\.post|\.dev)\d+)?(?![a-z0-9]|\.(?:\d|post|dev))/g)||[];
+       return versions.some(v=>v.replace(/^v/,"")===(number||term).replace(/^v/,""));
+     });
+   }
+   if(!cache.has(d))cache.set(d,norm([d.model,d.model.endsWith("1214")?"ds1214":d.model.endsWith("1017")?"ds1017":"",d.engine,d.device,d.mode,d.precision,d.version,d.core,d.npu,d.torch,d.cann,d.label,d.topology,d.weight,d.decode,d.pool?"KV Cache Memcache":"",d.poolRule,d.id?.startsWith("q4-")||d.id?.startsWith("cook-q4-")?"MTP":""].join("|")));
+   return cache.get(d).includes(norm(term));
  }
  function match(){
-   const root=document.querySelector("#compat"),term=norm(root.querySelector("input").value);
-   const rows=edges.filter(d=>fields.every(([k])=>!root.querySelector("[name=g-"+k+"]").value||d[k]===root.querySelector("[name=g-"+k+"]").value)&&
-      (!term||norm([d.model,d.model.endsWith("1214")?"ds1214":d.model.endsWith("1017")?"ds1017":"",d.engine,d.device,d.mode,d.precision,d.version,d.core,d.npu,d.torch,d.cann,d.label,d.topology,d.weight,d.decode,d.pool?"KV Cache Memcache":"",d.poolRule,d.id?.startsWith("q4-")||d.id?.startsWith("cook-q4-")||d.precision==="W4A8 MTP"?"MTP":""].join("|")).includes(term)));
+   const root=document.querySelector("#compat");
+   const terms=root.querySelector("input").value.slice(0,180).normalize("NFKC").toLowerCase()
+     .replace(/(?:大|宽|wide)\s*ep/g,"wideep").replace(/pd\s*分离/g,"pd").replace(/vllm[-_ ]+ascend/g,"vllmascend")
+     .replace(/torch[-_ ]npu/g,"torchnpu").replace(/(torchnpu|torch|cann|vllmascend|sglang|mindie|core|框架)\s*[:=]?\s*(?=v?\d+\.\d+\.\d+)/g,"$1:")
+     .split(/[\s,，、]+/).filter(Boolean);
+   const filters=fields.map(([k])=>[k,root.querySelector("[name=g-"+k+"]").value]).filter(([,v])=>v);
+   const rows=edges.filter(d=>filters.every(([k,value])=>d[k]===value)&&(!terms.length||terms.every(test=>matchTerm(d,test))));
    root.querySelector("#edgeRows").innerHTML=`<p>${rows.length?rows.length+" 条证据 · 同一硬件可有多套配置":"未知 · 未找到该组合的直接证据，不代表不支持"}</p>`+rows.map(d=>`<article class="kb-card"><b>${esc([d.model,d.device,d.engine,d.mode,d.label].filter(Boolean).join(" · "))}</b>
     <p>${esc(d.status)} · ${esc(d.precision?weight(d):"权重未知")}${d.decode?" · D "+esc(d.decode.split("/").pop()):""}<br>框架 ${esc(d.version||"未知")} · vLLM 核心 ${esc(d.core||"未知")} · CANN ${esc(d.cann||"未知")} · torch ${esc(d.torch||"未知")} · torch-npu ${esc(d.npu||"未知")}</p>
     <p>${esc(d.topology||"")} ${esc(d.note||"")}</p>${refLink(d.url,"原始证据")} ${d.constraint?refLink(d.constraint,"版本限制"):""} ${d.pool?refLink(d.pool,"KV Cache 池化变体")+" "+esc(d.poolRule):""} ${d.weight?refLink(d.weight,"权重"):""} ${d.i!=null?`<button class="health-toggle" data-edge="${d.i}">按此配置核算资源</button>`:""}</article>`).join("");

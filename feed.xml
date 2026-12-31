@@ -21,6 +21,20 @@
 <pubDate>Thu, 31 Dec 2026 19:00:00 +0800</pubDate>
 </item>
 <item>
+<title>微软只开源权重，Tiiny 连训练流水线也公开了：4B 编程 Agent 再现突破</title>
+<link>https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg?utm_source=rss&amp;utm_medium=article</guid>
+<description>OpenFrogNano-4B：基于 Loop RL 构建的小型编程 Agent，性能超越 Qwen3.5-4 基础模型。</description>
+<pubDate>Thu, 31 Dec 2026 18:53:18 +0800</pubDate>
+</item>
+<item>
+<title>InfoQ 2026 年 Java 趋势报告：Java 没有过时，稳定的 API 反而让 AI 更容易写好代码</title>
+<link>https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR?utm_source=rss&amp;utm_medium=article</guid>
+<description>一边裁员、一边演进，Java 生态正在经历怎样的变化？</description>
+<pubDate>Thu, 31 Dec 2026 18:53:18 +0800</pubDate>
+</item>
+<item>
 <title>谷歌两款 Gemini 4 模型代码被盗，FBI 介入调查！</title>
 <link>https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</guid>
@@ -33,6 +47,13 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI?utm_source=rss&amp;utm_medium=article</guid>
 <description>让 Agent 既会用系统，也会造系统。</description>
 <pubDate>Thu, 31 Dec 2026 17:55:27 +0800</pubDate>
+</item>
+<item>
+<title>2026 年最后一次？OpenAI Tibo 暗讽 Anthropic Claude 事件，还要再为大家重置一次</title>
+<link>https://www.ithome.com/1/050/524.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/524.htm</guid>
+<description>IT之家 12 月 31 日消息，在 Claude 负责人因“间谍软件”风波发文致歉后，OpenAI 平台部门负责人 Thibault Sottiaux（Tibo）直接逐句照抄，就 Codex 用量限额反复重置一事道歉，但字里行间都在炫耀。 他表示，OpenAI 本月产品发布节奏过密，以及缺乏透明度。…</description>
+<pubDate>Thu, 31 Dec 2026 17:41:30 +0800</pubDate>
 </item>
 <item>
 <title>“我爸刷 AI 短剧刷魔怔了”：父亲把亲女儿当“心机女”、把女婿当“抢房贼”</title>
@@ -398,27 +419,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/077.htm</guid>
 <description>IT之家 12 月 31 日消息，开发者 @marcthecreatorr 今天（12 月 31 日）在 X 平台发布推文，分享了一段对比视频， 展示了 2026 年 12 月 18 日和 12 月 30 日（相隔 12 天）完成同一任务时的两组输出，从而质疑 GPT-6.3 Astra 模型被“降智”。 该开发者于 12 月 18 日发布测试视频，对比 GPT-6.3 Astra 和 Claude Fable 5.2 模型。…</description>
 <pubDate>Thu, 31 Dec 2026 07:50:33 +0800</pubDate>
-</item>
-<item>
-<title>From auto powerhouse to AI server arsenal: How Mexico is cashing in on the US-China supply chain shift</title>
-<link>https://www.digitimes.com/news/a20261230PD235/mexico-supply-chain-2026-exports-economy.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD235/mexico-supply-chain-2026-exports-economy.html</guid>
-<description>As the US and China compete for AI supremacy, Mexico has become a textbook case of a country turning the global AI boom to its own advantage.…</description>
-<pubDate>Thu, 31 Dec 2026 07:50:29 +0800</pubDate>
-</item>
-<item>
-<title>Jensen Huang faces uphill battle ahead of CES as Nvidia customers reportedly shift orders to rivals</title>
-<link>https://www.digitimes.com/news/a20261230PD237/nvidia-jensen-huang-ces-ceo-google.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD237/nvidia-jensen-huang-ces-ceo-google.html</guid>
-<description>A month after returning as Nvidia&#x27;s CEO, Jensen Huang is dealing with escalating political trouble in Washington and growing competitive pressure involving some of the company&#x27;s biggest customers.…</description>
-<pubDate>Thu, 31 Dec 2026 07:50:06 +0800</pubDate>
-</item>
-<item>
-<title>Samsung rolls out in-house AI agent SPICA to automate office work</title>
-<link>https://www.digitimes.com/news/a20261231PD205/samsung-security-genai-data-information-security.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD205/samsung-security-genai-data-information-security.html</guid>
-<description>Samsung Electronics has begun giving employees its own AI agent for office work, moving its internal AI use beyond content generation and toward workflow automation.…</description>
-<pubDate>Thu, 31 Dec 2026 07:49:30 +0800</pubDate>
 </item>
 </channel>
 </rss>

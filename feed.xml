@@ -5,13 +5,83 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Thu, 31 Dec 2026 10:56:49 +0800</lastBuildDate>
+<lastBuildDate>Thu, 31 Dec 2026 11:57:08 +0800</lastBuildDate>
+<item>
+<title>Storybook 11 正式发布：新增智能体能力、CSF 4 Factory API 与无界面 CLI</title>
+<link>https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/Sa38hhtJwuwAYudziL4m?utm_source=rss&amp;utm_medium=article</guid>
+<description>Chromatic 发布 Storybook 11，定位为人类与 AI 编码智能体共用的 UI 工作台，把 AI 智能体作为一等用户。</description>
+<pubDate>Thu, 31 Dec 2026 11:57:08 +0800</pubDate>
+</item>
+<item>
+<title>转转 AI 业务大表迁入 OceanBase 的三步调优实战：从 1200GB 到 200GB</title>
+<link>https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/xJvXl5Vf6PQTLOi2PrOz?utm_source=rss&amp;utm_medium=article</guid>
+<description>转转是一家循环经济企业，核心业务是二手交易、回收与验机服务。</description>
+<pubDate>Thu, 31 Dec 2026 11:57:08 +0800</pubDate>
+</item>
+<item>
+<title>AI 数据中心用电激增，美国下令多座老旧燃煤电厂做好“延迟退休”准备</title>
+<link>https://www.ithome.com/1/050/154.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/154.htm</guid>
+<description>IT之家 12 月 31 日消息，美国明尼苏达州谢尔科燃煤电厂的一台机组原定于当地时间 31 日永久退役，却因美国能源部动用紧急权力，不得不 继续待命至明年 3 月 31 日 ，随时准备发电。 据外媒 The Next Web 报道，AI 数据中心的迅速扩张，是美国能源部作出这一决定的原因之一。 光是在本月，美国共有 5 个州的 6 座燃煤电厂收到类似命令。…</description>
+<pubDate>Thu, 31 Dec 2026 10:57:27 +0800</pubDate>
+</item>
 <item>
 <title>谷歌两款 Gemini 4 模型代码被盗，FBI 介入调查！</title>
 <link>https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/EKrP3lY7L47yR1dtyWE4?utm_source=rss&amp;utm_medium=article</guid>
 <description>被攻击者盯上的两款模型中，有一款正是谷歌不久前推出、以网络安全能力见长的 Gemini 4 Carbon。</description>
 <pubDate>Thu, 31 Dec 2026 10:56:49 +0800</pubDate>
+</item>
+<item>
+<title>Shanghai aims to nearly triple AI computing capacity to 500 EFLOPS by 2030</title>
+<link>https://www.digitimes.com/news/a20261231VL205/shanghai-capacity-2030-chips-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL205/shanghai-capacity-2030-chips-2026.html</guid>
+<description>Shanghai plans to nearly triple its AI computing capacity by 2030 and increase the share of domestically developed AI chips in use,…</description>
+<pubDate>Thu, 31 Dec 2026 10:52:22 +0800</pubDate>
+</item>
+<item>
+<title>China&#x27;s chip, OLED and phone makers gain scale but still trail at the high end</title>
+<link>https://www.digitimes.com/news/a20261231PD213/apple-chips-samsung-2026-equipment.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD213/apple-chips-samsung-2026-equipment.html</guid>
+<description>Chinese suppliers of memory chips and OLED panels gained a bigger role in the global electronics supply chain in 2026. Still, low yields, limited access to advanced equipment,…</description>
+<pubDate>Thu, 31 Dec 2026 10:51:48 +0800</pubDate>
+</item>
+<item>
+<title>Chinese wafer maker plans second 12-inch plant in six months as AI squeezes supply</title>
+<link>https://www.digitimes.com/news/a20261231VL207/tcl-12-inch-wafer-capacity-expansion.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL207/tcl-12-inch-wafer-capacity-expansion.html</guid>
+<description>TCL Zhonghuan plans to invest about CNY8.2 billion (US$1.23 billion) in a 12-inch silicon wafer base in Hefei, its second major 12-inch project in less than six months,…</description>
+<pubDate>Thu, 31 Dec 2026 10:51:22 +0800</pubDate>
+</item>
+<item>
+<title>Xi&#x27;an ESWIN&#x27;s 12-inch wafer expansion rattles South Korean chip suppliers</title>
+<link>https://www.digitimes.com/news/a20261231PD212/expansion-12-inch-capacity-investment-materials.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD212/expansion-12-inch-capacity-investment-materials.html</guid>
+<description>Xi&#x27;an ESWIN Material Technology plans two silicon wafer projects in Wuhan and Hefei with a combined investment of CNY15.7 billion (about US$2.35 billion),…</description>
+<pubDate>Thu, 31 Dec 2026 10:47:13 +0800</pubDate>
+</item>
+<item>
+<title>BIS rules slow server demand; Apaq sees orders pushed back to at least first quarter of 2027</title>
+<link>https://www.digitimes.com/news/a20261231PD214/2027-demand-capacitor-apaq-technology-revenue.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD214/2027-demand-capacitor-apaq-technology-revenue.html</guid>
+<description>Solid-state capacitor maker Apaq Technology expects fourth-quarter 2026 revenue to fall 20% from the third quarter as server demand slows sharply.…</description>
+<pubDate>Thu, 31 Dec 2026 10:41:11 +0800</pubDate>
+</item>
+<item>
+<title>Taiwan approves Nvidia&#x27;s NT$1.5 billion office development funding</title>
+<link>https://www.digitimes.com/news/a20261231VL202/taiwan-nvidia-moea-investment-commercial.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL202/taiwan-nvidia-moea-investment-commercial.html</guid>
+<description>Taiwan&#x27;s Ministry of Economic Affairs (MOEA) on December 30 approved Nvidia&#x27;s plan to put NT$1.5 billion (US$45.38 million) into its Taiwan subsidiary for a commercial office project,…</description>
+<pubDate>Thu, 31 Dec 2026 10:20:23 +0800</pubDate>
+</item>
+<item>
+<title>Inpaq taps AI HBM market with specialized inductors, eyes four growth engines in 2027</title>
+<link>https://www.digitimes.com/news/a20261231PD217/inpaq-growth-hbm-component-2027.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD217/inpaq-growth-hbm-component-2027.html</guid>
+<description>Inpaq Technology, a Taiwanese maker of antennas and magnetic components affiliated with Walsin Technology, expects revenue to grow by double digits in 2027.…</description>
+<pubDate>Thu, 31 Dec 2026 10:15:23 +0800</pubDate>
 </item>
 <item>
 <title>埃隆 · 马斯克：下代模型 Grok 5 部分测试表现超越所有已公开发布前沿模型</title>
@@ -334,95 +404,25 @@
 <pubDate>Wed, 30 Dec 2026 19:48:20 +0800</pubDate>
 </item>
 <item>
-<title>OpenAI 董事长布雷特：AI 将取代一线电销岗位，单通电话成本可降两个数量级</title>
-<link>https://www.ithome.com/1/049/999.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/999.htm</guid>
-<description>IT之家 12 月 30 日消息，据《商业内幕》（Business Insider）北京时间 12 月 30 日报道，OpenAI 董事长兼初创公司 Sierra 联合创始人布雷特・泰勒（Bret Taylor）表示，企业未来可以保留核心销售团队，同时将与潜在客户的首次对话交由 AI 处理，这可能会消除对一线销售开发（SDR）人员的需求。…</description>
-<pubDate>Wed, 30 Dec 2026 19:16:50 +0800</pubDate>
+<title>Per-Relation Reliability of LLM-Based Knowledge Graph Extraction: A Verification-First Study on Scientific Abstracts</title>
+<link>https://arxiv.org/abs/2612.48295v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48295v1</guid>
+<description>LLMs can extract triples for knowledge graphs, but some relation types may be less reliable than others. We extracted six relation types from 200 arXiv computer-science abstracts.…</description>
+<pubDate>Wed, 30 Dec 2026 19:47:18 +0800</pubDate>
 </item>
 <item>
-<title>NVIDIA Develops Open-Source VA-API Driver Built Atop Vulkan Video</title>
-<link>https://www.phoronix.com/news/NVIDIA-VA-API-On-Vulkan</link>
-<guid isPermaLink="true">https://www.phoronix.com/news/NVIDIA-VA-API-On-Vulkan</guid>
-<description>As an interesting open-source holiday present from NVIDIA, they developed a Video Acceleration API (VA-API) implementation built atop the Vulkan Video interfaces...</description>
-<pubDate>Wed, 30 Dec 2026 19:11:44 +0800</pubDate>
+<title>Teaching Video Agents When and Where to Look with Counterfactual Information Gain</title>
+<link>https://arxiv.org/abs/2612.48290v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48290v1</guid>
+<description>Video agents that actively retrieve fine-grained visual evidence during reasoning have shown strong potential for long video understanding.…</description>
+<pubDate>Wed, 30 Dec 2026 19:44:56 +0800</pubDate>
 </item>
 <item>
-<title>中国科学院研发自进化元求解器：引入 AI 大语言模型智能体自主设计和优化算法，用一套算法解决多个问题</title>
-<link>https://www.ithome.com/1/049/998.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/998.htm</guid>
-<description>IT之家 12 月 30 日消息，据新华社今日报道，中国科学院软件研究所团队自主研发出自进化元求解器 Yuan-Solver，通过大语言模型智能体自主设计算法、优化求解器，实现不同类型约束与优化问题的协同求解。 中国科学院软件研究所约束求解与决策智能研究中心蔡少伟团队与晞德求索公司联合研发了这一系统。该求解器在布尔可满足性（SAT）、伪布尔问题（PBS）和混合整数规划（MIP）多个标准测试集上实现全部实例求解。…</description>
-<pubDate>Wed, 30 Dec 2026 19:10:31 +0800</pubDate>
-</item>
-<item>
-<title>还不卸载 Claude？为抓账号倒卖，Anthropic偷塞“间谍软件”：OpenAI也动过这念头</title>
-<link>https://www.infoq.cn/article/6I20FatNIYxGLVf8XfLM?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/6I20FatNIYxGLVf8XfLM?utm_source=rss&amp;utm_medium=article</guid>
-<description>“Anthropic 现在显然也没有什么道德制高点可以站了。”</description>
-<pubDate>Wed, 30 Dec 2026 19:04:22 +0800</pubDate>
-</item>
-<item>
-<title>昔日废弃数据，明日AI资产：2027年，企业如何重新规划数据与人才？</title>
-<link>https://www.infoq.cn/article/jJ44jytQByUMHKpVbPk9?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/jJ44jytQByUMHKpVbPk9?utm_source=rss&amp;utm_medium=article</guid>
-<description>AI改变工作方式，企业仍需重视年轻技术人才培养</description>
-<pubDate>Wed, 30 Dec 2026 19:00:59 +0800</pubDate>
-</item>
-<item>
-<title>我用AI创业开发游戏，居然真赚到广告费了</title>
-<link>https://zhidx.com/p/623137.html</link>
-<guid isPermaLink="true">https://zhidx.com/p/623137.html</guid>
-<description>AI应用风向标（公众号：ZhidxcomAI） 作者｜毕伟豪 编辑｜漠影 我一直很讨厌小游戏看广告复活这件事，直到发现了一个 能干大（缺）好（德）事儿 的应用。 智东西12月30日报道，事情还得从我前几天扫荡应用商店说起，那天我看到了一个 用AI快速生成应用和游戏的App ，简洁十分简陋，名字非常魔丸—— 灵珠AI 。…</description>
-<pubDate>Wed, 30 Dec 2026 19:00:11 +0800</pubDate>
-</item>
-<item>
-<title>AI开始攻克基础科学，国产算力迎来新战场</title>
-<link>https://zhidx.com/p/625197.html</link>
-<guid isPermaLink="true">https://zhidx.com/p/625197.html</guid>
-<description>智东西 作者 | 王涵 编辑 | 漠影 一项始于近20年前的科研构想，最终走到了全球高性能计算领域的领奖台。 最近，2026年ACM戈登·贝尔奖揭晓，中国科学技术大学团队联合多家单位凭借 铁钼辅因子电子结构研究 获奖，依托包括全国产十万卡AI超集群 曙光8000 在内的国产高端计算机完成。 这项研究试图借助计算方法，揭示固氮酶如何在常温常压下将空气中的氮气转化为氨，为理解自然固氮机制提供新的依据。…</description>
-<pubDate>Wed, 30 Dec 2026 18:40:09 +0800</pubDate>
-</item>
-<item>
-<title>[AINews] AI Engineer Europe: the Major Themes of 2027</title>
-<link>https://latent.space/p/ainews-gemini-4-breach/</link>
-<guid isPermaLink="true">https://latent.space/p/ainews-gemini-4-breach/</guid>
-<description>While AINews usually focuses on making a browsable “first draft of history” on a daily basis, something I get do once per quarter is to round up the most important themes of the most recent few months,…</description>
-<pubDate>Wed, 30 Dec 2026 18:40:07 +0800</pubDate>
-</item>
-<item>
-<title>vLLM Ascend 版本更新：v0.35.0rc2</title>
-<link>https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc2</link>
-<guid isPermaLink="true">https://github.com/vllm-project/vllm-ascend/releases/tag/v0.35.0rc2</guid>
-<description>## v0.35.0rc2 - 2026.12.30 v0.35.0rc2 is a **bug-fix release** based on rc1, aligned with upstream **vLLM v0.35.0**. **Model support remains unchanged from rc1;…</description>
-<pubDate>Wed, 30 Dec 2026 18:18:38 +0800</pubDate>
-</item>
-<item>
-<title>AI 挑战“数学大统一理论”：约 1800 万行代码、近 100GB 的“神级证明”空降开源社区</title>
-<link>https://www.ithome.com/1/049/914.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/914.htm</guid>
-<description>IT之家 12 月 30 日消息，《科学美国人》12 月 29 日报道，一名匿名 GitHub 用户借助人工智能（AI）， 公开了一份包含约 1,800 万行代码的数学研究成果，声称证明朗兰兹纲领（Langlands program）的大部分内容。 IT之家注：朗兰兹纲领也称“数学大统一理论”由数学家罗伯特 · 朗兰兹在 20 世纪 60 年代末提出。它想在数论、表示论和代数几何之间建立系统的对应关系。…</description>
-<pubDate>Wed, 30 Dec 2026 17:20:02 +0800</pubDate>
-</item>
-<item>
-<title>消息称意大利因担忧算力需求有限放弃投标欧盟 AI 超级工厂补贴</title>
-<link>https://www.ithome.com/1/049/913.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/049/913.htm</guid>
-<description>IT之家 12 月 30 日消息，彭博社当地时间昨日报道称， 意大利政府与企业组成的财团已放弃投标欧盟 AI 超级工厂补贴计划 ，原因是担忧欧洲有限的算力需求不足以证明投资建设的合理性。 欧盟委员会今年 7 月末宣布将通过欧盟和成员国政府向 7 座 AI 超级工厂数据中心提供合计 100 亿欧元 （IT之家注：现汇率约合 711.43 亿元人民币） 的补贴。…</description>
-<pubDate>Wed, 30 Dec 2026 17:16:37 +0800</pubDate>
-</item>
-<item>
-<title>TSMC to lead high-end compute chip packaging in 2027; ASE and Amkor expand capacity</title>
-<link>https://www.digitimes.com/news/a20261230RS400/tsmc-high-end-packaging-capacity-2027.html?chid=2</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230RS400/tsmc-high-end-packaging-capacity-2027.html?chid=2</guid>
-<description>This report examines supply and demand factors for the CoWoS/CoWoS-like packaging market in 2027, covering packaging for high-end cloud AI accelerators and server CPUs.…</description>
-<pubDate>Wed, 30 Dec 2026 17:10:53 +0800</pubDate>
-</item>
-<item>
-<title>New business growth in central and southern Taiwan outpaces national average</title>
-<link>https://www.digitimes.com/news/a20261230PD214/taiwan-growth-expansion-development.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261230PD214/taiwan-growth-expansion-development.html</guid>
-<description>Taiwan&#x27;s small and medium-sized enterprises (SMEs) account for 80% of the country&#x27;s employment, or about 9.224 million people, and 98.85% of all businesses, or approximately 1.739 million firms,…</description>
-<pubDate>Wed, 30 Dec 2026 16:44:00 +0800</pubDate>
+<title>ShotAlign: Improving Prompt Format Robustness with Activation Steering</title>
+<link>https://arxiv.org/abs/2612.48282v1</link>
+<guid isPermaLink="true">https://arxiv.org/abs/2612.48282v1</guid>
+<description>Changing only the format of a prompt, such as its casing, separators or option layout, can change the accuracy of a large language model (LLM) by tens of points, even when the instruction itself stays the same.…</description>
+<pubDate>Wed, 30 Dec 2026 19:38:38 +0800</pubDate>
 </item>
 </channel>
 </rss>

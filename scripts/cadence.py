@@ -82,10 +82,20 @@ class Clock:
 def failure_reason(error):
     """Only expose a fixed classification. Exception messages can contain private URLs."""
     from urllib.error import HTTPError, URLError
+    from http.client import IncompleteRead
+    import socket, ssl
     if isinstance(error, HTTPError):
         return "HTTP 429 限流" if error.code == 429 else "HTTP 请求失败 " + str(int(error.code))
     if isinstance(error, URLError):
         error = error.reason
+    if isinstance(error, IncompleteRead):
+        return "响应内容不完整"
+    if isinstance(error, socket.gaierror):
+        return "域名解析异常"
+    if isinstance(error, ssl.SSLError):
+        return "TLS 连接异常"
+    if isinstance(error, ConnectionError):
+        return "对端拒绝或中断连接"
     if isinstance(error, TimeoutError):
         return "限流冷却中" if str(error) == "Source cooling down" else "请求超时"
     if isinstance(error, ValueError):

@@ -55,3 +55,9 @@
 - 上批 f0fb478 [构建](https://github.com/jaker1980323-del/ai-radar/actions/runs/52904919785) 与 [部署](https://github.com/jaker1980323-del/ai-radar/actions/runs/52905105797) 成功，监控快照中已看到按 ID 关联的耗时，正式站存在短时旧监控缓存。
 - [950DT 教程](https://github.com/vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/docs/source/tutorials/models/Qwen4-35B-A3B.md#L694) 和 [双卡测试配置](https://github.com/vllm-project/vllm-ascend/blob/c2a3e11113a7e94f441cfa1073531686ee519f37/tests/SIT/cases/models/configs/Qwen/Qwen4-35B-A3B-W4A8C8-A5-PD.yaml#L1) 核对 W4A8C8-MXFP 混部草稿数 3、普通及池化 PD 各 2。新增 HIXL 端点排查、P/D 布局及类型一致性提示。固定覆盖未变。105 项自动化和 7 组回归通过。
 - 下一步优化监控缓存，查北京公告间歇异常。
+
+## 2026-12-31 · 第 10 批 · 采集与监控异常保护
+
+- 上批 6b59ed9 [构建](https://github.com/jaker1980323-del/ai-radar/actions/runs/52905483536) 与 [部署](https://github.com/jaker1980323-del/ai-radar/actions/runs/52905544873) 成功，正式站确认 950DT PD 2、混部 3，实机未验证。
+- 状态请求按公开快照与五分钟时段区分缓存，旧监控不作当前页健康证明。模拟 Content-Length 不足、正常限长及重试恢复，106 项测试和 7 组回归通过。北京列表本地 HTTP 200，最近云端检查失败原因尚待细分，保留成功快照。
+- 下一步核查发布版本标签误命中、官方文档变动及后续实际采集。

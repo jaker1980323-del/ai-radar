@@ -171,6 +171,7 @@ def title_key(title: str) -> str:
 
 
 from scripts.cadence import Clock, limits, checkpoint, restore, site_hash
+from http.client import IncompleteRead
 
 
 def http_get(url: str, timeout: int = 18, proxy: str | None = None,
@@ -188,8 +189,15 @@ def http_get(url: str, timeout: int = 18, proxy: str | None = None,
             if github_token and urlsplit(url).scheme=="https" and host=="api.github.com":
                 request.add_unredirected_header("Authorization", "Bearer " + github_token)
             with opener.open(request, timeout=timeout) as response:
-                return response.read(max_bytes), response.geturl(), response.headers.get("content-type", "")
-        except (HTTPError, URLError, TimeoutError, OSError) as exc:
+                body = response.read(max_bytes)
+                size = response.headers.get("Content-Length")
+                # A bounded read may silently return a truncated prefix on disconnect.
+                if (isinstance(size, str) and re.fullmatch(r"[0-9]{1,16}", size)
+                        and not response.headers.get("Transfer-Encoding")
+                        and len(body) < min(int(size), max_bytes)):
+                    raise IncompleteRead(body, min(int(size), max_bytes)-len(body))
+                return body, response.geturl(), response.headers.get("content-type", "")
+        except (HTTPError, URLError, TimeoutError, OSError, IncompleteRead) as exc:
             last_error = exc
             if isinstance(exc,HTTPError):
                 meta=exc.headers or {}

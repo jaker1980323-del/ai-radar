@@ -1,6 +1,7 @@
 """Offline long-lived tab and update regression, using only mocked network responses."""
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import urlsplit,parse_qs
 import json
 import sys
 from playwright.sync_api import sync_playwright
@@ -26,7 +27,10 @@ def check(browser, path):
     page.route("**/*", lambda route: route.abort())
     page.route("https://jaker1980323-del.github.io/ai-radar/**", lambda r: r.fulfill(body=html, content_type="text/html"))
     def respond(route):
-        reads.append(route.request.url)
+        u=urlsplit(route.request.url)
+        args=parse_qs(u.query)
+        assert set(args)=={"v"} and args["v"][0].startswith(data["runState"][:12]+"-")
+        reads.append(u.path)
         if not monitor:
             return route.abort()
         payload = monitor if reads[-1].endswith("status.json") else dict(signature=data["runState"], refresh=snapshot)

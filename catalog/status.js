@@ -45,6 +45,8 @@ window.radarStatus=({$,DATA,esc,refLink,health,catalog})=>{
     const hints={busy:"采集任务运行中，等待结果",cooldown:"已请求补采，等待下次复查",remaining:"补采后仍有缺口",mismatch:"发布版本与检查记录不一致，已暂停补采",unavailable:"监控数据不完整，已暂停补采",recovering:"正在请求补采"};
     const outcomes={success:"补采完成",partial:"部分成功",incomplete:"仍有失败",failure:"补采失败",cancelled:"已取消",pending:"等待补采结果",unconfirmed:"结果待确认",superseded:"常规采集已覆盖",skipped:"跳过"};
     const issues=[];
+    if(Date.parse(s.lastRun)<Date.parse(DATA.refresh?.checked)&&s.signature!==DATA.runState)
+      issues.push("监控尚未覆盖本页版本");
     if(old)issues.push("超过 90 分钟未收到监控记录");
     if(hints[s.issue])issues.push(hints[s.issue]);
     if(s.due?.length)issues.push("待补采 · "+list(s.due));
@@ -81,7 +83,9 @@ window.radarStatus=({$,DATA,esc,refLink,health,catalog})=>{
   let monitorCache=null,monitorBusy=false,lastPoll=0;
   const monitorRoot="https://raw.githubusercontent.com/jaker1980323-del/ai-radar/";
   async function statusJSON(path){
-    const r=await fetch(monitorRoot+path,{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-cache",signal:AbortSignal.timeout(12000)});
+    // All visitors to a release use the same five-minute public cache key.
+    const key=String(DATA.runState).slice(0,12)+"-"+Math.floor(Date.now()/300000);
+    const r=await fetch(monitorRoot+path+"?v="+encodeURIComponent(key),{credentials:"omit",referrerPolicy:"no-referrer",cache:"no-cache",signal:AbortSignal.timeout(12000)});
     if(!r.ok)throw Error();
     return r.json();
   }

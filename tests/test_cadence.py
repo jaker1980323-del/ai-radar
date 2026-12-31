@@ -104,6 +104,20 @@ class CadenceTests(unittest.TestCase):
         with patch("scripts.cadence.time.time",return_value=200):
             self.assertFalse(limits.active())
 
+    def test_truncated_response_retry_and_intentional_limit(self):
+        from http.client import IncompleteRead
+        with patch.object(collector,"build_opener") as op, patch("collector.time.sleep"):
+            url="https://example.org/notice"
+            response=op.return_value.open.return_value.__enter__.return_value
+            response.headers={"Content-Length":"6"}
+            response.read.side_effect=[b"abc",b"abcdef",b"abc",b"abc"]
+            self.assertEqual(collector.http_get(url)[0],b"abcdef")
+            self.assertEqual(collector.http_get(url,max_bytes=3)[0],b"abc")
+            with self.assertRaises(IncompleteRead) as err:
+                collector.http_get(url,retries=0)
+            self.assertEqual(cadence.failure_reason(err.exception),"响应内容不完整")
+            self.assertEqual(response.read.call_count,4)
+
     def test_http_429_no_early_retry_or_foreign_credentials(self):
         with patch.object(collector,"limits",cadence.Limits()),patch.object(collector,"build_opener") as op,patch.dict(os.environ,{"GITHUB_TOKEN":"fixture"}):
             url="https://example.org/api.github.com"

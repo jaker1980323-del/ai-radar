@@ -137,6 +137,7 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
    for(const r of list)r.hidden=!r.textContent.toLowerCase().includes(e.target.value.trim().toLowerCase());
    document.querySelector("#faultEmpty").hidden=list.some(r=>!r.hidden);
  });
+ const benchId=x=>"eval-"+[x.model,x.hardware,x.dataset,x.scenario].filter(Boolean).join("-").toLowerCase().replace(/[^a-z0-9.]+/g,"-").replace(/-+$/,"");
  const chipOf=x=>x.hardware.startsWith("A3")?"A3":x.hardware;
  function bench(){
    return `<section class="intel-box radar-tool"><h2>推理性能 · ${benchmarks.length-scores.length} 个性能场景 · ${scores.length} 条精度结果</h2>
@@ -148,15 +149,19 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
  }
  function benchRows(model,metric,chip=any){
    const rows=benchmarks.filter(x=>(model===any||x.model===model)&&(chip===any||chipOf(x)===chip)&&(metric===any||x[metric==="精度"?"accuracy":metric.toLowerCase()]));
-   return rows.map(x=>x.accuracy?`<article class="kb-card"><strong>${esc(x.model)} · ${esc(x.hardware)}</strong>
+   return rows.map(x=>benchBody(x,true)).join("")||"<p>当前筛选未披露此项指标。</p>";
+ }
+ function benchBody(x,share=false){
+   const button=share?`<button data-share-hit="${esc(benchId(x))}">复制评测直链</button>`:"";
+   return x.accuracy?`<article class="kb-card"><strong>${esc(x.model)} · ${esc(x.hardware)}</strong>
    <p>${esc(x.dataset)} · 原表得分 <b>${esc(x.accuracy+x.unit)}</b> · ${esc(x.mode)} · 量化 ${esc(x.precision)}</p>
    <p>生成参数 ${esc(x.params)} · batch ${x.batch??"未知"}</p>
-   <p>vLLM Ascend · 版本、CANN、卡数和测试日期未知 · ${refLink(x.url,"精度原表 · c2a3e11")}</p></article>`:`
+   <p>vLLM Ascend · 版本、CANN、卡数和测试日期未知 · ${refLink(x.url,"精度原表 · c2a3e11")}</p>${button}</article>`:`
    <article class="kb-card"><strong>${esc(x.weight||x.model)} · ${esc(x.precision)}</strong>
    <p>${esc(x.hardware)} × ${x.cards} 卡 · ${esc(x.mode)} · ${esc(x.framework)} ${esc(x.version||"未知")} / CANN ${esc(x.cann||"未知")}</p>
    <p>最大并发 ${x.concurrency??"未知"} · 输入 / 输出 ${x.input??"未知"} / ${x.output??"未知"} · ${esc(x.dataset)}${x.prefix?" · 共享前缀 "+x.prefix:""}</p>
    <b>TTFT ${esc(x.ttft||"未知")}　TPOT ${esc(x.tpot||"未知")}　输出吞吐 ${esc(x.throughput||"未知")}</b>${x.throughput&&x.cards?" · 单卡平均 "+(parseFloat(x.throughput)/x.cards).toFixed(2)+" 输出 token/s（折算）":""}
-   <p>${refLink(x.url,x.scenario+" · 原始记录")}</p></article>`).join("")||"<p>当前筛选未披露此项指标。</p>";
+   <p>${refLink(x.url,x.scenario+" · 原始记录")}</p>${button}</article>`;
  }
  document.addEventListener("change",e=>{
    if(e.target.matches("#benchModel,#benchMetric,#benchChip"))document.querySelector("#benchRows").innerHTML=benchRows(document.querySelector("#benchModel").value,document.querySelector("#benchMetric").value,document.querySelector("#benchChip").value);
@@ -197,5 +202,5 @@ window.radarTools=function({DATA,field,esc,refLink,v41Guide,v41Code,sg41Code,ben
    ${rows.map(([name,stack,fact,action,predict,url,more],i)=>`<details class="kb-card" ${i===0?"open":""}><summary>${name}　${stack}</summary>
    <p>事实　${fact}</p><p>昇腾选型建议　${action}</p><p>条件预测　${predict}</p>${refLink(url,"厂商原文")}　${more?refLink(more,"模型公告"):""}</details>`).join("")}</section>`;
  }
- return {stack:engineering.stack,audit:engineering.audit,preset,fit,bench,profiles,upstream,troubleshoot,faults,faultBody};
+ return {benchmarks,benchId,benchBody,stack:engineering.stack,audit:engineering.audit,preset,fit,bench,profiles,upstream,troubleshoot,faults,faultBody};
 };

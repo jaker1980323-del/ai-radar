@@ -44,6 +44,21 @@ def check(browser, path, w):
         assert loc(selector).count(),(term,key,first)
         assert page.evaluate("document.documentElement.scrollWidth")<=w
     print(w,len(costs),"search ms median/max",round(sorted(costs)[len(costs)//2],1),round(max(costs),1))
+    loc("#cmdkInput").fill("DS1214 950DT GPQA")
+    hit=loc('[data-cmdk-kind="eval"]')
+    assert hit.count()==1 and "91.92" in hit.inner_text()
+    hit.click()
+    assert "section=bench" in page.url and "ref=eval-" in page.url
+    page.reload()
+    assert "91.92" in loc(".rad-hit").inner_text()
+    loc(".rad-hit [data-job=learn]").click()
+    ids=loc("#benchRows [data-share-hit]").evaluate_all("els=>els.map(e=>e.dataset.shareHit)")
+    assert len(set(ids))==len(ids)==42
+    page.keyboard.press("Control+k")
+    loc("#cmdkInput").fill("DS1214 TPOT")
+    assert not loc('[data-cmdk-kind="eval"]').count()
+    loc("#cmdkInput").fill("DS1017 TPOT")
+    assert loc('[data-cmdk-kind="eval"]').count()>=2
     loc("#cmdkInput").fill("MTP")
     page.keyboard.press("Enter")
     assert "ref=mtp" in page.url and "num_speculative_tokens" in loc(".rad-hit").inner_text()

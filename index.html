@@ -4241,7 +4241,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     .replace(/大\s*ep|宽\s*ep/gi,"wideep").replace(/pd\s*分离|预填充解码分离/gi,"pd")
     .replace(/[\s_-]+/g,"");
 
-  const searchGroups={model:"模型",plan:"部署方案",topic:"技术专题",hardware:"硬件",doc:"官方技术资料",item:"原始资讯",event:"事件"};
+  const searchGroups={model:"模型",plan:"部署方案",topic:"技术专题",hardware:"硬件",eval:"性能与精度",doc:"官方技术资料",item:"原始资讯",event:"事件"};
   function indexRecords(){
     if(lookupIndex)return lookupIndex;
     const data=[];
@@ -4253,6 +4253,13 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     for(const rev of ["1214","1017"])add("plan","ds"+rev,"DS"+rev+" · DeepSeek V4.1 Flash "+rev,rev==="1214"?"950DT 1P1D / Wide EP · A2 / A3 / 950PR":"1017 · SGLang PD 分离 / vLLM Ascend",rev==="1214"?"PD 分离 混部 vLLM Ascend W4A8 MXFP":"FP4 W4A8 950DT 950PR A3");
     for(const d of curatedPlans)add("plan",d.id,d.model+" · "+d.device,d.engine+" · "+d.precision,d.note+" "+d.mode,d);
     for(const t of fieldGuides)add("topic",t.id,t.title,t.scope,[t.tags,t.knobs,t.models].join(" "),t);
+    for(const d of tools7.benchmarks){
+      const alias=/Flash-1214/i.test(d.model)?"DS1214":/Flash-1017/i.test(d.weight||d.model)?"DS1017":"";
+      const metric=d.accuracy?"精度 "+d.dataset:[d.ttft?"TTFT":"",d.tpot?"TPOT":"",d.throughput?"吞吐 Throughput":""].filter(Boolean).join(" ");
+      add("eval",tools7.benchId(d),[alias,d.weight||d.model,d.hardware,metric].filter(Boolean).join(" · "),
+        d.accuracy?"原表得分 "+d.accuracy+d.unit+" · "+d.precision:d.scenario,
+        [d.model,d.precision,d.framework||"vLLM Ascend",d.mode,d.scenario,d.dataset,d.throughput,d.params].join(" "),d);
+    }
     for(const d of tools7.stack.records)add("doc",d.id,d.title,"算子验证 · "+d.scope,d.condition+" "+d.trial,d);
     for(const d of tools7.faults)add("doc",d.id,d.title,"故障排查 · "+d.scope,d.steps,d);
     for(const d of extraRefs)add("doc",d.id,d.title,d.date+" · "+d.org,d.note,d);
@@ -4295,21 +4302,22 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     if(obj.kind==="item")return base+"?item="+id+"#feed";
     if(obj.kind==="event")return base+"#event/"+id;
     if(["model","hardware"].includes(obj.kind))return base+"#entity/"+(obj.kind==="model"?"models":"hardware")+"/"+id;
-    return base+"?role=fde&section="+(obj.kind==="plan"?"models":"tech")+"&ref="+id+"#desk";
+    return base+"?role=fde&section="+(obj.kind==="plan"?"models":obj.kind==="eval"?"bench":"tech")+"&ref="+id+"#desk";
   }
   function searchDetail(id){
-    const r=indexRecords().find(o=>o.id===id&&["plan","topic","doc"].includes(o.kind));
+    const r=indexRecords().find(o=>o.id===id&&["plan","topic","doc","eval"].includes(o.kind));
     if(!r)return "<p>当前快照找不到这条资料，请重新搜索。</p>";
     const d=r.target;
     let body="";
     if(!d)body=deployPicker("DeepSeek-V4.1-Flash-"+id.slice(2),true);
+    else if(r.kind==="eval")body=tools7.benchBody(d)+"<p>仅对应原文条件。测试日期未知，本站未复测，不跨条件排序。</p>";
     else if(d.lab)body=tools7.stack.body(d);
     else if(d.fault)body=tools7.faultBody(d);
     else if(r.kind==="topic")body=topicBody(d);
     else if(d.roles)body=deployPicker(d.name,true,d.device)+refLink(d.url,"Motor 原始配置");
     else if(r.kind==="plan")body=planBody(d);
     else body=`<p>${esc(d.note||d.tip||d.event||"请按原文核对版本和适用范围。")}</p>${resourceLink(d.url,"官方原文")}　${d.source?refLink(d.source,"固定提交"):""}${d.kind==="模型"?deployPicker(d.name):""}`;
-    return `<section class="intel-box rad-hit"><small>${esc(r.kind==="topic"?"技术专题 · "+field.checked:r.meta)}</small><h2>${esc(r.name)}</h2>${body}<div class="ds-actions">${r.kind==="plan"&&(!d||d.id)?`<button data-job="preset" data-value="${esc(id)}">带入部署选型</button>`:""}<button data-job="learn" data-value="${r.kind==="plan"?"models":"tech"}">返回技术库</button><button data-share-hit="${esc(r.id)}">复制直达链接</button></div></section>`;
+    return `<section class="intel-box rad-hit"><small>${esc(r.kind==="topic"?"技术专题 · "+field.checked:r.meta)}</small><h2>${esc(r.name)}</h2>${body}<div class="ds-actions">${r.kind==="plan"&&(!d||d.id)?`<button data-job="preset" data-value="${esc(id)}">带入部署选型</button>`:""}<button data-job="learn" data-value="${r.kind==="plan"?"models":r.kind==="eval"?"bench":"tech"}">返回${r.kind==="eval"?"推理性能":"技术库"}</button><button data-share-hit="${esc(r.id)}">复制直达链接</button></div></section>`;
   }
   function renderCmdk(query,expand=false){
     if(!expand)expandedSearch.clear();
@@ -7363,7 +7371,7 @@ html[data-theme=dark] .risk-counters button:first-child b{color:#ffbf90}
     }
     let located=params.get("ref")||"";
     function locate(id,kind){
-      located=id;role="fde";section=kind==="plan"?"models":"tech";searchDoc="";deployment="all";framework="";
+      located=id;role="fde";section=kind==="plan"?"models":kind==="eval"?"bench":"tech";searchDoc="";deployment="all";framework="";
       state.view="desk";storeSet("airadar:role",role);applyView(true);syncUrl();
       $(".rad-hit")?.scrollIntoView({block:"center"});
     }

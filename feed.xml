@@ -5,7 +5,42 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Fri, 01 Jan 2027 19:00:00 +0800</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 23:15:51 +0800</lastBuildDate>
+<item>
+<title>AI 辅助攻击 4 个月增 91 倍：网安团队满负荷，超六成从业者称缺人</title>
+<link>https://www.ithome.com/1/050/840.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/840.htm</guid>
+<description>IT之家 1 月 1 日消息，据 CBS News 于 2026 年 12 月 31 日报道，AI 辅助的网络攻击激增，使网络安全事件响应团队长期处于满负荷状态，部分公司已开始拒接新的委托。 据该媒体报道，网络安全公司 Counter Hack 创始人 Ed Skoudis 表示，这些公司严重超出服务能力，甚至无法履行与客户签订的预付服务协议。他估算，能够处理入侵事件的专家每周工作达 80 小时。…</description>
+<pubDate>Fri, 01 Jan 2027 23:15:51 +0800</pubDate>
+</item>
+<item>
+<title>Igalia Continues Improving AMDGPU HDR Linux Support</title>
+<link>https://www.phoronix.com/news/AMDGPU-HDR-Better-2027</link>
+<guid isPermaLink="true">https://www.phoronix.com/news/AMDGPU-HDR-Better-2027</guid>
+<description>Igalia engineer Melissa Wen has been working on improving high dynamic range (HDR) support for AMD graphics on Linux in cooperation with Valve and AMD.…</description>
+<pubDate>Fri, 01 Jan 2027 22:30:34 +0800</pubDate>
+</item>
+<item>
+<title>River: River-1 Base 上线 OpenRouter</title>
+<link>https://openrouter.ai/models/river/river-1-base</link>
+<guid isPermaLink="true">https://openrouter.ai/models/river/river-1-base</guid>
+<description>River-1 Base is a pretrained base model, not a chat or instruction-tuned model. It predicts the continuation of raw text or code,… · 上下文 1049K · 输入 $1.00/M</description>
+<pubDate>Fri, 01 Jan 2027 21:53:18 +0800</pubDate>
+</item>
+<item>
+<title>中国联通宣布“元景算力”接入腾讯 WorkBuddy：词元包 10 元 / 月起，可选 DeepSeek-V4-Flash 等模型</title>
+<link>https://www.ithome.com/1/050/822.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/822.htm</guid>
+<description>IT之家 1 月 1 日消息，中国联通今日宣布，联通元景算力自 2027 年 1 月 1 日起正式接入腾讯 WorkBuddy。 根据官方活动页面，中国联通用户可在 WorkBuddy 桌面端或手机端直接调用元景 MaaS 平台的模型完成资料整理、内容创作、报告生成等任务，无需再单独配置第三方 API。 据中国联通介绍，公司为此次接入设计了以“元铢”为单位的独立计费体系，并在试商用期间推出“买一赠二”活动。…</description>
+<pubDate>Fri, 01 Jan 2027 21:26:39 +0800</pubDate>
+</item>
+<item>
+<title>亚马逊热销儿童玩具手机被 Claude 扒出暗藏联网程序：开机满 20 天首次联系服务器，还能按指令发短信</title>
+<link>https://www.ithome.com/1/050/820.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/820.htm</guid>
+<description>IT之家 1 月 1 日消息，一位父亲原本想把儿子的恐龙造型玩具手机改造成智能家居遥控器，却在 Claude 的帮助下，从固件中发现了一个隐藏的联网程序，具备向服务器上报 SIM 卡信息、按远程指令发送短信的能力，但这款玩具手机实际上并没有配备 SIM 卡槽、天线、eSIM 芯片等可供联网的硬件。 博主 Aaddrick Williams 于当地时间 2026 年 12 月 31 日发布博文，披露了这一发现。…</description>
+<pubDate>Fri, 01 Jan 2027 21:05:25 +0800</pubDate>
+</item>
 <item>
 <title>Strands Evals 的治理框架优化在提高智能体成功率的同时减少了 token 使用量</title>
 <link>https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d?utm_source=rss&amp;utm_medium=article</link>
@@ -14,10 +49,10 @@
 <pubDate>Fri, 01 Jan 2027 19:00:00 +0800</pubDate>
 </item>
 <item>
-<title>4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场，部分 AI 基准超 DeepSeek V4 Pro</title>
+<title>4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场，性能超 10 倍算力训练的 AI</title>
 <link>https://www.ithome.com/1/050/790.htm</link>
 <guid isPermaLink="true">https://www.ithome.com/1/050/790.htm</guid>
-<description>IT之家 1 月 1 日消息，美国 AI 公司 River AI 昨日（2026 年 12 月 31 日）发布博文，宣布推出 River-1-Base 基座模型，并已开放权重， 由 4 人团队在约 60 天内完成端到端构建，部分性能超过 DeepSeek V4 Pro Base 模型。…</description>
+<description>IT之家 1 月 1 日消息，美国 AI 公司 River AI 昨日（2026 年 12 月 31 日）发布博文，宣布推出 River-1-Base 基座模型，并已开放权重， 由 4 人团队在约 60 天内完成端到端构建，性能可以超过 2 到 10 倍算力训练的基座模型。…</description>
 <pubDate>Fri, 01 Jan 2027 17:10:45 +0800</pubDate>
 </item>
 <item>
@@ -390,41 +425,6 @@
 <guid isPermaLink="true">https://arxiv.org/abs/2612.50919v1</guid>
 <description>A transformer is certified when a quantity read from its output is provably bounded over all admissible perturbations of its inputs.…</description>
 <pubDate>Fri, 01 Jan 2027 01:09:26 +0800</pubDate>
-</item>
-<item>
-<title>RAGossip: Inferring Document Membership in RAG through Target Fact Recovery</title>
-<link>https://arxiv.org/abs/2612.50902v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.50902v1</guid>
-<description>A retrieval-augmented generation (RAG) service can reveal which documents an organization has indexed. Even when these documents are publicly available,…</description>
-<pubDate>Fri, 01 Jan 2027 01:01:10 +0800</pubDate>
-</item>
-<item>
-<title>Mentioned Is Not Requested: An Action Gate for the JARVIS Desktop Assistant</title>
-<link>https://arxiv.org/abs/2612.50885v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.50885v1</guid>
-<description>A user tells a computer, &quot;Lock the screen, wait, no don&#x27;t&quot;, and it locks anyway. Another asks, &quot;How do I turn on Bluetooth?&quot;, and instead of explaining, the assistant switches Bluetooth on.…</description>
-<pubDate>Fri, 01 Jan 2027 00:54:25 +0800</pubDate>
-</item>
-<item>
-<title>Multi-Turn Hierarchical Policies with Consensus Distillation for Dense Video Captioning</title>
-<link>https://arxiv.org/abs/2612.50856v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.50856v1</guid>
-<description>Dense video captioning requires deciding which events to describe, when they occur, and how to describe them. A sequence-level reward gives little guidance on which decisions to reinforce.…</description>
-<pubDate>Fri, 01 Jan 2027 00:41:33 +0800</pubDate>
-</item>
-<item>
-<title>What keeps Taiwan&#x27;s AI supply chain growing over 50% through Nvidia&#x27;s transition?</title>
-<link>https://www.digitimes.com/news/a20261231VL209/taiwan-revenue-supply-chain-nvidia-growth.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL209/taiwan-revenue-supply-chain-nvidia-growth.html</guid>
-<description>Taiwan&#x27;s AI supply chain posted record revenue of US$96.4 billion in November 2026, up 58% from a year earlier, as its growth became less dependent on Nvidia&#x27;s platform schedule.</description>
-<pubDate>Fri, 01 Jan 2027 00:41:00 +0800</pubDate>
-</item>
-<item>
-<title>让 Agent 住进操作系统，龙蜥想清楚了两件事</title>
-<link>https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI?utm_source=rss&amp;utm_medium=article</guid>
-<description>让 Agent 既会用系统，也会造系统。</description>
-<pubDate>Fri, 01 Jan 2027 00:30:43 +0800</pubDate>
 </item>
 </channel>
 </rss>

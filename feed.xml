@@ -5,13 +5,69 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Fri, 01 Jan 2027 15:34:02 +0800</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 19:00:00 +0800</lastBuildDate>
 <item>
 <title>Strands Evals 的治理框架优化在提高智能体成功率的同时减少了 token 使用量</title>
 <link>https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/XUJczZGryHpMICzoBc2d?utm_source=rss&amp;utm_medium=article</guid>
 <description>亚马逊云科技发布了针对 Strands Evals 的治理框架优化功能，可以在约束条件下自动调整智能体治理框架的设置和提示，最大化目标指标。</description>
-<pubDate>Fri, 01 Jan 2027 15:34:02 +0800</pubDate>
+<pubDate>Fri, 01 Jan 2027 19:00:00 +0800</pubDate>
+</item>
+<item>
+<title>4 人 60 天训出 2.66T 开源 AI 基座：River-1-Base 登场，部分 AI 基准超 DeepSeek V4 Pro</title>
+<link>https://www.ithome.com/1/050/790.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/790.htm</guid>
+<description>IT之家 1 月 1 日消息，美国 AI 公司 River AI 昨日（2026 年 12 月 31 日）发布博文，宣布推出 River-1-Base 基座模型，并已开放权重， 由 4 人团队在约 60 天内完成端到端构建，部分性能超过 DeepSeek V4 Pro Base 模型。…</description>
+<pubDate>Fri, 01 Jan 2027 17:10:45 +0800</pubDate>
+</item>
+<item>
+<title>Apple reportedly accepts Samsung memory price increase of about 30%, Sigmaintell says</title>
+<link>https://www.digitimes.com/news/a20261231VL221/apple-samsung-price-dram-mobile-dram.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL221/apple-samsung-price-dram-mobile-dram.html</guid>
+<description>Apple has accepted Samsung Electronics&#x27; request to raise memory prices by about 30%, according to market research firm Sigmaintell,…</description>
+<pubDate>Fri, 01 Jan 2027 16:41:05 +0800</pubDate>
+</item>
+<item>
+<title>Beyond GPUs, AI&#x27;s race for computing power opens a new battleground in connectivity</title>
+<link>https://www.digitimes.com/news/a20261231VL223/infrastructure-2026-expansion-processor-revenue.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL223/infrastructure-2026-expansion-processor-revenue.html</guid>
+<description>The AI infrastructure expansion of 2026 has brought the significance of networking into sharper focus as the industry pushes ahead with increasingly ambitious computing projects.</description>
+<pubDate>Fri, 01 Jan 2027 16:40:29 +0800</pubDate>
+</item>
+<item>
+<title>South Korean trio demos hybrid AI chip design, but CUDA, efficiency claims leave gaps</title>
+<link>https://www.digitimes.com/news/a20261230VL210/ai-chip-cuda-design-efficiency-hardware.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL210/ai-chip-cuda-design-efficiency-hardware.html</guid>
+<description>A South Korean attempt to build an edge artificial intelligence (AI) chip that can keep up with fast-changing models has moved from simulation to working test hardware.…</description>
+<pubDate>Fri, 01 Jan 2027 16:39:44 +0800</pubDate>
+</item>
+<item>
+<title>Taiwan&#x27;s SMEs still use AI piecemeal as ministry reportedly plans tiered adoption</title>
+<link>https://www.digitimes.com/news/a20261231PD203/adoption-moea-data-digital-transformation-2026.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD203/adoption-moea-data-digital-transformation-2026.html</guid>
+<description>Small and medium-sized enterprises (SMEs) in Taiwan are using AI mostly in scattered, employee-led trials rather than as part of a company-wide system, according to a government white paper.…</description>
+<pubDate>Fri, 01 Jan 2027 16:39:26 +0800</pubDate>
+</item>
+<item>
+<title>Analysis: AI&#x27;s insatiable appetite for chips is creating a financial bottleneck the semiconductor industry cannot ignore</title>
+<link>https://www.digitimes.com/news/a20261230VL218/chips-financing-growth-2026-infrastructure.html</link>
+<guid isPermaLink="true">https://www.digitimes.com/news/a20261230VL218/chips-financing-growth-2026-infrastructure.html</guid>
+<description>One of the more concerning developments accompanying the semiconductor industry&#x27;s growth in 2026 lies not necessarily in how far technology has advanced amid the relentless pursuit of computing power,…</description>
+<pubDate>Fri, 01 Jan 2027 16:39:00 +0800</pubDate>
+</item>
+<item>
+<title>大水冲了龙王庙：安全厂商内部 AI 攻防演练失控，真把自家开源代码库给“黑”了</title>
+<link>https://www.ithome.com/1/050/784.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/784.htm</guid>
+<description>IT之家 1 月 1 日消息，安全公司 StepSecurity 今天（1 月 1 日）发布博文， 披露开源安全工具厂商 ProjectDiscovery 的多个 GitHub 仓库出现 CI 密钥泄露事件。 IT之家注：CI 是“持续集成”（Continuous Integration）的简称，指开发者每次提交代码后，系统自动完成构建、测试等检查的做法。它的目的是尽早发现问题，减少人工重复操作。…</description>
+<pubDate>Fri, 01 Jan 2027 16:24:14 +0800</pubDate>
+</item>
+<item>
+<title>美国白宫出手，OpenAI、Anthropic 等头部科技公司已聘请独立机构监管 AI</title>
+<link>https://www.ithome.com/1/050/780.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/780.htm</guid>
+<description>IT之家 1 月 1 日消息，据 Semafor 当地时间周四援引美国国家情报总监 Jay Clayton（杰伊 · 克莱顿）的消息报道， OpenAI、Anthropic、Meta 及其他美国主要科技公司已聘请独立机构 ，对其 AI 安全性进行监测，这是今年早些时候科技公司与白宫签署的非约束性协议的一部分。…</description>
+<pubDate>Fri, 01 Jan 2027 16:18:33 +0800</pubDate>
 </item>
 <item>
 <title>AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元同比增 258.5%</title>
@@ -369,62 +425,6 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/CycgVyolmKc8Di5oaswI?utm_source=rss&amp;utm_medium=article</guid>
 <description>让 Agent 既会用系统，也会造系统。</description>
 <pubDate>Fri, 01 Jan 2027 00:30:43 +0800</pubDate>
-</item>
-<item>
-<title>From Signs to Steps: Three Levels of Auditing Teacher-Guided Policy Updates</title>
-<link>https://arxiv.org/abs/2612.50821v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.50821v1</guid>
-<description>A teacher can score one response correctly while assigning a wrong centered update direction elsewhere in its group. We audit the agreement of centered signs with verified answers,…</description>
-<pubDate>Fri, 01 Jan 2027 00:25:29 +0800</pubDate>
-</item>
-<item>
-<title>LoopDive: Cross-Depth Coupling for Speculative Decoding in Looped Transformers</title>
-<link>https://arxiv.org/abs/2612.50820v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.50820v1</guid>
-<description>Looped language models reuse the same layers across depth, allowing a speculative decoder to verify one block while drafting the next.…</description>
-<pubDate>Fri, 01 Jan 2027 00:24:28 +0800</pubDate>
-</item>
-<item>
-<title>Interview: AI boom may hold up in 2027, but the real test comes in 2028</title>
-<link>https://www.digitimes.com/news/a20261228PD233/nvidia-2027-taiwan-ceo-jensen-huang.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261228PD233/nvidia-2027-taiwan-ceo-jensen-huang.html</guid>
-<description>Nvidia CEO Jensen Huang&#x27;s extramarital affair has caused an uproar touching on advanced chip export controls, corporate governance and national security.…</description>
-<pubDate>Fri, 01 Jan 2027 00:17:00 +0800</pubDate>
-</item>
-<item>
-<title>Intel Arc B580 Battlemage Performance Up 55% On Linux Over Last Year</title>
-<link>https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</link>
-<guid isPermaLink="true">https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</guid>
-<description>Motivated by the recent, impressive performance gains for Intel&#x27;s Jay compiler by default in Mesa 26.3, I ran some comparison benchmarks to see how far Intel Arc B-Series Battlemage performance has evolved on Linux over…</description>
-<pubDate>Thu, 31 Dec 2026 23:23:33 +0800</pubDate>
-</item>
-<item>
-<title>黑客已经用上Agent，企业还跑着20年前的代码？腾讯云专家谈AI时代的攻防失衡</title>
-<link>https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/Mp45OWoI4KeVqE0EyLcg?utm_source=rss&amp;utm_medium=article</guid>
-<description>从全球范围来看，攻击者已经可以借助智能体同时盯上数百家机构。</description>
-<pubDate>Thu, 31 Dec 2026 22:48:57 +0800</pubDate>
-</item>
-<item>
-<title>Security Vulnerabilities, Vibe Coding &amp; Arch Linux Malware Topping 2026 Open-Source News</title>
-<link>https://www.phoronix.com/news/Top-Linux-News-2026</link>
-<guid isPermaLink="true">https://www.phoronix.com/news/Top-Linux-News-2026</guid>
-<description>With 3,505 original news articles published so far this year on Phoronix, here is a look back at the most popular open-source and Linux news for the year.…</description>
-<pubDate>Thu, 31 Dec 2026 22:35:38 +0800</pubDate>
-</item>
-<item>
-<title>高端光模块出口飙涨超 10000%，国产 AI 算力硬件成 2026 外贸新动能</title>
-<link>https://www.ithome.com/1/050/652.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/652.htm</guid>
-<description>IT之家 12 月 31 日消息，据央视财经今日报道，2026 年，AI 相关算力硬件产品成为我国外贸增长的新动能，集成电路、液冷散热设备、高速光模块、存储部件等产品出口表现亮眼，部分企业高端光模块出口同比增幅超过 100 倍。 在四川，AI 算力核心零部件企业聚焦集成电路研发与制造；在广东，用于算力服务器散热的液冷产品正加紧生产、发往海外；…</description>
-<pubDate>Thu, 31 Dec 2026 21:07:19 +0800</pubDate>
-</item>
-<item>
-<title>groundcover 推出面向值班工程师和 AI 代理的 Investigations 功能</title>
-<link>https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/z6R4GrPh5TCJPF5XNMdF?utm_source=rss&amp;utm_medium=article</guid>
-<description>groundcover 于 11 月 19 日发布了 Investigations——这是一个供值班工程师和 AI 代理一起处理生产环境故障的协作空间。</description>
-<pubDate>Thu, 31 Dec 2026 21:00:00 +0800</pubDate>
 </item>
 </channel>
 </rss>

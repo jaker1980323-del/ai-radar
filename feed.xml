@@ -24,7 +24,7 @@
 <title>River: River-1 Base 上线 OpenRouter</title>
 <link>https://openrouter.ai/models/river/river-1-base</link>
 <guid isPermaLink="true">https://openrouter.ai/models/river/river-1-base</guid>
-<description>River-1 Base is a pretrained base model, not a chat or instruction-tuned model. It predicts the continuation of raw text or code,… · 上下文 1049K · 输入 $1.00/M</description>
+<description>River-1 Base is a pretrained base model, not a chat or instruction-tuned model. It predicts the continuation of raw text or code,… · 上下文 1049K · 输入 $0.50/M</description>
 <pubDate>Fri, 01 Jan 2027 21:53:18 +0800</pubDate>
 </item>
 <item>
@@ -152,6 +152,13 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/721.htm</guid>
 <description>IT之家 1 月 1 日消息，美国联邦通信委员会（FCC）昨日（2026 年 12 月 31 日）发布公告，批准英伟达投资的 Starcloud 公司建设太空数据中心， 最多运营 8.8 万颗算力卫星。 IT之家查询公开资料，Starcloud 是 FCC 批准的第二个太空数据中心网络，首个获批企业为 SpaceX，于 2026 年 11 月获批。…</description>
 <pubDate>Fri, 01 Jan 2027 11:28:06 +0800</pubDate>
+</item>
+<item>
+<title>HBM，新博弈</title>
+<link>https://mp.weixin.qq.com/s?__biz=Mzg2NDgzNTQ4MA==&amp;mid=2247842937&amp;idx=1&amp;sn=d9522ae37a05628f1dad152282124318</link>
+<guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=Mzg2NDgzNTQ4MA==&amp;mid=2247842937&amp;idx=1&amp;sn=d9522ae37a05628f1dad152282124318</guid>
+<description>HBM4E的量产竞赛，正是观察这一变化的窗口。 公众号记得加星标⭐️，第一时间看推送不会错过。 存储芯片的周期预警已经敲响。 近日，笔者在 《存储芯片，拐点将至》 一文中指出，NAND价格开始回落，DRAM涨势趋缓，存储产业的“全面普涨”正在退潮。但在AI算力需求的支撑下，HBM仍保持着较强的供需韧性。 据TrendForce预计，2027年HBM综合均价可能接近翻倍，年内暂无明确转跌时点。…</description>
+<pubDate>Fri, 01 Jan 2027 10:38:00 +0800</pubDate>
 </item>
 <item>
 <title>[AINews] Grok 5 beats Neon, puts SpaceXSI back on the frontier: #3 overall, #1 in knowledge work and AI research</title>
@@ -418,13 +425,6 @@
 <guid isPermaLink="true">https://arxiv.org/abs/2612.50922v1</guid>
 <description>Robust uncertainty quantification (UQ) for long-form LLM generations remains challenging, as uncertainty signals are spread across many tokens.…</description>
 <pubDate>Fri, 01 Jan 2027 01:11:31 +0800</pubDate>
-</item>
-<item>
-<title>Conic Programming for Transformer Certification</title>
-<link>https://arxiv.org/abs/2612.50919v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.50919v1</guid>
-<description>A transformer is certified when a quantity read from its output is provably bounded over all admissible perturbations of its inputs.…</description>
-<pubDate>Fri, 01 Jan 2027 01:09:26 +0800</pubDate>
 </item>
 </channel>
 </rss>

@@ -5,7 +5,77 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Fri, 01 Jan 2027 03:18:43 +0800</lastBuildDate>
+<lastBuildDate>Fri, 01 Jan 2027 08:01:35 +0800</lastBuildDate>
+<item>
+<title>SpaceXSI 开年炸场！Grok 5 模型测试版上线：首次回复快 60%，还复刻了曼哈顿</title>
+<link>https://www.ithome.com/1/050/682.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/682.htm</guid>
+<description>IT之家 1 月 1 日消息，北京时间今天（1 日）凌晨，SpaceXSI 正式推出 Grok 5 测试版，首批面向 Ultra 订阅用户和受邀测试者 开放。根据介绍，换用新模型后，Grok Bot 首次回复用户消息的速度提升约 60%。 订阅了 Ultra 的用户可直接体验新模型，其他用户则需前往 Grok 测试版页面，点击“申请测试（Request Beta）”，登录 Grok 账户后提交申请。…</description>
+<pubDate>Fri, 01 Jan 2027 08:01:35 +0800</pubDate>
+</item>
+<item>
+<title>微软高管承认 Excel AI 上线初期“不出色”，第三方测试算错高达 22.7 万美元</title>
+<link>https://www.ithome.com/1/050/681.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/681.htm</guid>
+<description>IT之家 1 月 1 日消息，在与播客主持人 Aakash Gupta 的对话中， 微软 Office 负责人苏米特 · 乔汉（Sumit Chauhan）坦言，Excel 中的 Copilot 在刚推出时，产品表现“并不出色”。 在此之前，这款 AI 功能已以每人每月 30 美元 （IT之家注：现汇率约合 200.3 元人民币） 的价格面向企业用户销售。…</description>
+<pubDate>Fri, 01 Jan 2027 07:57:28 +0800</pubDate>
+</item>
+<item>
+<title>华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%</title>
+<link>https://www.ithome.com/1/050/668.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/668.htm</guid>
+<description>华为官宣 Atlas 650E 深度适配 DeepSeek-V4.1-Flash，双机 16 卡架构下单卡纯解码吞吐突破 5000 tokens/s，较旧版本吞吐最高提升 81.4%，相关优化将合入 vLLM-Ascend 上游主干。&gt;&gt;</description>
+<pubDate>Fri, 01 Jan 2027 07:37:53 +0800</pubDate>
+</item>
+<item>
+<title>腾讯 WorkBuddy 推出 DeepSeek-V4.1-Flash、GLM-5.3-Flash 大模型限免活动</title>
+<link>https://www.ithome.com/1/050/193.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/193.htm</guid>
+<description>腾讯 WorkBuddy 宣布 DeepSeek-V4.1-Flash 和 GLM-5.3-Flash 同步开启两周限免至 2027 年 1 月 14 日，个人版和企业旗舰版已全量开放，每日赠送免费额度。&gt;&gt;</description>
+<pubDate>Fri, 01 Jan 2027 07:37:53 +0800</pubDate>
+</item>
+<item>
+<title>眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印</title>
+<link>https://www.ithome.com/1/050/660.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/660.htm</guid>
+<description>吉利银河 App 充电桩控制界面的白色车辆示意图右下角，被网友发现带有颜色极浅的“豆包 AI 生成”字样，疑似直接采用 AI 生成的设计素材。有网友更新至最新版后称水印已消失，官方暂未回应。&gt;&gt;</description>
+<pubDate>Fri, 01 Jan 2027 07:37:53 +0800</pubDate>
+</item>
+<item>
+<title>腾讯总办新年全员信：混元进入第一梯队，WorkBuddy 成为行业第一，所有核心业务站上 AI 革命最前线</title>
+<link>https://www.ithome.com/1/050/232.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/232.htm</guid>
+<description>全员邮件由马化腾、刘炽平及全体总办署名，提出从连接的普惠走向智能的普惠，明确发展 AI 新业务、推动核心业务开启新一轮创业、以联合作战凝聚整体优势三大方向。&gt;&gt;</description>
+<pubDate>Fri, 01 Jan 2027 07:37:53 +0800</pubDate>
+</item>
+<item>
+<title>Grok 5 and River-1-Base</title>
+<link>https://simonwillison.net/2026/Dec/31/grok-5-river-1/</link>
+<guid isPermaLink="true">https://simonwillison.net/2026/Dec/31/grok-5-river-1/</guid>
+<description>It&#x27;s the last day of 2026 and two separate labs are rushing out one last model. SpaceX Super Intelligence (they embraced the &quot;SI&quot; embarrassment by renaming from SpaceXSI earlier this year - the name switched in their Ter…</description>
+<pubDate>Fri, 01 Jan 2027 07:33:36 +0800</pubDate>
+</item>
+<item>
+<title>AI 训练条款成导火索：微软与声优谈崩，《神鬼寓言》游戏痛失多语种配音</title>
+<link>https://www.ithome.com/1/050/675.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/675.htm</guid>
+<description>IT之家 1 月 1 日消息，科技媒体 Notebookcheck 昨日（2026 年 12 月 31 日）发布博文，报道称由于配音演员（声优）和微软在 AI 训练条款上存在分歧， 《神鬼寓言》（Fable）游戏上线后不会提供法语、卡斯蒂利亚西班牙语和意大利语配音。…</description>
+<pubDate>Fri, 01 Jan 2027 07:20:45 +0800</pubDate>
+</item>
+<item>
+<title>Claude Code 创始人想用 AI 解决祖传代码维护难题，但现实给了一记重锤</title>
+<link>https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&amp;utm_medium=article</guid>
+<description>翻遍七年的 Bug 修复记录，AI 还是没学会举一反三。</description>
+<pubDate>Fri, 01 Jan 2027 06:53:46 +0800</pubDate>
+</item>
+<item>
+<title>Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)</title>
+<link>https://latent.space/p/2026-recap/</link>
+<guid isPermaLink="true">https://latent.space/p/2026-recap/</guid>
+<description>I spent a year tweeting about JavaScript, TypeScript and React. Crickets. Then I watched JSConf Iceland from home, wrote up Dan Abramov’s React Suspense demo and Dan shared it.…</description>
+<pubDate>Fri, 01 Jan 2027 05:37:40 +0800</pubDate>
+</item>
 <item>
 <title>微软给 10 亿人推了个用 Claude 一周 vibe 出来的 Win11 内置应用</title>
 <link>https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X?utm_source=rss&amp;utm_medium=article</link>
@@ -26,13 +96,6 @@
 <guid isPermaLink="true">https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4?utm_source=rss&amp;utm_medium=article</guid>
 <description>Anthropic 似乎真的要靠 AI“左脚踩右脚”上天了。</description>
 <pubDate>Fri, 01 Jan 2027 03:04:31 +0800</pubDate>
-</item>
-<item>
-<title>Claude Code 创始人想用 AI 解决祖传代码维护难题，但现实给了一记重锤</title>
-<link>https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&amp;utm_medium=article</guid>
-<description>翻遍七年的 Bug 修复记录，AI 还是没学会举一反三。</description>
-<pubDate>Fri, 01 Jan 2027 02:58:55 +0800</pubDate>
 </item>
 <item>
 <title>InfoQ 2026 年 Java 趋势报告：Java 没有过时，稳定的 API 反而让 AI 更容易写好代码</title>
@@ -84,13 +147,6 @@
 <pubDate>Fri, 01 Jan 2027 00:17:00 +0800</pubDate>
 </item>
 <item>
-<title>华为昇腾 Atlas 650E 推理提速：DeepSeek-V4.1-Flash 单卡解码突破 5000 tokens/s，吞吐最高提升 81.4%</title>
-<link>https://www.ithome.com/1/050/668.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/668.htm</guid>
-<description>IT之家 12 月 31 日消息，华为计算官微今日发文，宣布 Atlas 650E 深度适配 DeepInfer 算子库，完成 DeepSeek-V4.1-Flash 模型的部署与推理优化，在 128K 上下文实测中，单卡纯解码吞吐突破 5000 tokens/s，平均单字时延低至 8.1 毫秒。…</description>
-<pubDate>Thu, 31 Dec 2026 23:33:34 +0800</pubDate>
-</item>
-<item>
 <title>Intel Arc B580 Battlemage Performance Up 55% On Linux Over Last Year</title>
 <link>https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</link>
 <guid isPermaLink="true">https://www.phoronix.com/review/intel-arc-battlemage-linux-2026</guid>
@@ -110,13 +166,6 @@
 <guid isPermaLink="true">https://www.phoronix.com/news/Top-Linux-News-2026</guid>
 <description>With 3,505 original news articles published so far this year on Phoronix, here is a look back at the most popular open-source and Linux news for the year.…</description>
 <pubDate>Thu, 31 Dec 2026 22:35:38 +0800</pubDate>
-</item>
-<item>
-<title>眼尖才能发现：吉利银河 App 里藏着“豆包 AI 生成”水印</title>
-<link>https://www.ithome.com/1/050/660.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/660.htm</guid>
-<description>IT之家 12 月 31 日消息，近日有网友发帖称， 吉利银河 App 的充电页面右下角出现了“豆包 AI 生成”字样 ，引发网友对该应用使用 AI 生成设计素材的讨论。 IT之家注意到，相关截图至少在 12 月 29 日就已在社交平台流传。从IT之家读者提供的截图来看，该页面为家用充电桩控制界面，中央是一辆采用半透明设计、可透视底部电池组的白色汽车示意图。…</description>
-<pubDate>Thu, 31 Dec 2026 22:22:51 +0800</pubDate>
 </item>
 <item>
 <title>高端光模块出口飙涨超 10000%，国产 AI 算力硬件成 2026 外贸新动能</title>
@@ -304,11 +353,11 @@
 <pubDate>Thu, 31 Dec 2026 14:18:13 +0800</pubDate>
 </item>
 <item>
-<title>腾讯总办新年全员信：所有核心业务站上 AI 革命最前线，开启新一轮创业</title>
-<link>https://www.ithome.com/1/050/232.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/232.htm</guid>
-<description>IT之家 12 月 31 日消息，腾讯总办今日发布全员邮件，由马化腾、刘炽平及全体总办署名，提出让所有核心业务站在 AI 革命的最前线、开启新一轮创业。 邮件称，2026 年 AI 以前所未有的速度和深度重塑世界，腾讯核心业务在消费承压的环境下实现稳步增长，AI 新业务则在艰难的创业中突围而出，在技术与产品上赢得关键性突破。…</description>
-<pubDate>Thu, 31 Dec 2026 13:29:58 +0800</pubDate>
+<title>Qwen-Audio-4上线千问AI平台，三款语音模型API同步开放</title>
+<link>https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&amp;mid=2247563080&amp;idx=1&amp;sn=8d49b5de654405f15547e704abf55a82</link>
+<guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=MzIzOTU0NTQ0MA==&amp;mid=2247563080&amp;idx=1&amp;sn=8d49b5de654405f15547e704abf55a82</guid>
+<description>千问AI平台 2026-12-31 13:32 浙江 欢迎体验！ 今天，阿里巴巴发布新一代语音模型Qwen-Audio-4，实时交互（Live）、语音识别（ASR）及语音合成（TTS）三款新模型同步上线千问AI平台，面向开发者与企业提供API服务。…</description>
+<pubDate>Thu, 31 Dec 2026 13:32:00 +0800</pubDate>
 </item>
 <item>
 <title>国际双榜 SOTA！百曜科技发布 RSI 生命科学研发智能体 Halo</title>
@@ -359,13 +408,6 @@
 <pubDate>Thu, 31 Dec 2026 11:41:23 +0800</pubDate>
 </item>
 <item>
-<title>腾讯 WorkBuddy 推出 DeepSeek-V4.1-Flash、GLM-5.3-Flash 大模型限免活动</title>
-<link>https://www.ithome.com/1/050/193.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/193.htm</guid>
-<description>IT之家 12 月 31 日消息，腾讯 WorkBuddy 今日宣布，除 Hy4.1 flash 限时免费至 2027 年 1 月 31 日外，DeepSeek-V4.1-Flash、GLM-5.3-Flash 也同步开启两周限时免费 至 2027 年 1 月 14 日 。 WorkBuddy 个人版、企业旗舰版已全量开放限免，企业专享版也将稍后上线。12 月 31 日一 1 月 14 日，每日赠送免费额度，订阅用户享更高配额。…</description>
-<pubDate>Thu, 31 Dec 2026 11:40:39 +0800</pubDate>
-</item>
-<item>
 <title>AI&#x27;s push into personal computing risks pricing out the mass market</title>
 <link>https://www.digitimes.com/news/a20261231VL211/2026-market-demand-data-pc.html</link>
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL211/2026-market-demand-data-pc.html</guid>
@@ -378,47 +420,6 @@
 <guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL214/openai-plant-2026-cost-broadcom.html</guid>
 <description>OpenAI has not ruled out building its own semiconductor fabrication plant as the ChatGPT maker expands its custom artificial intelligence (AI) chip program and seeks greater control over the supply and cost of computing…</description>
 <pubDate>Thu, 31 Dec 2026 11:29:16 +0800</pubDate>
-</item>
-<item>
-<title>威云创达Day 0支持Sand.ai新一代模型MAGI-2本地部署，加速AI视频创作技术落地</title>
-<link>https://www.qbitai.com/2026/12/520260.html</link>
-<guid isPermaLink="true">https://www.qbitai.com/2026/12/520260.html</guid>
-<pubDate>Thu, 31 Dec 2026 11:16:53 +0800</pubDate>
-</item>
-<item>
-<title>AI 数据中心用电激增，美国下令多座老旧燃煤电厂做好“延迟退休”准备</title>
-<link>https://www.ithome.com/1/050/154.htm</link>
-<guid isPermaLink="true">https://www.ithome.com/1/050/154.htm</guid>
-<description>IT之家 12 月 31 日消息，美国明尼苏达州谢尔科燃煤电厂的一台机组原定于当地时间 31 日永久退役，却因美国能源部动用紧急权力，不得不 继续待命至明年 3 月 31 日 ，随时准备发电。 据外媒 The Next Web 报道，AI 数据中心的迅速扩张，是美国能源部作出这一决定的原因之一。 光是在本月，美国共有 5 个州的 6 座燃煤电厂收到类似命令。…</description>
-<pubDate>Thu, 31 Dec 2026 10:57:27 +0800</pubDate>
-</item>
-<item>
-<title>Shanghai aims to nearly triple AI computing capacity to 500 EFLOPS by 2030</title>
-<link>https://www.digitimes.com/news/a20261231VL205/shanghai-capacity-2030-chips-2026.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL205/shanghai-capacity-2030-chips-2026.html</guid>
-<description>Shanghai plans to nearly triple its AI computing capacity by 2030 and increase the share of domestically developed AI chips in use,…</description>
-<pubDate>Thu, 31 Dec 2026 10:52:22 +0800</pubDate>
-</item>
-<item>
-<title>China&#x27;s chip, OLED and phone makers gain scale but still trail at the high end</title>
-<link>https://www.digitimes.com/news/a20261231PD213/apple-chips-samsung-2026-equipment.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD213/apple-chips-samsung-2026-equipment.html</guid>
-<description>Chinese suppliers of memory chips and OLED panels gained a bigger role in the global electronics supply chain in 2026. Still, low yields, limited access to advanced equipment,…</description>
-<pubDate>Thu, 31 Dec 2026 10:51:48 +0800</pubDate>
-</item>
-<item>
-<title>Chinese wafer maker plans second 12-inch plant in six months as AI squeezes supply</title>
-<link>https://www.digitimes.com/news/a20261231VL207/tcl-12-inch-wafer-capacity-expansion.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231VL207/tcl-12-inch-wafer-capacity-expansion.html</guid>
-<description>TCL Zhonghuan plans to invest about CNY8.2 billion (US$1.23 billion) in a 12-inch silicon wafer base in Hefei, its second major 12-inch project in less than six months,…</description>
-<pubDate>Thu, 31 Dec 2026 10:51:22 +0800</pubDate>
-</item>
-<item>
-<title>Xi&#x27;an ESWIN&#x27;s 12-inch wafer expansion rattles South Korean chip suppliers</title>
-<link>https://www.digitimes.com/news/a20261231PD212/expansion-12-inch-capacity-investment-materials.html</link>
-<guid isPermaLink="true">https://www.digitimes.com/news/a20261231PD212/expansion-12-inch-capacity-investment-materials.html</guid>
-<description>Xi&#x27;an ESWIN Material Technology plans two silicon wafer projects in Wuhan and Hefei with a combined investment of CNY15.7 billion (about US$2.35 billion),…</description>
-<pubDate>Thu, 31 Dec 2026 10:47:13 +0800</pubDate>
 </item>
 </channel>
 </rss>

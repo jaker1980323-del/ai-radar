@@ -5,13 +5,69 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Sat, 02 Jan 2027 14:00:02 +0800</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 19:00:00 +0800</lastBuildDate>
 <item>
 <title>AI 系统测试：新场景下的同源技术</title>
 <link>https://www.infoq.cn/article/6lJ1DQD6AAVZlWpoCf6S?utm_source=rss&amp;utm_medium=article</link>
 <guid isPermaLink="true">https://www.infoq.cn/article/6lJ1DQD6AAVZlWpoCf6S?utm_source=rss&amp;utm_medium=article</guid>
 <description>测试的本质是收集信息，降低不确定性。AI 带来了新风险，但基于风险的测试本身没有变。</description>
-<pubDate>Sat, 02 Jan 2027 14:00:02 +0800</pubDate>
+<pubDate>Sat, 02 Jan 2027 19:00:00 +0800</pubDate>
+</item>
+<item>
+<title>Exact：面向 AI 原生的语言与框架，用于构建原生跨平台应用</title>
+<link>https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article</guid>
+<description>Expo 团队推出基于 Rust 的“智能体原生”框架 Exact，支持单源码编译为 iOS、Android、Web、macOS 等多平台原生应用。</description>
+<pubDate>Sat, 02 Jan 2027 18:00:00 +0800</pubDate>
+</item>
+<item>
+<title>欧盟拟修订版权法：增强创作者议价权，推动 AI 训练公平报酬</title>
+<link>https://www.ithome.com/1/050/976.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/976.htm</guid>
+<description>IT之家 1 月 2 日消息，据《金融时报》当地时间 1 月 2 日报道，欧盟委员会执行副主席、科技事务负责人亨娜 · 维尔库宁（Henna Virkkunen）表示，欧盟计划修订版权法，以增强出版商、音乐人及其他权利人 在作品被用于 AI 模型训练时的议价能力 ，从而确保相关权利人及创作者获得公平报酬。…</description>
+<pubDate>Sat, 02 Jan 2027 17:38:37 +0800</pubDate>
+</item>
+<item>
+<title>Anthropic 在美三州试点注册年龄核验，未满 18 岁无法使用 Claude</title>
+<link>https://www.ithome.com/1/050/973.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/973.htm</guid>
+<description>IT之家 1 月 2 日消息，Anthropic 今日更新了 Claude 帮助中心的《Age assurance on Claude》文档：为应对美国加利福尼亚州、科罗拉多州和纽约州的新监管要求，自 2027 年 1 月 1 日起，这三个州的部分用户在注册新账号后、发出第一条消息前， 可能需要先通过年龄核验 。 需要说明的是，18 岁以上才能使用 Claude 并非新规，其消费者服务条款与帮助文档长期如此。…</description>
+<pubDate>Sat, 02 Jan 2027 17:06:44 +0800</pubDate>
+</item>
+<item>
+<title>游戏 UI 数据库遭抓取后 AI 重绘：原作者称 6 年心血被拿走，连站名都没改</title>
+<link>https://www.ithome.com/1/050/969.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/969.htm</guid>
+<description>IT之家 1 月 2 日消息，据 PC Gamer 网站 2026 年 12 月 31 日报道，游戏 UI 数据库 Game UI Database 2.0 的创建者 Edd Coates 指控，有人抓取其站点数月， 用 AI 改动截图后 ，以同名上线了另一个数据库“OpenGame Game UI Database”。 Coates 称自己是在 12 月 24 日发现此事的，12 月 29 日在 Bluesky 发帖说明。…</description>
+<pubDate>Sat, 02 Jan 2027 16:54:48 +0800</pubDate>
+</item>
+<item>
+<title>Grok 5 首批 3D 编程盲测成绩力压Opus 5.6、GPT-6.3 登顶：马斯克宣布扩大 10 倍内测规模，Epic CEO 称其比谷歌 Gemini 4 Neon 更可靠</title>
+<link>https://www.ithome.com/1/050/968.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/968.htm</guid>
+<description>IT之家 1 月 2 日消息，马斯克于当地时间 1 月 1 日宣布，Grok 5 Beta 的测试规模正从 1000 人扩大至 1 万人，团队每天都会多次修复 Bug，本周晚些时候还将为大家带来更好的游戏画面和音效。 与此同时，首批开发者及测试用户的体验反馈也陆续出炉。Epic Games 创始人兼 CEO 蒂姆 · 斯威尼（Tim Sweeney）今日在 X 平台上分享了自己的使用感受，马斯克随后转发了这条帖文。…</description>
+<pubDate>Sat, 02 Jan 2027 16:27:36 +0800</pubDate>
+</item>
+<item>
+<title>美国俄亥俄州立大学大力加码 AI，校长坦言学生是时代的“小白鼠”</title>
+<link>https://www.ithome.com/1/050/962.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/962.htm</guid>
+<description>IT之家 1 月 2 日消息，当地时间 2025 年 12 月 28 日，据《华尔街日报》报道，为了不被时代淘汰，俄亥俄州立大学校长拉维 · 贝拉姆孔达决定加码推广 AI。 尽管承认把 AI 引入大学课堂存在诸多隐患，贝拉姆孔达仍认为高校应该主动拥抱 AI。“学生们确实成了小白鼠， 可把他们当小白鼠的不是我，而是这个时代 。我们不能等上四年，盼着一切尘埃落定后能有什么灵丹妙药。根本就没有这样的灵丹妙药，到那时一切都晚了。…</description>
+<pubDate>Sat, 02 Jan 2027 15:44:59 +0800</pubDate>
+</item>
+<item>
+<title>英伟达 RTX 2070 Super 显卡成功开核，CUDA 核心数追平 RTX 2080 Super</title>
+<link>https://www.ithome.com/1/050/954.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/954.htm</guid>
+<description>IT之家 1 月 2 日消息，近期，一款免费工具 nv-uefi-unlocker 横空出世，可以帮助用户 解锁 GPU 中被屏蔽的核心 。继成功“开核”英伟达 RTX 40 系列和 GTX 1650 显卡之后，有玩家利用该工具再下一城，证明 RTX 2070 Super 仍有不小的性能潜力可挖。…</description>
+<pubDate>Sat, 02 Jan 2027 14:55:41 +0800</pubDate>
+</item>
+<item>
+<title>AI 录音设备厂商 Plaud 确认数据泄露，部分用户转写与摘要被访问</title>
+<link>https://www.ithome.com/1/050/952.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/952.htm</guid>
+<description>IT之家 1 月 2 日消息，AI 录音设备厂商 Plaud 于 2026 年 12 月 31 日在该公司的安全公告页上确认， 部分用户的录音、转写文字和 AI 摘要被未授权方访问 ，受影响人数尚未公布。 据官方公告，Plaud 于 2026 年 12 月 15 日发现其 AWS 云存储的“有限部分”存在疑似未授权活动；随后，公司启动调查、切断访问、通报执法部门，并聘请独立网络安全团队介入。…</description>
+<pubDate>Sat, 02 Jan 2027 14:50:03 +0800</pubDate>
 </item>
 <item>
 <title>一键生成专属歌单：代码显示苹果正计划为 iOS 平台 Apple Music 引入 AI 荐歌功能</title>
@@ -42,11 +98,11 @@
 <pubDate>Sat, 02 Jan 2027 12:40:45 +0800</pubDate>
 </item>
 <item>
-<title>Exact：面向 AI 原生的语言与框架，用于构建原生跨平台应用</title>
-<link>https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article</guid>
-<description>Expo 团队推出基于 Rust 的“智能体原生”框架 Exact，支持单源码编译为 iOS、Android、Web、macOS 等多平台原生应用。</description>
-<pubDate>Sat, 02 Jan 2027 10:54:14 +0800</pubDate>
+<title>AMD下一代GPU曝光，计算单元或达192个</title>
+<link>https://mp.weixin.qq.com/s?__biz=Mzg2NDgzNTQ4MA==&amp;mid=2247842961&amp;idx=5&amp;sn=184ce47ea3e4bdeb22d3f7b5bd24b2d4</link>
+<guid isPermaLink="true">https://mp.weixin.qq.com/s?__biz=Mzg2NDgzNTQ4MA==&amp;mid=2247842961&amp;idx=5&amp;sn=184ce47ea3e4bdeb22d3f7b5bd24b2d4</guid>
+<description>半导体行业观察 2027-01-02 11:01 北京 对于AMD而言，RDNA 5不仅关系到游戏显卡产品线的更新，也关系到其能否重新夺回高端GPU市场的话语权。 公众号记得加星标⭐️，第一时间看推送不会错过。 AMD下一代GPU架构RDNA 5，可能要带来一次相当大的性能跃升。 据Tom’s Hardware 1月1日报道，AMD最新Adrenalin显卡驱动程序中出现了有关下一代RDNA 5架构的线索。…</description>
+<pubDate>Sat, 02 Jan 2027 11:01:00 +0800</pubDate>
 </item>
 <item>
 <title>vLLM Ascend 版本更新：v0.34.0</title>
@@ -365,62 +421,6 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/675.htm</guid>
 <description>IT之家 1 月 1 日消息，科技媒体 Notebookcheck 昨日（2026 年 12 月 31 日）发布博文，报道称由于配音演员（声优）和微软在 AI 训练条款上存在分歧， 《神鬼寓言》（Fable）游戏上线后不会提供法语、卡斯蒂利亚西班牙语和意大利语配音。…</description>
 <pubDate>Fri, 01 Jan 2027 07:20:45 +0800</pubDate>
-</item>
-<item>
-<title>Claude Code 创始人想用 AI 解决祖传代码维护难题，但现实给了一记重锤</title>
-<link>https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/1CCtH8w6FjaAp2PvQeQH?utm_source=rss&amp;utm_medium=article</guid>
-<description>翻遍七年的 Bug 修复记录，AI 还是没学会举一反三。</description>
-<pubDate>Fri, 01 Jan 2027 06:53:46 +0800</pubDate>
-</item>
-<item>
-<title>Creating Luck and Latent Space ft Gergely Orosz and 2026 Greatest Hits (Year in Review)</title>
-<link>https://latent.space/p/2026-recap/</link>
-<guid isPermaLink="true">https://latent.space/p/2026-recap/</guid>
-<description>I spent a year tweeting about JavaScript, TypeScript and React. Crickets. Then I watched JSConf Iceland from home, wrote up Dan Abramov’s React Suspense demo and Dan shared it.…</description>
-<pubDate>Fri, 01 Jan 2027 05:37:40 +0800</pubDate>
-</item>
-<item>
-<title>微软给 10 亿人推了个用 Claude 一周 vibe 出来的 Win11 内置应用</title>
-<link>https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/woy6ADjyrJWsIpXw2T9X?utm_source=rss&amp;utm_medium=article</guid>
-<description>微软首次大规模推送 Claude vibe 出来的代码</description>
-<pubDate>Fri, 01 Jan 2027 03:18:43 +0800</pubDate>
-</item>
-<item>
-<title>Coding Agent 跨界杀疯了：OpenAI 华人研究员用一行代码攻克灵巧手转笔难题</title>
-<link>https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/5MHtytkAWgEo4byTUXF3?utm_source=rss&amp;utm_medium=article</guid>
-<description>Coding Agent 开始把具身智能的难题当编程题来解了。</description>
-<pubDate>Fri, 01 Jan 2027 03:18:24 +0800</pubDate>
-</item>
-<item>
-<title>Claude Code 之父宣称“软件奇点”已到：Anthropic真能靠改自己代码“左脚踩右脚”起飞？</title>
-<link>https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/As2MqS1E8OxtXh1clRr4?utm_source=rss&amp;utm_medium=article</guid>
-<description>Anthropic 似乎真的要靠 AI“左脚踩右脚”上天了。</description>
-<pubDate>Fri, 01 Jan 2027 03:04:31 +0800</pubDate>
-</item>
-<item>
-<title>Silent Influence: How Minimal Inter-Agent Context Shapes LLM Behavior</title>
-<link>https://arxiv.org/abs/2612.51184v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51184v1</guid>
-<description>Language models are increasingly deployed as agents that interact with other agents, raising the possibility that information from prior interactions may shape subsequent behavior.…</description>
-<pubDate>Fri, 01 Jan 2027 02:57:20 +0800</pubDate>
-</item>
-<item>
-<title>Understanding State Tracking in Multimodal LLMs: A Study of Final-State Sufficiency in Graph Reasoning</title>
-<link>https://arxiv.org/abs/2612.51117v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51117v1</guid>
-<description>State tracking asks a model to answer questions about the state that a sequence of updates produces. A multimodal large language model can answer such a question correctly under two orders of the same updates even when t…</description>
-<pubDate>Fri, 01 Jan 2027 02:41:19 +0800</pubDate>
-</item>
-<item>
-<title>Sign-Symmetric Perturbation Credit for RLVR: Reward-Free Neutrality and Conflict Reasoning Without CoT Grading</title>
-<link>https://arxiv.org/abs/2612.51113v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51113v1</guid>
-<description>Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet uniform credit fails under perturbed premises by conflating prompt-coupled steps with boilerplate and trigg…</description>
-<pubDate>Fri, 01 Jan 2027 02:39:34 +0800</pubDate>
 </item>
 </channel>
 </rss>

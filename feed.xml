@@ -5,7 +5,42 @@
 <link>https://jaker1980323-del.github.io/ai-radar/</link>
 <description>模型 / 硬件 / 技术 / 实践 / 框架，含官方源与国产模型焦点。</description>
 <language>zh-cn</language>
-<lastBuildDate>Sat, 02 Jan 2027 10:54:14 +0800</lastBuildDate>
+<lastBuildDate>Sat, 02 Jan 2027 14:00:02 +0800</lastBuildDate>
+<item>
+<title>AI 系统测试：新场景下的同源技术</title>
+<link>https://www.infoq.cn/article/6lJ1DQD6AAVZlWpoCf6S?utm_source=rss&amp;utm_medium=article</link>
+<guid isPermaLink="true">https://www.infoq.cn/article/6lJ1DQD6AAVZlWpoCf6S?utm_source=rss&amp;utm_medium=article</guid>
+<description>测试的本质是收集信息，降低不确定性。AI 带来了新风险，但基于风险的测试本身没有变。</description>
+<pubDate>Sat, 02 Jan 2027 14:00:02 +0800</pubDate>
+</item>
+<item>
+<title>一键生成专属歌单：代码显示苹果正计划为 iOS 平台 Apple Music 引入 AI 荐歌功能</title>
+<link>https://www.ithome.com/1/050/943.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/943.htm</guid>
+<description>IT之家 1 月 2 日消息，消息源 @itspdfu 在挖掘苹果 iOS 27 固件时，发现苹果正在为 Apple Music 应用引入 AI 功能，希望借助人工智能力量帮助用户推荐歌曲。 据 itspdfu 透露，苹果计划对「新发现」页面进行改版，将其重新命名为「Actually New」（真正的新内容），并引入 AI 功能，可根据用户的音乐偏好自动生成专辑歌单。…</description>
+<pubDate>Sat, 02 Jan 2027 13:23:02 +0800</pubDate>
+</item>
+<item>
+<title>My AI Predictions for 2027</title>
+<link>https://magazine.sebastianraschka.com/p/my-ai-predictions-for-2027-283a4756</link>
+<guid isPermaLink="true">https://magazine.sebastianraschka.com/p/my-ai-predictions-for-2027-283a4756</guid>
+<description>Happy New Year! My annual State of LLMs 2026 article got a bit out of hand this time. I ended up with 12,000 words and 48 figures,…</description>
+<pubDate>Sat, 02 Jan 2027 13:12:57 +0800</pubDate>
+</item>
+<item>
+<title>Qualcomm’s SME Implementation</title>
+<link>https://chipsandcheese.com/p/qualcomms-sme-implementation</link>
+<guid isPermaLink="true">https://chipsandcheese.com/p/qualcomms-sme-implementation</guid>
+<description>Accelerating matrix multiplication is a hot topic thanks to the machine learning boom. Qualcomm’s Snapdragon X2 Elite Extreme tackles this on the CPU side by implementing Arm’s SME instruction set extension,…</description>
+<pubDate>Sat, 02 Jan 2027 12:56:02 +0800</pubDate>
+</item>
+<item>
+<title>砸千亿美元建数据中心还不够，印度首富阿达尼盯上 AI 模型和算力生意</title>
+<link>https://www.ithome.com/1/050/935.htm</link>
+<guid isPermaLink="true">https://www.ithome.com/1/050/935.htm</guid>
+<description>IT之家 1 月 2 日消息，据彭博社报道，印度亿万富翁、阿达尼集团董事长高塔姆 · 阿达尼公布了决定集团未来扩张方向的五项“跨世代押注”，其中之一便是将 AI 业务从建设数据中心拓展至 对外提供 AI 模型和算力服务 。 ▲ 图源阿达尼集团官网 当地时间 1 月 1 日，阿达尼在 X 平台透露，另外四大布局方向分别是 可再生能源与电池储能、核电、铝业和飞机制造 。…</description>
+<pubDate>Sat, 02 Jan 2027 12:40:45 +0800</pubDate>
+</item>
 <item>
 <title>Exact：面向 AI 原生的语言与框架，用于构建原生跨平台应用</title>
 <link>https://www.infoq.cn/article/gmJL3rYjeTjzGHulm9qf?utm_source=rss&amp;utm_medium=article</link>
@@ -82,6 +117,13 @@
 <guid isPermaLink="true">https://www.ithome.com/1/050/840.htm</guid>
 <description>IT之家 1 月 1 日消息，据 CBS News 于 2026 年 12 月 31 日报道，AI 辅助的网络攻击激增，使网络安全事件响应团队长期处于满负荷状态，部分公司已开始拒接新的委托。 据该媒体报道，网络安全公司 Counter Hack 创始人 Ed Skoudis 表示，这些公司严重超出服务能力，甚至无法履行与客户签订的预付服务协议。他估算，能够处理入侵事件的专家每周工作达 80 小时。…</description>
 <pubDate>Fri, 01 Jan 2027 23:15:51 +0800</pubDate>
+</item>
+<item>
+<title>爱思科技发布Agnes 3.1系列大模型，全面提升3D建模、许愿式编程与长程编程能力</title>
+<link>https://www.qbitai.com/2027/01/520632.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2027/01/520632.html</guid>
+<description>全模态大模型企业爱思科技（Agnes AI）正式发布 Agnes 3.1 系列大模型</description>
+<pubDate>Fri, 01 Jan 2027 22:33:22 +0800</pubDate>
 </item>
 <item>
 <title>Igalia Continues Improving AMDGPU HDR Linux Support</title>
@@ -168,11 +210,35 @@
 <pubDate>Fri, 01 Jan 2027 16:24:14 +0800</pubDate>
 </item>
 <item>
+<title>把AI训疯的研究，顶会ICLR给全满分</title>
+<link>https://www.qbitai.com/2027/01/520618.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2027/01/520618.html</guid>
+<pubDate>Fri, 01 Jan 2027 16:24:00 +0800</pubDate>
+</item>
+<item>
+<title>一家一直盈利的AI Infra企业，竟然把自家推理引擎代码全开源了</title>
+<link>https://www.qbitai.com/2027/01/520603.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2027/01/520603.html</guid>
+<pubDate>Fri, 01 Jan 2027 16:22:55 +0800</pubDate>
+</item>
+<item>
 <title>美国白宫出手，OpenAI、Anthropic 等头部科技公司已聘请独立机构监管 AI</title>
 <link>https://www.ithome.com/1/050/780.htm</link>
 <guid isPermaLink="true">https://www.ithome.com/1/050/780.htm</guid>
 <description>IT之家 1 月 1 日消息，据 Semafor 当地时间周四援引美国国家情报总监 Jay Clayton（杰伊 · 克莱顿）的消息报道， OpenAI、Anthropic、Meta 及其他美国主要科技公司已聘请独立机构 ，对其 AI 安全性进行监测，这是今年早些时候科技公司与白宫签署的非约束性协议的一部分。…</description>
 <pubDate>Fri, 01 Jan 2027 16:18:33 +0800</pubDate>
+</item>
+<item>
+<title>越扒越有！停用Claude后隐私聊天外泄，哈佛教授揪出隐藏追踪器</title>
+<link>https://www.qbitai.com/2027/01/520542.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2027/01/520542.html</guid>
+<pubDate>Fri, 01 Jan 2027 15:36:24 +0800</pubDate>
+</item>
+<item>
+<title>开源第一！蚂蚁LLaDA3.0-Live把语音AI卷进全双工，扩散自回归双轨并行</title>
+<link>https://www.qbitai.com/2027/01/520456.html</link>
+<guid isPermaLink="true">https://www.qbitai.com/2027/01/520456.html</guid>
+<pubDate>Fri, 01 Jan 2027 15:31:09 +0800</pubDate>
 </item>
 <item>
 <title>AI 基建需求暴涨，韩国 12 月半导体出口首破 700 亿美元同比增 258.5%</title>
@@ -355,76 +421,6 @@
 <guid isPermaLink="true">https://arxiv.org/abs/2612.51113v1</guid>
 <description>Outcome-supervised reinforcement learning with verifiable rewards (RLVR) improves reasoning without critics, yet uniform credit fails under perturbed premises by conflating prompt-coupled steps with boilerplate and trigg…</description>
 <pubDate>Fri, 01 Jan 2027 02:39:34 +0800</pubDate>
-</item>
-<item>
-<title>Scaffolding Compression, Not Latent Composition: Controlled GRPO Token Squeezing on a Variable-Loop Transformer</title>
-<link>https://arxiv.org/abs/2612.51096v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51096v1</guid>
-<description>Variable-loop transformers spend test-time compute vertically by repeating a recurrent layer block L times per token, rather than horizontally via longer Chain-of-Thought (CoT) traces.…</description>
-<pubDate>Fri, 01 Jan 2027 02:32:32 +0800</pubDate>
-</item>
-<item>
-<title>Generalization Under Imperfect Geometry: An Empirical Study of LLM-Based Robot Coding Agents</title>
-<link>https://arxiv.org/abs/2612.51095v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51095v1</guid>
-<description>Code-based robot-use agents (RUAs) have achieved high success rates on manipulation benchmarks ranging from tabletop grasping to complex kitchen tasks.…</description>
-<pubDate>Fri, 01 Jan 2027 02:32:10 +0800</pubDate>
-</item>
-<item>
-<title>Understanding the Principles and Techniques of Efficient LLM Inference</title>
-<link>https://arxiv.org/abs/2612.51084v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51084v1</guid>
-<description>On the same phone, a language model can process a prompt faster on the GPU and generate subsequent tokens faster on the CPU.…</description>
-<pubDate>Fri, 01 Jan 2027 02:28:11 +0800</pubDate>
-</item>
-<item>
-<title>When Does Scheduling Help? Rules, Fixed Periods and a Learning Agent for Delta-CRDT Synchronization on Battery-Constrained Replicas</title>
-<link>https://arxiv.org/abs/2612.51079v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51079v1</guid>
-<description>Phones and other battery-powered devices that share data without a dependable network must decide when to send as well as what. Delta-state CRDTs reduce what replicas exchange but leave the timing open.…</description>
-<pubDate>Fri, 01 Jan 2027 02:25:58 +0800</pubDate>
-</item>
-<item>
-<title>PersonalOSWorld: Benchmarking Persistent Personal Agents in Real Computer Environments</title>
-<link>https://arxiv.org/abs/2612.51073v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51073v1</guid>
-<description>AI agents are increasingly expected to act as persistent personal stewards rather than single-episode task solvers, yet existing benchmarks either test history-free single-session GUIs or abstract personal life into text…</description>
-<pubDate>Fri, 01 Jan 2027 02:23:48 +0800</pubDate>
-</item>
-<item>
-<title>Fighting Goodhart&#x27;s Law: Measuring Generalization Surprise in AI</title>
-<link>https://arxiv.org/abs/2612.51058v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51058v1</guid>
-<description>AI evaluation shapes users&#x27;, researchers&#x27;, and policymakers&#x27; expectations of AI systems, yet the evaluation literature often overlooks evaluating AI systems&#x27; difficult-to-predict generalization.…</description>
-<pubDate>Fri, 01 Jan 2027 02:16:51 +0800</pubDate>
-</item>
-<item>
-<title>InfoQ 2026 年 Java 趋势报告：Java 没有过时，稳定的 API 反而让 AI 更容易写好代码</title>
-<link>https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/pXItMvWoKB6dZ8u3jQeR?utm_source=rss&amp;utm_medium=article</guid>
-<description>一边裁员、一边演进，Java 生态正在经历怎样的变化？</description>
-<pubDate>Fri, 01 Jan 2027 02:16:37 +0800</pubDate>
-</item>
-<item>
-<title>微软只开源权重，Tiiny 连训练流水线也公开了：4B 编程 Agent 再现突破</title>
-<link>https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg?utm_source=rss&amp;utm_medium=article</link>
-<guid isPermaLink="true">https://www.infoq.cn/article/LWhIeowfm2E22L6jO2wg?utm_source=rss&amp;utm_medium=article</guid>
-<description>OpenFrogNano-4B：基于 Loop RL 构建的小型编程 Agent，性能超越 Qwen3.5-4 基础模型。</description>
-<pubDate>Fri, 01 Jan 2027 02:08:15 +0800</pubDate>
-</item>
-<item>
-<title>When Does Merging by Language Help? Translated Copies in Multilingual Retrieval Evaluation</title>
-<link>https://arxiv.org/abs/2612.51008v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.51008v1</guid>
-<description>Dense multilingual retrievers often prefer documents in the language of the query, and corrections for this bias are often tested on translated collections, where every language holds a copy of the answer.…</description>
-<pubDate>Fri, 01 Jan 2027 01:55:43 +0800</pubDate>
-</item>
-<item>
-<title>Allowable Heating Ratio: A Measurable Criterion for the Reentry Corridor of Reusable Spacecraft</title>
-<link>https://arxiv.org/abs/2612.50978v1</link>
-<guid isPermaLink="true">https://arxiv.org/abs/2612.50978v1</guid>
-<description>A spacecraft returning from orbit must stay within a reentry corridor, and limits on heating and load set its lower boundary. The corridor is usually drawn for new tiles.…</description>
-<pubDate>Fri, 01 Jan 2027 01:41:18 +0800</pubDate>
 </item>
 </channel>
 </rss>
